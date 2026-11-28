@@ -14,8 +14,10 @@ parse one source without any implicit filesystem access.
 ```
 
 These are real generated commands. `sources` exposes the shared input layer for
-the implemented [query command](query.md) and subsequent analyze, lint and extract
-commands. The source-inspection command itself does not perform those operations. Existing `ast`, `validate`, rendering and conversion behavior stays
+the implemented [query command](query.md), [analysis command](analyze.md),
+and [extraction command](extract.md). The separate lint command may follow.
+Source inspection itself does not perform those operations. Existing `ast`,
+`validate`, rendering and conversion behavior stays
 syntax-only with respect to include loading. The legacy opt-in
 `ParseDocument` resolver remains supported separately.
 
@@ -130,15 +132,12 @@ CLI exit codes are 0 for permissive reports, 1 for strict diagnostics, 2 for usa
 and 3 for I/O/resource/cancellation failure; partial JSON includes an error.
 Diagnostics sort by source occurrence, byte offset and stable insertion order.
 
-Readable `source/testdata/*.txtar` scenarios assert graph/line order and physical
-source reconstruction. `testdata/cli/sources-*.txtar` covers named-file defaults,
-`--no-includes`, stdin/root, broken/cyclic/escaping includes, strict output and
-limits. Unit tests separately check symlink aliases/escape, shared failed-read
-budgets, cancellation, reader and close errors, exact bytes, immutable slices
-and explicit registries. A subprocess test builds and executes the generated CLI
-for named/default, disabled and stdin/root policies and strict exit behavior.
-
 `gtroff extract` uses this shared source policy. Records retain original-file
 provenance and include relationships; exact parent source is not expanded into
 child bytes. Explicit file output protects every loaded original source. See
 [extraction](extract.md).
+
+`gtroff lint` reuses this loader for every explicit root input. Its byte/node/file
+budgets span the whole collection; policy findings retain document and source
+occurrence identities. See [lint policy](lint.md) for strict input handling and
+conservative behavior around missing or deliberately disabled includes.
