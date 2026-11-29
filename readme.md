@@ -159,6 +159,16 @@ Syntax recognition, man interpretation and rendering remain separate facts.
 Custom declarative questions supplement the built-in inventory.
 [Analysis API, rules and capability contracts](docs/analyze.md).
 
+## Edit captured source
+
+```sh
+# smoke
+./gtroff edit --create --operation append-section --heading NAME --text demo --format raw
+./gtroff edit --operation append-paragraph --text Added examples/man-tool.1
+```
+
+Edits preview in-memory changes by default. Writing requires `-o FILE` or `--in-place`; `--dry-run` suppresses both. See [editing](docs/edit.md).
+
 ## Inspect local source sets
 
 ```sh
