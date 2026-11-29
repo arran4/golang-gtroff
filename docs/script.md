@@ -183,11 +183,7 @@ Use byte emission/source output for exact original bytes. Runtime/timing stats
 remain separate from emitted records. Exit codes are 0 success, 1 script/selection/
 capability errors, 2 CLI usage, 3 input/output/resource/cancellation failure.
 
-Persistent native variables/functions, transactional cells, original document
-guards and explicit publication/retry are available through `NewSession` and
-`script --repl`. [Session API, stream controls and limits](script-repl.md).
-`Run` remains an independent one-program API; feeding it the last Sources does
-not preserve a session or the original write baseline.
+Persistent native variables/functions, transactional cells, original document guards and explicit publication/retry are available through `NewSession` and `script --repl`. See [session controls](script-repl.md).
 
 Pinned engine documentation and its MIT notice are linked in the
 [optional module guide](../script/README.md). Root licensing/provenance/publication

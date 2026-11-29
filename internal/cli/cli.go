@@ -102,6 +102,8 @@ Commands:
   query     Select source-aware documentation
   extract   Export fragments and structured documentation
   skills    Discover and export portable agent recipes
+  analyze   Classify syntax and processing requirements
+  lint      Apply structural documentation policy
   edit      Plan in-memory transformations and explicit writes
   script    Run optional Tengo with explicit document capabilities
   render    Export a semantic man page to HTML or paginated images
@@ -207,6 +209,10 @@ func Run(args []string, e Environment) int {
 		return extractCommand(args, e)
 	case "skills":
 		return skillsCommand(args, e)
+	case "analyze":
+		return analyzeCommand(args, e)
+	case "lint":
+		return lintCommand(args, e)
 	case "edit":
 		return editCommand(args, e)
 	case "script":
@@ -241,6 +247,10 @@ func commandHelp(e Environment, command string) int {
 		return writeString(e, skillsShowHelp)
 	case "skills export":
 		return writeString(e, skillsExportHelp)
+	case "analyze":
+		return writeString(e, analyzeHelp)
+	case "lint":
+		return writeString(e, lintHelp)
 	case "edit":
 		return writeString(e, editHelp)
 	case "script":
@@ -412,6 +422,8 @@ func runInspect(command string, o inspectOptions, files []string, e Environment)
 //	query     Select source-aware documentation
 //	extract   Export fragments and structured documentation
 //	skills    Discover and export portable agent recipes
+//	analyze   Classify syntax and processing requirements
+//	lint      Apply structural documentation policy
 //	edit      Plan in-memory transformations and explicit writes
 //	script    Run optional Tengo with explicit document capabilities
 //	render    Export a semantic man page to HTML or paginated images

@@ -62,9 +62,7 @@ Verification:
 go -C script test -count=1 ./...
 go -C script test -race -count=1 ./...
 go -C script vet ./...
-go -C script test . -run '^TestScriptScenarios$' -update-script
-go -C script test . -run '^TestREPLScenarios$' -update-repl
-go -C script test . -run '^$' -fuzz '^FuzzNativeExactSource$' -fuzztime 15s
+go -C script test . -run '^TestScriptScenariosgo -C script test . -run '^$' -fuzz '^FuzzNativeExactSource$' -fuzztime 15s
 ```
 
 TXTAR expectations are generated only with the explicit update flag, from actual
@@ -85,7 +83,57 @@ The dependency is MIT licensed; its complete notice is retained in
 [TENGO-LICENSE.txt](TENGO-LICENSE.txt). This does not change the root project's
 license or the existing publication/provenance gates.
 
-[Measured build/compile footprint](FOOTPRINT.md) records reproducible local observations.
+Primary engine references (pinned revision):
+[embedding and limits](https://github.com/d5/tengo/blob/v2.17.0/docs/interoperability.md),
+[compiler/VM](https://github.com/d5/tengo/blob/v2.17.0/vm.go),
+[global value limits](https://github.com/d5/tengo/blob/v2.17.0/tengo.go).
+ -update-script
+go -C script test . -run '^TestREPLScenariosgo -C script test . -run '^$' -fuzz '^FuzzNativeExactSource$' -fuzztime 15s
+```
+
+TXTAR expectations are generated only with the explicit update flag, from actual
+native programs and source snapshots. Inspect changes and rerun ordinary tests.
+Go examples are executable in `example_test.go`; `cli/main_test.go` builds/runs the
+actual optional binary. CI verifies both the independent core and this module,
+including Go/js wasm execution when the verification host supplies Node.
+
+The native AST adapter inserts private statement/block checkpoints to bound
+non-allocating loops and to check deadlines cooperatively on Go/js. This preserves
+native Tengo parsing and original script locations; it is not an alternative
+language or VM. Steps are checkpoints, not exact VM instructions. Object counts
+are not heap-byte quotas, and process-global Tengo value limits are not mutated.
+Same-process scripts and host callbacks are not an OS security sandbox. See the
+guide before using untrusted programs.
+
+The dependency is MIT licensed; its complete notice is retained in
+[TENGO-LICENSE.txt](TENGO-LICENSE.txt). This does not change the root project's
+license or the existing publication/provenance gates.
+
+Primary engine references (pinned revision):
+[embedding and limits](https://github.com/d5/tengo/blob/v2.17.0/docs/interoperability.md),
+[compiler/VM](https://github.com/d5/tengo/blob/v2.17.0/vm.go),
+[global value limits](https://github.com/d5/tengo/blob/v2.17.0/tengo.go).
+ -update-repl
+go -C script test . -run '^$' -fuzz '^FuzzNativeExactSource$' -fuzztime 15s
+```
+
+TXTAR expectations are generated only with the explicit update flag, from actual
+native programs and source snapshots. Inspect changes and rerun ordinary tests.
+Go examples are executable in `example_test.go`; `cli/main_test.go` builds/runs the
+actual optional binary. CI verifies both the independent core and this module,
+including Go/js wasm execution when the verification host supplies Node.
+
+The native AST adapter inserts private statement/block checkpoints to bound
+non-allocating loops and to check deadlines cooperatively on Go/js. This preserves
+native Tengo parsing and original script locations; it is not an alternative
+language or VM. Steps are checkpoints, not exact VM instructions. Object counts
+are not heap-byte quotas, and process-global Tengo value limits are not mutated.
+Same-process scripts and host callbacks are not an OS security sandbox. See the
+guide before using untrusted programs.
+
+The dependency is MIT licensed; its complete notice is retained in
+[TENGO-LICENSE.txt](TENGO-LICENSE.txt). This does not change the root project's
+license or the existing publication/provenance gates.
 
 Primary engine references (pinned revision):
 [embedding and limits](https://github.com/d5/tengo/blob/v2.17.0/docs/interoperability.md),

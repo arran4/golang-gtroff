@@ -1,7 +1,7 @@
 # Library guide
 
 Install the root module with `go get github.com/arran4/golang-gtroff`.
-Use a reviewed feature revision while the roadmap remains unreleased.
+Pin a reviewed revision while the API is under active development.
 The following snippets illustrate the APIs; complete executable examples live
 in `ast_example_test.go` and the individual packages.
 
@@ -285,17 +285,8 @@ See the [user guide](../readme.md) for commands and limitations.
 
 ### Source-backed in-memory transforms
 
-The experimental [`edit` package](edit.md) shares source/query/model APIs and
-keeps mutable working bytes separate from original ASTs. Hash/version/span plans
-validate before Apply; filesystem writes require an explicit Commit callback or
-writer. [Complete Go examples](../edit/example_test.go) exercise source-exact
-patches, literal named transforms, document creation and commit acknowledgement.
+The [`edit` package](edit.md) keeps mutable working bytes separate from original ASTs. Hash/version/span plans validate before Apply; filesystem writes require an explicit Commit callback or writer. See [Go examples](../edit/example_test.go).
 
 ### Optional Tengo programs
 
-The independent [`script/` module](../script/README.md) embeds Tengo over the same
-source/query/extract/edit APIs. `script.Run` returns staged results after success;
-core `scriptapi` types provide an engine-free host port.
-[Complete executable Go examples](../script/example_test.go) demonstrate read-only
-records, conditional editing and explicit write intents. The core parser has no
-script-engine dependency. See [bounds/capabilities](script.md).
+The independent [`script/` module](../script/README.md) embeds Tengo over the source/query/extract/edit APIs. See [Go examples](../script/example_test.go) and [scripting](script.md).
