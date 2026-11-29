@@ -78,8 +78,6 @@ The dependency is MIT licensed; its complete notice is retained in
 [TENGO-LICENSE.txt](TENGO-LICENSE.txt). This does not change the root project's
 license or the existing publication/provenance gates.
 
-[Measured build/compile footprint](FOOTPRINT.md) records reproducible local observations.
-
 Primary engine references (pinned revision):
 [embedding and limits](https://github.com/d5/tengo/blob/v2.17.0/docs/interoperability.md),
 [compiler/VM](https://github.com/d5/tengo/blob/v2.17.0/vm.go),
