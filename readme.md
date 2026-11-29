@@ -172,6 +172,16 @@ with both original locations. Semantic view ignores known formatting-only edits;
 source view compares captured bytes. Unsupported and unavailable evidence remains
 explicit, and no files are modified. [Diff API, identity and failure contracts](docs/diff.md).
 
+## Edit captured source
+
+```sh
+# smoke
+./gtroff edit --create --operation append-section --heading NAME --text demo --format raw
+./gtroff edit --operation append-paragraph --text Added examples/man-tool.1
+```
+
+Edits preview in-memory changes by default. Writing requires `-o FILE` or `--in-place`; `--dry-run` suppresses both. See [editing](docs/edit.md).
+
 ## Inspect local source sets
 
 ```sh

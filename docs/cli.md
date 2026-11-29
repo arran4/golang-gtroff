@@ -120,3 +120,7 @@ reports, and does not execute roff or render. [Capability and rule contracts](an
 ## Other commands
 
 See [extraction](extract.md), [lint](lint.md), [rendering](html.md), [images](images.md), [conversion](convert.md), [server](serve.md), and [viewer](viewer.md). Use `gtroff help COMMAND` for options.
+
+## Source editing
+
+`gtroff edit` previews source-backed in-memory transformations. It shares query selectors and bounded local source loading. Explicit `-o` or `--in-place` is required to write files; `--dry-run` suppresses writes. See [editing](edit.md).
