@@ -7,9 +7,44 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/arran4/golang-gtroff/agentskill"
 )
+
+func TestBuildSpecificSkillDiscoveryAndExport(t *testing.T) {
+	bundle, err := agentskill.LoadFS(fstest.MapFS{"optional/SKILL.md": {Data: []byte("optional instructions\n")}}, "optional", agentskill.Metadata{Name: "gtroff-optional", Version: "1.0.0"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out, stderr bytes.Buffer
+	e := Environment{Out: &out, Err: &stderr, SkillBundles: []*agentskill.Bundle{bundle}}
+	if code := Run([]string{"skills", "list", "--format", "json"}, e); code != 0 || !strings.Contains(out.String(), bundle.Info().ManifestSHA256) {
+		t.Fatal(code, out.String(), stderr.String())
+	}
+	out.Reset()
+	if code := Run([]string{"skills", "show", bundle.Info().Name}, e); code != 0 || out.String() != "optional instructions\n" {
+		t.Fatal(code, out.String(), stderr.String())
+	}
+	if code := Run([]string{"skills", "export", "--dir", "chosen", bundle.Info().Name}, e); code != ExitIO {
+		t.Fatal("export succeeded without host grant", code)
+	}
+	calls := 0
+	e.ExportSkill = func(_ context.Context, name, parent string) (*agentskill.Receipt, error) {
+		calls++
+		if name != bundle.Info().Name || parent != "chosen" {
+			t.Fatal(name, parent)
+		}
+		return &agentskill.Receipt{Info: bundle.Info()}, nil
+	}
+	if code := Run([]string{"skills", "export", "--dir", "chosen", bundle.Info().Name}, e); code != 0 || calls != 1 {
+		t.Fatal(code, calls, stderr.String())
+	}
+	e.SkillBundles = nil
+	if code := Run([]string{"skills", "show", bundle.Info().Name}, e); code != ExitUsage {
+		t.Fatal("unavailable capability advertised", code)
+	}
+}
 
 func TestSkillReadOnlyDiscoveryAndExportGrants(t *testing.T) {
 	for _, args := range [][]string{{"skills", "list", "--format", "json"}, {"skills", "show", "--format", "json", agentskill.Name}, {"skills", "show", agentskill.Name}, {"help", "skills", "export"}} {
