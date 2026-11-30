@@ -371,7 +371,10 @@ func descriptionRange(s string, n *man.Node, d *man.Document) (int, int, bool) {
 		return 0, 0, false
 	}
 	for _, line := range strings.Split(s[start:end], "\n") {
-		if strings.Contains(line, "\\") || strings.HasPrefix(line, ".") || strings.HasPrefix(line, "'") {
+		// ProtectLine emits a leading zero-width escape for literal lines.
+		// It carries no formatting to discard, unlike arbitrary roff escapes.
+		unprotected := strings.TrimPrefix(line, `\&`)
+		if strings.Contains(unprotected, "\\") || unprotected == line && (strings.HasPrefix(line, ".") || strings.HasPrefix(line, "'")) {
 			plain = false
 		}
 	}
