@@ -92,7 +92,8 @@ doc.edit({selector:"definition",operation:"find-replace-source",find:"New",text:
 		return nil
 	}
 	status := cli.Run([]string{"script", "--repl", "--prompt=false", "--allow-edits", "--include-edits", "--in-place", "page.1"}, env)
-	if status != 3 || calls != 3 || !strings.Contains(stderr.String(), "owned-stage") || !strings.Contains(stderr.String(), "unpublished") || !strings.Contains(out.String(), "bytes [") {
+	// Publication recovery is independent of the preview's presentation format.
+	if status != 3 || calls != 3 || !strings.Contains(stderr.String(), "owned-stage") || !strings.Contains(stderr.String(), "unpublished") || !strings.Contains(out.String(), "Old") || !strings.Contains(out.String(), "New") {
 		t.Fatal(status, calls, out.String(), stderr.String())
 	}
 }
