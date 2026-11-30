@@ -18,17 +18,15 @@ Old.
 .B HOME
 New.
 -- stdout.txt --
-diff: equal (assessment=man-content-projection complete=true changes=0 ambiguities=0)
-before: "before/main.1" sources=1 objects=2
-after: "after/main.1" sources=1 objects=2
-before "main.1":3:1: input warning disabled: include disabled: include loading explicitly disabled
-after "main.1":3:1: input warning disabled: include disabled: include loading explicitly disabled
-before "main.1":1:1: unsupported-content: selected content includes unsupported optional-man semantics; literal source and blocks are retained
-before "main.1":3:1: disabled: include disabled: include loading explicitly disabled
-before "main.1":3:1: semantic: unsupported semantics preserved: .so
-after "main.1":1:1: unsupported-content: selected content includes unsupported optional-man semantics; literal source and blocks are retained
-after "main.1":3:1: disabled: include disabled: include loading explicitly disabled
-after "main.1":3:1: semantic: unsupported semantics preserved: .so
+No semantic differences between before/main.1 and after/main.1 (projected man content matches; exact source bytes may still differ).
+before main.1:3:1: input warning disabled: include disabled: include loading explicitly disabled
+after main.1:3:1: input warning disabled: include disabled: include loading explicitly disabled
+before main.1:1:1: unsupported-content: selected content includes unsupported optional-man semantics; literal source and blocks are retained
+before main.1:3:1: disabled: include disabled: include loading explicitly disabled
+before main.1:3:1: semantic: unsupported semantics preserved: .so
+after main.1:1:1: unsupported-content: selected content includes unsupported optional-man semantics; literal source and blocks are retained
+after main.1:3:1: disabled: include disabled: include loading explicitly disabled
+after main.1:3:1: semantic: unsupported semantics preserved: .so
 -- stderr.txt --
 -- exit.txt --
 0

@@ -14,7 +14,7 @@ import (
 
 func TestSerializationAndPartialOrdinals(t *testing.T) {
 	r := compare(t, header+def("A", "Old."), header+def("A", "New."), docdiff.Options{})
-	for _, format := range []docdiff.Format{docdiff.Text, docdiff.JSON, docdiff.JSONL} {
+	for _, format := range []docdiff.Format{docdiff.Text, docdiff.Summary, docdiff.JSON, docdiff.JSONL} {
 		var out bytes.Buffer
 		if err := r.Write(context.Background(), &out, format, 0); err != nil {
 			t.Fatal(err)
@@ -102,5 +102,23 @@ func TestUnexpandedMetadataIsNotAssertedModeled(t *testing.T) {
 	r := compare(t, a, b, docdiff.Options{})
 	if len(r.Changes) != 1 || r.Changes[0].Before.Kind != docdiff.Metadata || r.Changes[0].Confidence != "uninterpreted-source" || len(r.Diagnostics) == 0 {
 		t.Fatal("unexpanded metadata falsely modeled", r)
+	}
+}
+
+func TestUnifiedRejectedForSemanticAndHandlesNewlineCRLF(t *testing.T) {
+	sem := compare(t, header+def("A", "Old."), header+def("A", "New."), docdiff.Options{})
+	var out bytes.Buffer
+	if err := sem.Write(context.Background(), &out, docdiff.Unified, 0); !errors.Is(err, docdiff.ErrOptions) {
+		t.Fatalf("expected ErrOptions for semantic unified, got %v", err)
+	}
+
+	srcReport := compare(t, ".TH TOOL 1\nalpha", ".TH TOOL 1\r\nalpha\n", docdiff.Options{View: docdiff.Source})
+	out.Reset()
+	if err := srcReport.Write(context.Background(), &out, docdiff.Unified, 0); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	if !strings.Contains(got, `\ No newline at end of file`) || !strings.Contains(got, "+.TH TOOL 1\\r\n") {
+		t.Fatalf("unexpected unified output:\n%s", got)
 	}
 }

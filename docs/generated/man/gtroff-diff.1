@@ -14,8 +14,9 @@
 \&Duplicates are reported as ambiguity, without pairing by ordinal. Unsupported
 \&regions remain explicit source evidence, not assertions about runtime meaning.
 \&
-\&  --view semantic|source  Default: semantic
-\&  --format text|json|jsonl Default: text; JSONL summary/change/ambiguity records
+\&  --view semantic|source            Default: semantic
+\&  --format text|summary|unified|json|jsonl
+\&                                    Default: text; unified requires --view source
 \&  --strict                Reject source/model/opaque/ambiguity diagnostics
 \&  --root DIR              Shared allowed root; default: each input's directory
 \&  --no-includes           Compare only the explicit root sources and references

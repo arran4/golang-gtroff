@@ -14,9 +14,7 @@ Directory.
 .B HOME
 Directory.
 -- stdout.txt --
-diff: equal (assessment=man-content-projection complete=true changes=0 ambiguities=0)
-before: "before.1" sources=1 objects=3
-after: "after.1" sources=1 objects=3
+No semantic differences between before.1 and after.1 (projected man content matches; exact source bytes may still differ).
 -- stderr.txt --
 -- exit.txt --
 0

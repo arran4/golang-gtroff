@@ -21,8 +21,9 @@ Unique identities can move across scopes; sibling reorder uses relative ordering
 Duplicates are reported as ambiguity, without pairing by ordinal. Unsupported
 regions remain explicit source evidence, not assertions about runtime meaning.
 
-  --view semantic|source  Default: semantic
-  --format text|json|jsonl Default: text; JSONL summary/change/ambiguity records
+  --view semantic|source            Default: semantic
+  --format text|summary|unified|json|jsonl
+                                    Default: text; unified requires --view source
   --strict                Reject source/model/opaque/ambiguity diagnostics
   --root DIR              Shared allowed root; default: each input's directory
   --no-includes           Compare only the explicit root sources and references
@@ -64,7 +65,7 @@ Exit codes: 0 equal in the selected assessment, 1 differences/ambiguity/strict,
 //	Flags:
 //
 //	view: --view (default: "semantic") Compare semantic man content or source bytes
-//	format: --format (default: "text") Output: text, json or jsonl
+//	format: --format (default: "text") Output: text, summary, unified, json or jsonl
 //	strict: --strict (default: false) Reject source/model/ambiguity diagnostics
 //	root: --root (default: "") Shared explicit allowed source root
 //	noIncludes: --no-includes (default: false) Compare explicit root sources without loading includes
@@ -139,6 +140,9 @@ func runDiff(format docdiff.Format, maxOutput int, input sourceOptions, options 
 	}
 	if options.View != docdiff.Semantic && options.View != docdiff.Source {
 		return usage(e, "view must be semantic or source")
+	}
+	if format == docdiff.Unified && options.View != docdiff.Source {
+		return usage(e, "unified format requires --view source")
 	}
 	if input.Package != "man" && input.Package != "ms" && input.Package != "roff" {
 		return usage(e, "package must be man, ms or roff")
