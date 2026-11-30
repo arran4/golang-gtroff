@@ -140,15 +140,7 @@ func (r *runtime) edit(args ...tengo.Object) (tengo.Object, error) {
 	if err != nil {
 		return nil, err
 	}
-	plan, err := r.working.Plan(r.ctx, command)
-	if err != nil {
-		return nil, err
-	}
-	r.diagnostics = append(r.diagnostics, plan.Diagnostics()...)
-	if err = r.working.Apply(plan); err != nil {
-		return nil, err
-	}
-	return &tengo.Int{Value: int64(len(plan.Patches()))}, nil
+	return r.applyCommand(command)
 }
 func (r *runtime) create(args ...tengo.Object) (tengo.Object, error) {
 	if !r.o.AllowEdits {
@@ -205,6 +197,7 @@ func (r *runtime) create(args ...tengo.Object) (tengo.Object, error) {
 		return nil, err
 	}
 	r.working = w
+	r.handleEpoch++
 	r.created = true
 	return tengo.UndefinedValue, nil
 }

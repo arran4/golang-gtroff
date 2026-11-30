@@ -38,6 +38,7 @@ type runtime struct {
 	ctx          context.Context
 	o            Options
 	working      *edit.Working
+	handleEpoch  uint64
 	output       []byte
 	writes       []WriteRequest
 	writeVersion uint64

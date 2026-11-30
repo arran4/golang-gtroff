@@ -66,7 +66,7 @@ Handles returned by `doc.section(...)`, `doc.definition(...)`, `doc.definitions(
 - Sections: `definitions()`, `definition(term)`, `paragraphs()`, `add_paragraph(text)`, `add_definition(term, desc)`, `append_roff(roff)`.
 - Definitions: `description()` (reads the live description without the term), `set_description(text[, opts])`.
 
-Section and definition handles re-resolve by unique identity across edits (so `home.set_description("New.")` followed by `home.description()` returns `"New."`, and loops over `doc.definitions()` stay valid). If an edit removes a target or makes its identity ambiguous, the handle fails explicitly rather than mutating the wrong element. Generic handles from `doc.select(...)` become stale after any document mutation.
+Section and definition handles re-resolve by unique identity across additions, moves and description edits (so `home.set_description("New.")` followed by `home.description()` returns `"New."`, and loops updating `doc.definitions()` stay valid). Deletion, raw replacement and document creation invalidate existing handles; reselect afterward. This prevents an old handle from targeting a different, same-named element. Ambiguous identities fail explicitly. Generic handles from `doc.select(...)` become stale after any document mutation. Handle fields and `data()` retain selection-time metadata; methods read the current target.
 
 ```tengo
 env := doc.section("ENVIRONMENT")

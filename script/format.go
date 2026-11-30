@@ -7,10 +7,9 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"unicode"
-	"unicode/utf8"
 
 	"github.com/arran4/golang-gtroff/edit"
+	"github.com/arran4/golang-gtroff/internal/textdiff"
 	"github.com/d5/tengo/v2"
 )
 
@@ -18,32 +17,7 @@ import (
 // escaping normal newlines/tabs/quotes; only control bytes, CR, and invalid
 // UTF-8 bytes are escaped unambiguously.
 func formatReadableString(s string) string {
-	var b strings.Builder
-	b.Grow(len(s))
-	for i := 0; i < len(s); {
-		r, size := utf8.DecodeRuneInString(s[i:])
-		if r == utf8.RuneError && size == 1 {
-			fmt.Fprintf(&b, `\x%02x`, s[i])
-			i++
-			continue
-		}
-		switch {
-		case r == '\n' || r == '\t':
-			b.WriteRune(r)
-		case r == '\r':
-			b.WriteString(`\r`)
-		case r < 32 || r == 127 || (unicode.IsControl(r) && !unicode.IsSpace(r)):
-			if r < 256 {
-				fmt.Fprintf(&b, `\x%02x`, r)
-			} else {
-				fmt.Fprintf(&b, `\u%04x`, r)
-			}
-		default:
-			b.WriteRune(r)
-		}
-		i += size
-	}
-	return b.String()
+	return textdiff.FormatReadable(s)
 }
 
 func formatBytesReadable(data []byte) string {
@@ -465,131 +439,19 @@ func formatWorkingPreviewDiff(ctx context.Context, w *edit.Working, maxBytes int
 	return out.Bytes(), nil
 }
 
-func splitDiffLines(data []byte) ([]string, bool) {
-	if len(data) == 0 {
-		return nil, true
-	}
-	trailing := data[len(data)-1] == '\n'
-	parts := strings.Split(string(data), "\n")
-	if trailing {
-		parts = parts[:len(parts)-1]
-	}
-	return parts, trailing
-}
-
 func unifiedLineDiff(ctx context.Context, name string, before, after []byte, maxBytes int) ([]byte, error) {
-	if bytes.Equal(before, after) {
-		return nil, nil
+	if maxBytes <= 0 {
+		return nil, ErrLimit
 	}
-	aLines, aNL := splitDiffLines(before)
-	bLines, bNL := splitDiffLines(after)
-
-	prefix := 0
-	for prefix < len(aLines) && prefix < len(bLines) && aLines[prefix] == bLines[prefix] {
-		prefix++
+	data, patchable, err := textdiff.Unified(ctx, name, name, before, after, textdiff.UnifiedOptions{MaxBytes: maxBytes})
+	if err == textdiff.ErrLimit {
+		err = ErrLimit
 	}
-	suffix := 0
-	for suffix < len(aLines)-prefix && suffix < len(bLines)-prefix && aLines[len(aLines)-1-suffix] == bLines[len(bLines)-1-suffix] {
-		suffix++
-	}
-
-	const ctxLines = 3
-	ctxStart := max(0, prefix-ctxLines)
-	aMidEnd := len(aLines) - suffix
-	bMidEnd := len(bLines) - suffix
-	ctxEndCount := min(suffix, ctxLines)
-
-	aCount := (prefix - ctxStart) + (aMidEnd - prefix) + ctxEndCount
-	bCount := (prefix - ctxStart) + (bMidEnd - prefix) + ctxEndCount
-	aStart := ctxStart + 1
-	bStart := ctxStart + 1
-	if aMidEnd == prefix && bMidEnd == prefix && aNL != bNL && len(aLines) > 0 {
-		// Final-newline-only difference anchored on last line.
-		ctxStart = max(0, len(aLines)-1-ctxLines)
-		aStart = ctxStart + 1
-		bStart = ctxStart + 1
-		aCount = len(aLines) - ctxStart
-		bCount = len(bLines) - ctxStart
-	}
-
-	var buf bytes.Buffer
-	writeLine := func(s string) error {
-		if buf.Len()+len(s)+1 > maxBytes {
-			return ErrLimit
-		}
-		buf.WriteString(s)
-		buf.WriteByte('\n')
-		return nil
-	}
-	safeName := strings.ReplaceAll(formatReadableString(name), "\n", `\n`)
-	if err := writeLine("--- " + safeName); err != nil {
-		return nil, err
-	}
-	if err := writeLine("+++ " + safeName); err != nil {
-		return nil, err
-	}
-	if err := writeLine(fmt.Sprintf("@@ -%d,%d +%d,%d @@", aStart, aCount, bStart, bCount)); err != nil {
-		return nil, err
-	}
-	if aMidEnd == prefix && bMidEnd == prefix && aNL != bNL && len(aLines) > 0 {
-		for i := ctxStart; i < len(aLines)-1; i++ {
-			if err := writeLine(" " + formatReadableString(aLines[i])); err != nil {
-				return nil, err
-			}
-		}
-		last := len(aLines) - 1
-		if err := writeLine("-" + formatReadableString(aLines[last])); err != nil {
-			return nil, err
-		}
-		if !aNL {
-			if err := writeLine(`\ No newline at end of file`); err != nil {
-				return nil, err
-			}
-		}
-		if err := writeLine("+" + formatReadableString(bLines[last])); err != nil {
-			return nil, err
-		}
-		if !bNL {
-			if err := writeLine(`\ No newline at end of file`); err != nil {
-				return nil, err
-			}
-		}
-		return buf.Bytes(), nil
-	}
-	for i := ctxStart; i < prefix; i++ {
-		if err := writeLine(" " + formatReadableString(aLines[i])); err != nil {
-			return nil, err
+	if err == nil && !patchable {
+		data = append(data, "Notice: escaped binary/control bytes; this review is not patch-applicable.\n"...)
+		if len(data) > maxBytes {
+			return nil, ErrLimit
 		}
 	}
-	for i := prefix; i < aMidEnd; i++ {
-		if err := writeLine("-" + formatReadableString(aLines[i])); err != nil {
-			return nil, err
-		}
-		if !aNL && i == len(aLines)-1 {
-			if err := writeLine(`\ No newline at end of file`); err != nil {
-				return nil, err
-			}
-		}
-	}
-	for i := prefix; i < bMidEnd; i++ {
-		if err := writeLine("+" + formatReadableString(bLines[i])); err != nil {
-			return nil, err
-		}
-		if !bNL && i == len(bLines)-1 {
-			if err := writeLine(`\ No newline at end of file`); err != nil {
-				return nil, err
-			}
-		}
-	}
-	for i := 0; i < ctxEndCount; i++ {
-		if err := writeLine(" " + formatReadableString(aLines[aMidEnd+i])); err != nil {
-			return nil, err
-		}
-		if !aNL && aMidEnd+i == len(aLines)-1 && !bNL {
-			if err := writeLine(`\ No newline at end of file`); err != nil {
-				return nil, err
-			}
-		}
-	}
-	return buf.Bytes(), nil
+	return data, err
 }

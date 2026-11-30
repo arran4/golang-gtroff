@@ -12,6 +12,7 @@ import (
 
 type elementHandle struct {
 	version       uint64
+	epoch         uint64
 	kind          string
 	view          query.View
 	sourceName    string
@@ -30,6 +31,7 @@ type elementHandle struct {
 func (r *runtime) makeElement(m query.Match, parentSection string, view query.View) *tengo.ImmutableMap {
 	h := elementHandle{
 		version:       r.working.Version(),
+		epoch:         r.handleEpoch,
 		kind:          string(m.Kind),
 		view:          view,
 		sourceName:    m.Source.Name,
@@ -99,6 +101,9 @@ func (h elementHandle) selectorForTarget() (query.Selector, bool) {
 func (h elementHandle) resolveTarget(r *runtime) (query.Selector, edit.Restriction, query.Match, error) {
 	if err := r.requireDocument(); err != nil {
 		return query.Selector{}, edit.Restriction{}, query.Match{}, err
+	}
+	if h.epoch != r.handleEpoch {
+		return query.Selector{}, edit.Restriction{}, query.Match{}, fmt.Errorf("%w: destructive edit invalidated element handle; reselect", edit.ErrStale)
 	}
 	sel, stableIdentity := h.selectorForTarget()
 	if !stableIdentity {
