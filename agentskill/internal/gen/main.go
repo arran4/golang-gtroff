@@ -5,6 +5,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -19,12 +20,16 @@ type registry struct {
 }
 
 func main() {
-	data, err := os.ReadFile("../LICENSE")
+	licensePath := flag.String("license", "../LICENSE", "source license path")
+	registryPath := flag.String("registry", "builtin/registry.json", "bundle registry path")
+	bundlesPath := flag.String("bundles", "builtin", "registered bundle directory")
+	flag.Parse()
+	data, err := os.ReadFile(*licensePath)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	regData, err := os.ReadFile("builtin/registry.json")
+	regData, err := os.ReadFile(*registryPath)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -39,7 +44,7 @@ func main() {
 		if skill.Name == "" {
 			continue
 		}
-		target := filepath.Join("builtin", skill.Name, "LICENSE")
+		target := filepath.Join(*bundlesPath, skill.Name, "LICENSE")
 		old, err := os.ReadFile(target)
 		if err == nil && bytes.Equal(old, data) {
 			continue
