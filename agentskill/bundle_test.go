@@ -13,28 +13,49 @@ import (
 )
 
 func TestManifestAndArtifactCopies(t *testing.T) {
+	skills, err := List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(skills) < 5 {
+		t.Fatalf("expected generalized bundled skills, got %d", len(skills))
+	}
+	license, e := os.ReadFile("../LICENSE")
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, info := range skills {
+		b, e := Lookup(info.Name)
+		if e != nil {
+			t.Fatal(info.Name, e)
+		}
+		again, e := Lookup(info.Name)
+		if e != nil {
+			t.Fatal(info.Name, e)
+		}
+		a, _ := b.ReadFile("manifest.json")
+		z, _ := again.ReadFile("manifest.json")
+		if !bytes.Equal(a, z) {
+			t.Fatalf("%s manifest not reproducible", info.Name)
+		}
+		var manifest Manifest
+		if e = json.Unmarshal(a, &manifest); e != nil || manifest.SchemaVersion != 1 || manifest.Version == "" || manifest.Name != info.Name {
+			t.Fatal(info.Name, e, manifest)
+		}
+		for _, entry := range manifest.Files {
+			data, e := b.ReadFile(entry.Path)
+			if e != nil || len(data) != entry.Bytes || digest(data) != entry.SHA256 {
+				t.Fatal(info.Name, entry, e)
+			}
+		}
+		bundledLicense, e := b.ReadFile("LICENSE")
+		if e != nil || !bytes.Equal(license, bundledLicense) {
+			t.Fatalf("%s license copy drift (%v); go generate ./...", info.Name, e)
+		}
+	}
 	b, e := Lookup(Name)
 	if e != nil {
 		t.Fatal(e)
-	}
-	again, e := Lookup(Name)
-	if e != nil {
-		t.Fatal(e)
-	}
-	a, _ := b.ReadFile("manifest.json")
-	z, _ := again.ReadFile("manifest.json")
-	if !bytes.Equal(a, z) {
-		t.Fatal("manifest not reproducible")
-	}
-	var manifest Manifest
-	if e = json.Unmarshal(a, &manifest); e != nil || manifest.SchemaVersion != 1 || manifest.Version != Version {
-		t.Fatal(e, manifest)
-	}
-	for _, entry := range manifest.Files {
-		data, e := b.ReadFile(entry.Path)
-		if e != nil || len(data) != entry.Bytes || digest(data) != entry.SHA256 {
-			t.Fatal(entry, e)
-		}
 	}
 	files := b.Files()
 	files[0].Data[0] ^= 255
@@ -47,14 +68,6 @@ func TestManifestAndArtifactCopies(t *testing.T) {
 	m.Files[0].Path = "changed"
 	if b.Manifest().Files[0].Path == "changed" || b.Manifest().Contracts.Capabilities[0] == "changed" {
 		t.Fatal("mutable manifest alias")
-	}
-	license, e := os.ReadFile("../LICENSE")
-	if e != nil {
-		t.Fatal(e)
-	}
-	bundledLicense, e := b.ReadFile("LICENSE")
-	if e != nil || !bytes.Equal(license, bundledLicense) {
-		t.Fatal("license copy drift; go generate ./...", e)
 	}
 }
 func TestInvalidPathsAndUnknownNames(t *testing.T) {
