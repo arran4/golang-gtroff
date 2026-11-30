@@ -184,3 +184,19 @@ func TestFilteredGenericHandleTargetsItsPhysicalSpan(t *testing.T) {
 		}
 	}
 }
+
+func TestSectionTraversalKeepsTheSelectedOccurrence(t *testing.T) {
+	set := sampleDoc(t, ".SH ENVIRONMENT\n.TP\n.B FIRST\nOne.\n.SH ENVIRONMENT\n.TP\n.B SECOND\nTwo.\n")
+	r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(`
+sections := doc.sections()
+print(len(sections[0].definitions()), sections[0].definition("FIRST").term)
+print(len(sections[1].definitions()), sections[1].definition("SECOND").term)
+`)}, script.Options{})
+	if err != nil || string(r.Output) != "1 FIRST\n1 SECOND\n" {
+		t.Fatalf("section traversal crossed occurrences: %q %v", r.Output, err)
+	}
+	r, err = script.Run(context.Background(), script.Request{Sources: set, Code: []byte(`doc.sections()[0].add_definition("NEW", "New.")`)}, script.Options{AllowEdits: true})
+	if !errors.Is(err, edit.ErrSelection) || r.Working != nil {
+		t.Fatalf("ambiguous parent accepted: %+v %v", r, err)
+	}
+}
