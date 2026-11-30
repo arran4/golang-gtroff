@@ -79,6 +79,19 @@ func normalizeRoffFragment(s string) string {
 }
 
 func (r *runtime) applyCommand(cmd edit.Command) (tengo.Object, error) {
+	if cmd.Restrict == (edit.Restriction{}) {
+		matches, err := r.working.Query(r.ctx, cmd.Select, query.Options{View: cmd.View})
+		if err != nil {
+			return nil, err
+		}
+		if len(matches.Matches) != 1 {
+			return nil, fmt.Errorf("%w: expected one target, got %d; select a unique element or use an explicit collection restriction", edit.ErrSelection, len(matches.Matches))
+		}
+	}
+	return r.applyPlanCommand(cmd)
+}
+
+func (r *runtime) applyPlanCommand(cmd edit.Command) (tengo.Object, error) {
 	plan, err := r.working.Plan(r.ctx, cmd)
 	if err != nil {
 		return nil, err
