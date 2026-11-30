@@ -160,7 +160,7 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 	stop := context.AfterFunc(s.ctx, cancel)
 	defer stop()
 	previous := *s.r
-	candidate := runtime{ctx: ctx, o: o, created: previous.created}
+	candidate := runtime{ctx: ctx, o: o, created: previous.created, handleEpoch: previous.handleEpoch}
 	if previous.working != nil {
 		candidate.working = previous.working.Fork()
 	}
@@ -346,6 +346,7 @@ func (s *Session) Publish(ctx context.Context, publish Publisher) error {
 	s.pending = nil
 	return nil
 }
+
 // Preview returns a readable diff or JSON preview of pending working document
 // changes relative to the session's original baseline without mutating state.
 func (s *Session) Preview(ctx context.Context, format string) ([]byte, int, error) {

@@ -253,7 +253,38 @@ func TestSessionAutoDisplayPreviewAndElementHandles(t *testing.T) {
 		t.Fatalf("updated handle description %q", got)
 	}
 	eval(t, s, `home.remove()`)
-	if _, err := s.Eval(context.Background(), script.Cell{Code: []byte(`home.set_description("Removed target.")`)}); !errors.Is(err, edit.ErrSelection) {
+	if _, err := s.Eval(context.Background(), script.Cell{Code: []byte(`home.set_description("Removed target.")`)}); !errors.Is(err, edit.ErrStale) {
 		t.Fatalf("removed handle: %v", err)
+	}
+}
+
+func TestSessionHandleValidityRollsBackWithCells(t *testing.T) {
+	s := session(t, script.SessionOptions{Cell: script.Options{AllowEdits: true}})
+	eval(t, s, `home := doc.definition("TOOL_HOME")`)
+	if _, err := s.Eval(context.Background(), script.Cell{Code: []byte(`home.remove(); bad := 1/0`)}); err == nil {
+		t.Fatal("expected failed destructive cell")
+	}
+	if got := string(eval(t, s, `home.description()`).Display); got != "Old directory.\n" {
+		t.Fatalf("failed cell invalidated handle: %q", got)
+	}
+	eval(t, s, `home.remove()`)
+	eval(t, s, `doc.add_definition("ENVIRONMENT", "TOOL_HOME", "Different element.")`)
+	if _, err := s.Eval(context.Background(), script.Cell{Code: []byte(`home.set_description("Wrong element.")`)}); !errors.Is(err, edit.ErrStale) {
+		t.Fatalf("recreated identity accepted old handle: %v", err)
+	}
+	if got := string(eval(t, s, `doc.definition("TOOL_HOME").description()`).Display); got != "Different element.\n" {
+		t.Fatalf("replacement changed: %q", got)
+	}
+}
+
+func TestSessionDisplayLimitRollsBackWithoutEmitting(t *testing.T) {
+	s := session(t, script.SessionOptions{Cell: script.Options{MaxOutputBytes: 10}})
+	eval(t, s, `n := 1`)
+	r, err := s.Eval(context.Background(), script.Cell{Code: []byte(`n = 2; doc.emit("prefix"); "too much display"`)})
+	if !errors.Is(err, script.ErrLimit) || len(r.Output) != 0 || len(r.Display) != 0 || r.Working != nil {
+		t.Fatalf("display limit leaked partial cell: %+v %v", r, err)
+	}
+	if got := string(eval(t, s, `n`).Display); got != "1\n" {
+		t.Fatalf("display failure retained mutation: %q", got)
 	}
 }

@@ -22,8 +22,10 @@ Native Tengo variables, functions, closure cells, element handles and the workin
 document persist across cells. Use assignment (`count = 2`) for an existing
 variable; native declaration rules still apply. Query arrays (`doc.query(...)`)
 stay snapshot data, while element handles (`env := doc.section("ENVIRONMENT")`)
-retain live access for the current document version and fail explicitly once a
-structural edit invalidates their snapshot.
+retain live access across additions, moves and description updates. Deletion,
+raw replacement or document creation invalidates old handles; reselect afterward.
+Generic handles are invalidated by any document edit. Failed cells restore handle
+validity along with the document and variables.
 
 ```text
 gtroff> doc.sections()
@@ -40,12 +42,15 @@ gtroff> doc.set_description("ENVIRONMENT", "TOOL_HOME", "New directory.")
 gtroff> :diff
 --- environment.1
 +++ environment.1
-@@ -5,3 +5,3 @@
+@@ -4,7 +4,7 @@
+ .SH ENVIRONMENT
  .TP
--.B TOOL_HOME
+ .B TOOL_HOME
 -Directory for tool data.
-+\&.B TOOL_HOME
 +\&New directory.
+ .TP
+ .B PATH
+ Search path for executable files.
 1 pending change.
 ```
 
@@ -81,9 +86,10 @@ blocked Reader/Writer interruptible.
 
 Controls apply at cell boundaries; `:cancel` is additionally reserved on a line
 by itself during multiline input. These controls manage the session and its I/O;
-all document programs use the native Tengo grammar. `:pending` is a quoted
-byte-range review, not a patch(1) program. To review normally, call
-`doc.emit(doc.preview("diff"))` in a cell.
+all document programs use the native Tengo grammar. `:pending` reviews an
+unpublished result; `:diff` reviews accumulated working changes after successful
+cells. Both use source line hunks. Invalid/control bytes are escaped with an
+explicit non-applicable notice; JSON previews preserve exact bytes as base64.
 
 Exit status is the highest encountered class: 0 success, 1 script/selection/
 capability failure, 2 invalid invocation, 3 I/O/resource/cancellation failure.
