@@ -45,6 +45,9 @@ type OutputFile struct {
 // return an owned reader; named input is closed before any output is written.
 // In is borrowed and is never closed. Out/Err are borrowed writers.
 type Environment struct {
+	// SkillBundles exposes instructions for capabilities supplied by this build.
+	// ExportSkill must also resolve these bundles to permit explicit exports.
+	SkillBundles []*agentskill.Bundle
 	// ExportSkill grants explicit local bundle export; nil disables host writes.
 	ExportSkill  func(context.Context, string, string) (*agentskill.Receipt, error)
 	Context      context.Context

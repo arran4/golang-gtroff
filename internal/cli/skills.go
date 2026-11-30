@@ -8,6 +8,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"sort"
 
 	"github.com/arran4/golang-gtroff/agentskill"
 	"github.com/arran4/golang-gtroff/cmd"
@@ -163,6 +164,19 @@ func runSkillsList(format string, e Environment) int {
 	if err != nil {
 		return failure(e, err.Error())
 	}
+	seen := make(map[string]bool, len(skills))
+	for _, info := range skills {
+		seen[info.Name] = true
+	}
+	for _, bundle := range e.SkillBundles {
+		if bundle == nil || seen[bundle.Info().Name] {
+			return failure(e, "nil or duplicate additional skill bundle")
+		}
+		info := bundle.Info()
+		seen[info.Name] = true
+		skills = append(skills, info)
+	}
+	sort.Slice(skills, func(i, j int) bool { return skills[i].Name < skills[j].Name })
 	if format == "json" {
 		data, err := json.Marshal(struct {
 			SchemaVersion int               `json:"schemaVersion"`
@@ -183,7 +197,7 @@ func runSkillsShow(format string, names []string, e Environment) int {
 	if len(names) != 1 || format != "text" && format != "json" {
 		return usage(e, "skills show expects one name and format text or json")
 	}
-	bundle, err := agentskill.Lookup(names[0])
+	bundle, err := lookupSkill(e, names[0])
 	if err != nil {
 		return usage(e, err.Error())
 	}
@@ -201,7 +215,7 @@ func runSkillsExport(directory, format string, names []string, e Environment) in
 	if directory == "" || len(names) != 1 || format != "text" && format != "json" {
 		return usage(e, "skills export requires --dir, one name and format text or json")
 	}
-	if _, err := agentskill.Lookup(names[0]); err != nil {
+	if _, err := lookupSkill(e, names[0]); err != nil {
 		return usage(e, err.Error())
 	}
 	if e.ExportSkill == nil {
@@ -233,6 +247,18 @@ func runSkillsExport(directory, format string, names []string, e Environment) in
 		return writeSkillBytes(e, append(data, '\n'))
 	}
 	return writeString(e, fmt.Sprintf("Exported %s %s to %s (%d files); existing skills were not replaced.\n", receipt.Info.Name, receipt.Info.Version, receipt.Directory, len(receipt.Files)))
+}
+
+func lookupSkill(e Environment, name string) (*agentskill.Bundle, error) {
+	for _, bundle := range e.SkillBundles {
+		if bundle != nil && bundle.Info().Name == name {
+			if _, err := agentskill.Lookup(name); err == nil {
+				return nil, fmt.Errorf("duplicate skill %q", name)
+			}
+			return bundle, nil
+		}
+	}
+	return agentskill.Lookup(name)
 }
 
 func writeSkillBytes(e Environment, data []byte) int {
