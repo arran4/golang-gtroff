@@ -2,6 +2,7 @@ package script
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/arran4/golang-gtroff/edit"
@@ -26,6 +27,13 @@ type elementHandle struct {
 	column        int
 	offset        int
 	end           int
+}
+
+func physicalMatchSelector(m query.Match) query.Selector {
+	return query.Select(m.Kind).
+		Where(query.SourceID, query.Equal, strconv.FormatUint(uint64(m.Source.ID), 10)).
+		Where(query.StartOffset, query.Equal, strconv.Itoa(m.Span.Start.Offset)).
+		Where(query.EndOffset, query.Equal, strconv.Itoa(m.Span.End.Offset))
 }
 
 func (r *runtime) makeElement(m query.Match, parentSection string, view query.View) *tengo.ImmutableMap {
@@ -265,11 +273,11 @@ func (h elementHandle) sectionDefinitionsMethod(r *runtime) tengo.CallableFunc {
 		if len(args) != 0 {
 			return nil, tengo.ErrWrongNumArguments
 		}
-		sel, _, _, err := h.resolveTarget(r)
+		_, _, section, err := h.resolveTarget(r)
 		if err != nil {
 			return nil, err
 		}
-		res, err := r.working.Query(r.ctx, sel.Descendant(query.Select(query.Definition)), query.Options{})
+		res, err := r.working.Query(r.ctx, physicalMatchSelector(section).Descendant(query.Select(query.Definition)), query.Options{})
 		if err != nil {
 			return nil, err
 		}
@@ -290,11 +298,11 @@ func (h elementHandle) sectionDefinitionMethod(r *runtime) tengo.CallableFunc {
 		if err != nil {
 			return nil, err
 		}
-		sel, _, _, err := h.resolveTarget(r)
+		_, _, section, err := h.resolveTarget(r)
 		if err != nil {
 			return nil, err
 		}
-		res, err := r.working.Query(r.ctx, sel.Descendant(query.Select(query.Definition).Where(query.TermText, query.Equal, term)), query.Options{})
+		res, err := r.working.Query(r.ctx, physicalMatchSelector(section).Descendant(query.Select(query.Definition).Where(query.TermText, query.Equal, term)), query.Options{})
 		if err != nil {
 			return nil, err
 		}
@@ -310,11 +318,11 @@ func (h elementHandle) sectionParagraphsMethod(r *runtime) tengo.CallableFunc {
 		if len(args) != 0 {
 			return nil, tengo.ErrWrongNumArguments
 		}
-		sel, _, _, err := h.resolveTarget(r)
+		_, _, section, err := h.resolveTarget(r)
 		if err != nil {
 			return nil, err
 		}
-		res, err := r.working.Query(r.ctx, sel.Descendant(query.Select(query.Paragraph)), query.Options{})
+		res, err := r.working.Query(r.ctx, physicalMatchSelector(section).Descendant(query.Select(query.Paragraph)), query.Options{})
 		if err != nil {
 			return nil, err
 		}
@@ -365,6 +373,9 @@ func (h elementHandle) sectionAddDefinitionMethod(r *runtime) tengo.CallableFunc
 		sel, rest, _, err := h.resolveTarget(r)
 		if err != nil {
 			return nil, err
+		}
+		if rest.Nth != 0 {
+			return nil, fmt.Errorf("%w: adding a definition requires a uniquely named section", edit.ErrSelection)
 		}
 		if _, err := r.applyCommand(edit.Command{Select: sel, View: h.view, Restrict: rest, Operation: edit.AppendDefinition, Term: term, Text: desc}); err != nil {
 			return nil, err
