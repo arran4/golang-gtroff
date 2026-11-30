@@ -121,9 +121,10 @@ second := env.definition("SECOND")
 first := env.definition("FIRST")
 second.move_before(first)
 doc.definition("THIRD").remove()
-for d in env.definitions() {
+for d in doc.definitions("ENVIRONMENT") {
     print(d.term)
 }
+
 `
 	res, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
 	if err != nil {
@@ -131,5 +132,18 @@ for d in env.definitions() {
 	}
 	if string(res.Output) != "SECOND\nFIRST\n" {
 		t.Fatalf("unexpected order/output:\n%q", string(res.Output))
+	}
+}
+
+func TestHandlesRejectReplacementTargets(t *testing.T) {
+	set := sampleDoc(t, ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B DUP\nFirst.\n.TP\n.B DUP\nSecond.\n")
+	for _, code := range []string{
+		`old := doc.definitions()[0]; old.remove(); old.set_description("Wrong target.")`,
+		`old := doc.definitions()[0]; doc.replace_roff("source", ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B DUP\nReplacement.\n"); old.set_description("Wrong target.")`,
+	} {
+		result, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
+		if !errors.Is(err, edit.ErrStale) || result.Working != nil {
+			t.Fatalf("replacement handle escaped: result=%+v err=%v", result, err)
+		}
 	}
 }

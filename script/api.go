@@ -87,6 +87,14 @@ func (r *runtime) applyCommand(cmd edit.Command) (tengo.Object, error) {
 	if err := r.working.Apply(plan); err != nil {
 		return nil, err
 	}
+	if len(plan.Patches()) > 0 {
+		switch cmd.Operation {
+		case edit.Delete, edit.ReplaceSource, edit.FindReplaceSource:
+			// Semantic names alone cannot prove identity after removal or raw
+			// replacement: a same-named element may be a different object.
+			r.handleEpoch++
+		}
+	}
 	return &tengo.Int{Value: int64(len(plan.Patches()))}, nil
 }
 

@@ -46,11 +46,10 @@ Search path!
 -.B TOOL_HOME
 -Old directory.
 -.TP
--PATH
--Search path.
 +!TP
 +!B TOOL_HOME
 +Old directory!
 +!TP
-+PATH
+ PATH
+-Search path.
 +Search path!
