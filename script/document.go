@@ -140,7 +140,7 @@ func (r *runtime) edit(args ...tengo.Object) (tengo.Object, error) {
 	if err != nil {
 		return nil, err
 	}
-	return r.applyCommand(command)
+	return r.applyPlanCommand(command)
 }
 func (r *runtime) create(args ...tengo.Object) (tengo.Object, error) {
 	if !r.o.AllowEdits {
