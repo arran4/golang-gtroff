@@ -65,6 +65,16 @@ func (r *runtime) makeElement(m query.Match, parentSection string, view query.Vi
 		"move_before":        r.function("element.move_before", h.moveMethod(r, edit.MoveBefore)),
 		"move_after":         r.function("element.move_after", h.moveMethod(r, edit.MoveAfter)),
 	}
+	// The resolver captures the real handle, rather than trusting public snapshot
+	// fields supplied back by a program. It is also retained by native map copies.
+	fields["__gtroff_target"] = &tengo.UserFunction{Name: "element target", Value: func(args ...tengo.Object) (tengo.Object, error) {
+		_, _, target, err := h.resolveTarget(r)
+		if err != nil {
+			return nil, err
+		}
+		selector := fmt.Sprintf("%s[source-id=%d][offset=%d][end-offset=%d]", target.Kind, target.Source.ID, target.Span.Start.Offset, target.Span.End.Offset)
+		return &tengo.String{Value: selector}, nil
+	}}
 	if h.kind == string(query.Section) || h.kind == string(query.Subsection) {
 		fields["definitions"] = r.function("section.definitions", h.sectionDefinitionsMethod(r))
 		fields["definition"] = r.function("section.definition", h.sectionDefinitionMethod(r))
@@ -114,10 +124,12 @@ func (h elementHandle) resolveTarget(r *runtime) (query.Selector, edit.Restricti
 		if err != nil {
 			return query.Selector{}, edit.Restriction{}, query.Match{}, err
 		}
-		if h.index < 1 || h.index > len(res.Matches) {
-			return query.Selector{}, edit.Restriction{}, query.Match{}, edit.ErrStale
+		for i, m := range res.Matches {
+			if m.Source.Name == h.sourceName && m.Span.Start.Offset == h.offset && m.Span.End.Offset == h.end {
+				return sel, edit.Restriction{Nth: i + 1}, m, nil
+			}
 		}
-		return sel, edit.Restriction{Nth: h.index}, res.Matches[h.index-1], nil
+		return query.Selector{}, edit.Restriction{}, query.Match{}, edit.ErrStale
 	}
 	res, err := r.working.Query(r.ctx, sel, query.Options{View: h.view})
 	if err != nil {
@@ -453,20 +465,13 @@ func selectorOrElement(v tengo.Object) (query.Selector, error) {
 		return query.ParseSelector(s.Value)
 	}
 	if fields, ok := elementMapFields(v); ok {
-		kind := mapString(fields, "kind")
-		name := mapString(fields, "name")
-		term := mapString(fields, "term")
-		switch kind {
-		case string(query.Section):
-			if name != "" {
-				return query.Select(query.Section).Where(query.Name, query.Equal, name), nil
+		if resolver, ok := fields["__gtroff_target"].(*tengo.UserFunction); ok {
+			target, err := resolver.Value()
+			if err != nil {
+				return query.Selector{}, err
 			}
-		case string(query.Definition):
-			if term != "" {
-				return query.Select(query.Definition).Where(query.TermText, query.Equal, term), nil
-			}
+			return query.ParseSelector(target.(*tengo.String).Value)
 		}
-		return query.Select(query.Kind(kind)), nil
 	}
 	return query.Selector{}, fmt.Errorf("%w: expected selector string or element handle", ErrOptions)
 }

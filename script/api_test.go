@@ -139,11 +139,48 @@ func TestHandlesRejectReplacementTargets(t *testing.T) {
 	set := sampleDoc(t, ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B DUP\nFirst.\n.TP\n.B DUP\nSecond.\n")
 	for _, code := range []string{
 		`old := doc.definitions()[0]; old.remove(); old.set_description("Wrong target.")`,
+		`old := doc.definitions()[0]; old.remove(); doc.remove(old)`,
 		`old := doc.definitions()[0]; doc.replace_roff("source", ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B DUP\nReplacement.\n"); old.set_description("Wrong target.")`,
 	} {
 		result, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
 		if !errors.Is(err, edit.ErrStale) || result.Working != nil {
 			t.Fatalf("replacement handle escaped: result=%+v err=%v", result, err)
+		}
+	}
+}
+
+func TestDirectOperationsRequireExplicitMultipleSelection(t *testing.T) {
+	set := sampleDoc(t, ".SH ENVIRONMENT\n.TP\n.B DUP\nOne.\n.TP\n.B DUP\nTwo.\n")
+	for _, code := range []string{
+		`doc.set_description("DUP", "Unsafe.")`,
+		`doc.set_description("MISSING", "Missing.")`,
+		`doc.remove("definition")`,
+		`doc.append_roff("MISSING", ".PP\nUnintended.\n")`,
+	} {
+		r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
+		if !errors.Is(err, edit.ErrSelection) || r.Working != nil {
+			t.Fatalf("implicit selection %s: %+v %v", code, r, err)
+		}
+	}
+	r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(`doc.set_description("DUP", "Explicit.", {all:true})`)}, script.Options{AllowEdits: true})
+	if err != nil || strings.Count(r.Working.Sources().File(1).AST().Source(), "Explicit.") != 2 {
+		t.Fatalf("explicit collection: %+v %v", r, err)
+	}
+}
+
+func TestFilteredGenericHandleTargetsItsPhysicalSpan(t *testing.T) {
+	set := sampleDoc(t, ".SH DESCRIPTION\n.PP\nFirst.\n.PP\nSecond.\n")
+	for _, code := range []string{
+		`doc.select_one("paragraph[text*=Second.]").remove()`,
+		`doc.remove(doc.select_one("paragraph[text*=Second.]"))`,
+	} {
+		r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
+		if err != nil {
+			t.Fatal(code, err)
+		}
+		after := r.Working.Sources().File(1).AST().Source()
+		if !strings.Contains(after, "First.") || strings.Contains(after, "Second.") {
+			t.Fatalf("filtered handle removed wrong paragraph: %s", after)
 		}
 	}
 }
