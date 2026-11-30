@@ -118,7 +118,19 @@ func TestUnifiedRejectedForSemanticAndHandlesNewlineCRLF(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := out.String()
-	if !strings.Contains(got, `\ No newline at end of file`) || !strings.Contains(got, "+.TH TOOL 1\\r\n") {
+	if !strings.Contains(got, `\ No newline at end of file`) || !strings.Contains(got, "+.TH TOOL 1\r\n") {
 		t.Fatalf("unexpected unified output:\n%s", got)
+	}
+}
+
+func TestUnifiedRejectsEscapedBinaryReview(t *testing.T) {
+	r := compare(t, ".TH TOOL 1\nold\x00", ".TH TOOL 1\nnew\x00", docdiff.Options{View: docdiff.Source})
+	var out bytes.Buffer
+	if err := r.Write(context.Background(), &out, docdiff.Unified, 0); !errors.Is(err, docdiff.ErrOptions) {
+		t.Fatalf("escaped output advertised as a patch: %q %v", out.String(), err)
+	}
+	out.Reset()
+	if err := r.Write(context.Background(), &out, docdiff.Text, 0); err != nil || !strings.Contains(out.String(), "not patch-applicable") {
+		t.Fatalf("missing escaped review notice: %q %v", out.String(), err)
 	}
 }

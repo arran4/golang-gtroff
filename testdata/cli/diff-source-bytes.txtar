@@ -11,7 +11,7 @@ Source comparison (before.1 -> after.1): different
 +++ after.1
 @@ -1,1 +1,1 @@
 -.TH TOOL 1
-+.TH "TOOL" "1"\r
++.TH "TOOL" "1"
 -- stderr.txt --
 -- exit.txt --
 1

@@ -135,7 +135,9 @@ have Complete=true because enumeration completed before policy rejection.
   values and summary counts.
 - `unified`: conventional unified source diff (`---`/`+++`, contextual hunks,
   `\ No newline at end of file`); requires `--view source` (rejected for
-  semantic comparisons).
+  semantic comparisons). CRLF bytes and missing final newlines are preserved.
+  Binary/control or invalid UTF-8 source is rejected in this format; use text
+  for an explicitly escaped review or JSON for a machine report.
 - `json`: complete report (`schemaVersion: 1`).
 - `jsonl`: summary envelope with counts followed by change and ambiguity
   envelopes (`schemaVersion: 1`).
