@@ -5,12 +5,14 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"os/signal"
 	"syscall"
 
 	"github.com/arran4/golang-gtroff/internal/cli"
 	"github.com/arran4/golang-gtroff/script"
+	"github.com/arran4/golang-gtroff/script/skill"
 	"github.com/arran4/golang-gtroff/scriptapi"
 )
 
@@ -26,6 +28,11 @@ func run() int {
 	environment.Script = script.Run
 	environment.ScriptSession = func(ctx context.Context, r scriptapi.Request, o scriptapi.SessionOptions) (scriptapi.Session, error) {
 		return script.NewSession(ctx, r, o)
+	}
+	environment, err := skill.Configure(environment)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return cli.ExitIO
 	}
 	return cli.Run(os.Args[1:], environment)
 }
