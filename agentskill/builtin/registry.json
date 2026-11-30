@@ -91,6 +91,22 @@
           "desktop-viewer-launcher"
         ]
       }
+    },
+    {
+      "name": "gtroff-workflows",
+      "version": "1.0.0",
+      "description": "Choose between direct roff editing, structural CLI tools and optional backends, detect capabilities and chain multi-step documentation pipelines.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "capabilities": [
+          "command-inventory",
+          "agent-discovery",
+          "stateless-query",
+          "source-backed-editing",
+          "structural-lint"
+        ]
+      }
     }
   ]
 }
