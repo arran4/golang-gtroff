@@ -44,15 +44,17 @@ const replHelpDoc = `Document helpers (doc.*):
             has_definition([section,] term) paragraphs([section])
             select(selector[, view]) select_one(selector[, view])
             changes() changed_files() source(name) sources() preview([format])
-  Edit:     create(name, title, section[, macro]) add_section(name[, body])
-            add_paragraph(section, text) add_definition(section, term, desc)
-            set_description([section,] term, desc) remove(selector[, opts])
+  Edit:     create(name[, metadata]) create(name, title, section)
+            add_section(name[, body]) add_paragraph([section,] text)
+            add_definition(section, term, desc)
+            set_description([section,] term, desc[, opts]) remove(target[, opts])
             move_before(src, dst) move_after(src, dst)
   Raw roff: append_roff(section, roff) insert_roff_before(target, roff)
             insert_roff_after(target, roff) replace_roff(target, roff)
             find_replace_roff(section, old, new)
-  Advanced: query(selector[, view]) extract() edit(cmd) quote(text)
-  Output:   print(...) println(...) emit([text]) emit_json(val) write(name[, opts])
+  Advanced: query(selector[, view]) extract(selector, format) edit(cmd) quote(text)
+  Output:   print(...) println(...) emit(textOrBytes) emit_json(val)
+            write([source,] destination)
 `
 
 const replHelpElements = `Element handles returned by doc.section(), doc.definition(), doc.select(), etc.:
