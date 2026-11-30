@@ -1,0 +1,135 @@
+package script_test
+
+import (
+	"context"
+	"errors"
+	"strings"
+	"testing"
+
+	"github.com/arran4/golang-gtroff/edit"
+	"github.com/arran4/golang-gtroff/script"
+	"github.com/arran4/golang-gtroff/source"
+)
+
+func sampleDoc(t *testing.T, body string) *source.Set {
+	t.Helper()
+	set, err := source.Read(context.Background(), strings.NewReader(body), "tool.1", source.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return set
+}
+
+func TestHumanAPICreateDirectAndRawRoff(t *testing.T) {
+	code := `
+doc.create("tool.1", "TOOL", "1")
+doc.add_section("NAME", "tool - sample utility")
+doc.add_section("DESCRIPTION")
+doc.append_roff("DESCRIPTION", ` + "`\n.PP\nAdditional documentation.\n.B Important:\nThis feature requires configuration.\n`" + `)
+doc.add_section("ENVIRONMENT")
+doc.add_definition("ENVIRONMENT", "TOOL_HOME", "Directory for tool data.")
+print("title=" + doc.title())
+print("changes=" + string(doc.changes()))
+doc.emit(doc.preview())
+`
+	res, err := script.Run(context.Background(), script.Request{Name: "create.tengo", Code: []byte(code)}, script.Options{AllowEdits: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := string(res.Output)
+	if !strings.Contains(out, "title=TOOL\n") || !strings.Contains(out, "changes=1\n") {
+		t.Fatalf("unexpected print output:\n%s", out)
+	}
+	if !strings.Contains(out, "+.B Important:\n") || !strings.Contains(out, "TOOL_HOME") {
+		t.Fatalf("missing raw roff or definition in preview:\n%s", out)
+	}
+	raw, err := res.Working.Data("tool.1")
+	if err != nil || !strings.Contains(string(raw), ".B Important:\nThis feature requires configuration.\n") {
+		t.Fatalf("unexpected source:\n%s err=%v", raw, err)
+	}
+}
+
+func TestElementHandlesLiveDescriptionAndBulkLoops(t *testing.T) {
+	set := sampleDoc(t, ".TH TOOL 1\n.SH DESCRIPTION\nReads inputs.\n.SH ENVIRONMENT\n.TP\n.B TOOL_HOME\nOld directory.\n.TP\n.B TOOL_CACHE\nOld cache.\n")
+	code := `
+env := doc.section("ENVIRONMENT")
+home := env.definition("TOOL_HOME")
+home.set_description("Updated directory.")
+print(home.description())
+
+for d in doc.definitions("ENVIRONMENT") {
+    if d.term == "TOOL_CACHE" {
+        d.set_description("Updated cache.")
+    }
+}
+print(doc.definition("ENVIRONMENT", "TOOL_CACHE").description())
+doc.emit_json(home.data())
+`
+	res, err := script.Run(context.Background(), script.Request{Name: "handles.tengo", Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := string(res.Output)
+	if !strings.Contains(out, "Updated directory.\nUpdated cache.\n") {
+		t.Fatalf("unexpected handle output:\n%s", out)
+	}
+	if !strings.Contains(out, `"term":"TOOL_HOME"`) {
+		t.Fatalf("missing json data:\n%s", out)
+	}
+}
+
+func TestSelectionMissingAmbiguousAndStaleHandles(t *testing.T) {
+	set := sampleDoc(t, ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B DUP\nFirst.\n.TP\n.B DUP\nSecond.\n")
+	// Missing section / ambiguous definition return explicit ErrSelection.
+	for _, code := range []string{
+		`doc.section("NO_SUCH_SECTION")`,
+		`doc.definition("DUP")`,
+		`doc.select_one("definition")`,
+	} {
+		if _, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{}); !errors.Is(err, edit.ErrSelection) {
+			t.Fatalf("%s: expected ErrSelection, got %v", code, err)
+		}
+	}
+
+	// Generic paragraph handle becomes ErrStale after any mutation; ambiguous DUP becomes ErrStale after mutation.
+	stalePara := `
+p := doc.select("paragraph")[0]
+doc.add_section("NOTES", "Added.")
+p.remove()
+`
+	set2 := sampleDoc(t, ".TH TOOL 1\n.SH DESCRIPTION\nOne paragraph.\n")
+	if _, err := script.Run(context.Background(), script.Request{Sources: set2, Code: []byte(stalePara)}, script.Options{AllowEdits: true}); !errors.Is(err, edit.ErrStale) {
+		t.Fatalf("expected ErrStale for mutated paragraph handle, got %v", err)
+	}
+
+	staleDup := `
+dups := doc.definitions("ENVIRONMENT")
+doc.add_section("NOTES", "Added.")
+dups[0].set_description("Nope.")
+`
+	if _, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(staleDup)}, script.Options{AllowEdits: true}); !errors.Is(err, edit.ErrStale) {
+		t.Fatalf("expected ErrStale for ambiguous definition after mutation, got %v", err)
+	}
+}
+
+func TestMoveRemoveAndElementAppendRoff(t *testing.T) {
+	set := sampleDoc(t, ".TH TOOL 1\n.SH DESCRIPTION\nBody.\n.SH ENVIRONMENT\n.TP\n.B FIRST\nOne.\n.TP\n.B SECOND\nTwo.\n")
+	code := `
+env := doc.section("ENVIRONMENT")
+env.append_roff(` + "`\n.TP\n.B THIRD\nThree.\n`" + `)
+second := env.definition("SECOND")
+first := env.definition("FIRST")
+second.move_before(first)
+doc.definition("THIRD").remove()
+for d in env.definitions() {
+    print(d.term)
+}
+`
+	res, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(res.Output) != "SECOND\nFIRST\n" {
+		t.Fatalf("unexpected order/output:\n%q", string(res.Output))
+	}
+}

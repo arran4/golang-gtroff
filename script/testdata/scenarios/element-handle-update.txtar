@@ -1,0 +1,41 @@
+Element handles: section(), definition(), set_description(), and live description().
+-- options.json --
+{"AllowEdits": true}
+-- input/page.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+Old directory.
+-- program.tengo --
+env := doc.section("ENVIRONMENT")
+home := env.definition("TOOL_HOME")
+home.set_description("Updated directory.")
+print(home.description())
+doc.emit(doc.preview())
+-- after/page.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+\&Updated directory.
+-- error.txt --
+-- report.json --
+{
+  "Calls": 7,
+  "Steps": 5,
+  "Constants": 9,
+  "Diagnostics": null,
+  "SourceDiagnostics": null,
+  "Writes": null
+}
+-- stdout.txt --
+Updated directory.
+--- page.1
++++ page.1
+@@ -2,4 +2,4 @@
+ .SH ENVIRONMENT
+ .TP
+ .B TOOL_HOME
+-Old directory.
++\&Updated directory.

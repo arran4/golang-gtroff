@@ -139,12 +139,14 @@ func Run(ctx context.Context, request Request, o Options) (result *Result, err e
 	symbols := tengo.NewSymbolTable()
 	compiler := tengo.NewCompiler(file, symbols, nil, tengo.NewModuleMap(), nil)
 	compiler.EnableFileImport(false)
-	// Define after NewCompiler installs built-ins, keeping the host slot stable.
+	// Define after NewCompiler installs built-ins, keeping the host slots stable.
 	symbol := symbols.Define("doc")
 	globals := make([]tengo.Object, tengo.GlobalsSize)
 	globals[symbol.Index] = r.documentObject()
 	checkpoint := symbols.Define(checkpointName)
 	globals[checkpoint.Index] = &tengo.UserFunction{Name: checkpointName, Value: r.checkpoint}
+	printSym := symbols.Define("print")
+	globals[printSym.Index] = r.function("print", r.docPrint(true))
 	if err = instrument(ctx, parsed, 2*o.MaxTokens); err != nil {
 		return result, err
 	}

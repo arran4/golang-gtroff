@@ -24,56 +24,60 @@ Named documents share bounded local include resolution, `--root` and
 `--no-includes`. Script modules/file imports stay disabled even when a document
 root is authorized. Loaded includes are references, not macro execution.
 
-## Native language, stateless document operations
+## Document manipulation and element handles
 
-Tengo owns program/session variables, functions, collections and control flow.
-Selectors remain stateless. The host object `doc` exposes:
+Tengo owns program variables, functions, collections, and control flow.
+For simple static manual pages, editing the roff source directly is simpler.
+Use scripting when you need conditional transformations, loops across definitions,
+bulk updates, or programmatic document generation.
 
-| Method | Contract |
+The host exposes `doc` and `print(args...)`:
+
+### Direct document functions
+
+| Function | Behavior |
 | --- | --- |
-| `query(selector[,view])` | Immutable ordered match array; default semantic view, optional `"syntax"` |
-| `extract(selector,format)` | Existing extraction report/export as bytes; formats json/jsonl/text/raw/grep/csv/tsv/html |
-| `source([name])` | Exact bytes of one current physical file; default root, never include expansion |
-| `sources()` | Sorted captured physical names, including retained dirty files |
-| `quote(text)` | Quote one string for a selector literal using existing escaping rules |
-| `edit(command)` | Apply an existing typed edit command shape in memory, only with an edit grant |
-| `create(name[,title,section])` | Create a virtual man document, only with an edit grant; refuses to discard pending/new content |
-| `preview(format)` | Review pending changes against the working baseline as `"diff"` or `"json"` bytes |
-| `emit(stringOrBytes)` | Stage exact output bytes; adds no newline |
-| `emit_json(data)` | Stage one deterministic JSON record and newline, with bounded cycle-aware data conversion |
-| `write([source,]destination)` | Stage one explicit physical-file copy intent, only with a request grant; no filesystem access |
+| `doc.create(name[, title, section])` or `doc.create(name, metaMap)` | Create a new in-memory man page (requires `--allow-edits`) |
+| `doc.title()` / `doc.metadata()` | Read root `.TH` title or full metadata map |
+| `doc.sections()` / `doc.section(heading)` / `doc.has_section(heading)` | List section handles, require one unique section, or check presence |
+| `doc.definitions([section])` / `doc.definition([section,] term)` / `doc.has_definition([section,] term)` | List definition handles, require one unique definition, or check presence |
+| `doc.paragraphs([section])` / `doc.select(selector[, view])` / `doc.select_one(selector[, view])` | Select paragraphs or arbitrary structural matches as element handles |
+| `doc.add_section(heading[, text])` | Append a canonical `.SH` section (and optional `.PP`), returning its handle |
+| `doc.add_paragraph([section,] text)` | Append an escaped literal `.PP` paragraph |
+| `doc.add_definition(section, term, description)` | Append an escaped literal `.TP` definition, returning its handle |
+| `doc.set_description([section,] term, text[, opts])` | Update a definition's description (`opts` accepts `{rewrite: true, all: true}`) |
+| `doc.append_roff([section,] roff)` | Append a raw, unescaped roff fragment validated by reparse |
+| `doc.insert_roff_before(target, roff)` / `doc.insert_roff_after(target, roff)` / `doc.replace_roff(target, roff)` | Insert or replace raw roff relative to a selector or element handle |
+| `doc.find_replace_roff(target, find, replace[, opts])` | Replace exact raw byte substrings within matched spans |
+| `doc.remove(target[, opts])` | Remove one unique element (or pass `{all: true}` / restriction map) |
+| `doc.move_before(target, dest)` / `doc.move_after(target, dest)` | Relocate matched source spans |
+| `doc.text([name])` / `doc.source([name])` / `doc.sources()` | Read extracted plain text, exact physical bytes, or sorted file names |
+| `doc.preview([format])` | Review pending changes as unified line `"diff"` (default) or `"json"` bytes |
+| `doc.changes()` / `doc.changed_files()` | Count or list files modified against the original baseline |
+| `print(...)` / `doc.print(...)` / `doc.println(...)` | Stage readable text without quotes around ordinary strings |
+| `doc.emit(strOrBytes)` / `doc.emit_json(data)` | Stage exact bytes or deterministic JSONL records |
+| `doc.write([source,] destination)` | Stage an explicit file write intent (requires `--write-target`) |
 
-Matches expose `index`, `kind`, `name`, `term`, `text`, `raw`, `source`, `digest`,
-`line`, `column`, `offset` and `end`. `raw` is a byte value; text is the selected
-syntax/semantic representation. Source positions refer to the original roff file.
-Tengo compiler/runtime locations refer separately to SCRIPT. Full structured
-extraction records retain richer heading/context/diagnostic information and
-separate term/description fields; use `extract` for those records.
+### Element handles
+
+Handles returned by `doc.section(...)`, `doc.definition(...)`, `doc.definitions(...)`, and `doc.select(...)` expose read-only fields (`kind`, `name`, `term`, `source`, `line`, `column`, `offset`, `end`, `raw`) and methods:
+
+- All elements: `text()`, `data()` (JSON-safe metadata map), `remove()`, `insert_roff_before(roff)`, `insert_roff_after(roff)`, `replace_roff(roff)`, `move_before(target)`, `move_after(target)`.
+- Sections: `definitions()`, `definition(term)`, `paragraphs()`, `add_paragraph(text)`, `add_definition(term, desc)`, `append_roff(roff)`.
+- Definitions: `description()` (reads the live description without the term), `set_description(text[, opts])`.
+
+Section and definition handles re-resolve by unique identity across edits (so `home.set_description("New.")` followed by `home.description()` returns `"New."`, and loops over `doc.definitions()` stay valid). If an edit removes a target or makes its identity ambiguous, the handle fails explicitly rather than mutating the wrong element. Generic handles from `doc.select(...)` become stale after any document mutation.
 
 ```tengo
-selected := doc.query("section[name=ENVIRONMENT] definition")
-each := func(values, fn) { for value in values { fn(value) } }
-each(selected, func(match) {
-    if match.term == "TOOL_HOME" {
-        doc.emit_json({term: match.term, file: match.source, line: match.line})
-    }
-})
-doc.emit(doc.extract("definition[term=TOOL_HOME]", "jsonl"))
+env := doc.section("ENVIRONMENT")
+home := env.definition("TOOL_HOME")
+home.set_description("Updated directory.")
+print(home.description())
 ```
 
-Host query arrays and JSON encoding use deterministic order. Native Tengo map
-iteration order remains unspecified; do not use it as an ordered record stream.
-Timing statistics are informational, not deterministic content. No stdlib/module,
-network, shell, environment or arbitrary file-import capability is installed.
+### Advanced low-level commands
 
-## In-memory transformations
-
-`--allow-edits` grants memory changes; `--include-edits` additionally grants edits
-to clearly selected captured child sources. It grants no filesystem writes.
-Commands use the editor's `selector`, `operation`, `view`, `text`, `find`,
-`heading`, `term`, `destination`, `rewrite` and `restrict` fields. Native field
-types are checked directly; there is no JSON round-trip that could normalize
-exact-source strings or accidentally turn byte values into base64 text.
+The existing structural command interface remains available for machine-generated pipelines, alongside `doc.query(selector[, view])`, `doc.extract(selector, format)`, and `doc.quote(text)`:
 
 ```tengo
 for match in doc.query("definition") {
@@ -183,6 +187,6 @@ Use byte emission/source output for exact original bytes. Runtime/timing stats
 remain separate from emitted records. Exit codes are 0 success, 1 script/selection/
 capability errors, 2 CLI usage, 3 input/output/resource/cancellation failure.
 
-Pinned engine documentation and its MIT notice are linked in the
-[optional module guide](../script/README.md). Root licensing/provenance/publication
-gates remain unchanged.
+Pinned engine documentation and packaging-time notice extraction (`script/internal/notice`)
+are documented in the [optional module guide](../script/README.md). Root
+licensing/provenance/publication gates remain unchanged.

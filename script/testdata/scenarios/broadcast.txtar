@@ -37,8 +37,20 @@ Search path!
   "Writes": null
 }
 -- stdout.txt --
---- "page.1" sha256:7bba67ddd150bc959188c65250bdb7b52d8d0a6915b28a54a43ba1c9b5749cc5
-+++ "page.1" sha256:98ffcfe1e46629d599b3819e7f388db775320d4b125cd36b6dcb85587592616c
-@@ bytes [27,80) -> [27,80) @@
-- ".TP\n.B TOOL_HOME\nOld directory.\n.TP\nPATH\nSearch path."
-+ "!TP\n!B TOOL_HOME\nOld directory!\n!TP\nPATH\nSearch path!"
+--- page.1
++++ page.1
+@@ -1,8 +1,8 @@
+ .TH TOOL 1
+ .SH ENVIRONMENT
+-.TP
+-.B TOOL_HOME
+-Old directory.
+-.TP
+-PATH
+-Search path.
++!TP
++!B TOOL_HOME
++Old directory!
++!TP
++PATH
++Search path!

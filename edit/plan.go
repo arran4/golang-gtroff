@@ -166,7 +166,7 @@ func validateCommand(c Command) error {
 		return ErrOptions
 	}
 	switch c.Operation {
-	case ReplaceSource, Delete, InsertBefore, InsertAfter, AppendParagraph, AppendSection, AppendDefinition, ReplaceDescription:
+	case ReplaceSource, Delete, InsertBefore, InsertAfter, AppendParagraph, AppendSection, AppendDefinition, AppendRoff, ReplaceDescription:
 	case FindReplaceSource:
 		if c.Find == "" {
 			return fmt.Errorf("%w: find must be nonempty", ErrOptions)

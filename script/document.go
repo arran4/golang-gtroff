@@ -16,8 +16,25 @@ import (
 
 func (r *runtime) documentObject() tengo.Object {
 	functions := map[string]tengo.CallableFunc{
+		// Low-level / retained primitives
 		"preview": r.preview, "quote": r.quote, "query": r.query, "extract": r.extract, "edit": r.edit, "create": r.create,
 		"source": r.source, "sources": r.sources, "emit": r.emit, "emit_json": r.emitJSON, "write": r.write,
+		// Human-friendly document inspection & DOM-inspired access
+		"title": r.docTitle, "metadata": r.docMetadata, "text": r.docText,
+		"sections": r.docSections, "section": r.docSection, "has_section": r.docHasSection,
+		"definitions": r.docDefinitions, "definition": r.docDefinition, "has_definition": r.docHasDefinition,
+		"paragraphs": r.docParagraphs, "select": r.docSelect, "select_one": r.docSelectOne,
+		// Direct literal authoring & editing
+		"add_section": r.docAddSection, "add_paragraph": r.docAddParagraph, "add_definition": r.docAddDefinition,
+		"set_description": r.docSetDescription, "remove": r.docRemove,
+		"move_before": r.docMove(edit.MoveBefore), "move_after": r.docMove(edit.MoveAfter),
+		// Direct raw roff fragments
+		"append_roff": r.docAppendRoff, "insert_roff_before": r.docInsertRoff(edit.InsertBefore),
+		"insert_roff_after": r.docInsertRoff(edit.InsertAfter), "replace_roff": r.docInsertRoff(edit.ReplaceSource),
+		"find_replace_roff": r.docFindReplaceRoff,
+		// Readable printing & change status
+		"print": r.docPrint(false), "println": r.docPrint(true),
+		"changes": r.docChanges, "changed_files": r.docChangedFiles,
 	}
 	values := map[string]tengo.Object{}
 	for name, call := range functions {
@@ -137,7 +154,7 @@ func (r *runtime) create(args ...tengo.Object) (tengo.Object, error) {
 	if !r.o.AllowEdits {
 		return nil, ErrDenied
 	}
-	if len(args) != 1 && len(args) != 3 {
+	if len(args) < 1 || len(args) > 3 {
 		return nil, tengo.ErrWrongNumArguments
 	}
 	if r.working != nil && (r.created || len(r.working.Changes()) > 0) {
@@ -148,7 +165,32 @@ func (r *runtime) create(args ...tengo.Object) (tengo.Object, error) {
 		return nil, err
 	}
 	metadata := man.Metadata{}
-	if len(args) == 3 {
+	if len(args) == 2 {
+		fields, err := objectFields(args[1])
+		if err != nil {
+			return nil, err
+		}
+		for _, key := range sortedFields(fields) {
+			val, err := stringArgument(fields[key])
+			if err != nil {
+				return nil, fmt.Errorf("metadata %s: %w", key, err)
+			}
+			switch key {
+			case "title":
+				metadata.Title = val
+			case "section":
+				metadata.Section = val
+			case "date":
+				metadata.Date = val
+			case "source":
+				metadata.Source = val
+			case "manual":
+				metadata.Manual = val
+			default:
+				return nil, fmt.Errorf("%w: unknown metadata field %q", ErrOptions, key)
+			}
+		}
+	} else if len(args) == 3 {
 		metadata.Title, err = stringArgument(args[1])
 		if err != nil {
 			return nil, err
@@ -429,15 +471,26 @@ func (r *runtime) preview(args ...tengo.Object) (tengo.Object, error) {
 	if err := r.requireDocument(); err != nil {
 		return nil, err
 	}
-	if len(args) != 1 {
+	if len(args) > 1 {
 		return nil, tengo.ErrWrongNumArguments
 	}
-	format, err := stringArgument(args[0])
-	if err != nil {
-		return nil, err
+	format := "diff"
+	if len(args) == 1 {
+		var err error
+		format, err = stringArgument(args[0])
+		if err != nil {
+			return nil, err
+		}
+	}
+	if format == "diff" {
+		diffBytes, err := formatWorkingPreviewDiff(r.ctx, r.working, r.o.MaxOutputBytes)
+		if err != nil {
+			return nil, err
+		}
+		return &tengo.Bytes{Value: diffBytes}, nil
 	}
 	var out bytes.Buffer
-	if err = r.working.WritePreview(r.ctx, &out, format, r.o.MaxOutputBytes); err != nil {
+	if err := r.working.WritePreview(r.ctx, &out, format, r.o.MaxOutputBytes); err != nil {
 		return nil, err
 	}
 	return &tengo.Bytes{Value: append([]byte(nil), out.Bytes()...)}, nil
