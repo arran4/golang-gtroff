@@ -56,6 +56,9 @@ func (r *Report) writeSourceText(ctx context.Context, out io.Writer, maxBytes in
 			}
 			return err
 		}
+		if unifiedOnly && !patchable {
+			return fmt.Errorf("%w: unified output requires text source; use text or JSON to review binary/control bytes", ErrOptions)
+		}
 		if len(diffBytes) > 0 {
 			if _, err := out.Write(diffBytes); err != nil {
 				return err

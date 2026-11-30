@@ -143,6 +143,12 @@ func Unified(ctx context.Context, beforeName, afterName string, before, after []
 		opts.MaxBytes = 32 << 20
 	}
 	patchable = !HasUnsafeBytes(before) && !HasUnsafeBytes(after)
+	lineText := func(s string) string {
+		if patchable {
+			return s
+		}
+		return FormatReadable(s)
+	}
 
 	if bytes.Equal(before, after) {
 		return nil, patchable, nil
@@ -150,7 +156,20 @@ func Unified(ctx context.Context, beforeName, afterName string, before, after []
 	aLines, aNL := SplitLines(before)
 	bLines, bNL := SplitLines(after)
 
-	ops, err := computeLineOps(ctx, aLines, bLines, opts.MaxWork)
+	// Compare complete physical lines, including their LF terminator. Otherwise
+	// an unterminated last line can match a terminated line in the other source,
+	// losing the newline change when other edits occur elsewhere in the file.
+	physicalLines := func(data []byte) []string {
+		if len(data) == 0 {
+			return nil
+		}
+		lines := strings.SplitAfter(string(data), "\n")
+		if lines[len(lines)-1] == "" {
+			lines = lines[:len(lines)-1]
+		}
+		return lines
+	}
+	ops, err := computeLineOps(ctx, physicalLines(before), physicalLines(after), opts.MaxWork)
 	if err != nil {
 		return nil, patchable, err
 	}
@@ -195,7 +214,7 @@ func Unified(ctx context.Context, beforeName, afterName string, before, after []
 		for _, item := range h.ops {
 			switch item.kind {
 			case opEqual:
-				if err := writeLine(" " + FormatReadable(aLines[item.beforeI])); err != nil {
+				if err := writeLine(" " + lineText(aLines[item.beforeI])); err != nil {
 					return nil, patchable, err
 				}
 				if !aNL && item.beforeI == len(aLines)-1 && !bNL && item.afterI == len(bLines)-1 {
@@ -204,7 +223,7 @@ func Unified(ctx context.Context, beforeName, afterName string, before, after []
 					}
 				}
 			case opDelete:
-				if err := writeLine("-" + FormatReadable(aLines[item.beforeI])); err != nil {
+				if err := writeLine("-" + lineText(aLines[item.beforeI])); err != nil {
 					return nil, patchable, err
 				}
 				if !aNL && item.beforeI == len(aLines)-1 {
@@ -213,7 +232,7 @@ func Unified(ctx context.Context, beforeName, afterName string, before, after []
 					}
 				}
 			case opInsert:
-				if err := writeLine("+" + FormatReadable(bLines[item.afterI])); err != nil {
+				if err := writeLine("+" + lineText(bLines[item.afterI])); err != nil {
 					return nil, patchable, err
 				}
 				if !bNL && item.afterI == len(bLines)-1 {
@@ -244,7 +263,7 @@ func buildHunks(ops []diffOp, aLen, bLen int, aNL, bNL bool, ctxLines int) []hun
 	// Identify indices in ops that are actual changes (or trailing-newline mismatches on the last line).
 	var changed []int
 	for i, op := range ops {
-		if op.kind != opEqual {
+		if op.kind != opEqual || (aNL != bNL && op.beforeI == aLen-1 && op.afterI == bLen-1) {
 			changed = append(changed, i)
 		}
 	}

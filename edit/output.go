@@ -158,7 +158,7 @@ func (p *Plan) WritePreview(ctx context.Context, out io.Writer, format string, m
 			if err := ctx.Err(); err != nil {
 				return err
 			}
-			diffBytes, _, err := textdiff.Unified(ctx, c.Source, c.Source, c.Before, c.After, textdiff.UnifiedOptions{
+			diffBytes, patchable, err := textdiff.Unified(ctx, c.Source, c.Source, c.Before, c.After, textdiff.UnifiedOptions{
 				MaxBytes:        maxBytes - b.Len(),
 				BeforeHeaderExt: "sha256:" + c.BeforeDigest,
 				AfterHeaderExt:  "sha256:" + c.AfterDigest,
@@ -170,6 +170,12 @@ func (p *Plan) WritePreview(ctx context.Context, out io.Writer, format string, m
 				return err
 			}
 			b.Write(diffBytes)
+			if !patchable {
+				b.WriteString("Notice: escaped binary/control bytes; this review is not patch-applicable.\n")
+				if b.Len() > maxBytes {
+					return ErrLimit
+				}
+			}
 		}
 	} else {
 		return fmt.Errorf("%w: preview format must be json or diff", ErrOptions)
