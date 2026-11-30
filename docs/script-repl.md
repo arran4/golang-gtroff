@@ -18,20 +18,35 @@ to cells. Named documents use bounded includes under their directory or explicit
 
 ## Cells and streams
 
-Native Tengo variables, functions, closure cells and the working document persist.
-Use assignment (`count = 2`) for an existing variable; native declaration rules
-still apply. Selectors remain stateless. A saved query array is captured data:
-its indices, source digests and spans refer to that snapshot. Editing later does
-not turn the array into live nodes or persistent cursors. Requery to select the
-current document.
+Native Tengo variables, functions, closure cells, element handles and the working
+document persist across cells. Use assignment (`count = 2`) for an existing
+variable; native declaration rules still apply. Query arrays (`doc.query(...)`)
+stay snapshot data, while element handles (`env := doc.section("ENVIRONMENT")`)
+retain live access for the current document version and fail explicitly once a
+structural edit invalidates their snapshot.
 
-```tengo
-count := 0
-next := func() {
-    count++
-    return count
-}
-doc.emit_json([next(), len(doc.query("definition"))])
+```text
+gtroff> doc.sections()
+NAME
+ENVIRONMENT
+
+gtroff> doc.definitions("ENVIRONMENT")
+TOOL_HOME   Directory for tool data.
+PATH        Search path for executable files.
+
+gtroff> doc.set_description("ENVIRONMENT", "TOOL_HOME", "New directory.")
+1
+
+gtroff> :diff
+--- environment.1
++++ environment.1
+@@ -5,3 +5,3 @@
+ .TP
+-.B TOOL_HOME
+-Directory for tool data.
++\&.B TOOL_HOME
++\&New directory.
+1 pending change.
 ```
 
 The native parser detects incomplete expressions, functions, brackets, raw
@@ -42,16 +57,21 @@ bytes are not normalized by the stream reader. As in native Tengo, an expression
 followed by a newline may already form a complete statement; put continuation
 syntax on the appropriate line.
 
-Prompts (`gtroff> ` and `...> `), `:help` and errors use stderr. Disable prompts
-with `--prompt=false` for scripts and agent transcripts. Stdout contains explicit
-`doc.emit`/`emit_json` output, or a requested `:pending` byte-diff review; ordinary
-expressions are not automatically printed. Text emissions need not end in a
-newline. A borrowed blocking input/output stream owns its I/O cancellation;
-context checks do not make an arbitrary blocked Reader/Writer interruptible.
+Prompts (`gtroff> ` and `...> `), `:help*`, `:status` and errors use stderr.
+Disable prompts with `--prompt=false` for scripts and agent transcripts. Stdout
+displays trailing non-`undefined` expression values automatically alongside
+explicit `print(...)`, `doc.emit(...)`, `emit_json(...)` and `:diff` previews.
+Text emissions need not end in a newline. A borrowed blocking input/output
+stream owns its I/O cancellation; context checks do not make an arbitrary
+blocked Reader/Writer interruptible.
 
 | Control | Effect |
 | --- | --- |
-| `:help` | Show controls on stderr |
+| `:help` | Show REPL controls and summary on stderr |
+| `:help doc` | Show direct `doc.*` helper signatures on stderr |
+| `:help elements` | Show element handle fields and methods on stderr |
+| `:diff` | Show unified diff of pending document changes on stdout |
+| `:status` | Show document, cell count, changed files and pending state on stderr |
 | `:cancel` | Discard incomplete multiline input |
 | `:pending` | Review the pending document diff after publication failure |
 | `:retry` | Retry exactly the pending output/write batch |
@@ -182,8 +202,6 @@ recursive built-ins over cyclic values and blocking callbacks retain the limits
 documented for one-program execution. The runtime does not change process-global
 Tengo settings.
 
-Fifteen small TXTAR transcripts capture real CLI stdout/stderr using Go quoted
-bytes (preserving missing final newlines), with explicit `-update-repl` refresh.
-Native executable and Go/js tests separately cover graph rollback, guards,
-publication retry and loop cancellation. Cross-compilation alone is not runtime
-execution evidence.
+controls and `:diff`/`doc.preview("diff")` for human inspection. Native executable
+and Go/js tests separately cover graph rollback, guards, publication retry and
+loop cancellation. Cross-compilation alone is not runtime execution evidence.

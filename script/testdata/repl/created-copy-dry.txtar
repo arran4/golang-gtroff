@@ -8,7 +8,7 @@ doc.write("copy.1")
 doc.emit(doc.source())
 :quit
 -- stdout.quoted --
-".TH \"NEW\" \"1\" \"\" \"\" \"\"\n.SH \"\\f[B]NAME\\f[R]\"\n.PP\n\\&\\f[R]new - example\\f[R]\\c\n"
+"1\n.TH \"NEW\" \"1\" \"\" \"\" \"\"\n.SH \"\\f[B]NAME\\f[R]\"\n.PP\n\\&\\f[R]new - example\\f[R]\\c\n"
 -- stderr.quoted --
 ""
 -- exit.txt --

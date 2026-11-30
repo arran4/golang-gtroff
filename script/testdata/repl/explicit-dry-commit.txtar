@@ -14,7 +14,7 @@ doc.emit(doc.source("child"))
 VALUE
 Old.
 -- stdout.quoted --
-".TP\nVALUE\nNew.\n"
+"1\n.TP\nVALUE\nNew.\n"
 -- stderr.quoted --
 ""
 -- exit.txt --

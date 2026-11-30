@@ -281,7 +281,7 @@ func publishScriptWithGuards(c scriptCLI, paths map[string]string, guards []atom
 		ctx = context.Background()
 	}
 	var err error
-	if result == nil || len(result.Output) > c.options.MaxOutputBytes {
+	if result == nil || len(result.Output)+len(result.Display) > c.options.MaxOutputBytes {
 		return failure(e, "script backend returned invalid/oversized result")
 	}
 	if c.inPlace && (result.Working == nil || result.Created) {
@@ -339,6 +339,9 @@ func publishScriptWithGuards(c scriptCLI, paths map[string]string, guards []atom
 		}
 	}
 	if err = writeEditPreview(e.Out, result.Output); err != nil {
+		return failure(e, err.Error())
+	}
+	if err = writeEditPreview(e.Out, result.Display); err != nil {
 		return failure(e, err.Error())
 	}
 	if !c.dryRun {

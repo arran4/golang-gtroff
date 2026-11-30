@@ -1,6 +1,7 @@
 package script
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -10,6 +11,7 @@ import (
 	"github.com/arran4/golang-gtroff/scriptapi"
 	"github.com/d5/tengo/v2"
 	"github.com/d5/tengo/v2/parser"
+	"github.com/d5/tengo/v2/token"
 )
 
 // Cell, SessionOptions and Publisher share the engine-free session port.
@@ -68,6 +70,11 @@ func sessionDefaults(o SessionOptions) (SessionOptions, error) {
 	return o, nil
 }
 
+const (
+	resultGlobalName = "__gtroff_result"
+	resultGlobalSlot = 3
+)
+
 // NewSession creates persistent state from already captured sources. Code must
 // be empty; use Eval for each cell. Original guards survive every cell and fork;
 // only an explicit successful Commit in Publish advances the write baseline.
@@ -89,7 +96,8 @@ func NewSession(ctx context.Context, request Request, o SessionOptions) (*Sessio
 	if err != nil {
 		return nil, err
 	}
-	s := &Session{ctx: ctx, o: o, r: &runtime{o: o.Cell, ctx: ctx}, files: parser.NewFileSet(), globals: make([]tengo.Object, tengo.GlobalsSize), bindings: []string{"doc", checkpointName}}
+
+	s := &Session{ctx: ctx, o: o, r: &runtime{o: o.Cell, ctx: ctx}, files: parser.NewFileSet(), globals: make([]tengo.Object, tengo.GlobalsSize), bindings: []string{"doc", checkpointName, "print", resultGlobalName}}
 	if request.Sources != nil {
 		s.r.working, err = edit.New(request.Sources, o.Cell.Edit)
 		if err != nil {
@@ -98,8 +106,10 @@ func NewSession(ctx context.Context, request Request, o SessionOptions) (*Sessio
 	}
 	doc := s.r.documentObject().(*tengo.ImmutableMap)
 	checkpoint := &tengo.UserFunction{Name: checkpointName, Value: s.r.checkpoint}
+	printFn := s.r.function("print", s.r.docPrint(true))
 	s.globals[0] = doc
 	s.globals[1] = checkpoint
+	s.globals[2] = printFn
 	return s, nil
 }
 
@@ -154,14 +164,15 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 	if previous.working != nil {
 		candidate.working = previous.working.Fork()
 	}
+	var displayBytes []byte
 	*s.r = candidate
 	defer func() {
 		result.Stats.HostCalls = s.r.calls
 		result.Stats.Steps = s.r.steps
-		result.Stats.OutputBytes = len(s.r.output)
+		result.Stats.OutputBytes = len(s.r.output) + len(displayBytes)
 		s.steps += s.r.steps
 		s.calls += s.r.calls
-		usedOutput := len(s.r.output)
+		usedOutput := len(s.r.output) + len(displayBytes)
 		for _, write := range s.r.writes {
 			usedOutput += len(write.Data)
 		}
@@ -201,6 +212,7 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 		}
 		symbols.Define(name)
 	}
+	hasExpr := captureTrailingExpr(parsed)
 	if err = instrument(ctx, parsed, 2*o.MaxTokens); err != nil {
 		return result, err
 	}
@@ -233,7 +245,22 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 	if len(s.r.writes) > 0 && (s.r.working != s.r.writeWorking || s.r.working.Version() != s.r.writeVersion) {
 		return result, edit.ErrStale
 	}
-	usedOutput := len(s.r.output)
+	if hasExpr {
+		exprVal := globals[resultGlobalSlot]
+		globals[resultGlobalSlot] = nil
+		if exprVal != nil && exprVal != tengo.UndefinedValue {
+			displayMax := min(o.MaxOutputBytes-len(s.r.output), s.o.MaxSessionOutputBytes-s.output-len(s.r.output))
+			if displayMax <= 0 {
+				return result, ErrLimit
+			}
+			formatted, fmtErr := formatDisplayValue(exprVal, displayMax)
+			if fmtErr != nil {
+				return result, fmtErr
+			}
+			displayBytes = []byte(formatted)
+		}
+	}
+	usedOutput := len(s.r.output) + len(displayBytes)
 	for _, write := range s.r.writes {
 		usedOutput += len(write.Data)
 	}
@@ -268,6 +295,7 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 	result.Working = s.r.working
 	result.Created = s.r.created
 	result.Output = s.r.output
+	result.Display = displayBytes
 	result.Writes = s.r.writes
 	result.Diagnostics = s.r.diagnostics
 	if result.Working != nil {
@@ -275,7 +303,7 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 	}
 	result.Stats.HostCalls = s.r.calls
 	result.Stats.Steps = s.r.steps
-	result.Stats.OutputBytes = len(s.r.output)
+	result.Stats.OutputBytes = len(s.r.output) + len(displayBytes)
 	s.pending = copyResult(result)
 	return copyResult(result), nil
 }
@@ -318,6 +346,57 @@ func (s *Session) Publish(ctx context.Context, publish Publisher) error {
 	s.pending = nil
 	return nil
 }
+// Preview returns a readable diff or JSON preview of pending working document
+// changes relative to the session's original baseline without mutating state.
+func (s *Session) Preview(ctx context.Context, format string) ([]byte, int, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, 0, err
+	}
+	if s.r.working == nil {
+		return nil, 0, nil
+	}
+	changes := len(s.r.working.Changes())
+	if changes == 0 {
+		return nil, 0, nil
+	}
+	if format == "" || format == "diff" {
+		diffBytes, err := formatWorkingPreviewDiff(ctx, s.r.working, s.o.Cell.MaxOutputBytes)
+		return diffBytes, changes, err
+	}
+	var out bytes.Buffer
+	if err := s.r.working.WritePreview(ctx, &out, format, s.o.Cell.MaxOutputBytes); err != nil {
+		return nil, 0, err
+	}
+	return out.Bytes(), changes, nil
+}
+
+func captureTrailingExpr(parsed *parser.File) bool {
+	if parsed == nil {
+		return false
+	}
+	for i := len(parsed.Stmts) - 1; i >= 0; i-- {
+		if _, empty := parsed.Stmts[i].(*parser.EmptyStmt); empty {
+			continue
+		}
+		exprStmt, ok := parsed.Stmts[i].(*parser.ExprStmt)
+		if !ok {
+			return false
+		}
+		pos := exprStmt.Pos()
+		parsed.Stmts[i] = &parser.AssignStmt{
+			LHS:      []parser.Expr{&parser.Ident{Name: resultGlobalName, NamePos: pos}},
+			RHS:      []parser.Expr{exprStmt.Expr},
+			Token:    token.Assign,
+			TokenPos: pos,
+		}
+		return true
+	}
+	return false
+}
+
 func copyResult(r *Result) *Result {
 	if r == nil {
 		return nil
@@ -327,6 +406,7 @@ func copyResult(r *Result) *Result {
 		out.Working = r.Working.Fork()
 	}
 	out.Output = append([]byte(nil), r.Output...)
+	out.Display = append([]byte(nil), r.Display...)
 	out.Diagnostics = append(out.Diagnostics[:0:0], r.Diagnostics...)
 	out.SourceDiagnostics = append(out.SourceDiagnostics[:0:0], r.SourceDiagnostics...)
 	out.Writes = append(out.Writes[:0:0], r.Writes...)

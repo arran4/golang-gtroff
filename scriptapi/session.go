@@ -42,6 +42,7 @@ type Session interface {
 	Eval(context.Context, Cell) (*Result, error)
 	Pending(context.Context) (*Result, error)
 	Publish(context.Context, Publisher) error
+	Preview(context.Context, string) ([]byte, int, error)
 }
 
 // SessionFactory creates an optional native engine session. Request.Code must be

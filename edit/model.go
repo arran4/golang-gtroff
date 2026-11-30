@@ -60,6 +60,7 @@ const (
 	AppendParagraph    Operation = "append-paragraph"
 	AppendSection      Operation = "append-section"
 	AppendDefinition   Operation = "append-definition"
+	AppendRoff         Operation = "append-roff"
 	ReplaceDescription Operation = "replace-description"
 )
 

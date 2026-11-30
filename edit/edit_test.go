@@ -324,4 +324,8 @@ func TestNamedFragmentEOFAndInvalidLiteral(t *testing.T) {
 			t.Fatal(e)
 		}
 	}
+	execute(t, w, Command{Select: Root(), Operation: AppendRoff, Text: ".PP\n.B Important:\nRaw fragment.\n"})
+	if !strings.Contains(data(t, w), ".B Important:\nRaw fragment.\n") {
+		t.Fatal(data(t, w))
+	}
 }

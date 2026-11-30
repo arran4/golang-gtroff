@@ -1,0 +1,24 @@
+Generic captured handle rejects mutation with ErrStale after document changes.
+-- options.json --
+{"AllowEdits": true}
+-- input/page.1 --
+.TH TOOL 1
+.SH DESCRIPTION
+First paragraph.
+-- program.tengo --
+para := doc.select("paragraph")[0]
+doc.add_section("NOTES", "Added section.")
+para.remove()
+-- error.txt --
+Runtime Error: stale or foreign edit plan: element handle invalidated by prior edit; reselect
+	at program.tengo:3:1
+-- report.json --
+{
+  "Calls": 3,
+  "Steps": 3,
+  "Constants": 7,
+  "Diagnostics": null,
+  "SourceDiagnostics": null,
+  "Writes": null
+}
+-- stdout.txt --

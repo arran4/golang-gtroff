@@ -1,7 +1,7 @@
-selected := doc.query("section[name=ENVIRONMENT] definition")
+doc.sections()
+doc.definitions("ENVIRONMENT")
 count := 0
-show := func(match) {
+for def in doc.definitions("ENVIRONMENT") {
     count++
-    doc.emit_json({index: count, term: match.term, file: match.source})
+    print(format("%d. %s = %s\n", count, def.term, def.description()))
 }
-for match in selected { show(match) }

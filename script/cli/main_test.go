@@ -226,6 +226,9 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 		t.Fatal(e)
 	}
 	liveOut := bufio.NewReader(stdoutPipe)
+	if line, e := liveOut.ReadString('\n'); e != nil || line != "1\n" {
+		t.Fatal(line, e)
+	}
 	if line, e := liveOut.ReadString('\n'); e != nil || line != "ready\n" {
 		t.Fatal(line, e)
 	}

@@ -1,0 +1,53 @@
+Direct authoring API: doc.create, add_section, add_definition, and staged write.
+-- options.json --
+{"AllowEdits": true, "AllowWrites": true}
+-- program.tengo --
+doc.create("new.1", "NEW", "1")
+doc.add_section("NAME", "new - demonstration")
+doc.add_section("ENVIRONMENT")
+doc.add_definition("ENVIRONMENT", "TOOL_HOME", "Directory for tool data.")
+doc.write("new.1")
+print("created=" + doc.title())
+doc.emit(doc.preview())
+-- after/new.1 --
+.TH "NEW" "1" "" "" ""
+.SH "\f[B]NAME\f[R]"
+.PP
+\&\f[R]new - demonstration\f[R]\c
+.SH "\f[B]ENVIRONMENT\f[R]"
+.PP
+.TP ""
+\&\f[R]TOOL_HOME\f[R]
+
+\&\f[R]Directory for tool data.\f[R]\c
+-- error.txt --
+-- report.json --
+{
+  "Calls": 9,
+  "Steps": 7,
+  "Constants": 16,
+  "Diagnostics": null,
+  "SourceDiagnostics": null,
+  "Writes": [
+    {
+      "Source": "new.1",
+      "Destination": "new.1",
+      "Data": "LlRIICJORVciICIxIiAiIiAiIiAiIgouU0ggIlxmW0JdTkFNRVxmW1JdIgouUFAKXCZcZltSXW5ldyAtIGRlbW9uc3RyYXRpb25cZltSXVxjCi5TSCAiXGZbQl1FTlZJUk9OTUVOVFxmW1JdIgouUFAKLlRQICIiClwmXGZbUl1UT09MX0hPTUVcZltSXQoKXCZcZltSXURpcmVjdG9yeSBmb3IgdG9vbCBkYXRhLlxmW1JdXGMK"
+    }
+  ]
+}
+-- stdout.txt --
+created=NEW
+--- new.1
++++ new.1
+@@ -1,1 +1,10 @@
+ .TH "NEW" "1" "" "" ""
++.SH "\f[B]NAME\f[R]"
++.PP
++\&\f[R]new - demonstration\f[R]\c
++.SH "\f[B]ENVIRONMENT\f[R]"
++.PP
++.TP ""
++\&\f[R]TOOL_HOME\f[R]
++
++\&\f[R]Directory for tool data.\f[R]\c

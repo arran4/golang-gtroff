@@ -197,3 +197,63 @@ func TestSessionCombinedOutputIntentBudget(t *testing.T) {
 		t.Fatal(result, e)
 	}
 }
+
+func TestSessionAutoDisplayPreviewAndElementHandles(t *testing.T) {
+	s := session(t, script.SessionOptions{Cell: script.Options{AllowEdits: true}})
+
+	// Bare expression results populate Display in readable form without doc.emit().
+	secRes := eval(t, s, `doc.sections()`)
+	if len(secRes.Output) != 0 {
+		t.Fatalf("unexpected Output: %q", secRes.Output)
+	}
+	if got := string(secRes.Display); got != "ENVIRONMENT\n" {
+		t.Fatalf("unexpected sections display %q", got)
+	}
+
+	// print() and doc.emit() return undefined, avoiding duplicate Display output.
+	printRes := eval(t, s, `print("printed line")`)
+	if string(printRes.Output) != "printed line\n" || len(printRes.Display) != 0 {
+		t.Fatalf("print Output=%q Display=%q", printRes.Output, printRes.Display)
+	}
+
+	// Preview is empty before any mutation.
+	diffBytes, changes, err := s.Preview(context.Background(), "diff")
+	if err != nil || changes != 0 || len(diffBytes) != 0 {
+		t.Fatalf("clean preview diff=%q changes=%d err=%v", diffBytes, changes, err)
+	}
+
+	// Retain an element handle across cells, roll back failed mutations cleanly, then apply a valid edit.
+	eval(t, s, `env := doc.section("ENVIRONMENT")`)
+	eval(t, s, `home := env.definition("TOOL_HOME")`)
+	if _, err := s.Eval(context.Background(), script.Cell{Code: []byte(`home.set_description("Rolled back."); bad := 1/0`)}); err == nil {
+		t.Fatal("expected division-by-zero error")
+	}
+
+	// Because the failed cell rolled back, `home` and its description remain intact.
+	descRes := eval(t, s, `home.description()`)
+	if strings.TrimSpace(string(descRes.Display)) != "Old directory." {
+		t.Fatalf("unexpected rolled-back description %q", descRes.Display)
+	}
+
+	updRes := eval(t, s, `home.set_description("New directory.")`)
+	if strings.TrimSpace(string(updRes.Display)) != "1" {
+		t.Fatalf("unexpected update display %q", updRes.Display)
+	}
+
+	diffBytes, changes, err = s.Preview(context.Background(), "diff")
+	if err != nil || changes != 1 {
+		t.Fatalf("preview changes=%d err=%v", changes, err)
+	}
+	if !strings.Contains(string(diffBytes), "-Old directory.") || !strings.Contains(string(diffBytes), `+\&New directory.`) {
+		t.Fatalf("unexpected preview diff:\n%s", diffBytes)
+	}
+
+	// A uniquely identified definition remains usable after a description edit.
+	if got := strings.TrimSpace(string(eval(t, s, `home.description()`).Display)); got != "New directory." {
+		t.Fatalf("updated handle description %q", got)
+	}
+	eval(t, s, `home.remove()`)
+	if _, err := s.Eval(context.Background(), script.Cell{Code: []byte(`home.set_description("Removed target.")`)}); !errors.Is(err, edit.ErrSelection) {
+		t.Fatalf("removed handle: %v", err)
+	}
+}

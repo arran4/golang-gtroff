@@ -1,2 +1,3 @@
-// Reuse full extraction records: separate term/description, provenance and diagnostics.
-doc.emit(doc.extract("section[name=ENVIRONMENT] definition", "jsonl"))
+for def in doc.definitions("ENVIRONMENT") {
+    print(def.term + ": " + def.description())
+}
