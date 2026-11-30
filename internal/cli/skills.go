@@ -15,7 +15,7 @@ import (
 
 const skillsHelp = `Usage: gtroff skills COMMAND [OPTIONS]
 
-Discover portable, versioned instructions for query/extraction workflows.
+Discover portable, versioned instructions for supported gtroff workflows.
   list    List bundled skills and content manifest identities
   show    Read a bundled SKILL.md or manifest
   export  Export to an explicit local directory, refusing existing destinations
@@ -51,11 +51,11 @@ No remote downloads, registration, shell, plugins or bundled-code execution.
 Exit codes: 0 success, 1 existing-target conflict, 2 usage/name, 3 I/O/cancellation.
 `
 
-// Skills is a subcommand `gtroff skills` Discover and export portable query/extraction recipes
+// Skills is a subcommand `gtroff skills` Discover and export portable workflow recipes
 //
 // Usage: gtroff skills COMMAND [OPTIONS]
 //
-// Static, versioned instruction files focused on query/extraction and provenance.
+// Static, versioned instruction files covering supported gtroff workflows.
 // Commands: list, show, export. Export requires an explicit local parent directory;
 // no guessed agent paths, remote downloads, registration, execution or replacement.
 func Skills() error { return cmd.ErrPrintHelp }

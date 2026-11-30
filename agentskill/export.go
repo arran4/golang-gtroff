@@ -26,6 +26,7 @@ type Receipt struct {
 func Export(ctx context.Context, name, parent string) (receipt *Receipt, err error) {
 	return export(ctx, name, parent, os.Rename)
 }
+
 func export(ctx context.Context, name, parent string, rename func(string, string) error) (receipt *Receipt, err error) {
 	if ctx == nil {
 		ctx = context.Background()
@@ -36,6 +37,29 @@ func export(ctx context.Context, name, parent string, rename func(string, string
 	bundle, err := Lookup(name)
 	if err != nil {
 		return nil, err
+	}
+	return exportBundle(ctx, bundle, parent, rename)
+}
+
+// ExportBundle exports an already-loaded Bundle into parent/bundle.Info().Name
+// using the same non-overwriting atomic staging contract as Export.
+func ExportBundle(ctx context.Context, bundle *Bundle, parent string) (*Receipt, error) {
+	return exportBundle(ctx, bundle, parent, os.Rename)
+}
+
+func exportBundle(ctx context.Context, bundle *Bundle, parent string, rename func(string, string) error) (receipt *Receipt, err error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if bundle == nil {
+		return nil, ErrNotFound
+	}
+	name := bundle.Info().Name
+	if !validName(name) {
+		return nil, fmt.Errorf("%w: %q", ErrNotFound, name)
 	}
 	if parent == "" {
 		return nil, fmt.Errorf("explicit skill export directory required")
@@ -101,6 +125,7 @@ func export(ctx context.Context, name, parent string, rename func(string, string
 	stage = ""
 	return receipt, nil
 }
+
 func writeStaged(path string, data []byte) (err error) {
 	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 	if err != nil {

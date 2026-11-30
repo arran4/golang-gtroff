@@ -19,19 +19,25 @@ import (
 )
 
 func TestRecipeCapabilitiesAndActualSelections(t *testing.T) {
-	bundle, e := agentskill.Lookup(agentskill.Name)
-	if e != nil {
-		t.Fatal(e)
-	}
 	capabilities := map[string]bool{}
 	for _, command := range cli.GetInventory() {
 		for _, capability := range command.Capabilities {
 			capabilities[capability] = true
 		}
 	}
-	for _, required := range bundle.Manifest().Contracts.Capabilities {
-		if !capabilities[required] {
-			t.Fatal("unsupported recipe capability", required)
+	skills, e := agentskill.List()
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, info := range skills {
+		bundle, e := agentskill.Lookup(info.Name)
+		if e != nil {
+			t.Fatal(info.Name, e)
+		}
+		for _, required := range bundle.Manifest().Contracts.Capabilities {
+			if !capabilities[required] {
+				t.Fatalf("skill %s references unsupported capability %q", info.Name, required)
+			}
 		}
 	}
 	input := ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B TOOL_HOME\nData directory.\n.TP\nPATH\nSearch paths.\n"
@@ -39,7 +45,13 @@ func TestRecipeCapabilitiesAndActualSelections(t *testing.T) {
 	run := func(args []string) []byte {
 		t.Helper()
 		var out, stderr bytes.Buffer
-		code := cli.Run(args, cli.Environment{Out: &out, Err: &stderr, OpenRoot: func(string) (manlib.Root, io.Closer, error) { return manlib.Root{FS: fsys}, nil, nil }})
+		code := cli.Run(args, cli.Environment{
+			In:       strings.NewReader(input),
+			Out:      &out,
+			Err:      &stderr,
+			Open:     func(name string) (io.ReadCloser, error) { return fsys.Open(name) },
+			OpenRoot: func(string) (manlib.Root, io.Closer, error) { return manlib.Root{FS: fsys}, nil, nil },
+		})
 		if code != 0 || stderr.Len() != 0 {
 			t.Fatalf("%v -> %d %s", args, code, stderr.String())
 		}
@@ -80,5 +92,29 @@ func TestRecipeCapabilitiesAndActualSelections(t *testing.T) {
 	}
 	if string(fsys["document.1"].Data) != input {
 		t.Fatal("recipe modified source")
+	}
+
+	// Verify core workflow commands documented by gtroff-author-convert,
+	// gtroff-inspect-lint and gtroff-edit execute cleanly in-process.
+	created := run([]string{"edit", "--create", "--title", "MYTOOL", "--section", "1", "--operation", "append-section", "--heading", "NAME", "--text", "mytool - summary", "--format", "raw"})
+	if !bytes.Contains(created, []byte(`.TH "MYTOOL" "1"`)) {
+		t.Fatalf("unexpected created page: %s", created)
+	}
+	htmlOut := run([]string{"render", "--format", "html", "--theme", "light", "document.1"})
+	if !bytes.Contains(htmlOut, []byte("<article")) {
+		t.Fatalf("expected rendered html article")
+	}
+	converted := run([]string{"convert", "--from", "roff", "--to", "html", "--fragment", "--assets", "omit-fonts"})
+	if !bytes.Contains(converted, []byte("<article")) {
+		t.Fatalf("expected converted html article, got %s", converted)
+	}
+	_ = run([]string{"validate", "--strict", "--format", "json", "document.1"})
+	_ = run([]string{"ast", "--format", "json", "--select", "section:ENVIRONMENT", "document.1"})
+	_ = run([]string{"sources", "--format", "json", "document.1"})
+	_ = run([]string{"analyze", "--format", "json", "document.1"})
+	_ = run([]string{"lint", "--required", "ENVIRONMENT", "--format", "json", "document.1"})
+	preview := run([]string{"edit", "--dry-run", "--select", `definition[term="TOOL_HOME"]`, "--operation", "replace-description", "--text", "Updated home.", "document.1"})
+	if !bytes.Contains(preview, []byte("Updated home")) {
+		t.Fatalf("expected edit preview to contain updated description: %s", preview)
 	}
 }

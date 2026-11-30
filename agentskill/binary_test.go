@@ -51,7 +51,11 @@ func TestSkillsExecutable(t *testing.T) {
 		SchemaVersion int
 		Skills        []agentskill.Info
 	}
-	if e := json.Unmarshal(b, &listed); e != nil || listed.SchemaVersion != 1 || len(listed.Skills) != 1 {
+	expected, e := agentskill.List()
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e := json.Unmarshal(b, &listed); e != nil || listed.SchemaVersion != 1 || len(listed.Skills) != len(expected) {
 		t.Fatal(e, string(b))
 	}
 	if !bytes.Contains(run([]string{"skills", "show", agentskill.Name}, 0), []byte("name: "+agentskill.Name)) {
