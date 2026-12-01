@@ -83,51 +83,57 @@ jobs:
           cache-dependency-path: |
             go.sum
             desktop/go.sum
-            script/go.sum
-      - name: Tidy core and optional modules before any release build
+      - name: Tidy core and desktop modules before any release build
         run: |
           go mod tidy
           go -C desktop mod tidy
-          go -C script mod tidy
-          git diff --exit-code -- go.mod go.sum desktop/go.mod desktop/go.sum script/go.mod script/go.sum
+          git diff --exit-code -- go.mod go.sum desktop/go.mod desktop/go.sum
       - name: Generate and require clean committed output
         run: |
           go run ./cmd/gen -check
           go generate ./...
+          go run ./script/internal/notice -o "$RUNNER_TEMP/MIT-Tengo.txt"
+          diff -u LICENSES/MIT-Tengo.txt "$RUNNER_TEMP/MIT-Tengo.txt"
           git diff --exit-code
           test -z "$(git status --porcelain)"
-      - name: Vet and test CGO-free source, scenarios and executable examples
+      - name: Vet and test CGO-free source, scenarios, executable examples and noscripting build
         run: |
           go vet ./...
+          go vet -tags noscripting ./...
           go test -count=1 ./...
+          go test -tags noscripting -count=1 ./...
           go -C desktop vet ./...
           go -C desktop test -count=1 ./...
           go -C desktop build ./cmd/gtroff-view
-          go -C script vet ./...
-          go -C script generate ./...
-          git diff --exit-code
-          go -C script test -count=1 ./...
-          go -C script build -o "$RUNNER_TEMP/gtroff-tengo" ./cli
-          go -C script run ./internal/notice -o "$RUNNER_TEMP/TENGO-LICENSE.txt"
-          grep -q "MIT License" "$RUNNER_TEMP/TENGO-LICENSE.txt"
+          go build -o "$RUNNER_TEMP/gtroff" ./cmd/gtroff
+          go build -tags noscripting -o "$RUNNER_TEMP/gtroff-noscripting" ./cmd/gtroff
       - name: Race-test the headless source
         # Go's race instrumentation needs a C toolchain; shipped binaries do not.
         env:
           CGO_ENABLED: '1'
         run: |
           go test -race -count=1 ./...
-          go -C script test -race -count=1 ./...
+          go test -tags noscripting -race -count=1 ./cmd/gtroff ./internal/cli ./agentskill
       - name: Verify cooperative scripting in WebAssembly
         run: |
-          GOOS=js GOARCH=wasm go -C script test -c -o "$RUNNER_TEMP/script.test.wasm" .
+          GOOS=js GOARCH=wasm go test -c -o "$RUNNER_TEMP/script.test.wasm" ./script
           timeout 60s "$(go env GOROOT)/lib/wasm/go_js_wasm_exec" "$RUNNER_TEMP/script.test.wasm"
       - name: Validate workflow syntax
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
       - name: Audit headless dependency isolation
         run: |
-          dependencies="$(go list -deps ./cmd/gtroff)"
-          if printf '%s\n' "$dependencies" | grep -E 'shiny|glfw|jezek/xgb|golang.org/x/mobile|github.com/d5/tengo'; then
-            echo 'Core command imported an optional GUI/script-engine dependency' >&2
+          default_deps="$(go list -deps ./cmd/gtroff)"
+          if printf '%s\n' "$default_deps" | grep -E 'shiny|glfw|jezek/xgb|golang.org/x/mobile'; then
+            echo 'Standard headless command imported an optional GUI dependency' >&2
+            exit 1
+          fi
+          if ! printf '%s\n' "$default_deps" | grep -q 'github.com/d5/tengo/v2'; then
+            echo 'Standard headless command missed Tengo dependency' >&2
+            exit 1
+          fi
+          noscripting_deps="$(go list -tags noscripting -deps ./cmd/gtroff)"
+          if printf '%s\n' "$noscripting_deps" | grep -E 'shiny|glfw|jezek/xgb|golang.org/x/mobile|github.com/d5/tengo'; then
+            echo 'noscripting command imported an optional GUI/script-engine dependency' >&2
             exit 1
           fi
 
@@ -176,12 +182,14 @@ jobs:
             gtroff validate --strict /usr/share/doc/gtroff/examples/man-tool.1
             gtroff render --format html -o /tmp/page.html /usr/share/doc/gtroff/examples/man-tool.1
             gtroff render --format png --single -o /tmp/page.png /usr/share/doc/gtroff/examples/man-tool.1
+            printf %s \"doc.emit(doc.title())\" | gtroff script - /usr/share/doc/gtroff/examples/man-tool.1 | grep -q MAN-TOOL
             test -s /tmp/page.html && test -s /tmp/page.png
             test -r /usr/share/man/man1/gtroff.1
             test -r /usr/share/bash-completion/completions/gtroff
             test -r /usr/share/zsh/site-functions/_gtroff
             test -r /usr/share/fish/vendor_completions.d/gtroff.fish
             test -r /usr/share/doc/gtroff/LICENSE-Go-Fonts.txt
+            test -r /usr/share/doc/gtroff/LICENSES/MIT-Tengo.txt
             "
           '
       - uses: actions/upload-artifact@v7
@@ -234,8 +242,8 @@ jobs:
           go test -count=1 ./...
           go run ./cmd/releasecheck --dist dist --native --target=${{ matrix.target }}
           # native-verification-end
-      - name: Test the optional Tengo module on the native runner
-        run: go -C script test -count=1 ./...
+      - name: Test noscripting build tag on the native runner
+        run: go test -tags noscripting -count=1 ./cmd/gtroff ./internal/cli ./agentskill
       - name: Optional native desktop build without a display
         if: runner.os != 'macOS'
         continue-on-error: true

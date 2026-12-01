@@ -17,7 +17,7 @@ generated help and `gtroff commands --format json`.
 | `gtroff-serve-browse` | Read-only local HTTP serving/search and optional `gtroff-view` launching |
 | `gtroff-workflows` | Workflow selection, capability detection, and chained verification pipelines |
 
-Optional capabilities (such as Tengo scripting)
+Build-dependent capabilities (such as Tengo scripting, excluded by `-tags noscripting`)
 are only advertised by builds that actually include those backends.
 
 ```sh

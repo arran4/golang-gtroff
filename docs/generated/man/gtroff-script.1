@@ -7,9 +7,8 @@
 \&Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
 \&       gtroff script --repl [OPTIONS] [DOCUMENT]
 \&
-\&Run native Tengo with captured roff query/extraction objects. Tengo is isolated in
-\&an optional module/build; the default core binary explains how to enable it.
-\&Build the self-contained variant: go -C script build -o ../gtroff ./cli
+\&Run native Tengo with captured roff query/extraction objects. Tengo is included
+\&in the standard build; compile with -tags noscripting to exclude it.
 \&No external script runtime, shell, network access, modules or ambient file imports.
 \&
 \&--repl reads persistent native Tengo cells from stdin and accepts one optional

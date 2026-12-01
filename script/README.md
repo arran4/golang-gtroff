@@ -1,12 +1,18 @@
-# Optional Tengo module
+# Tengo scripting package
 
-This optional module embeds Tengo (`github.com/d5/tengo/v2` v2.17.0) over `gtroff`'s source, query, extraction, and source-preserving editing APIs. The core `github.com/arran4/golang-gtroff` module and default `./cmd/gtroff` executable have no dependency on Tengo.
+This package embeds Tengo (`github.com/d5/tengo/v2` v2.17.0) over `gtroff`'s source, query, extraction, and source-preserving editing APIs. It is compiled into the standard `./cmd/gtroff` executable by default; source builds can exclude it with `-tags noscripting`.
 
-Build a self-contained, CGO-free executable from the repository root:
+Build the standard CGO-free executable from the repository root:
 
 ```sh
-CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
+CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
 ./gtroff script script/examples/inspect.tengo script/examples/environment.1
+```
+
+Exclude Tengo from a source build:
+
+```sh
+CGO_ENABLED=0 go build -tags noscripting -o gtroff ./cmd/gtroff
 ```
 
 ## Quick example
@@ -33,19 +39,20 @@ Use direct roff editing when writing simple static pages; use scripting for cond
 ## Verification
 
 ```sh
-go -C script test -count=1 ./...
-go -C script test -race -count=1 ./...
-go -C script vet ./...
+go test -count=1 ./script/...
+go test -race -count=1 ./script/...
+go vet ./script/...
+go test -tags noscripting -count=1 ./cmd/gtroff ./internal/cli ./agentskill
 ```
 
-Go examples are executable in `example_test.go`; `cli/main_test.go` builds and runs the optional binary.
+Go examples are executable in `example_test.go`; `cmd/gtroff/scripting_test.go` builds and runs both the standard executable and the `-tags noscripting` executable.
 
 ## Attribution and packaging notice
 
-`github.com/d5/tengo/v2` is MIT licensed. Rather than duplicating Tengo's license text in source control, extract the notice from the pinned module during packaging:
+`github.com/d5/tengo/v2` is MIT licensed. Extract or verify its notice from the pinned module during packaging:
 
 ```sh
-go -C script run ./internal/notice -o dist/TENGO-LICENSE.txt
+go run ./script/internal/notice -o LICENSES/MIT-Tengo.txt
 ```
 
-Distributed binaries embedding Tengo must accompany the distribution with that MIT copyright and permission notice. This does not alter the root project's license or publication/provenance gates. See [the scripting guide](../docs/script.md) for API contracts, bounds, and safety notes.
+Distributed binaries embedding Tengo must accompany the distribution with that MIT copyright and permission notice ([`LICENSES/MIT-Tengo.txt`](../LICENSES/MIT-Tengo.txt)). This does not alter the root project's license or publication/provenance gates. See [the scripting guide](../docs/script.md) for API contracts, bounds, and safety notes.

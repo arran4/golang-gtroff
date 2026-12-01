@@ -125,6 +125,6 @@ See [extraction](extract.md), [lint](lint.md), [rendering](html.md), [images](im
 
 `gtroff edit` previews source-backed in-memory transformations. It shares query selectors and bounded local source loading. Explicit `-o` or `--in-place` is required to write files; `--dry-run` suppresses writes. See [editing](edit.md).
 
-## Optional Tengo execution
+## Tengo execution
 
-Build the optional `script/cli` variant to run document programs. See [scripting](script.md).
+Standard builds include `gtroff script` and `gtroff script --repl` for running document programs in pure Go; compile with `-tags noscripting` to exclude Tengo. See [scripting](script.md).

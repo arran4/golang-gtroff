@@ -8,6 +8,7 @@ require github.com/google/go-cmp v0.6.0
 
 require (
 	github.com/arran4/go-subcommand v0.0.32
+	github.com/d5/tengo/v2 v2.17.0
 	golang.org/x/image v0.47.0
 	golang.org/x/net v0.61.0
 	golang.org/x/tools v0.52.0

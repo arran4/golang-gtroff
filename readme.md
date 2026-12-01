@@ -38,6 +38,12 @@ Or install directly:
 go install ./cmd/gtroff
 ```
 
+To exclude Tengo scripting from a source build:
+
+```sh
+go build -tags noscripting -o gtroff ./cmd/gtroff
+```
+
 The optional desktop viewer (`gtroff-view`) lives in the separate `desktop/` module.
 
 ### Public documentation site
@@ -199,13 +205,11 @@ Edits preview in-memory changes by default. Writing requires `-o FILE` or `--in-
 ## Run document programs
 
 ```sh
-CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
 ./gtroff script script/examples/inspect.tengo script/examples/environment.1
+./gtroff script --repl script/examples/environment.1
 ```
 
-The optional Tengo build supports queries and in-memory edits. See [scripting](docs/script.md).
-
-The optional build also supports `./gtroff script --repl DOCUMENT`. See [REPL controls](docs/script-repl.md).
+Standard builds include pure-Go Tengo scripting and persistent REPL sessions; compile with `-tags noscripting` to omit Tengo. See [scripting](docs/script.md) and [REPL controls](docs/script-repl.md).
 
 ## Inspect local source sets
 
@@ -305,4 +309,4 @@ For vulnerability reporting and security boundaries, see [SECURITY.md](SECURITY.
 
 ## License and provenance
 
-Project-authored code is offered under **GPL-3.0-or-later**. Third-party fonts, fixtures, and GNU groff documentation retain their applicable original terms. See [LICENSE](LICENSE), [Licensing and provenance](docs/licensing.md), and the bundled [GFDL text](LICENSES/GFDL-1.3.txt).
+Project-authored code is offered under **GPL-3.0-or-later**. Third-party fonts, Tengo (MIT), fixtures, and GNU groff documentation retain their applicable original terms. See [LICENSE](LICENSE), [Licensing and provenance](docs/licensing.md), [MIT Tengo notice](LICENSES/MIT-Tengo.txt), and the bundled [GFDL text](LICENSES/GFDL-1.3.txt).

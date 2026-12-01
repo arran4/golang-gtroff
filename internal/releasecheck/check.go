@@ -129,7 +129,7 @@ func Check(dir, project string, native bool, out io.Writer) error {
 		}
 		files := []string{"LICENSE", "fontset/LICENSE-Go-Fonts.txt", "renderimage/LICENSE-Go-Image.txt", "readme.md", "examples/man-tool.1"}
 		if project == "gtroff" {
-			files = append(files, "docs/generated/man/gtroff.1", "docs/generated/man/gtroff-render.1", "docs/generated/completions/gtroff.bash", "docs/generated/completions/_gtroff", "docs/generated/completions/gtroff.fish", "docs/generated/completions/gtroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
+			files = append(files, "LICENSES/MIT-Tengo.txt", "docs/generated/man/gtroff.1", "docs/generated/man/gtroff-render.1", "docs/generated/completions/gtroff.bash", "docs/generated/completions/_gtroff", "docs/generated/completions/gtroff.fish", "docs/generated/completions/gtroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
 		}
 		for _, name := range files {
 			if len(contents[name]) == 0 {
@@ -450,6 +450,26 @@ func smoke(binary, source []byte, project string, m metadata) error {
 	invalid, code, err := run(".UNKNOWN retained\n", "validate", "--strict", "--format", "json")
 	if err != nil || code != 1 || !bytes.Contains(invalid, []byte(`"status":"invalid"`)) {
 		return fmt.Errorf("negative artifact smoke did not reject unknown syntax")
+	}
+	skillsOut, code, err := run("", "skills", "list", "--format", "json")
+	if err != nil || code != 0 || !bytes.Contains(skillsOut, []byte("gtroff-script-repl")) {
+		return fmt.Errorf("skills smoke missing scripting bundle: %d %v %s", code, err, skillsOut)
+	}
+	cmdsOut, code, err := run("", "commands", "--format", "json")
+	if err != nil || code != 0 || !bytes.Contains(cmdsOut, []byte(`"optional-tengo"`)) || !bytes.Contains(cmdsOut, []byte(`"persistent-session"`)) {
+		return fmt.Errorf("commands smoke missing scripting capabilities: %d %v %s", code, err, cmdsOut)
+	}
+	samplePath := filepath.Join(dir, "sample.1")
+	if err := os.WriteFile(samplePath, source, 0600); err != nil {
+		return err
+	}
+	scriptOut, code, err := run(`doc.emit(doc.title() + "\n")`, "script", "-", samplePath)
+	if err != nil || code != 0 || !bytes.Contains(scriptOut, []byte("MAN-TOOL")) {
+		return fmt.Errorf("script smoke failed: %d %v %q", code, err, scriptOut)
+	}
+	replOut, code, err := run("doc.title()\n:quit\n", "script", "--repl", "--prompt=false", samplePath)
+	if err != nil || code != 0 || !bytes.Contains(replOut, []byte("MAN-TOOL")) {
+		return fmt.Errorf("script REPL smoke failed: %d %v %q", code, err, replOut)
 	}
 	return nil
 }
