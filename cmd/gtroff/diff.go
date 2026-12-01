@@ -386,7 +386,7 @@ func (c *RootCmd) NewDiff() *Diff {
 
 	set.StringVar(&v.view, "view", "semantic", "Compare semantic man content or source bytes")
 
-	set.StringVar(&v.format, "format", "text", "Output: text, json or jsonl")
+	set.StringVar(&v.format, "format", "text", "Output: text, summary, unified, json or jsonl")
 
 	set.BoolVar(&v.strict, "strict", false, "Reject source/model/ambiguity diagnostics")
 

@@ -73,8 +73,8 @@ an earlier sibling does not mark every later object moved. A swap can have one
 minimal deterministic moved finding. A content edit plus a move is a changed
 finding with moved=true and contentChanged=true. Section moves do not automatically
 create identical move findings for every child whose local scope stays intact.
-Source view compares each captured occurrence's bytes and relationships; it is
-not a line-hunk/patch engine or a filesystem-wide file-rename detector.
+Source view compares each captured occurrence's bytes and relationships using
+conventional unified line hunks; it is not a filesystem-wide file-rename detector.
 
 ## Unsupported and unavailable evidence
 
@@ -122,11 +122,26 @@ ambiguity diagnostics while retaining the inspectable report. Source-loader stri
 errors remain classified alongside their snapshots. Strict-invalid can still
 have Complete=true because enumeration completed before policy rejection.
 
-`Report.Write(ctx, writer, format, maxBytes)` has text, JSON and JSONL exporters.
-JSON contains the full report. JSONL starts with a summary envelope and counts,
-then change and ambiguity envelopes, all schemaVersion 1. Text includes both
-locations, payloads, candidate locations and diagnostics. Filenames are quoted
-in text, preserving spaces/newline evidence without inventing a grep contract.
+`Report.Write(ctx, writer, format, maxBytes)` provides `text`, `summary`,
+`unified`, `json`, and `jsonl` exporters:
+
+- `text` (default): in semantic view, groups changes by document section or
+  structure with natural unquoted before/after text (highlighting localized edits
+  within long descriptions), distinguishes moves from moved+changed items, and
+  preserves explicit ambiguity, incomplete, and uninterpreted-source notices.
+  In `--view source`, emits conventional unified line hunks and explicit
+  non-patchable notices when control or invalid UTF-8 bytes are escaped.
+- `summary`: compact structured changelog grouped by section with concise old/new
+  values and summary counts.
+- `unified`: conventional unified source diff (`---`/`+++`, contextual hunks,
+  `\ No newline at end of file`); requires `--view source` (rejected for
+  semantic comparisons). CRLF bytes and missing final newlines are preserved.
+  Binary/control or invalid UTF-8 source is rejected in this format; use text
+  for an explicitly escaped review or JSON for a machine report.
+- `json`: complete report (`schemaVersion: 1`).
+- `jsonl`: summary envelope with counts followed by change and ambiguity
+  envelopes (`schemaVersion: 1`).
+
 JSON follows UTF-8 replacement rules; exact byte identities use the retained
 source snapshots/digests, and source Object.Value remains exact in Go memory.
 Neither JSON nor semantic payloads are a byte-exact source archive.

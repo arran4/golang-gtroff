@@ -166,8 +166,9 @@ text contains Unicode strings; Go exact patches can contain arbitrary bytes.
 
 ## Output, writes and limits
 
-Default `--format diff` emits a deterministic quoted byte-interval review with
-before/after file hashes. It is not a unified patch program. `--format json`
+Default `--format diff` emits conventional unified line hunks with before/after
+file SHA-256 header tags, preserving line endings and escaping only control
+or invalid UTF-8 bytes. `--format json`
 contains schemaVersion 1, working version, exact baseline/final bytes, ordered
 patches, edit and source diagnostics. Bytes encode as base64; invalid UTF-8 remains
 recoverable. Patches identify a one-based command `step`. In a sequential plan they refer to their step's digest

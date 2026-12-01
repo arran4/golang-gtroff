@@ -12,16 +12,20 @@ import (
 type Format string
 
 const (
-	Text  Format = "text"
-	JSON  Format = "json"
-	JSONL Format = "jsonl"
+	Text    Format = "text"
+	Summary Format = "summary"
+	Unified Format = "unified"
+	JSON    Format = "json"
+	JSONL   Format = "jsonl"
 )
 
 func ValidateFormat(format Format) error {
-	if format != Text && format != JSON && format != JSONL {
-		return fmt.Errorf("%w: format must be text, json or jsonl", ErrOptions)
+	switch format {
+	case Text, Summary, Unified, JSON, JSONL:
+		return nil
+	default:
+		return fmt.Errorf("%w: format must be text, summary, unified, json or jsonl", ErrOptions)
 	}
-	return nil
 }
 
 // Write exports the full JSON report, JSONL summary/change/ambiguity envelopes,
@@ -36,6 +40,9 @@ func (r *Report) Write(ctx context.Context, writer io.Writer, format Format, max
 	}
 	if err := ValidateFormat(format); err != nil {
 		return err
+	}
+	if format == Unified && r.View != Source {
+		return fmt.Errorf("%w: unified format requires source view (semantic differences are not source-applicable patches)", ErrOptions)
 	}
 	if maxBytes <= 0 {
 		maxBytes = 32 << 20
@@ -86,71 +93,11 @@ func (r *Report) Write(ctx context.Context, writer io.Writer, format Format, max
 		}
 		return nil
 	case Text:
-		if _, err := fmt.Fprintf(out, "diff: %s (assessment=%s complete=%t changes=%d ambiguities=%d)\nbefore: %q sources=%d objects=%d\nafter: %q sources=%d objects=%d\n", r.Status, r.Assessment, r.Complete, len(r.Changes), len(r.Ambiguities), r.Before.Name, len(r.Before.Files), r.Before.Objects, r.After.Name, len(r.After.Files), r.After.Objects); err != nil {
-			return err
-		}
-		for _, change := range r.Changes {
-			object := changeObject(change)
-			if _, err := fmt.Fprintf(out, "%d %s %s %q [confidence=%s moved=%t content-changed=%t]: %s\n", change.Index, change.Kind, object.Kind, object.Identity, change.Confidence, change.Moved, change.ContentChanged, change.Reason); err != nil {
-				return err
-			}
-			for _, side := range []struct {
-				name   string
-				object *Object
-			}{{"before", change.Before}, {"after", change.After}} {
-				if side.object == nil {
-					continue
-				}
-				location := side.object.Location
-				if _, err := fmt.Fprintf(out, "  %s %q:%d:%d source=%d [%d,%d) value=%q\n", side.name, location.Source.Name, location.Span.Start.Line, location.Span.Start.Column, location.Source.ID, location.Span.Start.Offset, location.Span.End.Offset, side.object.Value); err != nil {
-					return err
-				}
-			}
-		}
-		for _, ambiguity := range r.Ambiguities {
-			if _, err := fmt.Fprintf(out, "ambiguous %s %q: before=%d after=%d: %s\n", ambiguity.Kind, ambiguity.Identity, len(ambiguity.Before), len(ambiguity.After), ambiguity.Reason); err != nil {
-				return err
-			}
-		}
-		for _, ambiguity := range r.Ambiguities {
-			for _, side := range []struct {
-				name    string
-				objects []Object
-			}{{"before", ambiguity.Before}, {"after", ambiguity.After}} {
-				for _, object := range side.objects {
-					location := object.Location
-					if _, err := fmt.Fprintf(out, "  ambiguous %s %q:%d:%d source=%d identity=%q\n", side.name, location.Source.Name, location.Span.Start.Line, location.Span.Start.Column, location.Source.ID, object.Identity); err != nil {
-						return err
-					}
-				}
-			}
-		}
-		for _, side := range []struct {
-			name string
-			info InputInfo
-		}{{"before", r.Before}, {"after", r.After}} {
-			for _, d := range side.info.Diagnostics {
-				if _, err := fmt.Fprintf(out, "%s %q:%d:%d: input %s %s: %s\n", side.name, d.Position.Filename, d.Position.Line, d.Position.Column, d.Severity, d.Code, d.Message); err != nil {
-					return err
-				}
-			}
-			if side.info.Error != "" {
-				if _, err := fmt.Fprintf(out, "%s input error: %s\n", side.name, side.info.Error); err != nil {
-					return err
-				}
-			}
-		}
-		for _, d := range r.Diagnostics {
-			if _, err := fmt.Fprintf(out, "%s %q:%d:%d: %s: %s\n", d.Side, d.Position.Filename, d.Position.Line, d.Position.Column, d.Code, d.Message); err != nil {
-				return err
-			}
-		}
-		if r.Error != "" {
-			if _, err := fmt.Fprintf(out, "diff error: %s\n", r.Error); err != nil {
-				return err
-			}
-		}
-		return nil
+		return r.writeHumanText(ctx, out, maxBytes)
+	case Summary:
+		return r.writeSummary(out)
+	case Unified:
+		return r.writeSourceText(ctx, out, maxBytes, true)
 	}
 	return nil
 }

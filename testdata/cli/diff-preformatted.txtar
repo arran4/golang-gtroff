@@ -1,0 +1,26 @@
+Documentation diff scenario: preformatted whitespace remains significant.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH EXAMPLES
+.EX
+  indented one
+.EE
+-- input/after.1 --
+.TH TOOL 1
+.SH EXAMPLES
+.EX
+    indented one
+.EE
+-- stdout.txt --
+EXAMPLES
+
+  Changed section: EXAMPLES (before.1:2 -> after.1:2)
+    Before:   indented one
+    After:      indented one
+
+1 change: 1 modified.
+-- stderr.txt --
+-- exit.txt --
+1

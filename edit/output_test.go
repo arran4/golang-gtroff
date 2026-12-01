@@ -77,7 +77,7 @@ func TestPreviewExactInvalidBytesAndWriterFailures(t *testing.T) {
 	if e = p.WritePreview(context.Background(), &out, "diff", 0); e != nil {
 		t.Fatal(e)
 	}
-	if !strings.Contains(out.String(), `- "old"`) || !strings.Contains(out.String(), `+ "new"`) {
+	if !strings.Contains(out.String(), "-\\xff old\\r\n+\\xff new\\r\n") {
 		t.Fatal(out.String())
 	}
 	out.Reset()

@@ -181,7 +181,7 @@ func GetInventory() []CommandInventoryItem {
 		}, Capabilities: []string{"structural-lint", "extensible-rules", "policy-suppression", "collection-checks", "source-provenance", "bounded-includes", "json-output", "jsonl-output", "text-output"}},
 		{Name: "diff", Synopsis: "gtroff diff [OPTIONS] BEFORE AFTER", Description: "Compare documentation revisions with original-source provenance", Flags: []CommandFlag{
 			{Name: "view", Type: "string", Default: "semantic", Description: "Compare semantic man content or source bytes"},
-			{Name: "format", Type: "string", Default: "text", Description: "Output: text, json or jsonl"},
+			{Name: "format", Type: "string", Default: "text", Description: "Output: text, summary, unified, json or jsonl"},
 			{Name: "strict", Type: "bool", Default: "false", Description: "Reject source/model/ambiguity diagnostics"},
 			{Name: "root", Type: "string", Default: "", Description: "Shared explicit allowed source root"},
 			{Name: "no-includes", Type: "bool", Default: "false", Description: "Compare explicit root sources without loading includes"},

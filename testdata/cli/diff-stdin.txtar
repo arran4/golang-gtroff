@@ -14,12 +14,13 @@ Old.
 .B HOME
 New.
 -- stdout.txt --
-diff: different (assessment=man-content-projection complete=true changes=1 ambiguities=0)
-before: "-" sources=1 objects=3
-after: "after.1" sources=1 objects=3
-1 changed definition "HOME" [confidence=projected-content moved=false content-changed=true]: compared content payload changed
-  before "<stdin>":3:1 source=1 [27,44) value="[{\"kind\":\"flow\",\"text\":\"Old.\"}]"
-  after "after.1":3:1 source=1 [27,44) value="[{\"kind\":\"flow\",\"text\":\"New.\"}]"
+ENVIRONMENT
+
+  Changed definition: HOME (<stdin>:3 -> after.1:3)
+    Before: Old.
+    After:  New.
+
+1 change: 1 modified.
 -- stderr.txt --
 -- exit.txt --
 1

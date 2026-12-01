@@ -684,7 +684,7 @@ test: commands produces schemaVersion 1 json inventory
           "name": "format",
           "type": "string",
           "default": "text",
-          "description": "Output: text, json or jsonl"
+          "description": "Output: text, summary, unified, json or jsonl"
         },
         {
           "name": "strict",

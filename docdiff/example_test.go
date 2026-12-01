@@ -47,7 +47,6 @@ func ExampleReport_Write() {
 		panic(err)
 	}
 	// Output:
-	// diff: equal (assessment=exact-source-bytes complete=true changes=0 ambiguities=0)
-	// before: "before" sources=1 objects=1
-	// after: "after" sources=1 objects=1
+	// Source comparison (before -> after): equal
+	// No source byte differences.
 }
