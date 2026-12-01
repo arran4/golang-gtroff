@@ -61,6 +61,7 @@ func Check(dir, project string, native bool, out io.Writer) error {
 	archives := map[string]artifact{}
 	packages := map[string]int{}
 	published := map[string]artifact{}
+	hasSource := false
 	for _, a := range all {
 		if !portableArtifactName(a.Name) {
 			return fmt.Errorf("unsafe artifact name %q", a.Name)
@@ -82,6 +83,7 @@ func Check(dir, project string, native bool, out io.Writer) error {
 			packages[a.Goarch+"/"+packageFormat(a.Name)]++
 			published[a.Name] = a
 		case "Source":
+			hasSource = true
 			published[a.Name] = a
 		}
 	}
@@ -93,6 +95,9 @@ func Check(dir, project string, native bool, out io.Writer) error {
 		return fmt.Errorf("archive target count %d, need %d", len(archives), len(want))
 	}
 	if project == "goroff" {
+		if !hasSource {
+			return fmt.Errorf("missing source tarball")
+		}
 		for _, arch := range []string{"amd64", "arm64"} {
 			for _, format := range []string{"deb", "rpm", "apk", "pkg.tar.zst"} {
 				if packages[arch+"/"+format] != 1 {
@@ -129,7 +134,7 @@ func Check(dir, project string, native bool, out io.Writer) error {
 		}
 		files := []string{"LICENSE", "fontset/LICENSE-Go-Fonts.txt", "renderimage/LICENSE-Go-Image.txt", "readme.md", "examples/man-tool.1"}
 		if project == "goroff" {
-			files = append(files, "LICENSES/MIT-Tengo.txt", "docs/generated/man/goroff.1", "docs/generated/man/goroff-render.1", "docs/generated/completions/goroff.bash", "docs/generated/completions/_goroff", "docs/generated/completions/goroff.fish", "docs/generated/completions/goroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
+			files = append(files, "LICENSES/GFDL-1.3.txt", "LICENSES/MIT-Tengo.txt", "docs/generated/man/goroff.1", "docs/generated/man/goroff-render.1", "docs/generated/completions/goroff.bash", "docs/generated/completions/_goroff", "docs/generated/completions/goroff.fish", "docs/generated/completions/goroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
 		}
 		for _, name := range files {
 			if len(contents[name]) == 0 {
@@ -462,6 +467,14 @@ func smoke(binary, source []byte, project string, m metadata) error {
 	samplePath := filepath.Join(dir, "sample.1")
 	if err := os.WriteFile(samplePath, source, 0600); err != nil {
 		return err
+	}
+	editOut, code, err := run("", "edit", "--select", `section[name="NAME"]`, "--operation", "append-paragraph", "--text", "Release smoke paragraph.", "--format", "raw", samplePath)
+	if err != nil || code != 0 || !bytes.Contains(editOut, []byte("Release smoke paragraph.")) {
+		return fmt.Errorf("edit smoke failed: %d %v %q", code, err, editOut)
+	}
+	diffOut, code, err := run("", "diff", "--format", "json", samplePath, samplePath)
+	if err != nil || code != 0 || !json.Valid(diffOut) {
+		return fmt.Errorf("diff smoke failed: %d %v %q", code, err, diffOut)
 	}
 	scriptOut, code, err := run(`doc.emit(doc.title() + "\n")`, "script", "-", samplePath)
 	if err != nil || code != 0 || !bytes.Contains(scriptOut, []byte("MAN-TOOL")) {

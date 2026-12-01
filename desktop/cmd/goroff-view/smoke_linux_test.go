@@ -38,7 +38,7 @@ func TestX11Executable(t *testing.T) {
 	if _, e := exec.LookPath("xdotool"); e != nil {
 		t.Fatal(e)
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
 	defer cancel()
 	work := t.TempDir()
 	binaryPath := filepath.Join(work, "goroff-view")

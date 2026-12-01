@@ -171,7 +171,7 @@ func TestSessionLimitsFailureRecoveryAndStaleWrites(t *testing.T) {
 	if _, e := s.Eval(context.Background(), script.Cell{Code: []byte(`x:=1`)}); !errors.Is(e, script.ErrLimit) {
 		t.Fatal(e)
 	}
-	s = session(t, script.SessionOptions{Cell: script.Options{Duration: 20 * time.Millisecond, MaxSteps: 10000000, MaxAllocs: 1000000, MaxHostCalls: 100000}, MaxSessionHostCalls: 1000000})
+	s = session(t, script.SessionOptions{Cell: script.Options{Duration: 150 * time.Millisecond, MaxSteps: 10000000, MaxAllocs: 1000000, MaxHostCalls: 100000}, MaxSessionHostCalls: 1000000})
 	eval(t, s, `retained_loop := func(){for{doc.query("definition")}}`)
 	if _, e := s.Eval(context.Background(), script.Cell{Code: []byte(`retained_loop()`)}); !errors.Is(e, context.DeadlineExceeded) {
 		t.Fatal(e)
