@@ -30,7 +30,7 @@ var (
 const Name = "gtroff-query-extract"
 
 // Version is the default content/contract version of the bundled recipes.
-const Version = "1.0.0"
+const Version = "1.1.0"
 
 //go:embed builtin
 var bundled embed.FS

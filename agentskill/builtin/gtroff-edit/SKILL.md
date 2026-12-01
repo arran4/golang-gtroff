@@ -1,8 +1,9 @@
 ---
 name: gtroff-edit
 description: Apply source-preserving structural edits to roff/man documents using gtroff selectors, preview diffs, and guarded explicit writes. Use for targeted updates to sections, definitions, descriptions, and raw fragments without reformatting untouched source.
+license: CC0-1.0
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   contract: "gtroff-edit-v1"
 ---
 

@@ -1,6 +1,6 @@
 # Query and extraction contract v1
 
-This recipe version is 1.0.0. It expects command-inventory schemaVersion 1,
+This recipe version is 1.1.0. It expects command-inventory schemaVersion 1,
 query/extract JSON schemaVersion 1, and the capabilities `stateless-query`,
 `structural-selectors`, `record-extraction`, `source-provenance`, `bounded-includes`.
 Inspect the actual binary; tool version `dev` is not a compatibility guarantee.

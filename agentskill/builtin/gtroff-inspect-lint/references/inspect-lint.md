@@ -1,6 +1,6 @@
 # Inspection, analysis and lint contract v1
 
-This recipe version is 1.0.0. It expects command-inventory schemaVersion 1, analyze/lint schemaVersion 1, and capabilities `syntax-inspection`, `ast-export`, `source-graph`, `feature-analysis`, `structural-lint`, `bounded-includes`, and `source-provenance`.
+This recipe version is 1.1.0. It expects command-inventory schemaVersion 1, analyze/lint schemaVersion 1, and capabilities `syntax-inspection`, `ast-export`, `source-graph`, `feature-analysis`, `structural-lint`, `bounded-includes`, and `source-provenance`.
 
 ## Syntax, AST and include provenance
 

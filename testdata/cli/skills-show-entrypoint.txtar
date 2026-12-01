@@ -5,8 +5,9 @@ skills-show-entrypoint: portable skills discovery/export policy.
 ---
 name: gtroff-query-extract
 description: Locate and cite roff/man documentation fragments with gtroff structural queries and source-linked extraction records. Use for sections, definitions, exact source and machine-readable documentation evidence.
+license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   contract: "gtroff-query-extract-v1"
 ---
 

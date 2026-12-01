@@ -4,7 +4,7 @@ package skill
 import "github.com/arran4/golang-gtroff/agentskill"
 
 const Name = "gtroff-diff"
-const Version = "1.0.0"
+const Version = "1.1.0"
 
 type Bundle = agentskill.Bundle
 
