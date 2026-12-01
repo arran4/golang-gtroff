@@ -1,16 +1,16 @@
 # Source-preserving edit contract v1
 
-This recipe version is 1.0.0. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
+This recipe version is 1.0.1. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
 
 ## Preview and inspect changes first
 
 ```sh
-gtroff edit --dry-run --select 'section[name="ENVIRONMENT"]' --operation append-definition --term TOOL_CACHE --text 'Cache directory.' tool.1
-gtroff edit --dry-run --format json --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'Updated home.' tool.1
+gtroff edit --strict --dry-run --select 'section[name="ENVIRONMENT"]' --operation append-definition --term TOOL_CACHE --text 'Cache directory.' tool.1
+gtroff edit --strict --dry-run --format json --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'Updated home.' tool.1
 ```
 
 - `--dry-run` builds the full plan and verifies that the modified source reparses without introducing new parser or unresolved-include regressions, without writing to disk.
-- `--format diff` prints a source change preview; `--format json` outputs exact byte spans and base64-encoded before/after buffers (`schemaVersion: 1`); `--format raw` writes the full resulting physical source of `--source` (or root).
+- `--format diff` prints unified source-review hunks with digest headers; escaped control or invalid bytes are not exact patch input. Use JSON or raw output when exact bytes matter; `--format json` outputs exact byte spans and base64-encoded before/after buffers (`schemaVersion: 1`); `--format raw` writes the full resulting physical source of `--source` (or root).
 
 ## Common operations
 
@@ -28,15 +28,15 @@ gtroff edit --dry-run --format json --select 'definition[term="TOOL_HOME"]' --op
 
 ## Restrictions, rewrites and included files
 
-- By default, a selector matching 0 or >1 elements fails without mutating anything. Narrow the selector or pass `--nth N`, `--range M:N`, `--first N`, or `--all`.
+- Non-strict editing broadcasts to all matches by default with a warning for multiple logical matches. A missing selection may be a successful no-op with diagnostics. Use `--strict` for a single intended target: it requires exactly one match after restriction and rejects source diagnostics. For intentional bulk edits, query first, restrict with `--range M:N`, `--first N`, or `--all` as appropriate, omit `--strict`, and inspect the preview and stderr before authorizing a write. `--nth N` can be combined with `--strict` to select one match.
 - `replace-description` returns an error if the existing description contains non-plain macros/escapes unless `--rewrite` is explicitly passed.
 - Included `.so`/`.mso` files are read-only by default. Pass `--include-edits` only when editing included files is intentionally authorized; `--root DIR` confines include resolution.
 
 ## Explicit guarded writes
 
 ```sh
-gtroff edit -o tool.updated.1 --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'Updated home.' tool.1
-gtroff edit --in-place --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'Updated home.' tool.1
+gtroff edit --strict -o tool.updated.1 --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'Updated home.' tool.1
+gtroff edit --strict --in-place --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'Updated home.' tool.1
 ```
 
 - `-o FILE` writes the updated root (or `--source NAME`) atomically to a new destination, refusing aliases of loaded input files.
