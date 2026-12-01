@@ -74,9 +74,10 @@ hashes, and excludes its own bytes from that list. `list` hashes the entire mani
 Export receipts also list `manifest.json`. Artifacts contain no host paths or
 timestamps; only the receipt's directory reflects the chosen destination.
 
-`go generate ./...` copies the repository's `LICENSE` verbatim into every
-registered bundle under `agentskill/builtin/<name>/LICENSE`; tests reject drift.
-This packaging makes no new licensing decision.
+Project-owned skills share the canonical licence in `agentskill/LICENSE`.
+The core and optional scripting bundles include its exact bytes as `LICENSE`
+when exported; external bundles loaded through `LoadFS` keep their own files.
+The licence remains identical to the repository's current licence.
 
 ## Go API
 
@@ -91,7 +92,7 @@ if err := bundle.WriteFile(ctx, output, "SKILL.md"); err != nil {
 receipt, err := agentskill.Export(ctx, agentskill.Name, chosenParent)
 ```
 
-Import `github.com/arran4/golang-gtroff/agentskill`. `List`, `Lookup`, `LoadFS`,
+Import `github.com/arran4/golang-gtroff/agentskill`. `List`, `Lookup`, `LoadFS`, `LoadProjectFS`,
 `Manifest`, `Files`, and `ReadFile` expose immutable snapshots through copied
 slices/bytes. `WriteFile` only uses the supplied writer; an I/O failure can
 retain a prefix. `Export` and `ExportBundle` are the sole filesystem operations.
