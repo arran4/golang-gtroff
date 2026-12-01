@@ -52,11 +52,18 @@ func execute(t *testing.T, w *Working, c Command) *Plan {
 }
 func TestExactSourceAndRestrictions(t *testing.T) {
 	original := ".\\\" retained\r\n.UNKNOWN x\r\n.SH ONE\r\nfirst\r\n.SH ONE\r\nsecond\r\n\xff\r\n"
+	w := working(t, original, Options{})
+	if _, e := w.Plan(context.Background(), Command{Select: query.Select(query.Section), Operation: FindReplaceSource, Find: "ONE", Text: "TWO"}); !errors.Is(e, ErrSelection) {
+		t.Fatalf("unrestricted multi-match succeeded: %v", e)
+	}
+	if data(t, w) != original {
+		t.Fatal("failed selection mutated source")
+	}
 	for _, tc := range []struct {
 		name string
 		r    Restriction
 		want string
-	}{{"all", Restriction{}, strings.ReplaceAll(original, "ONE", "TWO")}, {"nth", Restriction{Nth: 2}, strings.Replace(original, ".SH ONE\r\nsecond", ".SH TWO\r\nsecond", 1)}, {"range", Restriction{From: 1, To: 1}, strings.Replace(original, "ONE", "TWO", 1)}, {"first", Restriction{FirstN: 1}, strings.Replace(original, "ONE", "TWO", 1)}, {"explicit all", Restriction{All: true}, strings.ReplaceAll(original, "ONE", "TWO")}} {
+	}{{"nth", Restriction{Nth: 2}, strings.Replace(original, ".SH ONE\r\nsecond", ".SH TWO\r\nsecond", 1)}, {"range", Restriction{From: 1, To: 1}, strings.Replace(original, "ONE", "TWO", 1)}, {"first", Restriction{FirstN: 1}, strings.Replace(original, "ONE", "TWO", 1)}, {"explicit all", Restriction{All: true}, strings.ReplaceAll(original, "ONE", "TWO")}} {
 		t.Run(tc.name, func(t *testing.T) {
 			w := working(t, original, Options{})
 			p, e := w.Plan(context.Background(), Command{Select: query.Select(query.Section), Operation: FindReplaceSource, Find: "ONE", Text: "TWO", Restrict: tc.r})
@@ -79,11 +86,22 @@ func TestExactSourceAndRestrictions(t *testing.T) {
 	}
 }
 func TestStrictAndNoMatches(t *testing.T) {
-	for _, r := range []Restriction{{}, {All: true}, {From: 1, To: 2}, {FirstN: 2}} {
+	// Unrestricted multi-match fails regardless of Strict.
+	for _, strict := range []bool{false, true} {
+		w := working(t, ".SH A\na\n.SH B\nb\n", Options{Strict: strict})
+		if _, e := w.Plan(context.Background(), Command{Select: query.Select(query.Section), Operation: Delete}); !errors.Is(e, ErrSelection) {
+			t.Fatalf("strict=%v unrestricted multi-match: %v", strict, e)
+		}
+		if data(t, w) != ".SH A\na\n.SH B\nb\n" {
+			t.Fatal("selection failure mutated working document")
+		}
+	}
+	// Explicit multi-target restrictions succeed in both non-strict and Strict modes.
+	for _, r := range []Restriction{{All: true}, {From: 1, To: 2}, {FirstN: 2}} {
 		w := working(t, ".SH A\na\n.SH B\nb\n", Options{Strict: true})
-		_, e := w.Plan(context.Background(), Command{Select: query.Select(query.Section), Operation: Delete, Restrict: r})
-		if !errors.Is(e, ErrSelection) {
-			t.Fatalf("%+v: %v", r, e)
+		p := execute(t, w, Command{Select: query.Select(query.Section), Operation: Delete, Restrict: r})
+		if data(t, w) != "" || len(p.Diagnostics()) != 1 || p.Diagnostics()[0].Code != "broadcast" {
+			t.Fatalf("%+v: data=%q diags=%+v", r, data(t, w), p.Diagnostics())
 		}
 	}
 	w := working(t, ".SH A\na\n.SH B\nb\n", Options{Strict: true})
@@ -91,16 +109,67 @@ func TestStrictAndNoMatches(t *testing.T) {
 	if data(t, w) != ".SH A\na\n" {
 		t.Fatal(data(t, w))
 	}
-	w = working(t, "text\n", Options{})
-	p := execute(t, w, Command{Select: query.Select(query.Definition), Operation: Delete})
-	if len(p.Diagnostics()) != 1 || data(t, w) != "text\n" {
-		t.Fatal("no match policy")
+	// Empty selections fail with ErrSelection even when explicit restrictions are supplied.
+	for _, r := range []Restriction{{}, {All: true}, {FirstN: 2}, {Nth: 1}, {From: 1, To: 1}} {
+		w = working(t, "text\n", Options{})
+		if _, e := w.Plan(context.Background(), Command{Select: query.Select(query.Definition), Operation: Delete, Restrict: r}); !errors.Is(e, ErrSelection) {
+			t.Fatalf("empty selection %+v: %v", r, e)
+		}
+		if data(t, w) != "text\n" {
+			t.Fatal("empty selection mutated working document")
+		}
 	}
 	for _, r := range []Restriction{{Nth: 2}, {From: 0, To: 1}, {From: 2, To: 1}, {Nth: 1, All: true}, {FirstN: -1}} {
 		_, e := w.Plan(context.Background(), Command{Select: Root(), Operation: Delete, Restrict: r})
 		if e == nil {
 			t.Fatalf("accepted %+v", r)
 		}
+	}
+}
+func TestAmbiguousDefinitionFindAbsentAndBatchRollback(t *testing.T) {
+	// Ambiguous definition selector fails safely without partial changes, then succeeds with explicit authorization.
+	src := ".SH ENV\n.TP\n.B PATH\nFirst path.\n.SH ALT\n.TP\n.B PATH\nSecond path.\n"
+	w := working(t, src, Options{})
+	if _, e := w.Plan(context.Background(), Command{Select: selector(t, `definition[term="PATH"]`), Operation: ReplaceDescription, Text: "Updated."}); !errors.Is(e, ErrSelection) {
+		t.Fatalf("ambiguous definition succeeded: %v", e)
+	}
+	if data(t, w) != src {
+		t.Fatal("ambiguous definition mutated working")
+	}
+	execute(t, w, Command{Select: selector(t, `definition[term="PATH"]`), Restrict: Restriction{Nth: 2}, Operation: ReplaceDescription, Text: "Updated second."})
+	if !strings.Contains(data(t, w), "First path.") || !strings.Contains(data(t, w), "\\&Updated second.") {
+		t.Fatalf("nth definition update failed: %q", data(t, w))
+	}
+	wAll := working(t, src, Options{Strict: true})
+	execute(t, wAll, Command{Select: selector(t, `definition[term="PATH"]`), Restrict: Restriction{All: true}, Operation: ReplaceDescription, Text: "Updated both."})
+	if strings.Count(data(t, wAll), "\\&Updated both.") != 2 {
+		t.Fatalf("explicit all strict update failed: %q", data(t, wAll))
+	}
+
+	// FindReplaceSource: absent on single target fails; absent on all multi-targets fails; partial match patches matching and reports find-absent.
+	wSingle := working(t, ".SH A\nhello\n", Options{})
+	if _, e := wSingle.Plan(context.Background(), Command{Select: query.Select(query.Section), Operation: FindReplaceSource, Find: "missing", Text: "x"}); !errors.Is(e, ErrSelection) {
+		t.Fatalf("single absent find did not fail: %v", e)
+	}
+	wMulti := working(t, ".SH A\nhello\n.SH B\nworld\n", Options{Strict: true})
+	if _, e := wMulti.Plan(context.Background(), Command{Select: query.Select(query.Section), Restrict: Restriction{All: true}, Operation: FindReplaceSource, Find: "missing", Text: "x"}); !errors.Is(e, ErrSelection) {
+		t.Fatalf("all-absent multi find did not fail: %v", e)
+	}
+	pPartial := execute(t, wMulti, Command{Select: query.Select(query.Section), Restrict: Restriction{All: true}, Operation: FindReplaceSource, Find: "world", Text: "planet"})
+	if !strings.Contains(data(t, wMulti), "planet") || len(pPartial.Diagnostics()) < 2 || pPartial.Diagnostics()[1].Code != "find-absent" {
+		t.Fatalf("partial multi find-replace unexpected: data=%q diags=%+v", data(t, wMulti), pPartial.Diagnostics())
+	}
+
+	// Batch rollback: second command selection failure leaves first command's candidate edits unpublished.
+	wBatch := working(t, ".SH A\nhello\n", Options{})
+	if _, e := wBatch.Plan(context.Background(),
+		Command{Select: Root(), Operation: AppendSection, Heading: "B", Text: "body"},
+		Command{Select: selector(t, `section[name="ABSENT"]`), Operation: Delete},
+	); !errors.Is(e, ErrSelection) {
+		t.Fatalf("batch with failing second selection did not fail: %v", e)
+	}
+	if data(t, wBatch) != ".SH A\nhello\n" {
+		t.Fatalf("failed batch left partial edits: %q", data(t, wBatch))
 	}
 }
 func TestStaleOverlapAndCopies(t *testing.T) {
@@ -131,7 +200,7 @@ func TestStaleOverlapAndCopies(t *testing.T) {
 	if !errors.Is(e, ErrStale) {
 		t.Fatal(e)
 	}
-	_, e = w.Plan(context.Background(), Command{Select: query.Select(query.Any), Operation: Delete})
+	_, e = w.Plan(context.Background(), Command{Select: query.Select(query.Any), Restrict: Restriction{All: true}, Operation: Delete})
 	if !errors.Is(e, ErrOverlap) {
 		t.Fatal(e)
 	}
@@ -178,6 +247,10 @@ func TestCapturedIncludesAndOwnership(t *testing.T) {
 		t.Fatal(e)
 	}
 	c := Command{Select: query.Select(query.Definition), Operation: FindReplaceSource, Find: "original", Text: "updated"}
+	if _, e = w.Plan(context.Background(), c); !errors.Is(e, ErrSelection) {
+		t.Fatal(e)
+	}
+	c.Restrict = Restriction{All: true}
 	if _, e = w.Plan(context.Background(), c); !errors.Is(e, ErrTarget) {
 		t.Fatal(e)
 	}
@@ -316,7 +389,7 @@ func TestMoveBroadcastPreservesDistinctIdenticalNodes(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	p := execute(t, w, Command{Select: selector(t, `section[name=SAME]`), Operation: MoveBefore, Destination: selector(t, `section[name=DEST]`)})
+	p := execute(t, w, Command{Select: selector(t, `section[name=SAME]`), Restrict: Restriction{All: true}, Operation: MoveBefore, Destination: selector(t, `section[name=DEST]`)})
 	if strings.Count(data(t, w), ".SH SAME") != 2 {
 		t.Fatal("distinct physical nodes lost or repeated", data(t, w))
 	}

@@ -156,13 +156,16 @@ func TestDirectOperationsRequireExplicitMultipleSelection(t *testing.T) {
 		`doc.set_description("MISSING", "Missing.")`,
 		`doc.remove("definition")`,
 		`doc.append_roff("MISSING", ".PP\nUnintended.\n")`,
+		`doc.edit({selector:"definition",operation:"delete"})`,
+		`doc.edit({selector:"definition[term=MISSING]",operation:"delete"})`,
+		`doc.edit({selector:"definition",restrict:{all:true},operation:"find-replace-source",find:"ABSENT",text:"x"})`,
 	} {
 		r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(code)}, script.Options{AllowEdits: true})
 		if !errors.Is(err, edit.ErrSelection) || r.Working != nil {
 			t.Fatalf("implicit selection %s: %+v %v", code, r, err)
 		}
 	}
-	r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(`doc.set_description("DUP", "Explicit.", {all:true})`)}, script.Options{AllowEdits: true})
+	r, err := script.Run(context.Background(), script.Request{Sources: set, Code: []byte(`doc.set_description("DUP", "Explicit.", {all:true})`)}, script.Options{AllowEdits: true, Edit: edit.Options{Strict: true}})
 	if err != nil || strings.Count(r.Working.Sources().File(1).AST().Source(), "Explicit.") != 2 {
 		t.Fatalf("explicit collection: %+v %v", r, err)
 	}

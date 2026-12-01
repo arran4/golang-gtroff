@@ -11,15 +11,7 @@ Old directory.
 .B PATH
 Old path.
 -- stdout.txt --
-.TH TOOL 1
-.SH ENVIRONMENT
-.TP
-.B HOME
-New directory.
-.TP
-.B PATH
-New path.
 -- stderr.txt --
-edit broadcast: command 1 selects 2 logical matches
+edit selection is missing or ambiguous: selector matched 2 targets; narrow the selector or supply an explicit restriction
 -- exit.txt --
-0
+1

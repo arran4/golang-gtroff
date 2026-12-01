@@ -74,18 +74,24 @@ bytes remain in the review. A missing `.TP` tag is an invalid target.
 
 ## Multiple matches and ownership
 
-Query indices are one-based, ordered and scoped to one snapshot. Non-strict edits
-select all matches by default and report broadcast diagnostics for multiple
-logical matches. Restrict with one of `--nth N`, inclusive `--range A:B`,
-`--first N` or `--all`. A first-N bound exceeding the result count selects the
-available prefix. Missing selectors/find text yield non-strict warnings/no-ops;
-out-of-range Nth/range selections are errors. CLI explicit zero is invalid.
-Go `Restriction` uses zero to mean unset, including in JSON command files.
+Query indices are one-based, ordered and scoped to one snapshot. Unrestricted
+commands require **exactly one** matching target: zero or multiple matches fail
+with `ErrSelection` (CLI exit `1`) and leave the working document unchanged.
+Authorize non-singular or narrowed selections explicitly with one of `--nth N`,
+inclusive `--range A:B`, `--first N` or `--all`. A first-N bound exceeding the
+result count selects the available prefix, while empty selections still fail.
+Out-of-range Nth/range selections are errors. CLI explicit zero is invalid. Go
+`Restriction` uses zero to mean unset, including in JSON command files.
+Explicit multi-match commands emit an informational `broadcast` diagnostic.
+For `find-replace-source`, absent search text fails with `ErrSelection` on a
+single target or when absent from every target in an explicit multi-target
+selection; partial matches across an explicit collection emit `find-absent`
+diagnostics on untouched targets while patching matching spans.
 
-Strict mode requires exactly one result after restriction; even an explicit
-multi-result `--all` or range fails. It also rejects existing/new parser/include
-diagnostics. Invalid owners, conflicts, stale versions and invalid write targets
-remain errors in every mode.
+`--strict` / `Options.Strict` rejects existing and newly introduced
+parser/include diagnostics independently of explicit multi-target selection
+restrictions (`--all`, `--range`, `--first`). Invalid owners, conflicts, stale
+versions and invalid write targets remain errors in every mode.
 
 Every match retains original source ownership. Included-file modifications require
 `--include-edits` / `Options.IncludeEdits`, including move destinations. A mixed

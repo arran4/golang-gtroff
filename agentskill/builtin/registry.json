@@ -39,7 +39,7 @@
     },
     {
       "name": "gtroff-edit",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Apply source-preserving edits to roff/man documents with structural selectors, dry-run previews and guarded explicit writes.",
       "entrypoint": "SKILL.md",
       "contracts": {

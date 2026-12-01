@@ -86,7 +86,10 @@ func TestEditExecutable(t *testing.T) {
 	run(append(append([]string{}, command...), "--in-place", main), "", 1)
 	assertBytes(main, root)
 	assertBytes(child, body)
-	run(append(append([]string{}, command...), "--in-place", "--include-edits", main), "", 0)
+	run(append(append([]string{}, command...), "--in-place", "--include-edits", main), "", 1)
+	assertBytes(main, root)
+	assertBytes(child, body)
+	run(append(append([]string{}, command...), "--all", "--in-place", "--include-edits", main), "", 0)
 	assertBytes(main, root)
 	assertBytes(child, strings.ReplaceAll(body, "Old", "New"))
 	// A controlled modification of the existing provenance-labelled real fixture.

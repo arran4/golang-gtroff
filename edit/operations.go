@@ -43,6 +43,7 @@ func (w *Working) commandPatches(ctx context.Context, c Command, matches []query
 	}
 	models := map[string]*man.Document{}
 	blocked := map[string][]insertionRange{}
+	foundAny := false
 	for _, match := range matches {
 		if err := m.spend(1 + len(c.Text)); err != nil {
 			return nil, nil, err
@@ -65,12 +66,13 @@ func (w *Working) commandPatches(ctx context.Context, c Command, matches []query
 				return nil, nil, err
 			}
 			if !strings.Contains(s[a:b], c.Find) {
-				if w.o.Strict {
+				if len(matches) == 1 {
 					return nil, nil, fmt.Errorf("%w: find text absent", ErrSelection)
 				}
 				ds = append(ds, Diagnostic{"find-absent", "source find text absent", name, match.Index})
 				continue
 			}
+			foundAny = true
 			// Patch each occurrence rather than a whole container: unchanged
 			// malformed/opaque bytes and their diagnostics retain their ranges.
 			at := a
@@ -212,6 +214,9 @@ func (w *Working) commandPatches(ctx context.Context, c Command, matches []query
 		if len(patches) > w.o.MaxPatches {
 			return nil, nil, ErrLimit
 		}
+	}
+	if c.Operation == FindReplaceSource && !foundAny {
+		return nil, nil, fmt.Errorf("%w: find text absent in all %d selected targets", ErrSelection, len(matches))
 	}
 	return patches, ds, nil
 }

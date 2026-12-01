@@ -14,7 +14,7 @@ _gtroff() {
       query) words='--fields --format --help --max-bytes --max-depth --max-files --max-nodes --max-result-bytes --max-results --max-work --no-includes --package --root --strict --view' ;;
       extract) words='--fields --format --help --max-bytes --max-depth --max-extract-nodes --max-files --max-nodes --max-output-bytes --max-record-bytes --max-records --max-work --no-includes --normalize --package --root --strict --view' ;;
       diff) words='--format --help --max-bytes --max-changes --max-data-bytes --max-depth --max-diff-nodes --max-files --max-nodes --max-objects --max-output-bytes --max-result-bytes --max-work --no-includes --package --root --strict --view' ;;
-      edit) words='--all --commands --create --destination --dry-run --find --first --format --heading --help --in-place --include-edits --no-includes --nth --operation --range --rewrite --root --section --select --source --term --text --title' ;;
+      edit) words='--all --commands --create --destination --dry-run --find --first --format --heading --help --in-place --include-edits --no-includes --nth --operation --range --rewrite --root --section --select --source --strict --term --text --title' ;;
       script) words='--allow-edits --dry-run --help --in-place --include-edits --max-cells --max-session-bytes --no-includes --prompt --repl --root --write-target' ;;
       skills) words='--help' ;;
       render) words='--assets --dpi --font --font-bold --font-italic --font-mono --font-regular --font-size --format --fragment --help --line-height --margin --max-height --max-pixels --max-width --no-anchors --node --page-height --quality --section --single --strict --theme --title --width -o' ;;

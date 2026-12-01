@@ -95,9 +95,12 @@ doc.edit({selector: "source[source-id=1]", operation: "append-section",
 doc.emit(doc.preview("diff"))
 ```
 
-See [editor operations/policies](edit.md). Non-strict selectors broadcast to all
-matches and retain mass-edit/repeated-source diagnostics. Strict requires one
-match after restriction. `restrict` accepts one-based positive `nth`, inclusive
+See [editor operations/policies](edit.md). Both direct helpers and `doc.edit`
+require exactly one target by default and reject zero or multiple matches unless
+an explicit `restrict` restriction is supplied. Explicit multi-target edits
+emit `broadcast` diagnostics and retain repeated-source deduplication.
+`--strict` rejects source diagnostics without restricting explicit collection
+restrictions. `restrict` accepts one-based positive `nth`, inclusive
 `from`/`to`, `firstN`, or boolean `all`; an explicit zero is invalid. Query arrays
 are captured values, not live cursors. Requery after edits; old ordinals never
 magically retarget an object. Every command evaluates its selector in the current
