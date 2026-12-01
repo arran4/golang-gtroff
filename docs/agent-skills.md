@@ -10,12 +10,14 @@ generated help and `gtroff commands --format json`.
 | Skill | Focus |
 | --- | --- |
 | `gtroff-author-convert` | Create canonical man pages, convert HTML/roff, and render HTML or PNG/JPEG |
+| `gtroff-diff` | Semantic comparison, compact summaries, and unified source diffs |
 | `gtroff-edit` | Source-preserving edits, dry-run previews, and guarded explicit writes |
 | `gtroff-inspect-lint` | Syntax validation, ASTs, include graphs, feature analysis, and policy linting |
 | `gtroff-query-extract` | Structural selectors, source-linked extraction records, and provenance |
 | `gtroff-serve-browse` | Read-only local HTTP serving/search and optional `gtroff-view` launching |
+| `gtroff-workflows` | Workflow selection, capability detection, and chained verification pipelines |
 
-Optional capabilities (such as Tengo scripting or comparison bundles when built)
+Optional capabilities (such as Tengo scripting)
 are only advertised by builds that actually include those backends.
 
 ```sh
