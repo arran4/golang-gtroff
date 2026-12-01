@@ -182,7 +182,7 @@ jobs:
             gtroff validate --strict /usr/share/doc/gtroff/examples/man-tool.1
             gtroff render --format html -o /tmp/page.html /usr/share/doc/gtroff/examples/man-tool.1
             gtroff render --format png --single -o /tmp/page.png /usr/share/doc/gtroff/examples/man-tool.1
-            printf "doc.emit(doc.title() + \"\\n\")\n" | gtroff script - /usr/share/doc/gtroff/examples/man-tool.1 | grep -q "MAN-TOOL"
+            printf %s \"doc.emit(doc.title())\" | gtroff script - /usr/share/doc/gtroff/examples/man-tool.1 | grep -q MAN-TOOL
             test -s /tmp/page.html && test -s /tmp/page.png
             test -r /usr/share/man/man1/gtroff.1
             test -r /usr/share/bash-completion/completions/gtroff
