@@ -3,10 +3,12 @@ skills-list-text: portable skills discovery/export policy.
 ["skills", "list"]
 -- stdout.txt --
 gtroff-author-convert 1.0.0 sha256:78d57a994f08f8ba2b88522f655cdc230d9cced057dfc105c538a9496e3cd357
+gtroff-diff 1.0.0 sha256:eeb1296ab0f3680c5c602351acd4aff13ee144e19a7539f0b87d679d9f885488
 gtroff-edit 1.0.0 sha256:2187305b67a390a3cc3e6e9fdaeb06c7949d41706197d074324ac711a62bdeed
 gtroff-inspect-lint 1.0.0 sha256:ed936204342410d4f3f1185d120defe877ce23feb691244f5db993149ebdb063
 gtroff-query-extract 1.0.0 sha256:918eaf65f5eeb26d110dbd3ed40cf15decdaeb4a50be4b3ed5ffdd2469b782e1
 gtroff-serve-browse 1.0.0 sha256:1179f2b6836689a9ec5c46a04ed1df76c5f166a4abda027408255435467be28f
+gtroff-workflows 1.0.0 sha256:fa0b9ccad0a202fe311b893367257ef2d4cbf20c46c9e416784c82f0f4b19cba
 -- stderr.txt --
 -- exit.txt --
 0

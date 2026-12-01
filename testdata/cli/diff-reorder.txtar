@@ -1,0 +1,32 @@
+Documentation diff scenario: reorder.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B A
+One.
+.TP
+.B B
+Two.
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B B
+Two.
+.TP
+.B A
+One.
+-- stdout.txt --
+ENVIRONMENT
+
+  Moved definition: A
+    From: ENVIRONMENT (before.1:3)
+    To:   ENVIRONMENT (after.1:6)
+
+1 change: 1 moved.
+-- stderr.txt --
+-- exit.txt --
+1

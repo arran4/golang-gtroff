@@ -1,0 +1,10 @@
+Negative case: strict source loading rejects unknown requests and missing includes.
+-- broken.1 --
+.TH BROKEN 1
+.SH NAME
+broken \- sample
+.UNKNOWN_MACRO arg
+.so missing.1
+-- expected.codes --
+no-token-match
+missing-include

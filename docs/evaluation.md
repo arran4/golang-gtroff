@@ -14,9 +14,8 @@ budgets; evaluation validates caller-supplied state before interpreting tokens.
 Caller-provided custom Go tokens and their metadata methods are trusted code.
 
 See [the executable example](../evaluator_example_test.go) and
-[TXTAR cases](../testdata/evaluation). These changes repair bounded execution and
-error visibility;
-the supported core includes composable state, aliases and positional macro arguments.
+[TXTAR cases](../testdata/evaluation) for bounded execution, error visibility,
+composable state, aliases and positional macro arguments.
 This is a documented subset, not a full roff interpreter or typesetter.
 
 ## Processing and language profile

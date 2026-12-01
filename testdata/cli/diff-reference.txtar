@@ -1,0 +1,26 @@
+Documentation diff scenario: reference.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.UR https://old.example
+link
+.UE
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.UR https://new.example
+link
+.UE
+-- stdout.txt --
+ENVIRONMENT
+
+  Changed reference: url link (before.1:4 -> after.1:4)
+    Before: url: https://old.example
+    After:  url: https://new.example
+
+1 change: 1 modified.
+-- stderr.txt --
+-- exit.txt --
+1

@@ -1,0 +1,26 @@
+Documentation diff scenario: long description with one changed word.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_CONFIG
+The configuration loader searches each configured directory in deterministic order before applying fallback defaults for optional plugins.
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_CONFIG
+The configuration loader searches each configured directory in parallel order before applying fallback defaults for optional plugins.
+-- stdout.txt --
+ENVIRONMENT
+
+  Changed definition: TOOL_CONFIG (before.1:3 -> after.1:3)
+    Before: ... each configured directory in deterministic order before applying fallback ...
+    After:  ... each configured directory in parallel order before applying fallback ...
+
+1 change: 1 modified.
+-- stderr.txt --
+-- exit.txt --
+1

@@ -143,10 +143,6 @@ copied, and JSON encoding failures produce diagnostics. For document/AST
 structure, [BlockHandler](blocks.md) supplies declarative bounded capture with
 shared registry precedence. Line handlers do not execute macro definitions.
 
-This #5 repair connects per-parse handlers and makes dispatch safe. Catalogue-wide
-validation of missing handwritten implementations remains separate; this is not
-a claim that all #5/#12 acceptance criteria are complete.
-
 ### Explicit legacy includes
 
 `ParseDocument` reads no included files unless given `WithIncludeResolver`.
@@ -180,9 +176,6 @@ always propagate as errors.
 `ParseAST`, syntax-only CLI commands, exporters and the man-library server never
 execute includes. The separate [source-set API and `sources` command](sources.md)
 resolve bounded local sources without macro execution.
-This repair addresses containment, reader ownership and recursion under #12;
-the [block capture follow-up](blocks.md) separately supplies handler registration
-and exact block-source inspection.
 
 ### Line-by-Line Parsing
 
@@ -230,8 +223,6 @@ alongside decoded values. `ArgumentParser` and `LexArguments` share its scanner
 and retain legacy rune indices. `CanonicalArguments` reports unrepresentable
 values instead of claiming a universal quoting round trip. See the
 [argument contracts](arguments.md) and [executable example](../arguments_example_test.go).
-Generated zero-argument parsers now report extras; broader catalogue grammar is
-still tracked separately under #7.
 
 ### Optional Bounded Evaluation
 

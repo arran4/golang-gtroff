@@ -1,0 +1,19 @@
+Multi-step workflow pipeline: validate -> query -> edit -> lint -> render.
+-- input.1 --
+.TH DEMO 1
+.SH NAME
+demo \- sample tool
+.SH SYNOPSIS
+.B demo
+.SH DESCRIPTION
+Demonstrates chained verification.
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+Old directory.
+-- query.term --
+TOOL_HOME
+-- replace.text --
+New directory.
+-- want.html.substring --
+New directory.

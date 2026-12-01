@@ -1,0 +1,19 @@
+Documentation diff scenario: malformed-source.
+-- args.json --
+["diff", "--view", "source", "before.1", "after.1"]
+-- input/before.1 --
+.TH
+-- input/after.1 --
+.TH TOOL
+-- stdout.txt --
+Source comparison (before.1 -> after.1): different
+--- before.1
++++ after.1
+@@ -1,1 +1,1 @@
+-.TH
++.TH TOOL
+before before.1:1:1: input error syntax: fitting TokenMacroTH arguments: , missing required arguments: got 0, minimum 2
+after after.1:1:1: input error syntax: fitting TokenMacroTH arguments: TOOL, missing required arguments: got 1, minimum 2
+-- stderr.txt --
+-- exit.txt --
+1

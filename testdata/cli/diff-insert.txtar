@@ -1,0 +1,28 @@
+Documentation diff scenario: insert.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B A
+One.
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B NEW
+New.
+.TP
+.B A
+One.
+-- stdout.txt --
+ENVIRONMENT
+
+  Added definition: NEW (after.1:3)
+    New.
+
+1 change: 1 added.
+-- stderr.txt --
+-- exit.txt --
+1
