@@ -8,8 +8,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func environmentSet(t *testing.T) *source.Set {

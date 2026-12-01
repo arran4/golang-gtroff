@@ -4,6 +4,6 @@ test: view reports clear diagnostic when viewer is unavailable
 -- stdin.1 --
 -- stdout.txt --
 -- stderr.txt --
-gtroff: gtroff-view is unavailable; install or build the optional desktop viewer (cd desktop && go build ./cmd/gtroff-view)
+goroff: goroff-view is unavailable; install or build the optional desktop viewer (cd desktop && go build ./cmd/goroff-view)
 -- exit.txt --
 3

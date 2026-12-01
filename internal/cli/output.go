@@ -9,7 +9,7 @@ import (
 	"sort"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 const schemaVersion = 1
@@ -50,7 +50,7 @@ func outputValidation(e Environment, source string, o inspectOptions, diagnostic
 		return ExitIO
 	}
 	if parseErr != nil {
-		if _, err := fmt.Fprintf(e.Err, "gtroff: %v\n", parseErr); err != nil {
+		if _, err := fmt.Fprintf(e.Err, "goroff: %v\n", parseErr); err != nil {
 			return ExitIO
 		}
 	}
@@ -168,7 +168,7 @@ func outputAST(e Environment, source string, o inspectOptions, tree *groff.AST, 
 		return ExitIO
 	}
 	if parseErr != nil {
-		if _, err := fmt.Fprintf(e.Err, "gtroff: %v\n", parseErr); err != nil {
+		if _, err := fmt.Fprintf(e.Err, "goroff: %v\n", parseErr); err != nil {
 			return ExitIO
 		}
 	}

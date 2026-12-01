@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 type partialASTExampleReader struct{ done bool }

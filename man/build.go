@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 type Options struct {

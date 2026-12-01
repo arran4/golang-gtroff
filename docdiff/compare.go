@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/source"
 )
 
 // Compare inventories complete supplied snapshots and compares exact source bytes

@@ -1,11 +1,11 @@
 version: 2
-project_name: gtroff-view
+project_name: goroff-view
 # Optional, separate distribution. Only the executed X11/CGO-free target ships.
 dist: dist-view
 builds:
   - dir: desktop
-    main: ./cmd/gtroff-view
-    binary: gtroff-view
+    main: ./cmd/goroff-view
+    binary: goroff-view
     env: [CGO_ENABLED=0]
     goos: [linux]
     goarch: [amd64]

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/query"
 )
 
 func TestQueryCLISharedSourcePolicy(t *testing.T) {

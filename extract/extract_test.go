@@ -11,9 +11,9 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 const example = ".TH TOOL 1\n.SH ENVIRONMENT\n.TP\n.B TOOL_HOME\nFirst directory.\n.TP\n.B TOOL_HOME\nSecond directory.\n.SS EXTRA\n.TP\n.B TOOL_PATH\nSearch path.\n"

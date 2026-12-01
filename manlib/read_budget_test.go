@@ -11,7 +11,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 var errBudgetRead = errors.New("fixture read failed")

@@ -3,7 +3,7 @@ Core REPL discovery/capability boundary: repl-stdin-document.
 ["script", "--repl", "-"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: REPL expects at most one named DOCUMENT; stdin belongs to cells
-Run 'gtroff help' for usage.
+goroff: REPL expects at most one named DOCUMENT; stdin belongs to cells
+Run 'goroff help' for usage.
 -- exit.txt --
 2

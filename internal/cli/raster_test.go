@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/fontset"
+	"github.com/arran4/golang-roff/fontset"
 )
 
 func TestRasterCLIOutputsAndPolicies(t *testing.T) {

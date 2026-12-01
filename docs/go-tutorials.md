@@ -1,10 +1,10 @@
 # Go library tutorials
 
-These walkthroughs show how to embed `github.com/arran4/golang-gtroff` as a Go library. Every example is backed by runnable Go code in [doc_tutorials_example_test.go](../doc_tutorials_example_test.go) and [TXTAR fixtures](../testdata/tutorials).
+These walkthroughs show how to embed `github.com/arran4/golang-roff` as a Go library. Every example is backed by runnable Go code in [doc_tutorials_example_test.go](../doc_tutorials_example_test.go) and [TXTAR fixtures](../testdata/tutorials).
 
 ## 1. Raw tokens vs source-aware AST vs semantic man model
 
-`gtroff` separates physical syntax from semantic interpretation:
+`goroff` separates physical syntax from semantic interpretation:
 
 | Layer | Entrypoint | Keeps exact source/diagnostics | Use when |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ TOOL_CACHE|env.1:5|Directory for cached output.
 Notes and limits:
 
 - Inspect `report.Complete`, `report.QueryComplete`, and `set.Diagnostics()` before treating an empty `Records` slice as proof that no variables exist.
-- For an external indexer or catalogue tool, map `rec.Term`, `rec.Description`, `rec.Source.Name`, `rec.Span.Start.Line`, and `rec.Source.Digest` directly into your own schema without leaking `gtroff` internal node IDs across snapshots.
+- For an external indexer or catalogue tool, map `rec.Term`, `rec.Description`, `rec.Source.Name`, `rec.Span.Start.Line`, and `rec.Source.Digest` directly into your own schema without leaking `goroff` internal node IDs across snapshots.
 
 ## 3. Handle malformed input, missing includes, and custom macros
 

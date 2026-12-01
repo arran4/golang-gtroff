@@ -8,8 +8,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/source"
 )
 
 var (

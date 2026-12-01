@@ -1,11 +1,11 @@
 # Persistent Tengo sessions
 
-The standard `gtroff` executable supports persistent native programs on stdin:
+The standard `goroff` executable supports persistent native programs on stdin:
 
 ```sh
-CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
-./gtroff script --repl script/examples/environment.1
-./gtroff script --repl --prompt=false script/examples/environment.1 < script/examples/session.tengo
+CGO_ENABLED=0 go build -o goroff ./cmd/goroff
+./goroff script --repl script/examples/environment.1
+./goroff script --repl --prompt=false script/examples/environment.1 < script/examples/session.tengo
 ```
 
 Builds compiled with `-tags noscripting` expose these flags/help without linking
@@ -28,18 +28,18 @@ Generic handles are invalidated by any document edit. Failed cells restore handl
 validity along with the document and variables.
 
 ```text
-gtroff> doc.sections()
+goroff> doc.sections()
 NAME
 ENVIRONMENT
 
-gtroff> doc.definitions("ENVIRONMENT")
+goroff> doc.definitions("ENVIRONMENT")
 TOOL_HOME   Directory for tool data.
 PATH        Search path for executable files.
 
-gtroff> doc.set_description("ENVIRONMENT", "TOOL_HOME", "New directory.")
+goroff> doc.set_description("ENVIRONMENT", "TOOL_HOME", "New directory.")
 1
 
-gtroff> :diff
+goroff> :diff
 --- environment.1
 +++ environment.1
 @@ -4,7 +4,7 @@
@@ -62,7 +62,7 @@ bytes are not normalized by the stream reader. As in native Tengo, an expression
 followed by a newline may already form a complete statement; put continuation
 syntax on the appropriate line.
 
-Prompts (`gtroff> ` and `...> `), `:help*`, `:status` and errors use stderr.
+Prompts (`goroff> ` and `...> `), `:help*`, `:status` and errors use stderr.
 Disable prompts with `--prompt=false` for scripts and agent transcripts. Stdout
 displays trailing non-`undefined` expression values automatically alongside
 explicit `print(...)`, `doc.emit(...)`, `emit_json(...)` and `:diff` previews.
@@ -132,7 +132,7 @@ destination; REPL documents themselves cannot read stdin.
 
 ## Go session API
 
-Import `github.com/arran4/golang-gtroff/script`:
+Import `github.com/arran4/golang-roff/script`:
 
 ```go
 session, err := script.NewSession(ctx, script.Request{Sources: captured},

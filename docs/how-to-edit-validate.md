@@ -5,7 +5,7 @@
 Run a `--dry-run` preview first:
 
 ```sh
-gtroff edit --dry-run --select 'definition[term="MYAPP_CACHE"]' \
+goroff edit --dry-run --select 'definition[term="MYAPP_CACHE"]' \
   --operation replace-description \
   --text 'Updated cache directory.' app.1
 ```
@@ -13,7 +13,7 @@ gtroff edit --dry-run --select 'definition[term="MYAPP_CACHE"]' \
 Write to a new file (`-o`) or perform a digest-guarded replacement (`--in-place`):
 
 ```sh
-gtroff edit -o app.next.1 --select 'definition[term="MYAPP_CACHE"]' \
+goroff edit -o app.next.1 --select 'definition[term="MYAPP_CACHE"]' \
   --operation replace-description \
   --text 'Updated cache directory.' app.1
 ```
@@ -37,7 +37,7 @@ err = page.WriteRoff(out)
 ### CLI (`edit --create`)
 
 ```sh
-gtroff edit --create --title MYAPP --section 1 \
+goroff edit --create --title MYAPP --section 1 \
   --operation append-section --heading NAME --text 'myapp - manage cache' -o myapp.1
 ```
 
@@ -46,8 +46,8 @@ For small static pages with custom roff macros, writing the `.1` file directly i
 ## Validate and lint a documentation collection
 
 ```sh
-gtroff validate --strict man/*.1
-gtroff lint --required NAME,SYNOPSIS,DESCRIPTION --closed-world --root ./man man/*.1
+goroff validate --strict man/*.1
+goroff lint --required NAME,SYNOPSIS,DESCRIPTION --closed-world --root ./man man/*.1
 ```
 
 - `validate` checks syntax and unknown requests/macros.

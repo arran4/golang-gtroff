@@ -8,9 +8,9 @@ import (
 	"os/exec"
 	"time"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 // ProcessEnvironment supplies the explicit process capabilities used by the

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/internal/sourceio"
 )
 
 // InputError locates a source-reader or byte-limit failure after the validated

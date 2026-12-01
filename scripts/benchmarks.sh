@@ -49,8 +49,8 @@ case "$mode" in
         go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
         ;;
     profile)
-        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
-        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
-        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/goroff-ast.cpu" -memprofile="$dir/goroff-ast.mem" -o "$dir/goroff-bench.test"
+        go tool pprof -top "$dir/goroff-bench.test" "$dir/goroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/goroff-bench.test" "$dir/goroff-ast.mem"
         ;;
 esac

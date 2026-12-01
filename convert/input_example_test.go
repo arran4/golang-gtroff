@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	conversion "github.com/arran4/golang-gtroff/convert"
+	conversion "github.com/arran4/golang-roff/convert"
 )
 
 type failedInputExample struct{}

@@ -10,13 +10,13 @@ import (
 	"io"
 	"sort"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/cmd"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/cmd"
 )
 
-const skillsHelp = `Usage: gtroff skills COMMAND [OPTIONS]
+const skillsHelp = `Usage: goroff skills COMMAND [OPTIONS]
 
-Discover portable, versioned instructions for supported gtroff workflows.
+Discover portable, versioned instructions for supported goroff workflows.
   list    List bundled skills and content manifest identities
   show    Read a bundled SKILL.md or manifest
   export  Export to an explicit local directory, refusing existing destinations
@@ -26,20 +26,20 @@ No network downloads, agent-home/config discovery, registration or shell executi
 Export is also the explicit local installation mechanism: choose the parent
 directory yourself. Existing files/skills, including identical exports, are never
 replaced. There is no implicit installation or replacement flag.
-Run 'gtroff help skills list', 'gtroff help skills show' or 'gtroff help skills export'.
+Run 'goroff help skills list', 'goroff help skills show' or 'goroff help skills export'.
 `
-const skillsListHelp = `Usage: gtroff skills list [--format text|json]
+const skillsListHelp = `Usage: goroff skills list [--format text|json]
 
 List bundled portable skills, their versions and deterministic manifest hashes.
 Default: text. JSON schemaVersion 1 contains skills; no filesystem/network access.
 `
-const skillsShowHelp = `Usage: gtroff skills show [--format text|json] NAME
+const skillsShowHelp = `Usage: goroff skills show [--format text|json] NAME
 
 Read a bundled skill. Text prints SKILL.md; JSON prints its deterministic manifest.
 The manifest records schema/capability requirements and hashes of authored files.
 No install, file open or execution occurs. Default: text.
 `
-const skillsExportHelp = `Usage: gtroff skills export --dir DIRECTORY [--format text|json] NAME
+const skillsExportHelp = `Usage: goroff skills export --dir DIRECTORY [--format text|json] NAME
 
 Export bundled portable instruction files into DIRECTORY/NAME. The parent is
 explicit; no agent config/home directory is guessed. Missing parent directories
@@ -52,18 +52,18 @@ No remote downloads, registration, shell, plugins or bundled-code execution.
 Exit codes: 0 success, 1 existing-target conflict, 2 usage/name, 3 I/O/cancellation.
 `
 
-// Skills is a subcommand `gtroff skills` Discover and export portable workflow recipes
+// Skills is a subcommand `goroff skills` Discover and export portable workflow recipes
 //
-// Usage: gtroff skills COMMAND [OPTIONS]
+// Usage: goroff skills COMMAND [OPTIONS]
 //
-// Static, versioned instruction files covering supported gtroff workflows.
+// Static, versioned instruction files covering supported goroff workflows.
 // Commands: list, show, export. Export requires an explicit local parent directory;
 // no guessed agent paths, remote downloads, registration, execution or replacement.
 func Skills() error { return cmd.ErrPrintHelp }
 
-// SkillsList is a subcommand `gtroff skills list` List bundled portable skill versions and hashes
+// SkillsList is a subcommand `goroff skills list` List bundled portable skill versions and hashes
 //
-// Usage: gtroff skills list [--format text|json]
+// Usage: goroff skills list [--format text|json]
 //
 // Read-only discovery. JSON schemaVersion 1 contains deterministic manifest identities.
 //
@@ -72,9 +72,9 @@ func Skills() error { return cmd.ErrPrintHelp }
 //	format: --format (default: "text") Output: text or json
 func SkillsList(format string) error { return skillExit(runSkillsList(format, getEnv())) }
 
-// SkillsShow is a subcommand `gtroff skills show` Read a bundled entrypoint or content manifest
+// SkillsShow is a subcommand `goroff skills show` Read a bundled entrypoint or content manifest
 //
-// Usage: gtroff skills show [--format text|json] NAME
+// Usage: goroff skills show [--format text|json] NAME
 //
 // Text prints SKILL.md; JSON prints its deterministic manifest. No file opens or execution.
 //
@@ -86,9 +86,9 @@ func SkillsShow(format string, names ...string) error {
 	return skillExit(runSkillsShow(format, names, getEnv()))
 }
 
-// SkillsExport is a subcommand `gtroff skills export` Export portable files into an explicit new local directory
+// SkillsExport is a subcommand `goroff skills export` Export portable files into an explicit new local directory
 //
-// Usage: gtroff skills export --dir DIRECTORY [--format text|json] NAME
+// Usage: goroff skills export --dir DIRECTORY [--format text|json] NAME
 //
 // Explicit local installation/export to DIRECTORY/NAME, never guessed agent paths.
 // Existing destinations are refused, including identical bundles and symlinks.

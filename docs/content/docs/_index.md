@@ -6,7 +6,7 @@ bookCollapseSection: false
 
 # Documentation
 
-Browse `gtroff` documentation by task:
+Browse `goroff` documentation by task:
 
 - [Getting Started](getting-started/) — installation, building from source, and first Go/CLI steps.
 - [Tutorials](tutorials/) — complete, runnable end-to-end walkthroughs.
@@ -15,4 +15,4 @@ Browse `gtroff` documentation by task:
 - [Reference](reference/) — Go APIs, CLI commands, selectors, AST, and format contracts.
 - [Development](contributing/) — building, generators, test fixtures, and previewing the site.
 
-[Source and examples on GitHub](https://github.com/arran4/golang-gtroff)
+[Source and examples on GitHub](https://github.com/arran4/golang-roff)

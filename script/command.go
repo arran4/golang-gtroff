@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/query"
 	"github.com/d5/tengo/v2"
 )
 

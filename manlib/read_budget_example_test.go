@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 func ExampleBuild_readBudget() {

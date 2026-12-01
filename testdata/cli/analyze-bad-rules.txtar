@@ -7,7 +7,7 @@ not read
 {"schemaVersion":2}
 -- stdout.txt --
 -- stderr.txt --
-gtroff: invalid analysis rules: unsupported schemaVersion
-Run 'gtroff help' for usage.
+goroff: invalid analysis rules: unsupported schemaVersion
+Run 'goroff help' for usage.
 -- exit.txt --
 2

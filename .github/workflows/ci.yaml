@@ -104,16 +104,16 @@ jobs:
           go test -tags noscripting -count=1 ./...
           go -C desktop vet ./...
           go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
-          go build -o "$RUNNER_TEMP/gtroff" ./cmd/gtroff
-          go build -tags noscripting -o "$RUNNER_TEMP/gtroff-noscripting" ./cmd/gtroff
+          go -C desktop build ./cmd/goroff-view
+          go build -o "$RUNNER_TEMP/goroff" ./cmd/goroff
+          go build -tags noscripting -o "$RUNNER_TEMP/goroff-noscripting" ./cmd/goroff
       - name: Race-test the headless source
         # Go's race instrumentation needs a C toolchain; shipped binaries do not.
         env:
           CGO_ENABLED: '1'
         run: |
           go test -race -count=1 ./...
-          go test -tags noscripting -race -count=1 ./cmd/gtroff ./internal/cli ./agentskill
+          go test -tags noscripting -race -count=1 ./cmd/goroff ./internal/cli ./agentskill
       - name: Verify cooperative scripting in WebAssembly
         run: |
           GOOS=js GOARCH=wasm go test -c -o "$RUNNER_TEMP/script.test.wasm" ./script
@@ -122,7 +122,7 @@ jobs:
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
       - name: Audit headless dependency isolation
         run: |
-          default_deps="$(go list -deps ./cmd/gtroff)"
+          default_deps="$(go list -deps ./cmd/goroff)"
           if printf '%s\n' "$default_deps" | grep -E 'shiny|glfw|jezek/xgb|golang.org/x/mobile'; then
             echo 'Standard headless command imported an optional GUI dependency' >&2
             exit 1
@@ -131,7 +131,7 @@ jobs:
             echo 'Standard headless command missed Tengo dependency' >&2
             exit 1
           fi
-          noscripting_deps="$(go list -tags noscripting -deps ./cmd/gtroff)"
+          noscripting_deps="$(go list -tags noscripting -deps ./cmd/goroff)"
           if printf '%s\n' "$noscripting_deps" | grep -E 'shiny|glfw|jezek/xgb|golang.org/x/mobile|github.com/d5/tengo'; then
             echo 'noscripting command imported an optional GUI/script-engine dependency' >&2
             exit 1
@@ -177,19 +177,19 @@ jobs:
             dpkg -i /packages/*linux_amd64.deb
             su -s /bin/sh nobody -c "
             set -e
-            gtroff version
-            gtroff --help
-            gtroff validate --strict /usr/share/doc/gtroff/examples/man-tool.1
-            gtroff render --format html -o /tmp/page.html /usr/share/doc/gtroff/examples/man-tool.1
-            gtroff render --format png --single -o /tmp/page.png /usr/share/doc/gtroff/examples/man-tool.1
-            printf %s \"doc.emit(doc.title())\" | gtroff script - /usr/share/doc/gtroff/examples/man-tool.1 | grep -q MAN-TOOL
+            goroff version
+            goroff --help
+            goroff validate --strict /usr/share/doc/goroff/examples/man-tool.1
+            goroff render --format html -o /tmp/page.html /usr/share/doc/goroff/examples/man-tool.1
+            goroff render --format png --single -o /tmp/page.png /usr/share/doc/goroff/examples/man-tool.1
+            printf %s \"doc.emit(doc.title())\" | goroff script - /usr/share/doc/goroff/examples/man-tool.1 | grep -q MAN-TOOL
             test -s /tmp/page.html && test -s /tmp/page.png
-            test -r /usr/share/man/man1/gtroff.1
-            test -r /usr/share/bash-completion/completions/gtroff
-            test -r /usr/share/zsh/site-functions/_gtroff
-            test -r /usr/share/fish/vendor_completions.d/gtroff.fish
-            test -r /usr/share/doc/gtroff/LICENSE-Go-Fonts.txt
-            test -r /usr/share/doc/gtroff/LICENSES/MIT-Tengo.txt
+            test -r /usr/share/man/man1/goroff.1
+            test -r /usr/share/bash-completion/completions/goroff
+            test -r /usr/share/zsh/site-functions/_goroff
+            test -r /usr/share/fish/vendor_completions.d/goroff.fish
+            test -r /usr/share/doc/goroff/LICENSE-Go-Fonts.txt
+            test -r /usr/share/doc/goroff/LICENSES/MIT-Tengo.txt
             "
           '
       - uses: actions/upload-artifact@v7
@@ -243,13 +243,13 @@ jobs:
           go run ./cmd/releasecheck --dist dist --native --target=${{ matrix.target }}
           # native-verification-end
       - name: Test noscripting build tag on the native runner
-        run: go test -tags noscripting -count=1 ./cmd/gtroff ./internal/cli ./agentskill
+        run: go test -tags noscripting -count=1 ./cmd/goroff ./internal/cli ./agentskill
       - name: Optional native desktop build without a display
         if: runner.os != 'macOS'
         continue-on-error: true
         run: |
           go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
+          go -C desktop build ./cmd/goroff-view
       - name: Optional native Apple desktop build
         if: runner.os == 'macOS'
         continue-on-error: true
@@ -257,7 +257,7 @@ jobs:
           CGO_ENABLED: '1'
         run: |
           go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
+          go -C desktop build ./cmd/goroff-view
 
   viewer:
     name: Optional Linux X11 candidate
@@ -297,8 +297,8 @@ jobs:
             goreleaser release --config .goreleaser-view.yaml --snapshot --clean
           fi
           go run ./cmd/releasecheck --dist dist-view --viewer --native
-          tar -xzf dist-view/*.tar.gz -C "$RUNNER_TEMP" gtroff-view
-          xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' go -C desktop test ./cmd/gtroff-view -run '^TestX11Executable$' -count=1 -gui-smoke -gui-binary "$RUNNER_TEMP/gtroff-view"
+          tar -xzf dist-view/*.tar.gz -C "$RUNNER_TEMP" goroff-view
+          xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' go -C desktop test ./cmd/goroff-view -run '^TestX11Executable$' -count=1 -gui-smoke -gui-binary "$RUNNER_TEMP/goroff-view"
       - uses: actions/upload-artifact@v7
         with:
           name: viewer-candidates

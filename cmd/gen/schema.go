@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/internal/cataloguedoc"
+	"github.com/arran4/golang-roff/internal/cataloguedoc"
 )
 
 type DefinitionKind string

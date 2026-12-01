@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/fontset"
+	"github.com/arran4/golang-roff/fontset"
 )
 
 func styleSheet(o Options) string {

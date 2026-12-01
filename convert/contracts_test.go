@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	conversion "github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/man"
+	conversion "github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/man"
 )
 
 func TestActualExportedExample(t *testing.T) {

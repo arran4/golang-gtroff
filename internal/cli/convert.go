@@ -8,13 +8,13 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	conversion "github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	"github.com/arran4/golang-roff/cmd"
+	conversion "github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/renderhtml"
 )
 
-const convertHelp = `Usage: gtroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]
+const convertHelp = `Usage: goroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]
 
 Convert a documented semantic subset of HTML and Linux man pages.
 -i and -o default to '-' (stdin/stdout). Formats must differ.
@@ -28,9 +28,9 @@ Exit codes: 0 success/warnings, 1 syntax/strict failure, 2 usage,
 3 input/output/resource failure. See docs/convert.md for the supported profile.
 `
 
-// Convert is a subcommand `gtroff convert` Convert supported HTML and man structure
+// Convert is a subcommand `goroff convert` Convert supported HTML and man structure
 //
-// Usage: gtroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]
+// Usage: goroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]
 //
 // Convert a documented semantic subset of HTML and Linux man pages.
 // -i and -o default to '-' (stdin/stdout). Formats must differ.

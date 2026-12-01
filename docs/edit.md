@@ -1,6 +1,6 @@
 # In-memory source editing
 
-The experimental `edit` package and `gtroff edit` operate on captured roff sources.
+The experimental `edit` package and `goroff edit` operate on captured roff sources.
 They reuse the source loader, stateless query IR, man model and canonical man
 writer. They neither execute roff nor serialize a whole AST back into source.
 The original snapshot, mutable working bytes and optional canonical fragments are
@@ -8,13 +8,13 @@ separate representations.
 
 ```sh
 # Preview a physical description change; no files are written.
-gtroff edit --select 'section[name="ENVIRONMENT"] definition[term="TOOL_HOME"]' --operation replace-description --text 'New directory.' tool.1
+goroff edit --select 'section[name="ENVIRONMENT"] definition[term="TOOL_HOME"]' --operation replace-description --text 'New directory.' tool.1
 # Explicit copy; every loaded original is hash-checked and protected from aliases.
-gtroff edit --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'New directory.' -o updated.1 tool.1
+goroff edit --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'New directory.' -o updated.1 tool.1
 # First inspect an include edit, then deliberately commit it.
-gtroff edit --include-edits --in-place --dry-run --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'New directory.' tool.1
+goroff edit --include-edits --in-place --dry-run --select 'definition[term="TOOL_HOME"]' --operation replace-description --text 'New directory.' tool.1
 # Create a new document, explicitly writing one destination.
-gtroff edit --create --title TOOL --section 1 --operation append-section --heading NAME --text 'tool - demonstration' -o new.1
+goroff edit --create --title TOOL --section 1 --operation append-section --heading NAME --text 'tool - demonstration' -o new.1
 ```
 
 Flags precede the optional input. Named inputs resolve local includes beneath

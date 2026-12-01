@@ -7,9 +7,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func ExampleSelect() {

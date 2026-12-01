@@ -11,11 +11,11 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/query"
 	"golang.org/x/tools/txtar"
 )
 
@@ -85,7 +85,7 @@ func TestWorkflowMultiStepPipeline(t *testing.T) {
 				t.Fatalf("rendered html missing expected text %q", byName["want.html.substring"])
 			}
 			// 6. Verify umbrella skill exists in registry.
-			if _, err := agentskill.Lookup("gtroff-workflows"); err != nil {
+			if _, err := agentskill.Lookup("goroff-workflows"); err != nil {
 				t.Fatal(err)
 			}
 		})

@@ -12,8 +12,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 func runTest(args []string, input string) (int, string, string) {

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/analyze"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/analyze"
+	"github.com/arran4/golang-roff/source"
 )
 
 func readSet(t *testing.T, input string) *source.Set {

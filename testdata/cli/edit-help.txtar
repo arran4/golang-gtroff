@@ -2,7 +2,7 @@ Source-backed edit: help. Expectations are captured from the actual CLI.
 -- args.json --
 ["edit", "--help"]
 -- stdout.txt --
-Usage: gtroff edit [OPTIONS] [FILE]
+Usage: goroff edit [OPTIONS] [FILE]
 
 Build an in-memory, source-backed patch plan and preview it on stdout.
 Use --operation with --select, or --commands with a schema-v1 JSON command file.

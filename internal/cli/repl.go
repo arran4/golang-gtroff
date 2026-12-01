@@ -5,10 +5,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/scriptapi"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/scriptapi"
+	"github.com/arran4/golang-roff/source"
 	"io"
 	"reflect"
 	"strings"
@@ -83,7 +83,7 @@ func runScriptREPL(c scriptCLI, files []string, e Environment) int {
 		return usage(e, "REPL session limits outside supported ranges")
 	}
 	if e.ScriptSession == nil {
-		return failure(e, "Tengo REPL is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/gtroff")
+		return failure(e, "Tengo REPL is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/goroff")
 	}
 	if sourceio.IsNil(e.In) {
 		return failure(e, "nil REPL input")
@@ -160,7 +160,7 @@ func runScriptREPL(c scriptCLI, files []string, e Environment) int {
 			return failure(e, err.Error())
 		}
 		if c.prompt {
-			prompt := "gtroff> "
+			prompt := "goroff> "
 			if len(cell) > 0 {
 				prompt = "...> "
 			}

@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/scriptapi"
 	"github.com/d5/tengo/v2"
 	"github.com/d5/tengo/v2/parser"
 	"github.com/d5/tengo/v2/token"
@@ -71,7 +71,7 @@ func sessionDefaults(o SessionOptions) (SessionOptions, error) {
 }
 
 const (
-	resultGlobalName = "__gtroff_result"
+	resultGlobalName = "__goroff_result"
 	resultGlobalSlot = 3
 )
 
@@ -208,7 +208,7 @@ func (s *Session) Eval(ctx context.Context, cell Cell) (result *Result, err erro
 	compiler.EnableFileImport(false)
 	for i, name := range s.bindings {
 		if name == "" {
-			name = fmt.Sprintf("__gtroff_slot_%d", i)
+			name = fmt.Sprintf("__goroff_slot_%d", i)
 		}
 		symbols.Define(name)
 	}

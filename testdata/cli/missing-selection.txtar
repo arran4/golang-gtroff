@@ -6,7 +6,7 @@ test: a selection with no matches is a usage failure and leaves stdout empty
 hello
 -- stdout.txt --
 -- stderr.txt --
-gtroff: selection "section:ABSENT" matched no nodes
-Run 'gtroff help' for usage.
+goroff: selection "section:ABSENT" matched no nodes
+Run 'goroff help' for usage.
 -- exit.txt --
 2

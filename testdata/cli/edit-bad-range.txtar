@@ -12,7 +12,7 @@ Old directory.
 Old path.
 -- stdout.txt --
 -- stderr.txt --
-gtroff: range must use positive increasing A:B
-Run 'gtroff help' for usage.
+goroff: range must use positive increasing A:B
+Run 'goroff help' for usage.
 -- exit.txt --
 2

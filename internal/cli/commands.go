@@ -8,10 +8,10 @@ import (
 	"io"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/cmd"
+	"github.com/arran4/golang-roff/cmd"
 )
 
-const commandsHelp = `Usage: gtroff commands [--format json|text]
+const commandsHelp = `Usage: goroff commands [--format json|text]
 
 Write a machine-readable inventory of commands, flags, descriptions and capabilities to stdout.
 Default format is json.
@@ -42,9 +42,9 @@ type CommandsResult struct {
 	Commands      []CommandInventoryItem `json:"commands"`
 }
 
-// Commands is a subcommand `gtroff commands` Write a machine-readable command inventory to stdout
+// Commands is a subcommand `goroff commands` Write a machine-readable command inventory to stdout
 //
-// Usage: gtroff commands [--format json|text]
+// Usage: goroff commands [--format json|text]
 //
 // Write a machine-readable inventory of commands, flags, descriptions and capabilities to stdout.
 // Default format is json.
@@ -64,7 +64,7 @@ func GetInventory() []CommandInventoryItem {
 	return []CommandInventoryItem{
 		{
 			Name:        "validate",
-			Synopsis:    "gtroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]",
+			Synopsis:    "goroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]",
 			Description: "Check roff syntax and report diagnostics",
 			Flags: []CommandFlag{
 				{Name: "strict", Type: "bool", Default: "false", Description: "Reject warnings, including unknown controls and unloaded includes"},
@@ -75,7 +75,7 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:        "ast",
-			Synopsis:    "gtroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]",
+			Synopsis:    "goroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]",
 			Description: "Inspect a source-aware syntax tree",
 			Flags: []CommandFlag{
 				{Name: "strict", Type: "bool", Default: "false", Description: "Reject warnings, including unknown controls and unloaded includes"},
@@ -86,7 +86,7 @@ func GetInventory() []CommandInventoryItem {
 			Capabilities: []string{"ast-export", "node-selection", "json-output", "text-output"},
 		},
 		{
-			Name: "sources", Synopsis: "gtroff sources [OPTIONS] [FILE]", Description: "Inspect bounded local includes and source provenance",
+			Name: "sources", Synopsis: "goroff sources [OPTIONS] [FILE]", Description: "Inspect bounded local includes and source provenance",
 			Flags: []CommandFlag{
 				{Name: "no-includes", Type: "bool", Default: "false", Description: "Disable include loading, retaining references"},
 				{Name: "root", Type: "string", Description: "Explicit allowed source root"},
@@ -99,7 +99,7 @@ func GetInventory() []CommandInventoryItem {
 				{Name: "max-depth", Type: "int", Default: "16", Description: "Include depth, ceiling 128"},
 			}, Capabilities: []string{"source-graph", "bounded-includes", "original-source-provenance", "json-output", "text-output"},
 		},
-		{Name: "query", Synopsis: "gtroff query [OPTIONS] SELECTOR [FILE]", Description: "Select source-aware documentation with stateless structural queries",
+		{Name: "query", Synopsis: "goroff query [OPTIONS] SELECTOR [FILE]", Description: "Select source-aware documentation with stateless structural queries",
 			Flags: []CommandFlag{
 				{Name: "view", Type: "string", Default: "semantic", Description: "Semantic man structure or physical syntax"},
 				{Name: "format", Type: "string", Default: "json", Description: "json, jsonl, text, raw, grep, csv or tsv"},
@@ -116,7 +116,7 @@ func GetInventory() []CommandInventoryItem {
 				{Name: "max-work", Type: "int", Default: "67108864", Description: "Query work budget"},
 				{Name: "max-result-bytes", Type: "int", Default: "16777216", Description: "Materialized match-data budget"},
 			}, Capabilities: []string{"stateless-query", "structural-selectors", "syntax-view", "semantic-projection", "source-provenance", "bounded-includes", "json-output", "jsonl-output", "text-output", "raw-output", "grep-output", "csv-output", "tsv-output"}},
-		{Name: "extract", Synopsis: "gtroff extract [OPTIONS] SELECTOR [FILE]", Description: "Export selected source fragments and structured documentation records", Flags: []CommandFlag{
+		{Name: "extract", Synopsis: "goroff extract [OPTIONS] SELECTOR [FILE]", Description: "Export selected source fragments and structured documentation records", Flags: []CommandFlag{
 			{Name: "view", Type: "string", Default: "semantic", Description: "Select semantic man structure or syntax"},
 			{Name: "format", Type: "string", Default: "jsonl", Description: "json, jsonl, text, raw, grep, csv, tsv or html"},
 			{Name: "fields", Type: "string", Default: "", Description: "Comma-separated CSV/TSV fields"},
@@ -137,11 +137,11 @@ func GetInventory() []CommandInventoryItem {
 			{Name: "max-output-bytes", Type: "int", Default: "33554432", Description: "Serialized output byte budget"},
 		}, Capabilities: []string{"record-extraction", "stateless-query", "definition-records", "source-provenance", "bounded-includes", "explicit-atomic-output", "contributed-exporters", "json-output", "jsonl-output", "text-output", "raw-output", "grep-output", "csv-output", "tsv-output", "html-output"}},
 
-		{Name: "skills", Synopsis: "gtroff skills COMMAND [OPTIONS]", Description: "Discover static portable query/extraction instructions", Capabilities: []string{"bundled-agent-recipes", "portable-skill-v1"}},
-		{Name: "skills list", Synopsis: "gtroff skills list [--format text|json]", Description: "List skill versions and manifest identities", Flags: []CommandFlag{{Name: "format", Type: "string", Default: "text", Description: "text or json"}}, Capabilities: []string{"bundled-agent-recipes", "json-output"}},
-		{Name: "skills show", Synopsis: "gtroff skills show [--format text|json] NAME", Description: "Read SKILL.md or deterministic content manifest", Flags: []CommandFlag{{Name: "format", Type: "string", Default: "text", Description: "text or json"}}, Capabilities: []string{"portable-skill-v1", "source-provenance", "json-output"}},
-		{Name: "skills export", Synopsis: "gtroff skills export --dir DIRECTORY [--format text|json] NAME", Description: "Explicit new-directory local export without replacement", Flags: []CommandFlag{{Name: "dir", Type: "string", Default: "", Description: "Explicit destination parent"}, {Name: "format", Type: "string", Default: "text", Description: "text or json receipt"}}, Capabilities: []string{"explicit-local-export", "no-replacement", "portable-skill-v1", "json-output"}},
-		{Name: "analyze", Synopsis: "gtroff analyze [OPTIONS] [FILE]", Description: "Classify syntax, profiles and processing requirements without execution",
+		{Name: "skills", Synopsis: "goroff skills COMMAND [OPTIONS]", Description: "Discover static portable query/extraction instructions", Capabilities: []string{"bundled-agent-recipes", "portable-skill-v1"}},
+		{Name: "skills list", Synopsis: "goroff skills list [--format text|json]", Description: "List skill versions and manifest identities", Flags: []CommandFlag{{Name: "format", Type: "string", Default: "text", Description: "text or json"}}, Capabilities: []string{"bundled-agent-recipes", "json-output"}},
+		{Name: "skills show", Synopsis: "goroff skills show [--format text|json] NAME", Description: "Read SKILL.md or deterministic content manifest", Flags: []CommandFlag{{Name: "format", Type: "string", Default: "text", Description: "text or json"}}, Capabilities: []string{"portable-skill-v1", "source-provenance", "json-output"}},
+		{Name: "skills export", Synopsis: "goroff skills export --dir DIRECTORY [--format text|json] NAME", Description: "Explicit new-directory local export without replacement", Flags: []CommandFlag{{Name: "dir", Type: "string", Default: "", Description: "Explicit destination parent"}, {Name: "format", Type: "string", Default: "text", Description: "text or json receipt"}}, Capabilities: []string{"explicit-local-export", "no-replacement", "portable-skill-v1", "json-output"}},
+		{Name: "analyze", Synopsis: "goroff analyze [OPTIONS] [FILE]", Description: "Classify syntax, profiles and processing requirements without execution",
 			Flags: []CommandFlag{
 				{Name: "format", Type: "string", Default: "text", Description: "text, json or jsonl"},
 				{Name: "details", Type: "bool", Default: "false", Description: "Detailed evidence in text output"},
@@ -158,7 +158,7 @@ func GetInventory() []CommandInventoryItem {
 				{Name: "max-findings", Type: "int", Default: "100000", Description: "Maximum analysis findings"},
 				{Name: "max-work", Type: "int", Default: "67108864", Description: "Node/rule/source-byte work budget"},
 			}, Capabilities: []string{"feature-analysis", "profile-evidence", "source-provenance", "bounded-includes", "declarative-rules", "json-output", "jsonl-output", "text-output"}},
-		{Name: "lint", Synopsis: "gtroff lint [OPTIONS] [FILE ...]", Description: "Apply structural man documentation policy to explicit source snapshots", Flags: []CommandFlag{
+		{Name: "lint", Synopsis: "goroff lint [OPTIONS] [FILE ...]", Description: "Apply structural man documentation policy to explicit source snapshots", Flags: []CommandFlag{
 			{Name: "format", Type: "string", Default: "text", Description: "Output: text, json or jsonl"},
 			{Name: "rules", Type: "string", Default: "", Description: "Explicit JSON policy file"},
 			{Name: "enable", Type: "string", Default: "", Description: "Comma-separated rule IDs to enable"},
@@ -179,7 +179,7 @@ func GetInventory() []CommandInventoryItem {
 			{Name: "max-findings", Type: "int", Default: "100000", Description: "Maximum findings including suppressed"},
 			{Name: "max-work", Type: "int", Default: "67108864", Description: "Shared charged work budget"},
 		}, Capabilities: []string{"structural-lint", "extensible-rules", "policy-suppression", "collection-checks", "source-provenance", "bounded-includes", "json-output", "jsonl-output", "text-output"}},
-		{Name: "diff", Synopsis: "gtroff diff [OPTIONS] BEFORE AFTER", Description: "Compare documentation revisions with original-source provenance", Flags: []CommandFlag{
+		{Name: "diff", Synopsis: "goroff diff [OPTIONS] BEFORE AFTER", Description: "Compare documentation revisions with original-source provenance", Flags: []CommandFlag{
 			{Name: "view", Type: "string", Default: "semantic", Description: "Compare semantic man content or source bytes"},
 			{Name: "format", Type: "string", Default: "text", Description: "Output: text, summary, unified, json or jsonl"},
 			{Name: "strict", Type: "bool", Default: "false", Description: "Reject source/model/ambiguity diagnostics"},
@@ -198,7 +198,7 @@ func GetInventory() []CommandInventoryItem {
 			{Name: "max-work", Type: "int", Default: "67108864", Description: "Shared comparison work budget"},
 			{Name: "max-output-bytes", Type: "int", Default: "33554432", Description: "Serialized output byte budget"},
 		}, Capabilities: []string{"semantic-diff", "source-diff", "change-provenance", "ambiguous-matches", "bounded-includes", "json-output", "jsonl-output", "text-output"}},
-		{Name: "edit", Synopsis: "gtroff edit [OPTIONS] [FILE]", Description: "Plan source-backed transformations and explicit guarded writes", Flags: []CommandFlag{
+		{Name: "edit", Synopsis: "goroff edit [OPTIONS] [FILE]", Description: "Plan source-backed transformations and explicit guarded writes", Flags: []CommandFlag{
 			{Name: "select", Type: "string", Default: "source[source-id=1]", Description: "Stateless selector for each command"},
 			{Name: "operation", Type: "string", Default: "", Description: "Transformation operation"},
 			{Name: "text", Type: "string", Default: "", Description: "Literal data or exact source bytes, depending on operation"},
@@ -234,7 +234,7 @@ func GetInventory() []CommandInventoryItem {
 			{Name: "max-work", Type: "int", Default: "268435456", Description: "Cumulative query, byte-processing and reparse work"},
 			{Name: "max-output-bytes", Type: "int", Default: "33554432", Description: "Serialized preview/output byte cap"},
 		}, Capabilities: []string{"source-backed-editing", "stateless-query", "selection-restrictions", "in-memory-plans", "explicit-guarded-output", "bounded-includes", "json-output", "diff-output", "raw-output"}},
-		{Name: "script", Synopsis: "gtroff script [OPTIONS] SCRIPT [DOCUMENT]", Description: "Execute Tengo scripts and persistent REPL sessions with explicit document capabilities", Flags: []CommandFlag{
+		{Name: "script", Synopsis: "goroff script [OPTIONS] SCRIPT [DOCUMENT]", Description: "Execute Tengo scripts and persistent REPL sessions with explicit document capabilities", Flags: []CommandFlag{
 			{Name: "repl", Type: "bool", Default: "false", Description: "Persistent native cells from stdin"},
 			{Name: "prompt", Type: "bool", Default: "true", Description: "REPL prompts on stderr"},
 			{Name: "max-cells", Type: "int", Default: "1000", Description: "Cumulative attempted REPL cells"},
@@ -261,13 +261,13 @@ func GetInventory() []CommandInventoryItem {
 		}, Capabilities: []string{"optional-tengo", "persistent-session", "transactional-cells", "pending-publication-retry", "stateless-query", "in-memory-transforms", "staged-output", "explicit-guarded-output", "bounded-includes"}},
 		{
 			Name:        "render",
-			Synopsis:    "gtroff render --format html|png|jpg [OPTIONS] [FILE]",
+			Synopsis:    "goroff render --format html|png|jpg [OPTIONS] [FILE]",
 			Description: "Export a semantic man page to HTML or paginated images",
 			Flags: []CommandFlag{
 				{Name: "format", Type: "string", Default: "html", Description: "Output format: html, png or jpg"},
 				{Name: "o", Type: "string", Default: "-", Description: "Output destination; '-' means stdout"},
 				{Name: "section", Type: "string", Description: "Select all matching sections/subsections"},
-				{Name: "node", Type: "string", Description: "Select an AST source ID shown by gtroff ast"},
+				{Name: "node", Type: "string", Description: "Select an AST source ID shown by goroff ast"},
 				{Name: "theme", Type: "string", Default: "light", Description: "Color theme: light or dark"},
 				{Name: "title", Type: "string", Description: "Override the document title"},
 				{Name: "fragment", Type: "bool", Default: "false", Description: "Write styled article without document shell"},
@@ -294,7 +294,7 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:        "image generate",
-			Synopsis:    "gtroff image generate [--format png|jpg] [OPTIONS] [FILE]",
+			Synopsis:    "goroff image generate [--format png|jpg] [OPTIONS] [FILE]",
 			Description: "Render a man page to paginated PNG or JPEG images",
 			Flags: []CommandFlag{
 				{Name: "format", Type: "string", Default: "png", Description: "Output format: png or jpg"},
@@ -302,7 +302,7 @@ func GetInventory() []CommandInventoryItem {
 				{Name: "theme", Type: "string", Default: "light", Description: "Color theme: light or dark"},
 				{Name: "title", Type: "string", Description: "Override the document title"},
 				{Name: "section", Type: "string", Description: "Select all matching sections/subsections"},
-				{Name: "node", Type: "string", Description: "Select an AST source ID shown by gtroff ast"},
+				{Name: "node", Type: "string", Description: "Select an AST source ID shown by goroff ast"},
 				{Name: "strict", Type: "bool", Default: "false", Description: "Reject any semantic/render diagnostic"},
 				{Name: "width", Type: "int", Default: "1000", Description: "Image page width in pixels"},
 				{Name: "margin", Type: "int", Default: "48", Description: "Image page margin in pixels"},
@@ -319,7 +319,7 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:        "convert",
-			Synopsis:    "gtroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]",
+			Synopsis:    "goroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]",
 			Description: "Convert supported HTML and man structure",
 			Flags: []CommandFlag{
 				{Name: "from", Type: "string", Description: "Choose html or roff"},
@@ -334,7 +334,7 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:        "serve",
-			Synopsis:    "gtroff serve --root DIR [--root DIR ...] [OPTIONS]",
+			Synopsis:    "goroff serve --root DIR [--root DIR ...] [OPTIONS]",
 			Description: "Browse and search explicit man-page directories over HTTP",
 			Flags: []CommandFlag{
 				{Name: "root", Type: "[]string", Description: "Required, repeatable explicit man directory"},
@@ -351,7 +351,7 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:        "view",
-			Synopsis:    "gtroff view [OPTIONS] FILE",
+			Synopsis:    "goroff view [OPTIONS] FILE",
 			Description: "Open a man source file in the optional Shiny viewer",
 			Flags: []CommandFlag{
 				{Name: "title", Type: "string", Description: "Optional window/document title override"},
@@ -370,7 +370,7 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:        "commands",
-			Synopsis:    "gtroff commands [--format json|text]",
+			Synopsis:    "goroff commands [--format json|text]",
 			Description: "Write a machine-readable command inventory to stdout",
 			Flags: []CommandFlag{
 				{Name: "format", Type: "string", Default: "json", Description: "Output format: json or text"},
@@ -379,25 +379,25 @@ func GetInventory() []CommandInventoryItem {
 		},
 		{
 			Name:         "man",
-			Synopsis:     "gtroff man [COMMAND]",
-			Description:  "Write a deterministic man(7) page for gtroff or one command to stdout",
+			Synopsis:     "goroff man [COMMAND]",
+			Description:  "Write a deterministic man(7) page for goroff or one command to stdout",
 			Capabilities: []string{"man-page-generation", "deterministic-output"},
 		},
 		{
 			Name:         "completion",
-			Synopsis:     "gtroff completion bash|zsh|fish|powershell",
+			Synopsis:     "goroff completion bash|zsh|fish|powershell",
 			Description:  "Write shell completion source to stdout",
 			Capabilities: []string{"shell-completions", "bash", "zsh", "fish", "powershell"},
 		},
 		{
 			Name:         "version",
-			Synopsis:     "gtroff version",
+			Synopsis:     "goroff version",
 			Description:  "Show build information",
 			Capabilities: []string{"version-metadata"},
 		},
 		{
 			Name:         "help",
-			Synopsis:     "gtroff help [COMMAND]",
+			Synopsis:     "goroff help [COMMAND]",
 			Description:  "Show help for a command",
 			Capabilities: []string{"interactive-help"},
 		},

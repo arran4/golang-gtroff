@@ -14,7 +14,7 @@ open root "absent.1": open absent.1: file does not exist
 documentation diff input is incomplete or invalid: after has no source snapshot
 after input was not loaded following before-input failure
 -- stderr.txt --
-gtroff: documentation diff input is incomplete or invalid: before has no captured files
+goroff: documentation diff input is incomplete or invalid: before has no captured files
 documentation diff input is incomplete or invalid
 open root "absent.1": open absent.1: file does not exist
 documentation diff input is incomplete or invalid: after has no source snapshot

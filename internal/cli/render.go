@@ -8,23 +8,23 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/fontset"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderhtml"
-	"github.com/arran4/golang-gtroff/renderimage"
+	"github.com/arran4/golang-roff/cmd"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/fontset"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderhtml"
+	"github.com/arran4/golang-roff/renderimage"
 )
 
-// Render is a subcommand `gtroff render` Export a semantic man page to HTML or paginated images
+// Render is a subcommand `goroff render` Export a semantic man page to HTML or paginated images
 //
-// Usage: gtroff render --format html|png|jpg [OPTIONS] [FILE]
+// Usage: goroff render --format html|png|jpg [OPTIONS] [FILE]
 //
 // Export common Linux man syntax to HTML or paginated PNG/JPEG with bundled Go fonts.
 // FILE defaults to '-' (stdin). No includes or external resources are loaded.
 //
 //   --section HEADING       Select all matching sections/subsections
-//   --node ID               Select an AST source ID shown by gtroff ast
+//   --node ID               Select an AST source ID shown by goroff ast
 //   --theme light|dark      Default: light
 //   --title TEXT            Override the document title
 //   --fragment              Write a styled article without an HTML document shell
@@ -67,7 +67,7 @@ import (
 //
 //	format: --format Output format: html, png or jpg (default: "html")
 //	section: --section Select all matching sections/subsections (default: "")
-//	node: --node Select an AST source ID shown by gtroff ast (default: "")
+//	node: --node Select an AST source ID shown by goroff ast (default: "")
 //	output: -o (default: "-") Atomic regular-file replacement; '-' means stdout
 //	theme: --theme Default: light (default: "light")
 //	title: --title Override the document title (default: "")
@@ -176,13 +176,13 @@ func Render(format, section, node, output, theme, title string, fragment, noAnch
 	return nil
 }
 
-const renderHelp = `Usage: gtroff render --format html|png|jpg [OPTIONS] [FILE]
+const renderHelp = `Usage: goroff render --format html|png|jpg [OPTIONS] [FILE]
 
 Export common Linux man syntax to HTML or paginated PNG/JPEG with bundled Go fonts.
 FILE defaults to '-' (stdin). No includes or external resources are loaded.
 
   --section HEADING       Select all matching sections/subsections
-  --node ID               Select an AST source ID shown by gtroff ast
+  --node ID               Select an AST source ID shown by goroff ast
   --theme light|dark      Default: light
   --title TEXT            Override the document title
   --fragment              Write a styled article without an HTML document shell

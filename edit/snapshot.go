@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/source"
 )
 
 // capturedFS is deliberately unable to open a file not captured in the initial

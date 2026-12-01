@@ -2,7 +2,7 @@ test: subcommand help documents selectors, output and error contracts
 -- args.json --
 ["ast","--help"]
 -- stdout.txt --
-Usage: gtroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]
+Usage: goroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]
 
 Inspect syntax with original source, stable document-local IDs and byte spans.
 FILE defaults to '-' (stdin). The default package is man and format is json.

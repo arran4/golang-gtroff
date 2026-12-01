@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/source"
 )
 
 type suppression struct {
@@ -47,7 +47,7 @@ func parseSuppressions(c *Context, registry *Registry, meter *budget) ([]suppres
 				return groff.WalkPrune
 			}
 			text := strings.TrimSpace(raw[3:])
-			if !strings.HasPrefix(text, "gtroff-lint-") {
+			if !strings.HasPrefix(text, "goroff-lint-") {
 				return groff.WalkPrune
 			}
 			if err := meter.spend(len(text)); err != nil {
@@ -58,7 +58,7 @@ func parseSuppressions(c *Context, registry *Registry, meter *budget) ([]suppres
 			valid := len(parts) == 2
 			command := ""
 			if len(parts) > 0 {
-				command = strings.TrimPrefix(parts[0], "gtroff-lint-")
+				command = strings.TrimPrefix(parts[0], "goroff-lint-")
 			}
 			if command != "disable" && command != "enable" && command != "disable-next-line" {
 				valid = false
@@ -76,7 +76,7 @@ func parseSuppressions(c *Context, registry *Registry, meter *budget) ([]suppres
 				}
 			}
 			if !valid {
-				diagnostics = append(diagnostics, ConfigDiagnostic{c.index, file.ID(), node.Span(), "invalid lint suppression; expected gtroff-lint-disable, enable or disable-next-line followed by known comma-separated rule IDs (or all)"})
+				diagnostics = append(diagnostics, ConfigDiagnostic{c.index, file.ID(), node.Span(), "invalid lint suppression; expected goroff-lint-disable, enable or disable-next-line followed by known comma-separated rule IDs (or all)"})
 				return groff.WalkPrune
 			}
 			for _, id := range ids {

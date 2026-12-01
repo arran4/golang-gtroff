@@ -1,7 +1,7 @@
 # Semantic HTML/man conversion
 
-Use `gtroff convert --from html --to roff -i article.html -o article.1`, or
-`gtroff convert --from roff --to html -i article.1 -o article.html`. Both default
+Use `goroff convert --from html --to roff -i article.html -o article.1`, or
+`goroff convert --from roff --to html -i article.1 -o article.html`. Both default
 to stdin/stdout (`-`). HTML uses the same self-contained output and bundled Go
 Regular/Bold/Italic/Mono fonts as `render`; `--fragment` and `--assets omit-fonts`
 are available for HTML output. Use `render` for selection, custom fonts and
@@ -56,7 +56,7 @@ cannot retain them. Arbitrary nested headings/layout are outside this profile.
 ## API
 
 ```go
-// Imports: "github.com/arran4/golang-gtroff/convert"
+// Imports: "github.com/arran4/golang-roff/convert"
 input, err := convert.ImportHTML(strings.NewReader(htmlSource), convert.Options{})
 if err != nil {
     return err

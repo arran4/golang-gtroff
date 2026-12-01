@@ -11,17 +11,17 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/docdiff"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/docdiff"
+	"github.com/arran4/golang-roff/source"
 )
 
 func TestDiffExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
+	binary := filepath.Join(dir, "goroff")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
+	build := exec.Command("go", "build", "-o", binary, "./cmd/goroff")
 	build.Env = append(os.Environ(), "CGO_ENABLED=0")
 	if out, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build diff: %v %s", err, out)

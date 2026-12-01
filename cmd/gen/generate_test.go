@@ -17,7 +17,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/atomicfile"
 	"golang.org/x/tools/txtar"
 )
 
@@ -171,7 +171,7 @@ func TestGeneratorCheckAndLateDestinationFailure(t *testing.T) {
 	}
 	assertGenerationFile(t, paths.macros, []byte("stale first output"))
 	assertGenerationFile(t, paths.lines, before)
-	if paths, err := filepath.Glob(filepath.Join(dir, ".gtroff-gen-*")); err != nil || len(paths) != 0 {
+	if paths, err := filepath.Glob(filepath.Join(dir, ".goroff-gen-*")); err != nil || len(paths) != 0 {
 		t.Fatal("failed command left staging", paths, err)
 	}
 }

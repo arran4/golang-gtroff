@@ -2,7 +2,7 @@ skills-export-help: portable skills discovery/export policy.
 -- args.json --
 ["help", "skills", "export"]
 -- stdout.txt --
-Usage: gtroff skills export --dir DIRECTORY [--format text|json] NAME
+Usage: goroff skills export --dir DIRECTORY [--format text|json] NAME
 
 Export bundled portable instruction files into DIRECTORY/NAME. The parent is
 explicit; no agent config/home directory is guessed. Missing parent directories

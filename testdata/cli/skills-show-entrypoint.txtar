@@ -1,19 +1,19 @@
 skills-show-entrypoint: portable skills discovery/export policy.
 -- args.json --
-["skills", "show", "gtroff-query-extract"]
+["skills", "show", "goroff-query-extract"]
 -- stdout.txt --
 ---
-name: gtroff-query-extract
-description: Locate and cite roff/man documentation fragments with gtroff structural queries and source-linked extraction records. Use for sections, definitions, exact source and machine-readable documentation evidence.
+name: goroff-query-extract
+description: Locate and cite roff/man documentation fragments with goroff structural queries and source-linked extraction records. Use for sections, definitions, exact source and machine-readable documentation evidence.
 metadata:
-  version: "1.0.0"
-  contract: "gtroff-query-extract-v1"
+  version: "1.2.0"
+  contract: "goroff-query-extract-v1"
 ---
 
-Use the available `gtroff` executable to inspect captured roff/man source. Prefer
+Use the available `goroff` executable to inspect captured roff/man source. Prefer
 stateless selectors and source-linked records over dumping a whole AST.
 
-Check `gtroff commands --format json` and relevant generated help when choosing
+Check `goroff commands --format json` and relevant generated help when choosing
 flags. This recipe requires query/extract and schema version 1; it does not imply
 that every roadmap command is installed. Read [query/extraction recipes](references/query-extract.md)
 for selector quoting, output contracts and provenance details.

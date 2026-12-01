@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing/fstest"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/author"
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/author"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func ExampleParseAST_semanticComparison() {

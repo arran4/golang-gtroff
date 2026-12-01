@@ -7,10 +7,10 @@ fetches network resources nor evaluates macros. `groff.ParseAST` continues to
 parse one source without any implicit filesystem access.
 
 ```sh
-./gtroff sources document.1
-./gtroff sources --format text --root docs docs/document.1
-./gtroff sources --no-includes document.1
-./gtroff sources --root docs - < fragment.roff
+./goroff sources document.1
+./goroff sources --format text --root docs docs/document.1
+./goroff sources --no-includes document.1
+./goroff sources --root docs - < fragment.roff
 ```
 
 These are real generated commands. `sources` exposes the shared input layer for
@@ -132,12 +132,12 @@ CLI exit codes are 0 for permissive reports, 1 for strict diagnostics, 2 for usa
 and 3 for I/O/resource/cancellation failure; partial JSON includes an error.
 Diagnostics sort by source occurrence, byte offset and stable insertion order.
 
-`gtroff extract` uses this shared source policy. Records retain original-file
+`goroff extract` uses this shared source policy. Records retain original-file
 provenance and include relationships; exact parent source is not expanded into
 child bytes. Explicit file output protects every loaded original source. See
 [extraction](extract.md).
 
-`gtroff lint` reuses this loader for every explicit root input. Its byte/node/file
+`goroff lint` reuses this loader for every explicit root input. Its byte/node/file
 budgets span the whole collection; policy findings retain document and source
 occurrence identities. See [lint policy](lint.md) for strict input handling and
 conservative behavior around missing or deliberately disabled includes.

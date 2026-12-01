@@ -12,7 +12,7 @@ Home directory.
 Search path.
 -- stdout.txt --
 -- stderr.txt --
-gtroff: HTML requires semantic selection
-Run 'gtroff help' for usage.
+goroff: HTML requires semantic selection
+Run 'goroff help' for usage.
 -- exit.txt --
 2

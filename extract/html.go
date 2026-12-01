@@ -4,10 +4,10 @@ import (
 	"bytes"
 	"errors"
 
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/renderhtml"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/renderhtml"
+	"github.com/arran4/golang-roff/source"
 )
 
 func (b *builder) render(model *man.Document, node *man.Node, record *Record) (string, error) {

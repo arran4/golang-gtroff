@@ -5,13 +5,13 @@
 ### CLI
 
 ```sh
-gtroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' app.1
+goroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' app.1
 ```
 
 For streaming JSON records with source SHA-256 digests and headings:
 
 ```sh
-gtroff extract --format jsonl 'section[name="ENVIRONMENT"] definition' app.1
+goroff extract --format jsonl 'section[name="ENVIRONMENT"] definition' app.1
 ```
 
 ### Go
@@ -35,14 +35,14 @@ Read `rec.Term`, `rec.Description`, `rec.Source.Name`, `rec.Span.Start.Line`, an
 Match by exact option flag or substring:
 
 ```sh
-gtroff query --format text 'section[name="OPTIONS"] definition[term="--verbose"]' app.1
-gtroff query --format json 'definition[term^="--"]' app.1
+goroff query --format text 'section[name="OPTIONS"] definition[term="--verbose"]' app.1
+goroff query --format json 'definition[term^="--"]' app.1
 ```
 
 To inspect the underlying syntax macro line rather than the semantic man projection:
 
 ```sh
-gtroff query --view syntax --format grep 'macro[macro=".B"][arg.0="--verbose"]' app.1
+goroff query --view syntax --format grep 'macro[macro=".B"][arg.0="--verbose"]' app.1
 ```
 
 ## Export structured records without losing provenance

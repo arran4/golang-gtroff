@@ -3,7 +3,7 @@ package main
 import (
 	"bytes"
 	"errors"
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 	"io"
 	"os"
 	"path/filepath"

@@ -13,7 +13,7 @@ after input error: source set resource limit exceeded
 diff error: documentation diff input is incomplete or invalid: after has no source snapshot
 source set resource limit exceeded
 -- stderr.txt --
-gtroff: documentation diff input is incomplete or invalid: after has no source snapshot
+goroff: documentation diff input is incomplete or invalid: after has no source snapshot
 source set resource limit exceeded
 -- exit.txt --
 3

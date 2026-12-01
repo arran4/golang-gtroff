@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func TestWorkingForkRetainsBaselineAndIsolatesPlans(t *testing.T) {

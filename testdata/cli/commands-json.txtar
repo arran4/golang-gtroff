@@ -9,7 +9,7 @@ test: commands produces schemaVersion 1 json inventory
   "commands": [
     {
       "name": "validate",
-      "synopsis": "gtroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]",
+      "synopsis": "goroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]",
       "description": "Check roff syntax and report diagnostics",
       "flags": [
         {
@@ -40,7 +40,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "ast",
-      "synopsis": "gtroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]",
+      "synopsis": "goroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]",
       "description": "Inspect a source-aware syntax tree",
       "flags": [
         {
@@ -76,7 +76,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "sources",
-      "synopsis": "gtroff sources [OPTIONS] [FILE]",
+      "synopsis": "goroff sources [OPTIONS] [FILE]",
       "description": "Inspect bounded local includes and source provenance",
       "flags": [
         {
@@ -143,7 +143,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "query",
-      "synopsis": "gtroff query [OPTIONS] SELECTOR [FILE]",
+      "synopsis": "goroff query [OPTIONS] SELECTOR [FILE]",
       "description": "Select source-aware documentation with stateless structural queries",
       "flags": [
         {
@@ -247,7 +247,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "extract",
-      "synopsis": "gtroff extract [OPTIONS] SELECTOR [FILE]",
+      "synopsis": "goroff extract [OPTIONS] SELECTOR [FILE]",
       "description": "Export selected source fragments and structured documentation records",
       "flags": [
         {
@@ -377,7 +377,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "skills",
-      "synopsis": "gtroff skills COMMAND [OPTIONS]",
+      "synopsis": "goroff skills COMMAND [OPTIONS]",
       "description": "Discover static portable query/extraction instructions",
       "capabilities": [
         "bundled-agent-recipes",
@@ -386,7 +386,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "skills list",
-      "synopsis": "gtroff skills list [--format text|json]",
+      "synopsis": "goroff skills list [--format text|json]",
       "description": "List skill versions and manifest identities",
       "flags": [
         {
@@ -403,7 +403,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "skills show",
-      "synopsis": "gtroff skills show [--format text|json] NAME",
+      "synopsis": "goroff skills show [--format text|json] NAME",
       "description": "Read SKILL.md or deterministic content manifest",
       "flags": [
         {
@@ -421,7 +421,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "skills export",
-      "synopsis": "gtroff skills export --dir DIRECTORY [--format text|json] NAME",
+      "synopsis": "goroff skills export --dir DIRECTORY [--format text|json] NAME",
       "description": "Explicit new-directory local export without replacement",
       "flags": [
         {
@@ -445,7 +445,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "analyze",
-      "synopsis": "gtroff analyze [OPTIONS] [FILE]",
+      "synopsis": "goroff analyze [OPTIONS] [FILE]",
       "description": "Classify syntax, profiles and processing requirements without execution",
       "flags": [
         {
@@ -544,7 +544,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "lint",
-      "synopsis": "gtroff lint [OPTIONS] [FILE ...]",
+      "synopsis": "goroff lint [OPTIONS] [FILE ...]",
       "description": "Apply structural man documentation policy to explicit source snapshots",
       "flags": [
         {
@@ -671,7 +671,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "diff",
-      "synopsis": "gtroff diff [OPTIONS] BEFORE AFTER",
+      "synopsis": "goroff diff [OPTIONS] BEFORE AFTER",
       "description": "Compare documentation revisions with original-source provenance",
       "flags": [
         {
@@ -789,7 +789,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "edit",
-      "synopsis": "gtroff edit [OPTIONS] [FILE]",
+      "synopsis": "goroff edit [OPTIONS] [FILE]",
       "description": "Plan source-backed transformations and explicit guarded writes",
       "flags": [
         {
@@ -999,7 +999,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "script",
-      "synopsis": "gtroff script [OPTIONS] SCRIPT [DOCUMENT]",
+      "synopsis": "goroff script [OPTIONS] SCRIPT [DOCUMENT]",
       "description": "Tengo scripting is disabled in this build (-tags noscripting)",
       "flags": [
         {
@@ -1145,7 +1145,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "render",
-      "synopsis": "gtroff render --format html|png|jpg [OPTIONS] [FILE]",
+      "synopsis": "goroff render --format html|png|jpg [OPTIONS] [FILE]",
       "description": "Export a semantic man page to HTML or paginated images",
       "flags": [
         {
@@ -1168,7 +1168,7 @@ test: commands produces schemaVersion 1 json inventory
         {
           "name": "node",
           "type": "string",
-          "description": "Select an AST source ID shown by gtroff ast"
+          "description": "Select an AST source ID shown by goroff ast"
         },
         {
           "name": "theme",
@@ -1302,7 +1302,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "image generate",
-      "synopsis": "gtroff image generate [--format png|jpg] [OPTIONS] [FILE]",
+      "synopsis": "goroff image generate [--format png|jpg] [OPTIONS] [FILE]",
       "description": "Render a man page to paginated PNG or JPEG images",
       "flags": [
         {
@@ -1336,7 +1336,7 @@ test: commands produces schemaVersion 1 json inventory
         {
           "name": "node",
           "type": "string",
-          "description": "Select an AST source ID shown by gtroff ast"
+          "description": "Select an AST source ID shown by goroff ast"
         },
         {
           "name": "strict",
@@ -1414,7 +1414,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "convert",
-      "synopsis": "gtroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]",
+      "synopsis": "goroff convert --from html|roff --to roff|html [-i FILE] [-o FILE] [--strict]",
       "description": "Convert supported HTML and man structure",
       "flags": [
         {
@@ -1466,7 +1466,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "serve",
-      "synopsis": "gtroff serve --root DIR [--root DIR ...] [OPTIONS]",
+      "synopsis": "goroff serve --root DIR [--root DIR ...] [OPTIONS]",
       "description": "Browse and search explicit man-page directories over HTTP",
       "flags": [
         {
@@ -1531,7 +1531,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "view",
-      "synopsis": "gtroff view [OPTIONS] FILE",
+      "synopsis": "goroff view [OPTIONS] FILE",
       "description": "Open a man source file in the optional Shiny viewer",
       "flags": [
         {
@@ -1606,7 +1606,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "commands",
-      "synopsis": "gtroff commands [--format json|text]",
+      "synopsis": "goroff commands [--format json|text]",
       "description": "Write a machine-readable command inventory to stdout",
       "flags": [
         {
@@ -1624,8 +1624,8 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "man",
-      "synopsis": "gtroff man [COMMAND]",
-      "description": "Write a deterministic man(7) page for gtroff or one command to stdout",
+      "synopsis": "goroff man [COMMAND]",
+      "description": "Write a deterministic man(7) page for goroff or one command to stdout",
       "capabilities": [
         "man-page-generation",
         "deterministic-output"
@@ -1633,7 +1633,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "completion",
-      "synopsis": "gtroff completion bash|zsh|fish|powershell",
+      "synopsis": "goroff completion bash|zsh|fish|powershell",
       "description": "Write shell completion source to stdout",
       "capabilities": [
         "shell-completions",
@@ -1645,7 +1645,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "version",
-      "synopsis": "gtroff version",
+      "synopsis": "goroff version",
       "description": "Show build information",
       "capabilities": [
         "version-metadata"
@@ -1653,7 +1653,7 @@ test: commands produces schemaVersion 1 json inventory
     },
     {
       "name": "help",
-      "synopsis": "gtroff help [COMMAND]",
+      "synopsis": "goroff help [COMMAND]",
       "description": "Show help for a command",
       "capabilities": [
         "interactive-help"

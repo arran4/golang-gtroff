@@ -2,7 +2,7 @@
 
 This walkthrough covers a realistic command-line lifecycle for a manual page: validating, linting, querying, extracting `ENVIRONMENT` variables, making source-preserving edits with previews and explicit writes, converting, and rendering HTML. All steps are verified in-process by [doc_cli_tutorials_test.go](../doc_cli_tutorials_test.go) and [cli-workflow.txtar](../testdata/tutorials/cli-workflow.txtar).
 
-> **Note:** In `gtroff`, flags precede positional arguments (`gtroff COMMAND [FLAGS] INPUT`). Pass `--` before a filename starting with `-`.
+> **Note:** In `goroff`, flags precede positional arguments (`goroff COMMAND [FLAGS] INPUT`). Pass `--` before a filename starting with `-`.
 
 ## Input manual page
 
@@ -30,8 +30,8 @@ Directory used for cached artifacts.
 ## 1. Validate syntax and lint structure
 
 ```sh
-gtroff validate --strict app.1
-gtroff lint --required NAME,SYNOPSIS,DESCRIPTION,ENVIRONMENT --format json app.1
+goroff validate --strict app.1
+goroff lint --required NAME,SYNOPSIS,DESCRIPTION,ENVIRONMENT --format json app.1
 ```
 
 - `validate --strict` exits `0` when all syntax is recognized and no warnings occur (exit `1` on warnings under `--strict`, exit `2` on invalid flags, exit `3` on I/O limits).
@@ -40,8 +40,8 @@ gtroff lint --required NAME,SYNOPSIS,DESCRIPTION,ENVIRONMENT --format json app.1
 ## 2. Query options and extract `ENVIRONMENT` records
 
 ```sh
-gtroff query --format text 'section[name="OPTIONS"] definition[term="--verbose"]' app.1
-gtroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' app.1
+goroff query --format text 'section[name="OPTIONS"] definition[term="--verbose"]' app.1
+goroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' app.1
 ```
 
 CSV output:
@@ -60,7 +60,7 @@ MYAPP_CACHE,"Directory used for cached artifacts.
 Always inspect a preview before modifying disk files:
 
 ```sh
-gtroff edit --dry-run --select 'definition[term="MYAPP_CACHE"]' \
+goroff edit --dry-run --select 'definition[term="MYAPP_CACHE"]' \
   --operation replace-description \
   --text 'Updated cache directory.' app.1
 ```
@@ -68,7 +68,7 @@ gtroff edit --dry-run --select 'definition[term="MYAPP_CACHE"]' \
 Apply to an explicit output file (`-o`) or guard-checked in-place replacement (`--in-place`):
 
 ```sh
-gtroff edit -o app.updated.1 --select 'definition[term="MYAPP_CACHE"]' \
+goroff edit -o app.updated.1 --select 'definition[term="MYAPP_CACHE"]' \
   --operation replace-description \
   --text 'Updated cache directory.' app.1
 ```
@@ -80,11 +80,11 @@ gtroff edit -o app.updated.1 --select 'definition[term="MYAPP_CACHE"]' \
 ## 4. Render HTML or convert
 
 ```sh
-gtroff render --format html -o app.html app.updated.1
-gtroff convert --from roff --to html --fragment --assets omit-fonts -i app.updated.1 -o app-fragment.html
+goroff render --format html -o app.html app.updated.1
+goroff convert --from roff --to html --fragment --assets omit-fonts -i app.updated.1 -o app-fragment.html
 ```
 
 - `render` writes a complete self-contained HTML page (with embedded fonts by default).
-- Use `gtroff serve --root .` to browse and search the updated manual collection over local HTTP (`127.0.0.1:8080`).
+- Use `goroff serve --root .` to browse and search the updated manual collection over local HTTP (`127.0.0.1:8080`).
 
 See [CLI reference](cli.md), [Query reference](query.md), [Extract reference](extract.md), and [Edit reference](edit.md) for all flags and resource limits.

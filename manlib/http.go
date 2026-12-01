@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderhtml"
 )
 
 const contentPolicy = "default-src 'none'; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"

@@ -12,8 +12,8 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[1]
 ROOT = DOCS.parent
 CONTENT_DOCS = DOCS / "content" / "docs"
-REPO_BLOB = "https://github.com/arran4/golang-gtroff/blob/main/"
-REPO_TREE = "https://github.com/arran4/golang-gtroff/tree/main/"
+REPO_BLOB = "https://github.com/arran4/golang-roff/blob/main/"
+REPO_TREE = "https://github.com/arran4/golang-roff/tree/main/"
 
 # Link destinations in the original docs refer to other Markdown files or to
 # repository sources. On the site, link local guides to their Hugo paths.

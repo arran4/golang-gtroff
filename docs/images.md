@@ -1,10 +1,10 @@
 # Paginated PNG/JPEG export
 
 ```sh
-gtroff render --format png -o page.png examples/man-tool.1
-gtroff render --format jpg --theme dark --quality 90 -o page.jpg examples/man-tool.1
-gtroff render --format png --section OPTIONS --single -o options.png examples/man-tool.1
-gtroff render --format png --width 800 --page-height 1000 -o page.png long-page.1
+goroff render --format png -o page.png examples/man-tool.1
+goroff render --format jpg --theme dark --quality 90 -o page.jpg examples/man-tool.1
+goroff render --format png --section OPTIONS --single -o options.png examples/man-tool.1
+goroff render --format png --width 800 --page-height 1000 -o page.png long-page.1
 ```
 
 A single page writes `page.png`; multiple pages write `page-001.png`,
@@ -12,7 +12,7 @@ A single page writes `page.png`; multiple pages write `page-001.png`,
 output accepts exactly one image and rejects a multi-page plan before writing.
 `--single` derives a content-sized height within `--max-height` and `--max-pixels`;
 it errors if the whole document cannot fit. `--node` selects the AST ID shown by
-`gtroff ast`, mapping to its complete semantic block, as for HTML.
+`goroff ast`, mapping to its complete semantic block, as for HTML.
 
 See the [light PNG](../examples/man-tool.png) and [dark JPEG](../examples/man-tool.jpg)
 from the same [synthetic man page](../examples/man-tool.1). Both files are checked
@@ -86,7 +86,7 @@ allocation pattern. The CLI buffers bounded encoded pages before file replacemen
 ## API and error behavior
 
 ```go
-// Imports: "github.com/arran4/golang-gtroff/renderimage"
+// Imports: "github.com/arran4/golang-roff/renderimage"
 plan, err := renderimage.Layout(document, renderimage.Options{Width: 800})
 if err != nil {
     return err

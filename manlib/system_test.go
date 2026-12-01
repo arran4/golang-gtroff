@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 func TestSystemSearchExplicitProbeAndArguments(t *testing.T) {

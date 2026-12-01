@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/arran4/golang-gtroff/agentskill"
+	"github.com/arran4/golang-roff/agentskill"
 )
 
 func ExampleLookup() {
-	bundle, err := agentskill.Lookup("gtroff-query-extract")
+	bundle, err := agentskill.Lookup("goroff-query-extract")
 	if err != nil {
 		panic(err)
 	}
@@ -18,20 +18,20 @@ func ExampleLookup() {
 	manifest := bundle.Manifest()
 	fmt.Println(manifest.Entrypoint, manifest.Contracts.QuerySchema, manifest.Contracts.ExtractSchema)
 	// Output:
-	// gtroff-query-extract 1.0.0
+	// goroff-query-extract 1.2.0
 	// SKILL.md 1 1
 }
 func ExampleExport() {
-	parent, err := os.MkdirTemp("", "gtroff-skills-example-")
+	parent, err := os.MkdirTemp("", "goroff-skills-example-")
 	if err != nil {
 		panic(err)
 	}
 	defer os.RemoveAll(parent)
-	receipt, err := agentskill.Export(context.Background(), "gtroff-query-extract", parent)
+	receipt, err := agentskill.Export(context.Background(), "goroff-query-extract", parent)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println(receipt.Info.Name, receipt.Info.Version, len(receipt.Files))
 	// The caller explicitly chose this temporary parent; no agent config was used.
-	// Output: gtroff-query-extract 1.0.0 4
+	// Output: goroff-query-extract 1.2.0 4
 }

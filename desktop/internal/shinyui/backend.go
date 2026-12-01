@@ -7,7 +7,7 @@ import (
 	"image"
 	"unicode/utf8"
 
-	"github.com/arran4/golang-gtroff/viewer"
+	"github.com/arran4/golang-roff/viewer"
 	"golang.org/x/exp/shiny/driver"
 	"golang.org/x/exp/shiny/screen"
 	"golang.org/x/mobile/event/key"
@@ -25,7 +25,7 @@ func Show(session *viewer.Session) error {
 }
 func run(s screen.Screen, session *viewer.Session) error {
 	state := session.Controller.State()
-	title := "gtroff-view - " + session.Title()
+	title := "goroff-view - " + session.Title()
 	if utf8.RuneCountInString(title) > 200 {
 		title = string([]rune(title)[:200])
 	}

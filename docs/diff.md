@@ -1,16 +1,16 @@
 # Compare documentation revisions
 
-`gtroff diff BEFORE AFTER` compares two explicit source snapshots and retains old
+`goroff diff BEFORE AFTER` compares two explicit source snapshots and retains old
 and new source locations. The default assessment is `man-content-projection`;
 `--view source` assesses `exact-source-bytes`. These are separate views, not a
 claim that identical rendered output, source bytes and interpreted meaning are
 interchangeable. No stable API or complete groff compatibility is promised.
 
 ```sh
-gtroff diff old/tool.1 new/tool.1
-gtroff diff --format json old/tool.1 new/tool.1
-gtroff diff --format jsonl old/tool.1 new/tool.1
-gtroff diff --view source --no-includes old/tool.1 new/tool.1
+goroff diff old/tool.1 new/tool.1
+goroff diff --format json old/tool.1 new/tool.1
+goroff diff --format jsonl old/tool.1 new/tool.1
+goroff diff --view source --no-includes old/tool.1 new/tool.1
 ```
 
 Flags precede both input names. Stdin `-` is allowed on one side. Named files

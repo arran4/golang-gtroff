@@ -10,16 +10,16 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/scriptapi"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/scriptapi"
+	"github.com/arran4/golang-roff/source"
 )
 
-const scriptHelp = `Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
-       gtroff script --repl [OPTIONS] [DOCUMENT]
+const scriptHelp = `Usage: goroff script [OPTIONS] SCRIPT [DOCUMENT]
+       goroff script --repl [OPTIONS] [DOCUMENT]
 
 Run native Tengo with captured roff query/extraction objects. Tengo is included
 in the standard build; compile with -tags noscripting to exclude it.
@@ -63,9 +63,9 @@ Exit: 0 success, 1 script/selection/capability failure, 2 usage,
 3 input/output/resource/cancellation failure. Filesystem writing is explicit.
 `
 
-// Script is a subcommand `gtroff script` Execute Tengo queries and optional in-memory transforms
+// Script is a subcommand `goroff script` Execute Tengo queries and optional in-memory transforms
 //
-// Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
+// Usage: goroff script [OPTIONS] SCRIPT [DOCUMENT]
 //
 // Standard builds include Tengo; compile with -tags noscripting to exclude it.
 // --repl reads persistent cells from stdin with an optional named document.
@@ -199,7 +199,7 @@ func runScript(c scriptCLI, files []string, e Environment) int {
 		return code
 	}
 	if e.Script == nil {
-		return failure(e, "Tengo scripting is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/gtroff")
+		return failure(e, "Tengo scripting is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/goroff")
 	}
 	ctx := e.Context
 	if ctx == nil {

@@ -1,18 +1,18 @@
 # Tengo scripting package
 
-This package embeds Tengo (`github.com/d5/tengo/v2` v2.17.0) over `gtroff`'s source, query, extraction, and source-preserving editing APIs. It is compiled into the standard `./cmd/gtroff` executable by default; source builds can exclude it with `-tags noscripting`.
+This package embeds Tengo (`github.com/d5/tengo/v2` v2.17.0) over `goroff`'s source, query, extraction, and source-preserving editing APIs. It is compiled into the standard `./cmd/goroff` executable by default; source builds can exclude it with `-tags noscripting`.
 
 Build the standard CGO-free executable from the repository root:
 
 ```sh
-CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
-./gtroff script script/examples/inspect.tengo script/examples/environment.1
+CGO_ENABLED=0 go build -o goroff ./cmd/goroff
+./goroff script script/examples/inspect.tengo script/examples/environment.1
 ```
 
 Exclude Tengo from a source build:
 
 ```sh
-CGO_ENABLED=0 go build -tags noscripting -o gtroff ./cmd/gtroff
+CGO_ENABLED=0 go build -tags noscripting -o goroff ./cmd/goroff
 ```
 
 ## Quick example
@@ -42,10 +42,10 @@ Use direct roff editing when writing simple static pages; use scripting for cond
 go test -count=1 ./script/...
 go test -race -count=1 ./script/...
 go vet ./script/...
-go test -tags noscripting -count=1 ./cmd/gtroff ./internal/cli ./agentskill
+go test -tags noscripting -count=1 ./cmd/goroff ./internal/cli ./agentskill
 ```
 
-Go examples are executable in `example_test.go`; `cmd/gtroff/scripting_test.go` builds and runs both the standard executable and the `-tags noscripting` executable.
+Go examples are executable in `example_test.go`; `cmd/goroff/scripting_test.go` builds and runs both the standard executable and the `-tags noscripting` executable.
 
 ## Attribution and packaging notice
 

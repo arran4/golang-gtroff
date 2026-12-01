@@ -1,4 +1,4 @@
-module github.com/arran4/golang-gtroff
+module github.com/arran4/golang-roff
 
 go 1.26.0
 
