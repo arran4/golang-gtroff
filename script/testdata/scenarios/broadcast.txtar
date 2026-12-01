@@ -1,0 +1,55 @@
+Native Tengo scenario: broadcast. Expected outputs are captured by the actual adapter.
+-- program.tengo --
+doc.edit({selector:"definition",operation:"find-replace-source",find:".",text:"!"});doc.emit(doc.preview("diff"))
+-- options.json --
+{"AllowEdits": true}
+-- input/page.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+Old directory.
+.TP
+PATH
+Search path.
+-- after/page.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+!TP
+!B TOOL_HOME
+Old directory!
+!TP
+PATH
+Search path!
+-- error.txt --
+-- report.json --
+{
+  "Calls": 3,
+  "Steps": 2,
+  "Constants": 12,
+  "Diagnostics": [
+    {
+      "code": "broadcast",
+      "message": "command 1 selects 2 logical matches"
+    }
+  ],
+  "SourceDiagnostics": null,
+  "Writes": null
+}
+-- stdout.txt --
+--- page.1
++++ page.1
+@@ -1,8 +1,8 @@
+ .TH TOOL 1
+ .SH ENVIRONMENT
+-.TP
+-.B TOOL_HOME
+-Old directory.
+-.TP
++!TP
++!B TOOL_HOME
++Old directory!
++!TP
+ PATH
+-Search path.
++Search path!

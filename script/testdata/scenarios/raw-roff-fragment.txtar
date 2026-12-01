@@ -1,0 +1,41 @@
+Direct raw roff fragment insertion via append_roff alongside literal escaping.
+-- options.json --
+{"AllowEdits": true}
+-- input/page.1 --
+.TH TOOL 1
+.SH DESCRIPTION
+Initial overview.
+-- program.tengo --
+doc.append_roff("DESCRIPTION", `
+.PP
+Additional documentation.
+.B Important:
+This feature requires configuration.
+`)
+doc.emit(doc.source())
+-- after/page.1 --
+.TH TOOL 1
+.SH DESCRIPTION
+Initial overview.
+.PP
+Additional documentation.
+.B Important:
+This feature requires configuration.
+-- error.txt --
+-- report.json --
+{
+  "Calls": 3,
+  "Steps": 2,
+  "Constants": 5,
+  "Diagnostics": null,
+  "SourceDiagnostics": null,
+  "Writes": null
+}
+-- stdout.txt --
+.TH TOOL 1
+.SH DESCRIPTION
+Initial overview.
+.PP
+Additional documentation.
+.B Important:
+This feature requires configuration.

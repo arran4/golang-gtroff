@@ -1,0 +1,3 @@
+for def in doc.definitions("ENVIRONMENT") {
+    print(def.term + ": " + def.description())
+}

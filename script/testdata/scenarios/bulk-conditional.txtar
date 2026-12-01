@@ -1,0 +1,51 @@
+Conditional bulk loop across document definitions.
+-- options.json --
+{"AllowEdits": true}
+-- input/page.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+Legacy data path.
+.TP
+.B TOOL_LOG
+Log path.
+.TP
+.B TOOL_CACHE
+Legacy cache path.
+-- program.tengo --
+for def in doc.definitions("ENVIRONMENT") {
+    desc := def.description()
+    if len(desc) >= 6 && desc[:6] == "Legacy" {
+        def.set_description("Updated " + def.term + " directory.")
+    }
+}
+for def in doc.definitions("ENVIRONMENT") {
+    print(def.term + "=" + def.description())
+}
+-- after/page.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+\&Updated TOOL_HOME directory.
+.TP
+.B TOOL_LOG
+Log path.
+.TP
+.B TOOL_CACHE
+\&Updated TOOL_CACHE directory.
+-- error.txt --
+-- report.json --
+{
+  "Calls": 13,
+  "Steps": 13,
+  "Constants": 10,
+  "Diagnostics": null,
+  "SourceDiagnostics": null,
+  "Writes": null
+}
+-- stdout.txt --
+TOOL_HOME=Updated TOOL_HOME directory.
+TOOL_LOG=Log path.
+TOOL_CACHE=Updated TOOL_CACHE directory.

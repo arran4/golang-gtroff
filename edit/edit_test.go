@@ -245,6 +245,21 @@ func TestDescriptionsAndLiteralAuthoring(t *testing.T) {
 		t.Fatal(e)
 	}
 }
+func TestRepeatedLiteralDescriptionUpdates(t *testing.T) {
+	w := working(t, ".SH ENVIRONMENT\n.TP\n.B VALUE\nOriginal.\n", Options{})
+	for _, text := range []string{"First.", ".A literal control-like line", "Second."} {
+		execute(t, w, Command{Select: selector(t, "definition[term=VALUE]"), Operation: ReplaceDescription, Text: text})
+		if !strings.Contains(data(t, w), `\&`+text+"\n") {
+			t.Fatal(data(t, w))
+		}
+	}
+	// A real formatting escape remains guarded even behind the literal prefix.
+	w = working(t, ".SH ENVIRONMENT\n.TP\n.B VALUE\n\\&\\fBStyled\\fP\n", Options{})
+	if _, err := w.Plan(context.Background(), Command{Select: selector(t, "definition[term=VALUE]"), Operation: ReplaceDescription, Text: "New."}); !errors.Is(err, ErrNeedsRewrite) {
+		t.Fatal("formatting rewrite was not guarded", err)
+	}
+}
+
 func TestLimitsCancellationAndMalformedPreservation(t *testing.T) {
 	w := working(t, ".SH A\ntext\n", Options{MaxBytes: 32})
 	if _, e := w.Plan(context.Background(), Command{Select: Root(), Operation: InsertAfter, Text: strings.Repeat("x", 40)}); !errors.Is(e, ErrLimit) {
@@ -323,5 +338,9 @@ func TestNamedFragmentEOFAndInvalidLiteral(t *testing.T) {
 		if _, e := w.Plan(context.Background(), c); !errors.Is(e, ErrOptions) {
 			t.Fatal(e)
 		}
+	}
+	execute(t, w, Command{Select: Root(), Operation: AppendRoff, Text: ".PP\n.B Important:\nRaw fragment.\n"})
+	if !strings.Contains(data(t, w), ".B Important:\nRaw fragment.\n") {
+		t.Fatal(data(t, w))
 	}
 }

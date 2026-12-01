@@ -124,3 +124,7 @@ See [extraction](extract.md), [lint](lint.md), [rendering](html.md), [images](im
 ## Source editing
 
 `gtroff edit` previews source-backed in-memory transformations. It shares query selectors and bounded local source loading. Explicit `-o` or `--in-place` is required to write files; `--dry-run` suppresses writes. See [editing](edit.md).
+
+## Optional Tengo execution
+
+Build the optional `script/cli` variant to run document programs. See [scripting](script.md).

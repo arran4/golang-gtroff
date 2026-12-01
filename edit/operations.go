@@ -122,7 +122,7 @@ func (w *Working) commandPatches(ctx context.Context, c Command, matches []query
 				return nil, nil, ErrLimit
 			}
 			patches = append(patches, insert)
-		case AppendParagraph, AppendSection, AppendDefinition:
+		case AppendParagraph, AppendSection, AppendDefinition, AppendRoff:
 			if match.Kind != query.Source && match.Kind != query.Document && match.Kind != query.Section && match.Kind != query.Subsection {
 				return nil, nil, fmt.Errorf("%w: append requires source/document/section/subsection", ErrTarget)
 			}
@@ -138,9 +138,18 @@ func (w *Working) commandPatches(ctx context.Context, c Command, matches []query
 			if err := safeInsertion(ranges, b); err != nil {
 				return nil, nil, err
 			}
-			fragment, err := canonical(c, w.o.MaxBytes)
-			if err != nil {
-				return nil, nil, err
+			var fragment string
+			if c.Operation == AppendRoff {
+				fragment = strings.ReplaceAll(c.Text, "\r\n", "\n")
+				if fragment != "" && !strings.HasSuffix(fragment, "\n") {
+					fragment += "\n"
+				}
+			} else {
+				var err error
+				fragment, err = canonical(c, w.o.MaxBytes)
+				if err != nil {
+					return nil, nil, err
+				}
 			}
 			p.Start = b
 			p.End = b
@@ -362,7 +371,10 @@ func descriptionRange(s string, n *man.Node, d *man.Document) (int, int, bool) {
 		return 0, 0, false
 	}
 	for _, line := range strings.Split(s[start:end], "\n") {
-		if strings.Contains(line, "\\") || strings.HasPrefix(line, ".") || strings.HasPrefix(line, "'") {
+		// ProtectLine emits a leading zero-width escape for literal lines.
+		// It carries no formatting to discard, unlike arbitrary roff escapes.
+		unprotected := strings.TrimPrefix(line, `\&`)
+		if strings.Contains(unprotected, "\\") || unprotected == line && (strings.HasPrefix(line, ".") || strings.HasPrefix(line, "'")) {
 			plain = false
 		}
 	}

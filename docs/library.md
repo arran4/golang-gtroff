@@ -277,3 +277,7 @@ See the [user guide](../readme.md) for commands and limitations.
 ### Source-backed in-memory transforms
 
 The [`edit` package](edit.md) keeps mutable working bytes separate from original ASTs. Hash/version/span plans validate before Apply; filesystem writes require an explicit Commit callback or writer. See [Go examples](../edit/example_test.go).
+
+### Optional Tengo programs
+
+The independent [`script/` module](../script/README.md) embeds Tengo over the source/query/extract/edit APIs. See [Go examples](../script/example_test.go) and [scripting](script.md).

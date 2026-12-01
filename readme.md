@@ -196,6 +196,15 @@ explicit, and no files are modified. [Diff API, identity and failure contracts](
 
 Edits preview in-memory changes by default. Writing requires `-o FILE` or `--in-place`; `--dry-run` suppresses both. See [editing](docs/edit.md).
 
+## Run document programs
+
+```sh
+CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
+./gtroff script script/examples/inspect.tengo script/examples/environment.1
+```
+
+The optional Tengo build supports queries and in-memory edits. See [scripting](docs/script.md).
+
 ## Inspect local source sets
 
 ```sh

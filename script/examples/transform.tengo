@@ -1,0 +1,6 @@
+for def in doc.definitions("ENVIRONMENT") {
+    if def.term == "TOOL_HOME" {
+        def.set_description("Updated tool data directory.")
+    }
+}
+doc.emit(doc.preview())

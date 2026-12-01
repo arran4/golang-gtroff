@@ -1,0 +1,11 @@
+each := func(values, fn) { for value in values { fn(value) } }
+each(doc.definitions("ENVIRONMENT"), func(def) {
+    if def.term == "TOOL_HOME" {
+        doc.emit_json({
+            term: def.term,
+            file: def.source,
+            line: def.line,
+            description: def.description()
+        })
+    }
+})
