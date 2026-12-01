@@ -468,7 +468,7 @@ func smoke(binary, source []byte, project string, m metadata) error {
 	if err := os.WriteFile(samplePath, source, 0600); err != nil {
 		return err
 	}
-	editOut, code, err := run("", "edit", "--select", `section[name="NAME"]`, "--operation", "append-paragraph", "--text", "Release smoke paragraph.", "--format", "json", samplePath)
+	editOut, code, err := run("", "edit", "--select", `section[name="NAME"]`, "--operation", "append-paragraph", "--text", "Release smoke paragraph.", "--format", "raw", samplePath)
 	if err != nil || code != 0 || !bytes.Contains(editOut, []byte("Release smoke paragraph.")) {
 		return fmt.Errorf("edit smoke failed: %d %v %q", code, err, editOut)
 	}
