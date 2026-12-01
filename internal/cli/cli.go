@@ -103,6 +103,7 @@ Commands:
   skills    Discover and export portable agent recipes
   analyze   Classify syntax and processing requirements
   lint      Apply structural documentation policy
+  diff      Compare source-aware documentation revisions
   edit      Plan in-memory transformations and explicit writes
   render    Export a semantic man page to HTML or paginated images
   convert   Convert supported HTML and man structure
@@ -211,6 +212,8 @@ func Run(args []string, e Environment) int {
 		return analyzeCommand(args, e)
 	case "lint":
 		return lintCommand(args, e)
+	case "diff":
+		return diffCommand(args, e)
 	case "edit":
 		return editCommand(args, e)
 	case "validate", "ast":
@@ -247,6 +250,8 @@ func commandHelp(e Environment, command string) int {
 		return writeString(e, analyzeHelp)
 	case "lint":
 		return writeString(e, lintHelp)
+	case "diff":
+		return writeString(e, diffHelp)
 	case "edit":
 		return writeString(e, editHelp)
 	case "convert":
@@ -418,6 +423,7 @@ func runInspect(command string, o inspectOptions, files []string, e Environment)
 //	skills    Discover and export portable agent recipes
 //	analyze   Classify syntax and processing requirements
 //	lint      Apply structural documentation policy
+//	diff      Compare source-aware documentation revisions
 //	edit      Plan in-memory transformations and explicit writes
 //	render    Export a semantic man page to HTML or paginated images
 //	convert   Convert supported HTML and man structure
