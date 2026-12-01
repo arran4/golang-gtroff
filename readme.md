@@ -16,19 +16,33 @@ and [canonical roff](examples/man-tool.canonical.1).
 
 ## Install
 
-Build from a checkout with Go 1.26 or newer:
+### As a Go dependency
+
+```sh
+go get github.com/arran4/golang-gtroff
+```
+
+See [Getting started](docs/getting-started.md), [Go library tutorials](docs/go-tutorials.md), [Go API examples](docs/go-api.md), and the [library guide](docs/library.md).
+
+### CLI from source
+
+Build or install the pure-Go CLI with Go 1.26 or newer:
 
 ```sh
 go build -o gtroff ./cmd/gtroff
 ```
 
-Or install from the same reviewed checkout, with Go's bin directory on PATH:
+Or install directly:
 
 ```sh
 go install ./cmd/gtroff
 ```
 
-For Go library usage, see the [Go API examples](docs/go-api.md) and [library guide](docs/library.md). The optional desktop viewer has a separate build.
+The optional desktop viewer (`gtroff-view`) lives in the separate `desktop/` module.
+
+### Public documentation site
+
+Read guides, tutorials, and reference documentation at [arran4.github.io/golang-gtroff](https://arran4.github.io/golang-gtroff/).
 
 ## Quick start
 
@@ -159,6 +173,19 @@ Syntax recognition, man interpretation and rendering remain separate facts.
 Custom declarative questions supplement the built-in inventory.
 [Analysis API, rules and capability contracts](docs/analyze.md).
 
+## Compare documentation revisions
+
+```sh
+# smoke
+./gtroff diff examples/man-tool.1 examples/man-tool.1
+./gtroff diff --view source --format json examples/man-tool.1 examples/man-tool.1 > source-diff.json
+```
+
+`diff old.1 new.1` reports projected content changes, moves and ambiguous matches
+with both original locations. Semantic view ignores known formatting-only edits;
+source view compares captured bytes. Unsupported and unavailable evidence remains
+explicit, and no files are modified. [Diff API, identity and failure contracts](docs/diff.md).
+
 ## Edit captured source
 
 ```sh
@@ -185,7 +212,7 @@ The optional Tengo build supports queries and in-memory edits. See [scripting](d
 ./gtroff sources --no-includes document.1
 ```
 
-The new workbench source loader resolves literal local includes beneath the input
+The local source loader resolves literal local includes beneath the input
 file's directory or an explicit `--root`. It retains each file's original AST,
 include relationships and source locations without evaluating roff. Stdin needs
 an explicit root for include loading. [Source-set policy and Go API](docs/sources.md).
@@ -262,6 +289,7 @@ separate capability. See the executable examples in `author/example_test.go`.
 
 ## Go libraries
 
+- [Getting started](docs/getting-started.md) and [Go library tutorials](docs/go-tutorials.md)
 - [Library guide](docs/library.md) and [Go API examples](docs/go-api.md)
 - [Source AST](docs/ast.md), [semantic man model](docs/man.md), [query](docs/query.md) and [extraction](docs/extract.md)
 - [Feature analysis](docs/analyze.md), [lint](docs/lint.md), [authoring](docs/author.md) and [source loading](docs/sources.md)

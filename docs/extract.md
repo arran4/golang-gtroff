@@ -188,3 +188,8 @@ CLI exit codes: 0 complete, 1 strict diagnostics, 2 usage/selector errors,
 3 input/output/resource/cancellation failures. Named output is never written on a
 failed operation. If an input cannot be opened and no snapshot exists, the CLI
 reports the failure without inventing records.
+
+The [documentation diff](diff.md) consumer reuses Document records and shared work
+accounting. `Record.MetadataOrigin` is a copied existing man-model origin, so
+metadata can retain the actual title-line span outside a selected content subtree.
+`Report.WorkUnits` is nonserialized accounting for composed operations.

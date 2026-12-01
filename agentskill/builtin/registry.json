@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "name": "gtroff-author-convert",
+      "version": "1.0.0",
+      "description": "Create canonical man pages, convert between HTML and man source, and render deterministic HTML or paginated image outputs.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "editSchema": 1,
+        "capabilities": [
+          "source-backed-editing",
+          "html-to-roff",
+          "roff-to-html",
+          "semantic-normalization",
+          "html-export",
+          "png-export",
+          "jpeg-export"
+        ]
+      }
+    },
+    {
+      "name": "gtroff-edit",
+      "version": "1.0.0",
+      "description": "Apply source-preserving edits to roff/man documents with structural selectors, dry-run previews and guarded explicit writes.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "querySchema": 1,
+        "editSchema": 1,
+        "capabilities": [
+          "source-backed-editing",
+          "stateless-query",
+          "selection-restrictions",
+          "in-memory-plans",
+          "explicit-guarded-output",
+          "bounded-includes"
+        ]
+      }
+    },
+    {
+      "name": "gtroff-inspect-lint",
+      "version": "1.0.0",
+      "description": "Validate syntax, inspect source-aware ASTs and include graphs, analyze roff profiles and lint man documentation collections.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "analyzeSchema": 1,
+        "lintSchema": 1,
+        "capabilities": [
+          "syntax-inspection",
+          "ast-export",
+          "source-graph",
+          "feature-analysis",
+          "structural-lint",
+          "bounded-includes",
+          "source-provenance"
+        ]
+      }
+    },
+    {
+      "name": "gtroff-query-extract",
+      "version": "1.0.0",
+      "description": "Locate and cite roff/man documentation fragments with structural queries and source-linked extraction records.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "querySchema": 1,
+        "extractSchema": 1,
+        "capabilities": [
+          "stateless-query",
+          "structural-selectors",
+          "record-extraction",
+          "source-provenance",
+          "bounded-includes"
+        ]
+      }
+    },
+    {
+      "name": "gtroff-serve-browse",
+      "version": "1.0.0",
+      "description": "Serve and search explicit local manual-page directories over read-only HTTP and launch the optional desktop viewer when installed.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "capabilities": [
+          "http-server",
+          "manlib-index",
+          "read-only-sandbox",
+          "desktop-viewer-launcher"
+        ]
+      }
+    },
+    {
+      "name": "gtroff-workflows",
+      "version": "1.0.0",
+      "description": "Choose between direct roff editing, structural CLI tools and optional backends, detect capabilities and chain multi-step documentation pipelines.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "capabilities": [
+          "command-inventory",
+          "agent-discovery",
+          "stateless-query",
+          "source-backed-editing",
+          "structural-lint"
+        ]
+      }
+    }
+  ]
+}

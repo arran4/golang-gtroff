@@ -5,4 +5,5 @@
 /dist-view/
 /docs/public/
 /docs/resources/
-/docs/content/docs/reference/*.md
+/docs/content/docs/*/*.md
+!/docs/content/docs/*/_index.md

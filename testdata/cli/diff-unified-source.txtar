@@ -1,0 +1,22 @@
+Documentation diff scenario: conventional unified source diff with CRLF.
+-- args.json --
+["diff", "--view", "source", "--format", "unified", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH NAME
+tool \- alpha
+-- input/after.1 --
+.TH TOOL 1
+.SH NAME
+tool \- beta
+-- stdout.txt --
+--- before.1
++++ after.1
+@@ -1,3 +1,3 @@
+ .TH TOOL 1
+ .SH NAME
+-tool \- alpha
++tool \- beta
+-- stderr.txt --
+-- exit.txt --
+1

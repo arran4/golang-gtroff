@@ -46,6 +46,9 @@ type OutputFile struct {
 // return an owned reader; named input is closed before any output is written.
 // In is borrowed and is never closed. Out/Err are borrowed writers.
 type Environment struct {
+	// SkillBundles exposes instructions for capabilities supplied by this build.
+	// ExportSkill must also resolve these bundles to permit explicit exports.
+	SkillBundles []*agentskill.Bundle
 	// ExportSkill grants explicit local bundle export; nil disables host writes.
 	ExportSkill  func(context.Context, string, string) (*agentskill.Receipt, error)
 	Script       scriptapi.Backend
@@ -102,6 +105,7 @@ Commands:
   skills    Discover and export portable agent recipes
   analyze   Classify syntax and processing requirements
   lint      Apply structural documentation policy
+  diff      Compare source-aware documentation revisions
   edit      Plan in-memory transformations and explicit writes
   script    Run optional Tengo with explicit document capabilities
   render    Export a semantic man page to HTML or paginated images
@@ -211,6 +215,8 @@ func Run(args []string, e Environment) int {
 		return analyzeCommand(args, e)
 	case "lint":
 		return lintCommand(args, e)
+	case "diff":
+		return diffCommand(args, e)
 	case "edit":
 		return editCommand(args, e)
 	case "script":
@@ -249,6 +255,8 @@ func commandHelp(e Environment, command string) int {
 		return writeString(e, analyzeHelp)
 	case "lint":
 		return writeString(e, lintHelp)
+	case "diff":
+		return writeString(e, diffHelp)
 	case "edit":
 		return writeString(e, editHelp)
 	case "script":
@@ -422,6 +430,7 @@ func runInspect(command string, o inspectOptions, files []string, e Environment)
 //	skills    Discover and export portable agent recipes
 //	analyze   Classify syntax and processing requirements
 //	lint      Apply structural documentation policy
+//	diff      Compare source-aware documentation revisions
 //	edit      Plan in-memory transformations and explicit writes
 //	script    Run optional Tengo with explicit document capabilities
 //	render    Export a semantic man page to HTML or paginated images

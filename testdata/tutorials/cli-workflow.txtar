@@ -1,0 +1,26 @@
+End-to-end CLI tutorial scenario tested in-process.
+-- app.1 --
+.TH MYAPP 1
+.SH NAME
+myapp \- manage application cache
+.SH SYNOPSIS
+.B myapp
+[\-\-verbose]
+.SH DESCRIPTION
+Manages cache directories.
+.SH OPTIONS
+.TP
+.B \-\-verbose
+Print detailed progress to stderr.
+.SH ENVIRONMENT
+.TP
+.B MYAPP_CACHE
+Directory used for cached artifacts.
+-- expected.csv --
+term,description,file,line
+MYAPP_CACHE,"Directory used for cached artifacts.
+",app.1,14
+-- expected.option.txt --
+Print detailed progress to stderr.
+-- expected.lint.complete --
+true

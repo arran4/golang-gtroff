@@ -1,0 +1,36 @@
+Documentation diff scenario: definition moved across sections and edited.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH OPTIONS
+.TP
+.B TOOL_HOME
+Old home.
+.SH ENVIRONMENT
+.TP
+.B PATH
+Search path.
+-- input/after.1 --
+.TH TOOL 1
+.SH OPTIONS
+.SH ENVIRONMENT
+.TP
+.B PATH
+Search path.
+.TP
+.B TOOL_HOME
+New home.
+-- stdout.txt --
+OPTIONS
+
+  Moved and changed definition: TOOL_HOME (before.1:3 -> after.1:7)
+    From: OPTIONS
+    To:   ENVIRONMENT
+    Before: Old home.
+    After:  New home.
+
+1 change: 1 modified.
+-- stderr.txt --
+-- exit.txt --
+1
