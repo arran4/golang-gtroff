@@ -39,6 +39,8 @@ jobs:
         run: python3 docs/scripts/stage-docs.py
       - name: Build site
         run: hugo --source docs --minify --baseURL 'https://arran4.github.io/golang-gtroff/'
+      - name: Verify staged links and subpath site output
+        run: python3 docs/scripts/verify-site.py
       - name: Upload site only for public main/explicit builds
         if: ${{ github.event_name != 'pull_request' && github.event.repository.private == false }}
         uses: actions/upload-pages-artifact@v5

@@ -36,7 +36,7 @@ func TestEditExplicitWritesAndDryRun(t *testing.T) {
 			if code != 0 || calls != map[bool]int{false: 1, true: 0}[dry] {
 				t.Fatal(code, calls, stderr.String())
 			}
-			if !strings.Contains(out.String(), `"child"`) {
+			if !strings.Contains(out.String(), "--- child\tsha256:") {
 				t.Fatal(out.String())
 			}
 		})

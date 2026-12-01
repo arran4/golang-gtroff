@@ -1,11 +1,11 @@
 ---
 title: "Reference"
-weight: 1
+weight: 50
 bookCollapseSection: false
 ---
 
 # Reference guides
 
-The pages in this section are generated from `docs/*.md` by the site-build step. Edit the original Markdown in `docs/`, not these generated pages.
+Detailed API, CLI command, selector, AST, output format and compatibility specifications generated from `docs/*.md`.
 
-The scope is intentionally limited to implemented behaviour. GNU groff compatibility is not complete.
+`gtroff` covers a documented subset of roff and Linux manual pages; GNU groff compatibility is not complete.

@@ -1,0 +1,17 @@
+Extract ENVIRONMENT variables with bounded includes and provenance.
+-- tool.1 --
+.TH TOOL 1
+.SH NAME
+tool \- sample tool
+.so env.1
+-- env.1 --
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+Directory for tool data.
+.TP
+.B TOOL_CACHE
+Directory for cached output.
+-- expected.txt --
+TOOL_HOME|env.1:2|Directory for tool data.
+TOOL_CACHE|env.1:5|Directory for cached output.

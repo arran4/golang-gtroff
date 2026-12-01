@@ -1,0 +1,30 @@
+Documentation diff scenario: compact summary changelog.
+-- args.json --
+["diff", "--format", "summary", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B LEGACY_DIR
+Legacy directory.
+.TP
+.B TOOL_HOME
+Old directory.
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B TOOL_HOME
+New directory.
+.TP
+.B TOOL_CACHE
+Cache directory.
+-- stdout.txt --
+Summary (semantic): 3 changes: 1 added, 1 removed, 1 modified. [man-content-projection, status=different, complete=true]
+ENVIRONMENT:
+  - definition LEGACY_DIR
+  + definition TOOL_CACHE: Cache directory.
+  ~ definition TOOL_HOME: Old directory. -> New directory.
+-- stderr.txt --
+-- exit.txt --
+1

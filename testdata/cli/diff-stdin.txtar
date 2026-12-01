@@ -1,0 +1,26 @@
+Documentation diff scenario: stdin.
+-- args.json --
+["diff", "-", "after.1"]
+-- stdin.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B HOME
+Old.
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B HOME
+New.
+-- stdout.txt --
+ENVIRONMENT
+
+  Changed definition: HOME (<stdin>:3 -> after.1:3)
+    Before: Old.
+    After:  New.
+
+1 change: 1 modified.
+-- stderr.txt --
+-- exit.txt --
+1

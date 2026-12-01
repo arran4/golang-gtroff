@@ -1,24 +1,89 @@
 # Getting started
 
-**Work in progress:** gtroff is a pure-Go toolkit for a documented subset of roff/man, not a full GNU groff replacement or a stable binary release.
+`gtroff` is a pure-Go library and CLI toolkit for reading, querying, analysing, editing, converting and rendering a documented subset of roff and Linux manual pages. It needs no C toolchain, GNU `groff`, browser process, or font database.
 
-## Requirements and installation
+## Installation and building from source
 
-Use Go 1.26 or later (the project currently specifies Go 1.26.10). The headless command does not require a C toolchain, system groff, browser or installed font package.
+Requires Go 1.26 or newer (`go.mod` specifies `1.26.0` / toolchain `go1.26.10`).
+
+### Install prebuilt or from source
 
 ```sh
 git clone https://github.com/arran4/golang-gtroff.git
 cd golang-gtroff
-go build -o /tmp/gtroff ./cmd/gtroff
-/tmp/gtroff help
-/tmp/gtroff version
+CGO_ENABLED=0 go build -o ./gtroff ./cmd/gtroff
+./gtroff help
+./gtroff version
 ```
 
-Go developers can also install the development version with `go install github.com/arran4/golang-gtroff/cmd/gtroff@latest`. There is no compatibility promise for untagged development code.
+Or install directly with Go:
 
-## Create a manual page
+```sh
+go install github.com/arran4/golang-gtroff/cmd/gtroff@latest
+```
 
-Save this source as `/tmp/hello.1`:
+### Core vs optional builds
+
+| Artifact / Module | What it provides | Build / Run |
+| --- | --- | --- |
+| Core CLI (`./cmd/gtroff`) | `validate`, `ast`, `sources`, `query`, `extract`, `analyze`, `lint`, `edit`, `render`, `image`, `convert`, `serve`, `view` launcher, `skills`, `commands`, `man`, `completion` | `go build ./cmd/gtroff` |
+| Desktop viewer (`desktop/`) | Optional Shiny GUI (`gtroff-view`) used directly or via `gtroff view` | `go -C desktop build ./cmd/gtroff-view` |
+| Optional scripting module (when enabled in a build) | Embedded Tengo scripting and persistent interactive REPL | Built from the separate scripting module when available |
+
+## Using `gtroff` as a Go dependency
+
+Add the root module to your Go project:
+
+```sh
+go get github.com/arran4/golang-gtroff
+```
+
+### First Go program
+
+Parse a manual page into a source-aware AST, build the semantic man model, and extract the `NAME` section:
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"strings"
+
+	groff "github.com/arran4/golang-gtroff"
+	"github.com/arran4/golang-gtroff/man"
+)
+
+func main() {
+	src := ".TH GREET 1\n.SH NAME\ngreet \\- print a greeting\n.SH DESCRIPTION\nWrites a greeting.\n"
+	tree, err := groff.ParseAST(strings.NewReader(src), groff.WithPackage("man"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	doc, err := man.Build(tree, man.Options{Strict: true})
+	if err != nil {
+		log.Fatal(err)
+	}
+	name, err := doc.SelectSection("NAME", false)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Print(name.Text(man.TextOptions{}))
+}
+```
+
+Output:
+
+```text
+NAME
+greet - print a greeting
+```
+
+For full walkthroughs covering raw tokens, queries, `ENVIRONMENT` extraction, bounded includes, authoring and source-preserving edits, read [Go library tutorials](go-tutorials.md).
+
+## First manual page and CLI workflow
+
+Save this file as `hello.1`:
 
 ```roff
 .TH HELLO 1
@@ -28,28 +93,25 @@ hello \- a sample command
 .B hello
 .SH DESCRIPTION
 A small manual page.
+.SH ENVIRONMENT
+.TP
+.B HELLO_MODE
+Controls output formatting.
 ```
 
-Now inspect and export:
+Validate syntax, inspect structure, extract `ENVIRONMENT` variables, and render HTML:
 
 ```sh
-/tmp/gtroff validate --strict /tmp/hello.1
-/tmp/gtroff ast --format text /tmp/hello.1
-/tmp/gtroff ast --format json /tmp/hello.1 > /tmp/hello.ast.json
-/tmp/gtroff render --format html -o /tmp/hello.html /tmp/hello.1
+./gtroff validate --strict hello.1
+./gtroff lint --required NAME,SYNOPSIS,DESCRIPTION hello.1
+./gtroff ast --select section:NAME --format text hello.1
+./gtroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' hello.1
+./gtroff render --format html -o hello.html hello.1
 ```
 
-The default HTML output includes bundled fonts and styles. A successful syntax check does not establish full roff semantic compatibility.
+Next steps:
 
-## Select and convert
-
-```sh
-/tmp/gtroff ast --select section:NAME --format text /tmp/hello.1
-/tmp/gtroff render --section DESCRIPTION -o /tmp/description.html /tmp/hello.1
-/tmp/gtroff convert --from roff --to html -i /tmp/hello.1 -o /tmp/converted.html
-/tmp/gtroff convert --from html --to roff -i examples/convert.html -o /tmp/converted.1
-```
-
-Conversion is semantic and supports a documented subset. Keep the original file.
-
-Read [CLI workflows](workflows.md), [Go API](go-api.md), [CLI reference](cli.md), [AST](ast.md), [semantic man](man.md), [HTML](html.md), and [compatibility](compatibility.md).
+- [Go library tutorials](go-tutorials.md) — complete runnable Go programs and TXTAR-tested workflows.
+- [CLI workflows](workflows.md) — everyday command-line tasks.
+- [Library guide](library.md) and [CLI reference](cli.md) — package and flag contracts.
+- [Compatibility](compatibility.md) — supported roff/man subset and non-goals.

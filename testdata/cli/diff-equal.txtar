@@ -1,0 +1,20 @@
+Documentation diff scenario: equal.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B HOME
+Directory.
+-- input/after.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B HOME
+Directory.
+-- stdout.txt --
+No semantic differences between before.1 and after.1 (projected man content matches; exact source bytes may still differ).
+-- stderr.txt --
+-- exit.txt --
+0

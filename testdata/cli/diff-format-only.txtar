@@ -1,0 +1,21 @@
+Documentation diff scenario: format-only.
+-- args.json --
+["diff", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+.SH ENVIRONMENT
+.TP
+.B HOME
+Home directory.
+-- input/after.1 --
+.TH "TOOL" "1"
+.SH "ENVIRONMENT"
+.TP 8
+\fBHOME\fR
+Home
+directory.
+-- stdout.txt --
+No semantic differences between before.1 and after.1 (projected man content matches; exact source bytes may still differ).
+-- stderr.txt --
+-- exit.txt --
+0

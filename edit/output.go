@@ -9,6 +9,7 @@ import (
 	"reflect"
 
 	"github.com/arran4/golang-gtroff/convert"
+	"github.com/arran4/golang-gtroff/internal/textdiff"
 	"github.com/arran4/golang-gtroff/man"
 	"github.com/arran4/golang-gtroff/source"
 )
@@ -153,23 +154,24 @@ func (p *Plan) WritePreview(ctx context.Context, out io.Writer, format string, m
 			if err := ctx.Err(); err != nil {
 				return err
 			}
-			// One minimal enclosing changed byte interval per physical file. This
-			// compares initial/final bytes even across sequential command steps.
-			a, z := 0, 0
-			for a < len(c.Before) && a < len(c.After) && c.Before[a] == c.After[a] {
-				a++
+			diffBytes, patchable, err := textdiff.Unified(ctx, c.Source, c.Source, c.Before, c.After, textdiff.UnifiedOptions{
+				MaxBytes:        maxBytes - b.Len(),
+				BeforeHeaderExt: "sha256:" + c.BeforeDigest,
+				AfterHeaderExt:  "sha256:" + c.AfterDigest,
+			})
+			if err != nil {
+				if err == textdiff.ErrLimit {
+					return ErrLimit
+				}
+				return err
 			}
-			for z < len(c.Before)-a && z < len(c.After)-a && c.Before[len(c.Before)-1-z] == c.After[len(c.After)-1-z] {
-				z++
+			b.Write(diffBytes)
+			if !patchable {
+				b.WriteString("Notice: escaped binary/control bytes; this review is not patch-applicable.\n")
+				if b.Len() > maxBytes {
+					return ErrLimit
+				}
 			}
-			removed, added := c.Before[a:len(c.Before)-z], c.After[a:len(c.After)-z]
-			if len(c.Source) > (maxBytes-b.Len())/12 {
-				return ErrLimit
-			}
-			if len(removed)+len(added) > (maxBytes-b.Len())/4 {
-				return ErrLimit
-			}
-			fmt.Fprintf(&b, "--- %q sha256:%s\n+++ %q sha256:%s\n@@ bytes [%d,%d) -> [%d,%d) @@\n- %q\n+ %q\n", c.Source, c.BeforeDigest, c.Source, c.AfterDigest, a, len(c.Before)-z, a, len(c.After)-z, removed, added)
 		}
 	} else {
 		return fmt.Errorf("%w: preview format must be json or diff", ErrOptions)

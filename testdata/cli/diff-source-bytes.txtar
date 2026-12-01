@@ -1,0 +1,17 @@
+Documentation diff scenario: source-bytes.
+-- args.json --
+["diff", "--view", "source", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+-- input/after.1 --
+.TH "TOOL" "1"
+-- stdout.txt --
+Source comparison (before.1 -> after.1): different
+--- before.1
++++ after.1
+@@ -1,1 +1,1 @@
+-.TH TOOL 1
++.TH "TOOL" "1"
+-- stderr.txt --
+-- exit.txt --
+1

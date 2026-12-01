@@ -1,0 +1,13 @@
+Documentation diff scenario: unified format requires source view.
+-- args.json --
+["diff", "--view", "semantic", "--format", "unified", "before.1", "after.1"]
+-- input/before.1 --
+.TH TOOL 1
+-- input/after.1 --
+.TH TOOL 2
+-- stdout.txt --
+-- stderr.txt --
+gtroff: unified format requires --view source
+Run 'gtroff help' for usage.
+-- exit.txt --
+2
