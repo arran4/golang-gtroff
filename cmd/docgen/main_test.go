@@ -38,8 +38,8 @@ func TestDocumentationGeneratorProcess(t *testing.T) {
 	}
 	run(true, "--write")
 	run(true)
-	first := filepath.Join(work, "docs", "generated", "man", "gtroff.1")
-	last := filepath.Join(work, "docs", "generated", "completions", "gtroff.ps1")
+	first := filepath.Join(work, "docs", "generated", "man", "goroff.1")
+	last := filepath.Join(work, "docs", "generated", "completions", "goroff.ps1")
 	if err := os.WriteFile(first, []byte("original first output"), 0600); err != nil {
 		t.Fatal(err)
 	}

@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/query"
 	"github.com/d5/tengo/v2"
 )
 
@@ -75,7 +75,7 @@ func (r *runtime) makeElement(m query.Match, parentSection string, view query.Vi
 	}
 	// The resolver captures the real handle, rather than trusting public snapshot
 	// fields supplied back by a program. It is also retained by native map copies.
-	fields["__gtroff_target"] = &tengo.UserFunction{Name: "element target", Value: func(args ...tengo.Object) (tengo.Object, error) {
+	fields["__goroff_target"] = &tengo.UserFunction{Name: "element target", Value: func(args ...tengo.Object) (tengo.Object, error) {
 		_, _, target, err := h.resolveTarget(r)
 		if err != nil {
 			return nil, err
@@ -476,7 +476,7 @@ func selectorOrElement(v tengo.Object) (query.Selector, error) {
 		return query.ParseSelector(s.Value)
 	}
 	if fields, ok := elementMapFields(v); ok {
-		if resolver, ok := fields["__gtroff_target"].(*tengo.UserFunction); ok {
+		if resolver, ok := fields["__goroff_target"].(*tengo.UserFunction); ok {
 			target, err := resolver.Value()
 			if err != nil {
 				return query.Selector{}, err

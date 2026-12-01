@@ -1,18 +1,18 @@
 # Headless CLI
 
-Build `go build -o gtroff ./cmd/gtroff` or install with
-`go install github.com/arran4/golang-gtroff/cmd/gtroff@latest`. The command has
+Build `go build -o goroff ./cmd/goroff` or install with
+`go install github.com/arran4/golang-roff/cmd/goroff@latest`. The command has
 no groff, browser, font, terminal, GUI or CGO requirement. The `cmd/lex`
 command is preserved as a compatibility token-dump utility.
 
 ```sh
-./gtroff help
-./gtroff version
-./gtroff validate --strict testdata/simple.1
-./gtroff validate --format json testdata/simple.1
-./gtroff ast --select section:OPTIONS --format text testdata/simple.1
-./gtroff ast --select section:OPTIONS testdata/simple.1 > options.json
-printf '.B fragment\n' | ./gtroff validate --format json -
+./goroff help
+./goroff version
+./goroff validate --strict testdata/simple.1
+./goroff validate --format json testdata/simple.1
+./goroff ast --select section:OPTIONS --format text testdata/simple.1
+./goroff ast --select section:OPTIONS testdata/simple.1 > options.json
+printf '.B fragment\n' | ./goroff validate --format json -
 ```
 
 Flags precede FILE. FILE is optional and defaults to stdin; `-` explicitly means
@@ -86,7 +86,7 @@ The `validate` and `ast` commands are stdout-only. The separate HTML `render`
 command supports atomic `-o FILE`; see [HTML contracts](html.md). The `image generate`
 subcommand provides a discoverable interface for exporting paginated raster images,
 reusing the existing PNG/JPEG raster engine. The `view FILE` command launches the
-optional `gtroff-view` Shiny viewer when available. The `commands --format json`
+optional `goroff-view` Shiny viewer when available. The `commands --format json`
 command emits a versioned, machine-readable inventory of commands, flags,
 descriptions, and capabilities for agents and integrations. Shell
 redirection is owned by the caller and has no atomicity promise. JSON/text export is buffered with a 32 MiB limit; an encoding
@@ -97,34 +97,34 @@ an export as validated input.
 
 ## Bounded source inspection
 
-`gtroff sources [--no-includes] [--root DIR] [FILE]` inspects safely bounded local
+`goroff sources [--no-includes] [--root DIR] [FILE]` inspects safely bounded local
 includes and original-file provenance, with JSON or text output. Stdin needs an
 explicit root. See the [source-set guide](sources.md) for path policy, resource
-limits, strict diagnostics, source exactness and exit codes. `gtroff ast` remains
+limits, strict diagnostics, source exactness and exit codes. `goroff ast` remains
 a single-file syntax inspection command.
 
 ## Structural queries
 
-`gtroff query [OPTIONS] SELECTOR [FILE]` uses CSS-like structural selectors or
+`goroff query [OPTIONS] SELECTOR [FILE]` uses CSS-like structural selectors or
 equivalent typed Go builders over syntax or an optional man hierarchy. It shares
 the bounded source loader and `--no-includes` policy, and exposes JSON/JSONL, text,
 raw source, grep and CSV/TSV records. [Grammar, source attribution and limits](query.md).
 
 ## Feature analysis
 
-`gtroff analyze [OPTIONS] [FILE]` classifies source features and processing
+`goroff analyze [OPTIONS] [FILE]` classifies source features and processing
 requirements with positioned evidence. It shares bounded include resolution and
 `--no-includes`, supports explicit declarative `--rules` files and text/JSON/JSONL
 reports, and does not execute roff or render. [Capability and rule contracts](analyze.md).
 
 ## Other commands
 
-See [extraction](extract.md), [lint](lint.md), [rendering](html.md), [images](images.md), [conversion](convert.md), [server](serve.md), and [viewer](viewer.md). Use `gtroff help COMMAND` for options.
+See [extraction](extract.md), [lint](lint.md), [rendering](html.md), [images](images.md), [conversion](convert.md), [server](serve.md), and [viewer](viewer.md). Use `goroff help COMMAND` for options.
 
 ## Source editing
 
-`gtroff edit` previews source-backed in-memory transformations. It shares query selectors and bounded local source loading. Explicit `-o` or `--in-place` is required to write files; `--dry-run` suppresses writes. See [editing](edit.md).
+`goroff edit` previews source-backed in-memory transformations. It shares query selectors and bounded local source loading. Explicit `-o` or `--in-place` is required to write files; `--dry-run` suppresses writes. See [editing](edit.md).
 
 ## Tengo execution
 
-Standard builds include `gtroff script` and `gtroff script --repl` for running document programs in pure Go; compile with `-tags noscripting` to exclude Tengo. See [scripting](script.md).
+Standard builds include `goroff script` and `goroff script --repl` for running document programs in pure Go; compile with `-tags noscripting` to exclude Tengo. See [scripting](script.md).

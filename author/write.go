@@ -7,9 +7,9 @@ import (
 	"io"
 	"reflect"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/man"
 )
 
 // AST returns the actual newly generated canonical syntax snapshot, with source

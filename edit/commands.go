@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/query"
 )
 
 // CommandSpec is a bounded, declarative command representation for CLI/hosts.

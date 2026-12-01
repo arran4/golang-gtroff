@@ -1,8 +1,8 @@
 package analyze
 
 import (
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/source"
 )
 
 func addProfileEvidence(profile *Profile, file *source.File, node *groff.ASTNode, catalogue []groff.CatalogueDefinition) {

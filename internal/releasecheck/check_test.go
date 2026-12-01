@@ -53,15 +53,15 @@ func TestArchiveNames(t *testing.T) {
 		files []string
 		fail  bool
 	}{
-		{"valid", []string{"gtroff", "docs/man.1"}, false},
-		{"valid directory", []string{"gtroff", "docs/"}, false},
-		{"parent traversal", []string{"../gtroff"}, true},
-		{"absolute", []string{"/gtroff"}, true},
-		{"Windows traversal", []string{`..\gtroff.exe`}, true},
-		{"Windows drive", []string{`C:gtroff.exe`}, true},
+		{"valid", []string{"goroff", "docs/man.1"}, false},
+		{"valid directory", []string{"goroff", "docs/"}, false},
+		{"parent traversal", []string{"../goroff"}, true},
+		{"absolute", []string{"/goroff"}, true},
+		{"Windows traversal", []string{`..\goroff.exe`}, true},
+		{"Windows drive", []string{`C:goroff.exe`}, true},
 		{"Windows stream", []string{`docs/man.1:payload`}, true},
 		{"unsafe directory", []string{"../"}, true},
-		{"duplicate", []string{"gtroff", "gtroff"}, true},
+		{"duplicate", []string{"goroff", "goroff"}, true},
 	} {
 		for _, format := range []string{"zip", "tar.gz"} {
 			t.Run(format+"/"+tc.name, func(t *testing.T) {
@@ -71,7 +71,7 @@ func TestArchiveNames(t *testing.T) {
 				if (err != nil) != tc.fail {
 					t.Fatalf("error=%v want failure=%v", err, tc.fail)
 				}
-				if !tc.fail && string(got["gtroff"]) != "visible" {
+				if !tc.fail && string(got["goroff"]) != "visible" {
 					t.Fatal("archive lost content")
 				}
 			})

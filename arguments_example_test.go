@@ -3,7 +3,7 @@ package groff_test
 import (
 	"fmt"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 func ExampleParseArguments() {

@@ -2,13 +2,13 @@ skills-list-text: portable skills discovery/export policy.
 -- args.json --
 ["skills", "list"]
 -- stdout.txt --
-gtroff-author-convert 1.0.0 sha256:78d57a994f08f8ba2b88522f655cdc230d9cced057dfc105c538a9496e3cd357
-gtroff-diff 1.0.0 sha256:eeb1296ab0f3680c5c602351acd4aff13ee144e19a7539f0b87d679d9f885488
-gtroff-edit 1.0.1 sha256:7f9fbe0e58baec46e1822fb9767fe50afe8d1f5e5c4866a9953d74d4f29a9552
-gtroff-inspect-lint 1.0.0 sha256:ed936204342410d4f3f1185d120defe877ce23feb691244f5db993149ebdb063
-gtroff-query-extract 1.0.0 sha256:918eaf65f5eeb26d110dbd3ed40cf15decdaeb4a50be4b3ed5ffdd2469b782e1
-gtroff-serve-browse 1.0.0 sha256:1179f2b6836689a9ec5c46a04ed1df76c5f166a4abda027408255435467be28f
-gtroff-workflows 1.0.1 sha256:1388db34e40e57b872c86f80ccd412a0c8beb867b86dc6ca64d124ccb388052d
+goroff-author-convert 1.2.0 sha256:c8765f34550924440dc726a853d0d358c01f3b601b601b1c320c4fd0e589eb7e
+goroff-diff 1.2.0 sha256:c4d333a70fbcf398f352d0eaf92180b95c92ff2d2bb75d2534f6a2f8500fdb3f
+goroff-edit 1.2.0 sha256:696786ffce24fa40fefcb68cbbb1f094b368f49966fdf57662157adb5e3dd361
+goroff-inspect-lint 1.2.0 sha256:571980af42e8265bc03763a9e679cdcf3ffb3279a4d43b38fde7b5266d813241
+goroff-query-extract 1.2.0 sha256:a0a220c7a416849c9183ed4d2cf022f3f820adba97d425e8deef4c79f5cf93cd
+goroff-serve-browse 1.2.0 sha256:751f8d210cb05107c1f0f2ad929f1af0d5e3fa9f2255bdd4016fb5cfedec14d0
+goroff-workflows 1.2.0 sha256:7fba1f383e5ca36f5cbd3ebf075847168ccca73e18cf956c2810e99ad4040dcd
 -- stderr.txt --
 -- exit.txt --
 0

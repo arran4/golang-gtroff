@@ -5,7 +5,7 @@ test: stateless query with source-attributed results
 not read
 -- stdout.txt --
 -- stderr.txt --
-gtroff: selector byte 9: expected node kind
-Run 'gtroff help' for usage.
+goroff: selector byte 9: expected node kind
+Run 'goroff help' for usage.
 -- exit.txt --
 2

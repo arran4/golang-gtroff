@@ -8,9 +8,9 @@ import (
 	"io"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/fontset"
-	"github.com/arran4/golang-gtroff/renderimage"
-	"github.com/arran4/golang-gtroff/viewer"
+	"github.com/arran4/golang-roff/fontset"
+	"github.com/arran4/golang-roff/renderimage"
+	"github.com/arran4/golang-roff/viewer"
 )
 
 type Environment struct {
@@ -22,7 +22,7 @@ type Environment struct {
 	Version, Commit, Date string
 }
 
-const Help = `Usage: gtroff-view [OPTIONS] FILE
+const Help = `Usage: goroff-view [OPTIONS] FILE
 
 Open a man source file in the optional Shiny viewer. FILE '-' reads stdin.
 No includes, network resources or system man command are loaded.
@@ -60,12 +60,12 @@ func Run(args []string, e Environment) int {
 	if e.Err == nil {
 		e.Err = io.Discard
 	}
-	fail := func(code int, err error) int { fmt.Fprintln(e.Err, "gtroff-view:", err); return code }
+	fail := func(code int, err error) int { fmt.Fprintln(e.Err, "goroff-view:", err); return code }
 	var o renderimage.Options
 	var paths [4]string
 	var width, height int
 	var version bool
-	fs := flag.NewFlagSet("gtroff-view", flag.ContinueOnError)
+	fs := flag.NewFlagSet("goroff-view", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	fs.StringVar(&o.Title, "title", "", "")
 	fs.StringVar(&o.Section, "section", "", "")
@@ -96,7 +96,7 @@ func Run(args []string, e Environment) int {
 		if fs.NArg() != 0 {
 			return fail(2, fmt.Errorf("version takes no input"))
 		}
-		if _, err := fmt.Fprintf(e.Out, "gtroff-view %s (commit %s, built %s)\n", e.Version, e.Commit, e.Date); err != nil {
+		if _, err := fmt.Fprintf(e.Out, "goroff-view %s (commit %s, built %s)\n", e.Version, e.Commit, e.Date); err != nil {
 			return fail(3, err)
 		}
 		return 0

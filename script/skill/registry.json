@@ -1,13 +1,20 @@
 {
   "schemaVersion": 1,
-  "skills": [{
-    "name": "gtroff-script-repl",
-    "version": "1.0.1",
-    "description": "Inspect, conditionally transform and generate man pages with built-in Tengo scripting and transactional REPL.",
-    "entrypoint": "SKILL.md",
-    "contracts": {
-      "inventorySchema": 1,
-      "capabilities": ["optional-tengo", "transactional-cells", "source-backed-editing", "explicit-guarded-output"]
+  "skills": [
+    {
+      "name": "goroff-script-repl",
+      "version": "1.2.0",
+      "description": "Inspect, conditionally transform and generate man pages with built-in Tengo scripting and transactional REPL.",
+      "entrypoint": "SKILL.md",
+      "contracts": {
+        "inventorySchema": 1,
+        "capabilities": [
+          "optional-tengo",
+          "transactional-cells",
+          "source-backed-editing",
+          "explicit-guarded-output"
+        ]
+      }
     }
-  }]
+  ]
 }

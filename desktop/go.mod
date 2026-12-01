@@ -1,11 +1,11 @@
-module github.com/arran4/golang-gtroff/desktop
+module github.com/arran4/golang-roff/desktop
 
 go 1.26.0
 
 toolchain go1.26.10
 
 require (
-	github.com/arran4/golang-gtroff v0.0.0
+	github.com/arran4/golang-roff v0.0.0
 	github.com/jezek/xgb v1.1.1
 	golang.org/x/exp/shiny v0.0.0-20261014143641-f0251eb4aa3e
 	golang.org/x/mobile v0.0.0-20260908204917-8b95e45f8d3e
@@ -19,4 +19,4 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 )
 
-replace github.com/arran4/golang-gtroff => ..
+replace github.com/arran4/golang-roff => ..

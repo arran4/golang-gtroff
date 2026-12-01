@@ -17,7 +17,7 @@ import (
 // command scaffolding, NOT allocations in the generator child. In-process
 // generator-argument grammar allocations are measured separately.
 func BenchmarkGeneratorCheck(b *testing.B) {
-	binary := filepath.Join(b.TempDir(), "gtroff-gen")
+	binary := filepath.Join(b.TempDir(), "goroff-gen")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}

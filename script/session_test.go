@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 func session(t *testing.T, o script.SessionOptions) *script.Session {

@@ -8,11 +8,11 @@ import (
 	"sort"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 type segment struct {

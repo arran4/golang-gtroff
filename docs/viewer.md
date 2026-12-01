@@ -8,13 +8,13 @@ Build from a complete checkout:
 
 ```sh
 cd desktop
-CGO_ENABLED=0 go build -o gtroff-view ./cmd/gtroff-view
-./gtroff-view ../examples/man-tool.1
-./gtroff-view --section OPTIONS ../examples/man-tool.1
-./gtroff-view --width 800 --page-height 700 ../examples/man-tool.1
+CGO_ENABLED=0 go build -o goroff-view ./cmd/goroff-view
+./goroff-view ../examples/man-tool.1
+./goroff-view --section OPTIONS ../examples/man-tool.1
+./goroff-view --width 800 --page-height 700 ../examples/man-tool.1
 ```
 
-On Windows, build with `go build -o gtroff-view.exe ./cmd/gtroff-view` from
+On Windows, build with `go build -o goroff-view.exe ./cmd/goroff-view` from
 `desktop`, then pass a local source file. On macOS, the actual GUI backend needs a
 native Apple toolchain with `CGO_ENABLED=1`; a Linux cross-build cannot supply
 Apple frameworks. The nested module's local `replace ..` deliberately uses the

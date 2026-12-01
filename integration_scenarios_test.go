@@ -22,13 +22,13 @@ import (
 	"testing"
 	"testing/fstest"
 
-	groff "github.com/arran4/golang-gtroff"
-	conversion "github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/renderhtml"
-	"github.com/arran4/golang-gtroff/renderimage"
+	groff "github.com/arran4/golang-roff"
+	conversion "github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/renderhtml"
+	"github.com/arran4/golang-roff/renderimage"
 	"golang.org/x/tools/txtar"
 )
 

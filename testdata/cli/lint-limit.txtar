@@ -10,6 +10,6 @@ document 1 source 1 <stdin>:1:1: error man.required-section [structural]: requir
   suggestion: Add the section or configure requiredSections for this document policy.
 lint error: rule man.required-section: lint resource limit exceeded
 -- stderr.txt --
-gtroff: rule man.required-section: lint resource limit exceeded
+goroff: rule man.required-section: lint resource limit exceeded
 -- exit.txt --
 3

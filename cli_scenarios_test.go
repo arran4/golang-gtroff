@@ -14,9 +14,9 @@ import (
 	"testing"
 	"testing/fstest"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/manlib"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/manlib"
 	"golang.org/x/tools/txtar"
 )
 

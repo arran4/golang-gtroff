@@ -3,7 +3,7 @@ test: unknown output format is rejected before reading input
 ["ast","--format","yaml","missing.1"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: format must be json or text
-Run 'gtroff help' for usage.
+goroff: format must be json or text
+Run 'goroff help' for usage.
 -- exit.txt --
 2

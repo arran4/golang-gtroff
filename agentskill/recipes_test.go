@@ -11,11 +11,11 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/query"
 )
 
 func TestRecipeCapabilitiesAndActualSelections(t *testing.T) {
@@ -94,8 +94,8 @@ func TestRecipeCapabilitiesAndActualSelections(t *testing.T) {
 		t.Fatal("recipe modified source")
 	}
 
-	// Verify core workflow commands documented by gtroff-author-convert,
-	// gtroff-inspect-lint and gtroff-edit execute cleanly in-process.
+	// Verify core workflow commands documented by goroff-author-convert,
+	// goroff-inspect-lint and goroff-edit execute cleanly in-process.
 	created := run([]string{"edit", "--create", "--title", "MYTOOL", "--section", "1", "--operation", "append-section", "--heading", "NAME", "--text", "mytool - summary", "--format", "raw"})
 	if !bytes.Contains(created, []byte(`.TH "MYTOOL" "1"`)) {
 		t.Fatalf("unexpected created page: %s", created)

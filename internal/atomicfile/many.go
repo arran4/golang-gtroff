@@ -81,7 +81,7 @@ func WriteMany(source string, files []File) error {
 		}
 	}()
 	for i := range outputs {
-		f, err := os.CreateTemp(filepath.Dir(outputs[i].dest), ".gtroff-*")
+		f, err := os.CreateTemp(filepath.Dir(outputs[i].dest), ".goroff-*")
 		if err != nil {
 			return err
 		}

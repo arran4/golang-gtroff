@@ -5,7 +5,7 @@ Lint scenario: bad-config.
 {"schemaVersion":1,"policy":{"disable":["typo.rule"]}}
 -- stdout.txt --
 -- stderr.txt --
-gtroff: invalid lint configuration: unknown rule "typo.rule"
-Run 'gtroff help' for usage.
+goroff: invalid lint configuration: unknown rule "typo.rule"
+Run 'goroff help' for usage.
 -- exit.txt --
 2

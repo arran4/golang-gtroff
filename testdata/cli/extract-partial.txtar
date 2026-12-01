@@ -258,7 +258,7 @@ Search path.
   "htmlPrepared": false
 }
 -- stderr.txt --
-gtroff: query resource limit exceeded
+goroff: query resource limit exceeded
 query selection is incomplete
 -- exit.txt --
 3

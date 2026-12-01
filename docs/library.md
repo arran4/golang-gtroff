@@ -1,6 +1,6 @@
 # Library guide
 
-Install the root module with `go get github.com/arran4/golang-gtroff`.
+Install the root module with `go get github.com/arran4/golang-roff`.
 Pin a reviewed revision while the API is under active development.
 The following snippets illustrate the APIs; complete executable examples live
 in `ast_example_test.go` and the individual packages.
@@ -12,8 +12,8 @@ sections, tagged items, indented blocks and preformatted examples. It keeps
 source provenance and warns about unsupported semantics.
 
 ```go
-// Imports: groff "github.com/arran4/golang-gtroff"
-//          "github.com/arran4/golang-gtroff/man"
+// Imports: groff "github.com/arran4/golang-roff"
+//          "github.com/arran4/golang-roff/man"
 tree, err := groff.ParseAST(strings.NewReader(source), groff.WithPackage("man"))
 if err != nil {
     log.Fatal(err)
@@ -74,7 +74,7 @@ import (
     "log"
     "strings"
 
-    groff "github.com/arran4/golang-gtroff"
+    groff "github.com/arran4/golang-roff"
 )
 
 func main() {

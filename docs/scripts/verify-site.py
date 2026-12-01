@@ -13,7 +13,7 @@ DOCS = Path(__file__).resolve().parents[1]
 ROOT = DOCS.parent
 CONTENT = DOCS / "content"
 PUBLIC = DOCS / "public"
-SUBPATH_PREFIX = "/golang-gtroff/"
+SUBPATH_PREFIX = "/golang-roff/"
 
 MD_LINK = re.compile(r"\!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
@@ -86,7 +86,7 @@ def check_staged_links() -> list[str]:
 
 
 def resolve_public_path(url_path: str) -> Path | None:
-    if url_path == "/golang-gtroff" or url_path == SUBPATH_PREFIX:
+    if url_path == "/golang-roff" or url_path == SUBPATH_PREFIX:
         candidate = PUBLIC / "index.html"
         return candidate if candidate.is_file() else None
     if not url_path.startswith(SUBPATH_PREFIX):
@@ -122,7 +122,7 @@ def check_built_html() -> list[str]:
             resolved = urlsplit(urljoin(base_url, raw))
             if resolved.scheme in ("http", "https") and resolved.netloc != "arran4.github.io":
                 continue
-            if not resolved.path.startswith("/golang-gtroff"):
+            if not resolved.path.startswith("/golang-roff"):
                 errors.append(f"{rel_html}: internal link escapes subpath {SUBPATH_PREFIX}: {raw!r}")
                 continue
             if resolve_public_path(resolved.path) is None:

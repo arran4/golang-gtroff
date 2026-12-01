@@ -1,9 +1,9 @@
 # Read-only man-page HTTP library
 
 ```sh
-go build -o gtroff ./cmd/gtroff
-./gtroff serve --root examples --listen 127.0.0.1:8080
-# gtroff: serving 2 pages at http://127.0.0.1:8080 (read-only snapshot)
+go build -o goroff ./cmd/goroff
+./goroff serve --root examples --listen 127.0.0.1:8080
+# goroff: serving 2 pages at http://127.0.0.1:8080 (read-only snapshot)
 ```
 
 Open `http://127.0.0.1:8080`, search for `man-tool`, and follow its section links.
@@ -145,8 +145,8 @@ is inserted as trusted markup. Default page fonts are the four embedded Go faces
 `--assets omit-fonts` explicitly omits those assets. No source HTML executes.
 
 ```go
-// Imports: "github.com/arran4/golang-gtroff/manlib"
-//          "github.com/arran4/golang-gtroff/renderhtml"
+// Imports: "github.com/arran4/golang-roff/manlib"
+//          "github.com/arran4/golang-roff/renderhtml"
 directory, err := manlib.OpenDirectory(configuredPath)
 if err != nil {
     return err

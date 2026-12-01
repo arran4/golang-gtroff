@@ -7,15 +7,15 @@ import (
 	"io"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
-const queryHelp = `Usage: gtroff query [OPTIONS] SELECTOR [FILE]
+const queryHelp = `Usage: goroff query [OPTIONS] SELECTOR [FILE]
 
 Run a stateless structural selector over source syntax or an optional man hierarchy.
-Example: gtroff query 'section[name="ENVIRONMENT"] definition' document.1
+Example: goroff query 'section[name="ENVIRONMENT"] definition' document.1
 Steps use whitespace for descendants and > for direct children. Predicates use
 [field=value], [field*=substring] or numeric comparisons such as [line>=2].
 Quote values with spaces; escape double-quoted values using Go string syntax.
@@ -47,11 +47,11 @@ Exit codes: 0 query complete (possibly no matches), 1 strict input diagnostics,
 2 selector/usage error, 3 I/O/resource/cancellation failure with a partial report.
 `
 
-// Query is a subcommand `gtroff query` Select source-aware documentation with stateless structural queries
+// Query is a subcommand `goroff query` Select source-aware documentation with stateless structural queries
 //
-// Usage: gtroff query [OPTIONS] SELECTOR [FILE]
+// Usage: goroff query [OPTIONS] SELECTOR [FILE]
 //
-// Example: gtroff query 'section[name="ENVIRONMENT"] definition' document.1
+// Example: goroff query 'section[name="ENVIRONMENT"] definition' document.1
 // Select semantic man structure or physical syntax without mutating documents.
 // Named files resolve bounded local includes; stdin needs an explicit --root.
 // Included sources retain original-file provenance; semantic grouping is file-local.

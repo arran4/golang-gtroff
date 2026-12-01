@@ -15,10 +15,10 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderimage"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderimage"
 	"golang.org/x/tools/txtar"
 )
 

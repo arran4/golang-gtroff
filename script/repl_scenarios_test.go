@@ -13,8 +13,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/manlib"
 	"golang.org/x/tools/txtar"
 )
 

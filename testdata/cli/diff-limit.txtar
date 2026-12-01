@@ -101,6 +101,6 @@ New.
   "ambiguities": []
 }
 -- stderr.txt --
-gtroff: documentation diff resource limit exceeded
+goroff: documentation diff resource limit exceeded
 -- exit.txt --
 3

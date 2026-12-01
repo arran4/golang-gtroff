@@ -7,7 +7,7 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/arran4/golang-gtroff/internal/releasecheck"
+	"github.com/arran4/golang-roff/internal/releasecheck"
 )
 
 func main() {
@@ -24,9 +24,9 @@ func main() {
 		fmt.Fprintln(os.Stderr, "unexpected arguments")
 		os.Exit(2)
 	}
-	project := "gtroff"
+	project := "goroff"
 	if *viewer {
-		project = "gtroff-view"
+		project = "goroff-view"
 	}
 	if err := releasecheck.Check(*dir, project, *native, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)

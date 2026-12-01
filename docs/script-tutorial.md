@@ -7,15 +7,15 @@ in the interactive REPL. No command-map schema is needed for these operations.
 
 ## Build and inspect a page
 
-From a repository checkout (or using a standard release `gtroff` binary):
+From a repository checkout (or using a standard release `goroff` binary):
 
 ```sh
-CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
-./gtroff skills show gtroff-script-repl
-./gtroff script script/examples/inspect.tengo script/examples/environment.1
+CGO_ENABLED=0 go build -o goroff ./cmd/goroff
+./goroff skills show goroff-script-repl
+./goroff script script/examples/inspect.tengo script/examples/environment.1
 ```
 
-Standard `./cmd/gtroff` builds include Tengo; `-tags noscripting` builds expose
+Standard `./cmd/goroff` builds include Tengo; `-tags noscripting` builds expose
 scripting help without linking the interpreter. No external interpreter,
 network access or script imports are needed. Discover its helper signatures with
 `:help doc` in a REPL; see the [function reference](script-reference.md) for types,
@@ -57,7 +57,7 @@ doc.emit(doc.preview())
 First review without writing:
 
 ```sh
-./gtroff script --allow-edits --in-place --dry-run script/examples/tutorial-update.tengo script/examples/environment.1
+./goroff script --allow-edits --in-place --dry-run script/examples/tutorial-update.tengo script/examples/environment.1
 ```
 
 Output begins with `Directory for current tool data.` and includes:
@@ -78,7 +78,7 @@ newline, are required. Untouched source bytes remain unchanged.
 After review, explicitly authorize writes by omitting `--dry-run`:
 
 ```sh
-./gtroff script --allow-edits --in-place script/examples/tutorial-update.tengo script/examples/environment.1
+./goroff script --allow-edits --in-place script/examples/tutorial-update.tengo script/examples/environment.1
 ```
 
 This changes the named originals after successful execution and output, subject
@@ -92,7 +92,7 @@ also require `--include-edits`; bounded include loading does not execute macros.
 Start with the unchanged sample input:
 
 ```sh
-./gtroff script --repl --prompt=false --allow-edits script/examples/environment.1
+./goroff script --repl --prompt=false --allow-edits script/examples/environment.1
 ```
 
 Enter:

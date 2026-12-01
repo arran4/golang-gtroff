@@ -2,8 +2,8 @@ Core script adapter: script-help. Expected output comes from the actual CLI.
 -- args.json --
 ["script", "--help"]
 -- stdout.txt --
-Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
-       gtroff script --repl [OPTIONS] [DOCUMENT]
+Usage: goroff script [OPTIONS] SCRIPT [DOCUMENT]
+       goroff script --repl [OPTIONS] [DOCUMENT]
 
 Run native Tengo with captured roff query/extraction objects. Tengo is included
 in the standard build; compile with -tags noscripting to exclude it.

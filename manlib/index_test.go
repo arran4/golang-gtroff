@@ -12,8 +12,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 func fixtureIndex(t *testing.T) *manlib.Index {

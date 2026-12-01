@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "skills": [
     {
-      "name": "gtroff-author-convert",
-      "version": "1.0.0",
+      "name": "goroff-author-convert",
+      "version": "1.2.0",
       "description": "Create canonical man pages, convert between HTML and man source, and render deterministic HTML or paginated image outputs.",
       "entrypoint": "SKILL.md",
       "contracts": {
@@ -21,8 +21,8 @@
       }
     },
     {
-      "name": "gtroff-diff",
-      "version": "1.0.0",
+      "name": "goroff-diff",
+      "version": "1.2.0",
       "description": "Compare roff/man revisions semantically or as unified source diffs with source provenance.",
       "entrypoint": "SKILL.md",
       "contracts": {
@@ -38,8 +38,8 @@
       }
     },
     {
-      "name": "gtroff-edit",
-      "version": "1.0.1",
+      "name": "goroff-edit",
+      "version": "1.2.0",
       "description": "Apply source-preserving edits to roff/man documents with structural selectors, dry-run previews and guarded explicit writes.",
       "entrypoint": "SKILL.md",
       "contracts": {
@@ -57,8 +57,8 @@
       }
     },
     {
-      "name": "gtroff-inspect-lint",
-      "version": "1.0.0",
+      "name": "goroff-inspect-lint",
+      "version": "1.2.0",
       "description": "Validate syntax, inspect source-aware ASTs and include graphs, analyze roff profiles and lint man documentation collections.",
       "entrypoint": "SKILL.md",
       "contracts": {
@@ -77,8 +77,8 @@
       }
     },
     {
-      "name": "gtroff-query-extract",
-      "version": "1.0.0",
+      "name": "goroff-query-extract",
+      "version": "1.2.0",
       "description": "Locate and cite roff/man documentation fragments with structural queries and source-linked extraction records.",
       "entrypoint": "SKILL.md",
       "contracts": {
@@ -95,8 +95,8 @@
       }
     },
     {
-      "name": "gtroff-serve-browse",
-      "version": "1.0.0",
+      "name": "goroff-serve-browse",
+      "version": "1.2.0",
       "description": "Serve and search explicit local manual-page directories over read-only HTTP and launch the optional desktop viewer when installed.",
       "entrypoint": "SKILL.md",
       "contracts": {
@@ -110,8 +110,8 @@
       }
     },
     {
-      "name": "gtroff-workflows",
-      "version": "1.0.1",
+      "name": "goroff-workflows",
+      "version": "1.2.0",
       "description": "Choose between direct roff editing, structural CLI tools and optional backends, detect capabilities and chain multi-step documentation pipelines.",
       "entrypoint": "SKILL.md",
       "contracts": {

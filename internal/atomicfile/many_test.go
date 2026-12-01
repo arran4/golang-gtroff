@@ -24,7 +24,7 @@ func TestWriteManyPreflightAndStaging(t *testing.T) {
 		if err != nil || string(data) != "original" {
 			t.Fatal("preflight/staging failure damaged earlier destination")
 		}
-		temps, _ := filepath.Glob(filepath.Join(dir, ".gtroff-*"))
+		temps, _ := filepath.Glob(filepath.Join(dir, ".goroff-*"))
 		if len(temps) > 0 {
 			t.Fatal("temporary files leaked")
 		}

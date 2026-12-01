@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/gen"
+	"github.com/arran4/golang-roff/gen"
 )
 
 // ArgumentPolicy is source catalogue metadata. Omission means fixed arity from

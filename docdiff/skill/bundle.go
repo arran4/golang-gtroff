@@ -1,10 +1,10 @@
-// Package skill provides the portable gtroff-diff agent recipe bundle.
+// Package skill provides the portable goroff-diff agent recipe bundle.
 package skill
 
-import "github.com/arran4/golang-gtroff/agentskill"
+import "github.com/arran4/golang-roff/agentskill"
 
-const Name = "gtroff-diff"
-const Version = "1.0.0"
+const Name = "goroff-diff"
+const Version = "1.2.0"
 
 type Bundle = agentskill.Bundle
 

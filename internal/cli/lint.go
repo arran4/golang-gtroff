@@ -8,14 +8,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/lint"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/lint"
+	"github.com/arran4/golang-roff/source"
 )
 
-const lintHelp = `Usage: gtroff lint [OPTIONS] [FILE ...]
+const lintHelp = `Usage: goroff lint [OPTIONS] [FILE ...]
 
 Apply structural man documentation policy to one file or an explicit collection.
 Sources, parser diagnostics, capability analysis and lint findings stay distinct.
@@ -48,16 +48,16 @@ Strict adds SYNOPSIS for manual 2/3 and unsupported optional-man warnings.
 Foreign ms/mdoc/mixed profiles skip man conventions with an info finding.
 Incomplete/dynamic source downgrades missing sections to heuristic warnings.
 References outside a collection are allowed unless --closed-world is explicit.
-Suppress with real source comments: .\" gtroff-lint-disable RULE[,RULE]
+Suppress with real source comments: .\" goroff-lint-disable RULE[,RULE]
 Use enable or disable-next-line similarly; all addresses every registered rule.
 Suppressions are file-local, retained in reports, and cannot hide input errors.
 Exit codes: 0 passes threshold, 1 policy/input invalid, 2 usage/configuration,
 3 input/output/resource/cancellation failure; partial reports when available.
 `
 
-// Lint is a subcommand `gtroff lint` Apply structural man documentation policy to explicit source snapshots
+// Lint is a subcommand `goroff lint` Apply structural man documentation policy to explicit source snapshots
 //
-// Usage: gtroff lint [OPTIONS] [FILE ...]
+// Usage: goroff lint [OPTIONS] [FILE ...]
 //
 // Check a single file or explicit collection without executing roff or editing.
 // Named files resolve bounded local includes; stdin needs an explicit root.

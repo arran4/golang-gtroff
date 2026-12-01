@@ -7,7 +7,7 @@ Documentation diff scenario: unified format requires source view.
 .TH TOOL 2
 -- stdout.txt --
 -- stderr.txt --
-gtroff: unified format requires --view source
-Run 'gtroff help' for usage.
+goroff: unified format requires --view source
+Run 'goroff help' for usage.
 -- exit.txt --
 2

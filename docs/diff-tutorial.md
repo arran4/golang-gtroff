@@ -1,6 +1,6 @@
-# Comparing manual revisions (`gtroff diff`)
+# Comparing manual revisions (`goroff diff`)
 
-`gtroff diff` complements line-based tools like `git diff` by comparing the semantic man-page model (sections, definitions, metadata, links, preformatted blocks) separately from exact source bytes.
+`goroff diff` complements line-based tools like `git diff` by comparing the semantic man-page model (sections, definitions, metadata, links, preformatted blocks) separately from exact source bytes.
 
 ## 1. Semantic diff vs `git diff` / `--view source`
 
@@ -29,7 +29,7 @@ Reads configuration files.
 New directory.
 ```
 
-Running `gtroff diff v1.1 v2.1` ignores the line rewrap and font change and highlights only the semantic edit:
+Running `goroff diff v1.1 v2.1` ignores the line rewrap and font change and highlights only the semantic edit:
 
 ```text
 ENVIRONMENT
@@ -44,7 +44,7 @@ ENVIRONMENT
 When you actually want line-by-line source hunks (for example, to generate a patch or inspect CRLF / final-newline changes), pass `--view source --format unified`:
 
 ```sh
-gtroff diff --view source --format unified v1.1 v2.1
+goroff diff --view source --format unified v1.1 v2.1
 ```
 
 `--format unified` is rejected on semantic comparisons (exit `2`) because semantic differences are structural projections, not source-applicable patches.
@@ -54,7 +54,7 @@ gtroff diff --view source --format unified v1.1 v2.1
 For release notes or reviewing multiple sections at a glance, use `--format summary`:
 
 ```sh
-gtroff diff --format summary before.1 after.1
+goroff diff --format summary before.1 after.1
 ```
 
 ```text

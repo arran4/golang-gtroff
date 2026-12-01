@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/script"
+	"github.com/arran4/golang-roff/script"
 )
 
 // Generate finite native programs from byte-valued data. No arbitrary supplied

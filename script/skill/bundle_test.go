@@ -12,12 +12,12 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/script/skill"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/script/skill"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 func environment(t *testing.T, fsys fstest.MapFS, out, stderr io.Writer) cli.Environment {
@@ -44,7 +44,7 @@ func TestBundleDiscoveryAndProtectedExport(t *testing.T) {
 		t.Fatal(err)
 	}
 	again, _ := skill.Load()
-	if b.Info() != again.Info() || b.Info().Version != "1.0.1" {
+	if b.Info() != again.Info() || b.Info().Version != "1.2.0" {
 		t.Fatal("nondeterministic identity")
 	}
 	license, err := os.ReadFile("../../LICENSE")

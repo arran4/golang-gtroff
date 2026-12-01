@@ -3,7 +3,7 @@ Core script adapter: script-inplace-needs-edit. Expected output comes from the a
 ["script", "--in-place", "program.tengo"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: in-place/include-edits require allow-edits
-Run 'gtroff help' for usage.
+goroff: in-place/include-edits require allow-edits
+Run 'goroff help' for usage.
 -- exit.txt --
 2

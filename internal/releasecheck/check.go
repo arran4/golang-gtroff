@@ -40,7 +40,7 @@ const maxFile = 256 << 20
 // Check validates the complete expected target set and every published checksum.
 // Native smoke uses a binary extracted from the archive, never a rebuilt command.
 func Check(dir, project string, native bool, out io.Writer) error {
-	if project != "gtroff" && project != "gtroff-view" {
+	if project != "goroff" && project != "goroff-view" {
 		return fmt.Errorf("unknown project %s", project)
 	}
 	var all []artifact
@@ -86,13 +86,13 @@ func Check(dir, project string, native bool, out io.Writer) error {
 		}
 	}
 	want := []string{"linux/amd64", "linux/arm64", "windows/amd64", "windows/arm64", "darwin/amd64", "darwin/arm64"}
-	if project == "gtroff-view" {
+	if project == "goroff-view" {
 		want = []string{"linux/amd64"}
 	}
 	if len(archives) != len(want) {
 		return fmt.Errorf("archive target count %d, need %d", len(archives), len(want))
 	}
-	if project == "gtroff" {
+	if project == "goroff" {
 		for _, arch := range []string{"amd64", "arm64"} {
 			for _, format := range []string{"deb", "rpm", "apk", "pkg.tar.zst"} {
 				if packages[arch+"/"+format] != 1 {
@@ -128,8 +128,8 @@ func Check(dir, project string, native bool, out io.Writer) error {
 			return fmt.Errorf("%s: %w", target, err)
 		}
 		files := []string{"LICENSE", "fontset/LICENSE-Go-Fonts.txt", "renderimage/LICENSE-Go-Image.txt", "readme.md", "examples/man-tool.1"}
-		if project == "gtroff" {
-			files = append(files, "LICENSES/MIT-Tengo.txt", "docs/generated/man/gtroff.1", "docs/generated/man/gtroff-render.1", "docs/generated/completions/gtroff.bash", "docs/generated/completions/_gtroff", "docs/generated/completions/gtroff.fish", "docs/generated/completions/gtroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
+		if project == "goroff" {
+			files = append(files, "LICENSES/MIT-Tengo.txt", "docs/generated/man/goroff.1", "docs/generated/man/goroff-render.1", "docs/generated/completions/goroff.bash", "docs/generated/completions/_goroff", "docs/generated/completions/goroff.fish", "docs/generated/completions/goroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
 		}
 		for _, name := range files {
 			if len(contents[name]) == 0 {
@@ -376,7 +376,7 @@ func inspect(data []byte, goos, arch string) error {
 	return nil
 }
 func smoke(binary, source []byte, project string, m metadata) error {
-	dir, err := os.MkdirTemp("", "gtroff-release-smoke-")
+	dir, err := os.MkdirTemp("", "goroff-release-smoke-")
 	if err != nil {
 		return err
 	}
@@ -414,7 +414,7 @@ func smoke(binary, source []byte, project string, m metadata) error {
 		return out.Bytes(), code, nil
 	}
 	versionArg := "version"
-	if project == "gtroff-view" {
+	if project == "goroff-view" {
 		versionArg = "--version"
 	}
 	version, code, err := run("", versionArg)
@@ -430,7 +430,7 @@ func smoke(binary, source []byte, project string, m metadata) error {
 	if err != nil || code != 0 || !bytes.Contains(help, []byte("Usage:")) {
 		return fmt.Errorf("help smoke failed: %d %v", code, err)
 	}
-	if project == "gtroff-view" {
+	if project == "goroff-view" {
 		return nil
 	}
 	for _, args := range [][]string{{"validate", "--strict"}, {"render", "--format", "html"}, {"render", "--format", "png", "--single"}} {
@@ -452,7 +452,7 @@ func smoke(binary, source []byte, project string, m metadata) error {
 		return fmt.Errorf("negative artifact smoke did not reject unknown syntax")
 	}
 	skillsOut, code, err := run("", "skills", "list", "--format", "json")
-	if err != nil || code != 0 || !bytes.Contains(skillsOut, []byte("gtroff-script-repl")) {
+	if err != nil || code != 0 || !bytes.Contains(skillsOut, []byte("goroff-script-repl")) {
 		return fmt.Errorf("skills smoke missing scripting bundle: %d %v %s", code, err, skillsOut)
 	}
 	cmdsOut, code, err := run("", "commands", "--format", "json")

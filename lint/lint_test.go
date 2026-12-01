@@ -8,8 +8,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/lint"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/lint"
+	"github.com/arran4/golang-roff/source"
 )
 
 const good = ".TH TOOL 1\n.SH NAME\ntool \\- example tool\n.SH SYNOPSIS\n.B tool\n.SH DESCRIPTION\nDescription.\n"
@@ -119,27 +119,27 @@ func TestProfilesAndUncertainty(t *testing.T) {
 	}
 }
 func TestSuppressionFilteringAndOpaqueComments(t *testing.T) {
-	text := ".\\\" gtroff-lint-disable man.required-section\n.TH TOOL 1\n.SH DESCRIPTION\nText.\n"
+	text := ".\\\" goroff-lint-disable man.required-section\n.TH TOOL 1\n.SH DESCRIPTION\nText.\n"
 	r := run(t, text, lint.Options{})
 	if len(findings(r, "man.required-section")) != 0 || len(r.Suppressed) != 2 || r.Failed() {
 		t.Fatalf("suppression %+v", r)
 	}
-	text = good + ".\\\" gtroff-lint-disable-next-line man.empty-section\n.SH EMPTY\n"
+	text = good + ".\\\" goroff-lint-disable-next-line man.empty-section\n.SH EMPTY\n"
 	r = run(t, text, lint.Options{})
 	if len(r.Suppressed) != 1 {
 		t.Fatal("next line", r)
 	}
-	text = good + ".\\\" gtroff-lint-disable man.empty-section\n.SH FIRST\n.\\\" gtroff-lint-enable man.empty-section\n.SH SECOND\n"
+	text = good + ".\\\" goroff-lint-disable man.empty-section\n.SH FIRST\n.\\\" goroff-lint-enable man.empty-section\n.SH SECOND\n"
 	r = run(t, text, lint.Options{})
 	if len(r.Suppressed) != 1 || len(findings(r, "man.empty-section")) != 1 {
 		t.Fatal("enable scopes", r)
 	}
-	text = ".de SAVED\n.\\\" gtroff-lint-disable all\n..\n.TH TOOL 1\n"
+	text = ".de SAVED\n.\\\" goroff-lint-disable all\n..\n.TH TOOL 1\n"
 	r = run(t, text, lint.Options{})
 	if len(r.Suppressed) != 0 || len(findings(r, "man.required-section")) != 3 {
 		t.Fatal("stored suppression active", r)
 	}
-	r = run(t, good+".\\\" gtroff-lint-disable typo.rule\n", lint.Options{FailOn: lint.Never})
+	r = run(t, good+".\\\" goroff-lint-disable typo.rule\n", lint.Options{FailOn: lint.Never})
 	if len(r.Diagnostics) != 1 || !r.Failed() {
 		t.Fatal("malformed suppression silently discarded")
 	}

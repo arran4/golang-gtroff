@@ -2,19 +2,19 @@ Generated documentation/completion command contract: man-render
 -- args.json --
 ["man", "render"]
 -- stdout.txt --
-.\" Generated from gtroff command help; do not edit.
-.TH "GTROFF-RENDER" 1 "" "golang-gtroff" "User Commands"
+.\" Generated from goroff command help; do not edit.
+.TH "GOROFF-RENDER" 1 "" "golang-roff" "User Commands"
 .SH NAME
-\&gtroff-render
+\&goroff-render
 .SH SYNOPSIS
 .nf
-\&Usage: gtroff render --format html|png|jpg [OPTIONS] [FILE]
+\&Usage: goroff render --format html|png|jpg [OPTIONS] [FILE]
 \&
 \&Export common Linux man syntax to HTML or paginated PNG/JPEG with bundled Go fonts.
 \&FILE defaults to '-' (stdin). No includes or external resources are loaded.
 \&
 \&  --section HEADING       Select all matching sections/subsections
-\&  --node ID               Select an AST source ID shown by gtroff ast
+\&  --node ID               Select an AST source ID shown by goroff ast
 \&  --theme light|dark      Default: light
 \&  --title TEXT            Override the document title
 \&  --fragment              Write a styled article without an HTML document shell

@@ -9,6 +9,6 @@ second
 index,line
 1,1
 -- stderr.txt --
-gtroff: query resource limit exceeded
+goroff: query resource limit exceeded
 -- exit.txt --
 3

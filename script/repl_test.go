@@ -9,11 +9,11 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 func replEnvironment(input string, out, stderr io.Writer) cli.Environment {
@@ -44,7 +44,7 @@ doc.emit("ok")
 	if status != 1 || out.String() != "[1,1]\n1\nok" || !strings.Contains(stderr.String(), "divide by zero") {
 		t.Fatal(status, out.String(), stderr.String())
 	}
-	if strings.Contains(stderr.String(), "gtroff>") {
+	if strings.Contains(stderr.String(), "goroff>") {
 		t.Fatal("prompt disabled")
 	}
 }
@@ -156,13 +156,13 @@ func TestREPLBoundsPromptsAndEOF(t *testing.T) {
 		want     int
 		contains string
 	}{
-		{"doc.emit(\"ok\")", nil, 0, "gtroff> "},
+		{"doc.emit(\"ok\")", nil, 0, "goroff> "},
 		{"f:=func(){\n", nil, 1, "incomplete"},
 		{"x:=1\nx=2\n", []string{"--max-cells", "1"}, 3, "limit"},
 		{"doc.emit(\"over\")\n", []string{"--max-session-bytes", "3"}, 3, "limit"},
 		{":commit\n:quit\n", nil, 1, "authorization"},
 		{":help\n:quit\n", nil, 0, "native cells"},
-		{"/* multi\nline */\ndoc.emit(\"ok\")\n:quit\n", nil, 0, "gtroff> "},
+		{"/* multi\nline */\ndoc.emit(\"ok\")\n:quit\n", nil, 0, "goroff> "},
 	} {
 		var out, stderr bytes.Buffer
 		args := append([]string{"script", "--repl"}, tc.args...)

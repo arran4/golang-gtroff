@@ -12,16 +12,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/agentskill"
+	"github.com/arran4/golang-roff/agentskill"
 )
 
 func TestSkillsExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
+	binary := filepath.Join(dir, "goroff")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
-	build := exec.Command("go", "build", "-o", binary, "../cmd/gtroff")
+	build := exec.Command("go", "build", "-o", binary, "../cmd/goroff")
 	build.Env = append(os.Environ(), "CGO_ENABLED=0")
 	if b, e := build.CombinedOutput(); e != nil {
 		t.Fatal(e, string(b))
@@ -58,7 +58,7 @@ func TestSkillsExecutable(t *testing.T) {
 	if e := json.Unmarshal(b, &listed); e != nil || listed.SchemaVersion != 1 || len(listed.Skills) != len(expected)+1 {
 		t.Fatal(e, string(b))
 	}
-	if !bytes.Contains(run([]string{"skills", "show", "gtroff-script-repl"}, 0), []byte("name: gtroff-script-repl")) {
+	if !bytes.Contains(run([]string{"skills", "show", "goroff-script-repl"}, 0), []byte("name: goroff-script-repl")) {
 		t.Fatal("missing scripting skill in default executable")
 	}
 	if !bytes.Contains(run([]string{"commands", "--format", "json"}, 0), []byte(`"optional-tengo"`)) {
@@ -99,16 +99,16 @@ func TestSkillsExecutable(t *testing.T) {
 	}
 	run([]string{"skills", "export", agentskill.Name}, 2)
 	for _, leaf := range []string{"list", "show", "export"} {
-		if !strings.Contains(string(run([]string{"skills", leaf, "--help"}, 0)), "gtroff skills "+leaf) {
+		if !strings.Contains(string(run([]string{"skills", leaf, "--help"}, 0)), "goroff skills "+leaf) {
 			t.Fatal(leaf)
 		}
 	}
 
-	disabled := filepath.Join(dir, "gtroff-noscripting")
+	disabled := filepath.Join(dir, "goroff-noscripting")
 	if runtime.GOOS == "windows" {
 		disabled += ".exe"
 	}
-	buildDisabled := exec.Command("go", "build", "-tags", "noscripting", "-o", disabled, "../cmd/gtroff")
+	buildDisabled := exec.Command("go", "build", "-tags", "noscripting", "-o", disabled, "../cmd/goroff")
 	buildDisabled.Env = append(os.Environ(), "CGO_ENABLED=0")
 	if b, e := buildDisabled.CombinedOutput(); e != nil {
 		t.Fatal(e, string(b))
@@ -138,7 +138,7 @@ func TestSkillsExecutable(t *testing.T) {
 	if e := json.Unmarshal(b, &listed); e != nil || listed.SchemaVersion != 1 || len(listed.Skills) != len(expected) {
 		t.Fatal(e, string(b))
 	}
-	runDisabled([]string{"skills", "show", "gtroff-script-repl"}, 2)
+	runDisabled([]string{"skills", "show", "goroff-script-repl"}, 2)
 	cmds := runDisabled([]string{"commands", "--format", "json"}, 0)
 	if bytes.Contains(cmds, []byte(`"optional-tengo"`)) || !bytes.Contains(cmds, []byte(`"scripting-disabled"`)) {
 		t.Fatalf("noscripting executable commands capabilities unexpected: %s", cmds)

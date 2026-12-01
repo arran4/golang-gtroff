@@ -8,8 +8,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/analyze"
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/analyze"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 func TestAnalyzeSharedIncludePolicy(t *testing.T) {

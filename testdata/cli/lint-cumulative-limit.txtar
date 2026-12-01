@@ -23,6 +23,6 @@ document 1: a.1 (profile=man input-invalid=false)
 document 2: b.1 (profile= input-invalid=true)
   input error: source set resource limit exceeded
 -- stderr.txt --
-gtroff: source set resource limit exceeded
+goroff: source set resource limit exceeded
 -- exit.txt --
 3

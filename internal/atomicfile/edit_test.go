@@ -77,7 +77,7 @@ func TestGuardedEditRollbackAndRecovery(t *testing.T) {
 			assertGeneratedBytes(t, b, "old-b")
 			if restoreFailure {
 				assertGeneratedBytes(t, a, "new-a")
-				dirs, e := filepath.Glob(filepath.Join(canonicalDir, ".gtroff-gen-*"))
+				dirs, e := filepath.Glob(filepath.Join(canonicalDir, ".goroff-gen-*"))
 				if e != nil || len(dirs) != 1 {
 					t.Fatalf("recovery dirs %v %v", dirs, e)
 				}

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/script"
+	"github.com/arran4/golang-roff/script"
 )
 
 func TestNativeOperandBoundsBeforeExecution(t *testing.T) {

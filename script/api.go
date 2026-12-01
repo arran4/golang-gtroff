@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
 	"github.com/d5/tengo/v2"
 )
 

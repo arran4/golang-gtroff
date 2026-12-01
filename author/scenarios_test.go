@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/author"
+	"github.com/arran4/golang-roff/author"
 	"golang.org/x/tools/txtar"
 )
 

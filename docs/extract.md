@@ -7,15 +7,15 @@ The initial API/JSON schema is version 1, with no general format-conversion or
 stable-API promise.
 
 ```sh
-gtroff extract 'section[name="ENVIRONMENT"] definition' page.1
-gtroff extract --format csv --fields term,description,file,line \
+goroff extract 'section[name="ENVIRONMENT"] definition' page.1
+goroff extract --format csv --fields term,description,file,line \
   'section[name="ENVIRONMENT"] definition' page.1
-gtroff extract --format raw 'definition[term="TOOL_HOME"]' page.1
-gtroff extract --format text --normalize 'section[name="DESCRIPTION"]' page.1
-gtroff extract --format grep 'definition' page.1
-gtroff extract --format html -o environment.html \
+goroff extract --format raw 'definition[term="TOOL_HOME"]' page.1
+goroff extract --format text --normalize 'section[name="DESCRIPTION"]' page.1
+goroff extract --format grep 'definition' page.1
+goroff extract --format html -o environment.html \
   'section[name="ENVIRONMENT"]' page.1
-gtroff extract --view syntax --format raw 'macro[macro=".B"]' page.1
+goroff extract --view syntax --format raw 'macro[macro=".B"]' page.1
 ```
 
 Flags precede the selector and optional input filename. Omit FILE or use `-` for

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
 )
 
 func TestCreateCommitAndFailedWriteRecovery(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 func ExampleDocument_Source() {

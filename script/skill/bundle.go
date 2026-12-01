@@ -7,11 +7,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/internal/cli"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/internal/cli"
 )
 
-const Name = "gtroff-script-repl"
+const Name = "goroff-script-repl"
 
 //go:embed registry.json builtin
 var bundled embed.FS

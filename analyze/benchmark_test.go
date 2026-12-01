@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/analyze"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/analyze"
+	"github.com/arran4/golang-roff/source"
 )
 
 func BenchmarkFeatureInventory(b *testing.B) {

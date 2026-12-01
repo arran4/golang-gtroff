@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sort"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 // Syntax returns the original immutable source AST supplied to Build. The

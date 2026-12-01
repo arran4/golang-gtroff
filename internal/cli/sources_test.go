@@ -9,8 +9,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/source"
 )
 
 func TestSourcesSharedLoader(t *testing.T) {

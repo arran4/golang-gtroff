@@ -6,10 +6,10 @@ import (
 	"io"
 	"strconv"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/fontset"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderimage"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/fontset"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderimage"
 )
 
 func renderRaster(e Environment, input, output string, node groff.NodeID, o renderimage.Options, paths struct{ regular, bold, italic, mono string }) int {
