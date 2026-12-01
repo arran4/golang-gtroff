@@ -98,15 +98,10 @@ do not commit memory changes or silently retry a failed write.
 
 ## Cell transactions and explicit publication
 
-Before running a cell, the engine forks the working editor **with its original
-baseline**, reconstructs isolated compiler bindings and copies the retained
-native object graph. Cycles, shared objects/maps, overlapping array/byte slices,
-immutable wrappers and closure cells preserve their relationships. It uses a
-bounded iterative graph walk rather than native recursive Object.Copy. Native
-copy operations *inside a program* retain Tengo's existing behavior and limits.
-Host functions always refer to this session's explicit document capabilities.
-Compiled instruction/source maps are immutable; constant indices stay stable
-across cells instead of being deduplicated/reindexed beneath retained functions.
+Each cell runs against an isolated candidate with the original source baseline.
+Variable aliases, cycles, shared containers and closures preserve their native
+relationships across successful cells and rollback. Native copy operations
+inside a program retain Tengo's documented behavior and limits.
 
 A compilation/runtime/resource failure publishes no new globals, document edits,
 emissions or intents. A successful cell publishes its in-memory state and then
@@ -119,8 +114,9 @@ and retained backup paths come from the existing guarded writer; diagnostics nam
 those paths when restoration fails. This does not make a group crash-atomic.
 
 `--allow-edits` permits memory mutation. `--include-edits` additionally permits
-selected included owners. Strict unique-match and permissive broadcast/restriction
-policies are the editor's existing policies. Untouched bytes, comments, unknown
+selected included owners. Direct mutations require a unique target or an explicit
+collection restriction; advanced `doc.edit` retains the editor's broadcast and
+strict policies. Untouched bytes, comments, unknown
 requests and malformed captured material remain exact; intentionally canonical
 operations retain their explicit rewrite requirements.
 

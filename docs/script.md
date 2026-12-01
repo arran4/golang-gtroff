@@ -1,6 +1,10 @@
 # Tengo document programs
 
-The optional `script/` module embeds the approved Tengo engine in pure Go. It
+Start with [Automate a documentation update](script-tutorial.md), then use the
+[complete function reference](script-reference.md) for argument types, return
+values, selection errors, mutation and write authorization.
+
+The optional `script/` module embeds the Tengo engine in pure Go. It
 shares the existing stateless selectors, source sets, extraction records and
 source-backed editor. It does not evaluate roff macros or install a plugin runtime.
 The default core module remains independent of Tengo.
@@ -124,8 +128,7 @@ modified stdin root need a copy destination. These two output modes are exclusiv
 
 ```tengo
 doc.create("new.1", "NEW", "1")
-doc.edit({selector: "source[source-id=1]", operation: "append-section",
-          heading: "NAME", text: "new - demonstration"})
+doc.add_section("NAME", "new - demonstration")
 doc.write("new.1")
 ```
 
@@ -158,14 +161,11 @@ execution deadline. CLI source loading defaults to 8 MiB/100000 nodes/256
 occurrences/depth 16. Query/extraction/edit calls retain their independent bounded
 work/resource policies. Go Options can adjust documented limits within ceilings.
 
-The adapter parses native Tengo, inserts private calls before statement-list
-entries and in empty blocks, then uses the native compiler/VM. This bounds empty
-loops, recursive function bodies and callbacks without rewriting jump offsets or
-inventing a language. `__gtroff_` identifiers are reserved for these private calls.
-Counters are source-level checkpoints, not exact VM instructions. The deadline
-clock is also checked synchronously and Go tasks yield cooperatively: a bare VM's
-empty infinite loop otherwise starved timers on Go/js during actual verification.
-Original user source locations remain in runtime errors.
+Execution bounds cover native loops, recursive function bodies and host calls.
+`__gtroff_` identifiers are reserved. Step counters measure source-level
+checkpoints, not exact VM instructions. Cancellation and deadlines are checked
+cooperatively, including functions retained by a session. Runtime errors retain
+original user source locations.
 The pinned engine uses one-byte call/local/capture operands. Before execution,
 the adapter rejects calls above 255 explicit arguments and conservatively limits
 distinct identifiers across each function and its descendants to 255. Compiled
@@ -193,3 +193,11 @@ with automatic expression display and `:diff` / `:status` controls.
 Pinned engine documentation and packaging-time notice extraction (`script/internal/notice`)
 are documented in the [optional module guide](../script/README.md). Root
 licensing/provenance/publication gates remain unchanged.
+
+## Portable scripting skill
+
+The optional executable exposes `gtroff-script-repl` through `skills list`,
+`skills show gtroff-script-repl`, and explicit
+`skills export --dir ./chosen-skills gtroff-script-repl`. The core executable
+does not advertise this bundle. Export preserves local skills by refusing every
+existing destination. See [portable agent recipes](agent-skills.md).
