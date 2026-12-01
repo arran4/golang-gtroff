@@ -13,7 +13,7 @@ Old directory.
 PATH
 Search path.
 -- error.txt --
-Runtime Error: edit selection is missing or ambiguous
+Runtime Error: edit selection is missing or ambiguous: selector matched 2 targets; narrow the selector or supply an explicit restriction
 	at program.tengo:1:1
 -- report.json --
 {

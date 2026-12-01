@@ -9,9 +9,11 @@
 \&Build an in-memory, source-backed patch plan and preview it on stdout.
 \&Use --operation with --select, or --commands with a schema-v1 JSON command file.
 \&Commands execute sequentially; later selectors see earlier candidate changes.
-\&Default selection is source[source-id=1]. Non-strict broadcasts all matches with
-\&warnings; --nth N, --range A:B, --first N or --all restrict one-based query indices.
-\&Strict requires exactly one result after restrictions, including explicit --all.
+\&Default selection is source[source-id=1]. Unrestricted commands require
+\&exactly one target match; zero or multiple matches fail unless an explicit
+\&restriction (--nth N, --range A:B, --first N or --all) authorizes the
+\&intended selection. --strict rejects parser/include source diagnostics
+\&without restricting explicit multi-target selections.
 \&Included files require --include-edits. Repeated physical patches apply once.
 \&
 \&Operations: replace-source, find-replace-source (--find), delete, insert-before,

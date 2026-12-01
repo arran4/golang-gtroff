@@ -1,6 +1,6 @@
 # Source-preserving edit contract v1
 
-This recipe version is 1.0.1. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
+This recipe version is 1.0.2. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
 
 ## Preview and inspect changes first
 
@@ -28,7 +28,7 @@ gtroff edit --strict --dry-run --format json --select 'definition[term="TOOL_HOM
 
 ## Restrictions, rewrites and included files
 
-- Non-strict editing broadcasts to all matches by default with a warning for multiple logical matches. A missing selection may be a successful no-op with diagnostics. Use `--strict` for a single intended target: it requires exactly one match after restriction and rejects source diagnostics. For intentional bulk edits, query first, restrict with `--range M:N`, `--first N`, or `--all` as appropriate, omit `--strict`, and inspect the preview and stderr before authorizing a write. `--nth N` can be combined with `--strict` to select one match.
+- Unrestricted edits require exactly one matching target; zero or multiple matches fail with exit `1` and leave the document unchanged. Use `--nth N`, `--range M:N`, `--first N`, or `--all` to authorize intentional selection counts (empty selections still fail). `--strict` rejects pre-existing and newly introduced source/include diagnostics independently of explicit multi-target restrictions. For `find-replace-source`, missing search text fails on a single target or when absent from every selected target; partial matches across an explicit multi-target selection patch matching spans and report `find-absent` diagnostics.
 - `replace-description` returns an error if the existing description contains non-plain macros/escapes unless `--rewrite` is explicitly passed.
 - Included `.so`/`.mso` files are read-only by default. Pass `--include-edits` only when editing included files is intentionally authorized; `--root DIR` confines include resolution.
 

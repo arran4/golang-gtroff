@@ -12,6 +12,6 @@ Old directory.
 Old path.
 -- stdout.txt --
 -- stderr.txt --
-edit selection is missing or ambiguous
+edit selection is missing or ambiguous: selector matched no targets
 -- exit.txt --
 1

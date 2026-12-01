@@ -93,7 +93,7 @@ Exit: 0 success, 1 script/selection/capability failure, 2 usage,
 //	writeTarget: --write-target (default: "") Authorize one explicit destination for doc.write requests
 //	inPlace: --in-place (default: false) Explicitly commit changed named original files after success
 //	dryRun: --dry-run (default: false) Suppress filesystem output, including authorized requests
-//	strict: --strict (default: false) Reject source diagnostics and ambiguous edit selections
+//	strict: --strict (default: false) Reject source diagnostics
 //	noIncludes: --no-includes (default: false) Disable include loading, retaining references
 //	sourceRoot: --root (default: "") Explicit allowed source root for the document
 //	pkg: --package (default: "man") Parser context: man, ms or roff
