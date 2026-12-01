@@ -187,6 +187,9 @@ Use byte emission/source output for exact original bytes. Runtime/timing stats
 remain separate from emitted records. Exit codes are 0 success, 1 script/selection/
 capability errors, 2 CLI usage, 3 input/output/resource/cancellation failure.
 
+Interactive [persistent Tengo REPL sessions](script-repl.md) share this same API
+with automatic expression display and `:diff` / `:status` controls.
+
 Pinned engine documentation and packaging-time notice extraction (`script/internal/notice`)
 are documented in the [optional module guide](../script/README.md). Root
 licensing/provenance/publication gates remain unchanged.

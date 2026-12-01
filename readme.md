@@ -205,6 +205,8 @@ CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
 
 The optional Tengo build supports queries and in-memory edits. See [scripting](docs/script.md).
 
+The optional build also supports `./gtroff script --repl DOCUMENT`. See [REPL controls](docs/script-repl.md).
+
 ## Inspect local source sets
 
 ```sh

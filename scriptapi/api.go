@@ -66,6 +66,7 @@ type Result struct {
 	Created           bool
 	Working           *edit.Working
 	Output            []byte
+	Display           []byte
 	Writes            []WriteRequest
 	Diagnostics       []edit.Diagnostic
 	SourceDiagnostics []source.Diagnostic

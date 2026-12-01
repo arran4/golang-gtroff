@@ -1,0 +1,7 @@
+doc.sections()
+doc.definitions("ENVIRONMENT")
+count := 0
+for def in doc.definitions("ENVIRONMENT") {
+    count++
+    print(format("%d. %s = %s\n", count, def.term, def.description()))
+}
