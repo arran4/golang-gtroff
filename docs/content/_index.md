@@ -5,15 +5,17 @@ type: docs
 
 # gtroff
 
-A pure-Go toolkit for reading, querying, analysing and rendering roff and Linux man pages.
+A pure-Go library and CLI toolkit for reading, querying, analysing, editing, converting and rendering roff and Linux manual pages.
 
-- [Go API examples](docs/reference/go-api/) — embed source-aware parsing and semantic inspection.
-- [Library guide](docs/reference/library/) — tokens, documents and optional evaluation.
-- [Getting started](docs/reference/getting-started/) — build the CLI and process a first manual page.
-- [CLI workflows](docs/reference/workflows/) — inspect, query, extract and render.
-- [Compatibility](docs/reference/compatibility/) — supported features and limitations.
-- [Full reference](docs/reference/) — detailed API and command guides.
+## Start here
 
-gtroff supports a subset of roff and is under active development. It is not a complete GNU groff replacement.
+- [Getting started](docs/getting-started/getting-started/) — install the CLI, add the Go dependency, and process your first manual page.
+- [Go library tutorials](docs/tutorials/go-tutorials/) — runnable Go walkthroughs for parsing, querying, extracting `ENVIRONMENT` variables, bounded includes, authoring and source-preserving edits.
+- [CLI workflows](docs/how-to/workflows/) — task-oriented command-line recipes.
+- [For agents](docs/agents/agent-skills/) — discoverable portable skill bundles and export policy.
+- [Compatibility and limitations](docs/reference/compatibility/) — supported roff/man subset and non-goals.
+- [Reference](docs/reference/) — Go package, CLI, selector, AST and output format reference.
+
+`gtroff` supports a documented subset of roff and Linux man pages; it is not a full GNU groff replacement.
 
 [Source and examples on GitHub](https://github.com/arran4/golang-gtroff)
