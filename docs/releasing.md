@@ -1,11 +1,12 @@
 # Building and installing goroff
 
-The headless command builds for Linux, Windows and macOS on amd64 and arm64. It uses bundled fonts and needs neither system groff nor CGO. The optional Linux desktop viewer has its own build and display requirements.
+The headless command builds for Linux, Windows and macOS on amd64 and arm64. It uses bundled fonts and needs neither system groff nor CGO. Standard builds include pure-Go Tengo scripting (`goroff script` and `goroff script --repl`); compile with `-tags noscripting` if you need a binary without Tengo. The optional Linux desktop viewer (`goroff-view`) has its own build and display requirements.
 
 Build from a checkout with Go 1.26 or newer:
 
 ```sh
 go build -o goroff ./cmd/goroff
+go build -tags noscripting -o goroff-noscripting ./cmd/goroff
 go install ./cmd/goroff
 ```
 
@@ -61,12 +62,14 @@ goreleaser release --snapshot --clean
 go run ./cmd/releasecheck --dist dist --native
 ```
 
-The release checker inspects archive contents, architecture, checksums, build metadata and native executable behaviour. The optional viewer uses `.goreleaser-view.yaml` and `dist-view/`:
+The release checker inspects archive contents, architecture, checksums, build metadata, source tarball presence, license notices (`LICENSE`, `LICENSES/GFDL-1.3.txt`, `LICENSES/MIT-Tengo.txt`, `LICENSE-Go-Fonts.txt`, `LICENSE-Go-Image.txt`), and native executable behaviour (`version`, `--help`, `validate`, `render`, `edit`, `diff`, `skills`, `commands`, `script`, and `script --repl`). The optional viewer uses `.goreleaser-view.yaml` and `dist-view/`:
 
 ```sh
 goreleaser release --config .goreleaser-view.yaml --snapshot --clean
 go run ./cmd/releasecheck --dist dist-view --viewer --native
 ```
+
+To run the full multi-platform verification matrix on GitHub Actions **without** publishing a release, trigger a manual `workflow_dispatch` on `CI/CD` with `mode=full`. Publishing runs only for an immutable `vMAJOR.MINOR.PATCH[-prerelease]` tag reachable from `main` after maintainer approval, and uses explicit single-owner publication (`release` job gated by `release-ready`).
 
 On Linux/X11, test the extracted viewer binary from the desktop module using Xvfb, xauth and xdotool:
 

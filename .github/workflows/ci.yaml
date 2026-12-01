@@ -107,6 +107,20 @@ jobs:
           go -C desktop build ./cmd/goroff-view
           go build -o "$RUNNER_TEMP/goroff" ./cmd/goroff
           go build -tags noscripting -o "$RUNNER_TEMP/goroff-noscripting" ./cmd/goroff
+          if "$RUNNER_TEMP/goroff-noscripting" skills list --format json | grep -q 'goroff-script-repl'; then
+            echo 'noscripting binary advertised goroff-script-repl' >&2
+            exit 1
+          fi
+          if ! "$RUNNER_TEMP/goroff-noscripting" commands --format json | grep -q '"scripting-disabled"'; then
+            echo 'noscripting binary missing scripting-disabled capability' >&2
+            exit 1
+          fi
+          set +e
+          printf 'doc.title()\n' | "$RUNNER_TEMP/goroff-noscripting" script - >/dev/null 2>"$RUNNER_TEMP/noscripting.err"
+          status=$?
+          set -e
+          test "$status" -eq 3
+          grep -q -- '-tags noscripting' "$RUNNER_TEMP/noscripting.err"
       - name: Race-test the headless source
         # Go's race instrumentation needs a C toolchain; shipped binaries do not.
         env:
