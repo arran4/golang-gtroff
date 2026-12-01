@@ -7,16 +7,16 @@ in the interactive REPL. No command-map schema is needed for these operations.
 
 ## Build and inspect a page
 
-From a checkout containing the optional module:
+From a repository checkout (or using a standard release `gtroff` binary):
 
 ```sh
-CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
+CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
 ./gtroff skills show gtroff-script-repl
 ./gtroff script script/examples/inspect.tengo script/examples/environment.1
 ```
 
-The regular `./cmd/gtroff` build exposes scripting help but has no interpreter.
-The optional executable also provides core commands. No external interpreter,
+Standard `./cmd/gtroff` builds include Tengo; `-tags noscripting` builds expose
+scripting help without linking the interpreter. No external interpreter,
 network access or script imports are needed. Discover its helper signatures with
 `:help doc` in a REPL; see the [function reference](script-reference.md) for types,
 return values, selection rules and errors.

@@ -9,6 +9,7 @@ Project-authored Go code, CLI, tools and tests are licensed under **GPL-3.0-or-l
 | `groff.txt`, `groff_man.txt`, `groff_ms.txt` | Original GNU manual notices and applicable grants; [GFDL 1.3](../LICENSES/GFDL-1.3.txt) where applicable |
 | Bundled Go Fonts | [BSD-3-Clause](../fontset/LICENSE-Go-Fonts.txt) |
 | Adapted Go Image rasterizer code | [BSD-3-Clause and modification attribution](../renderimage/LICENSE-Go-Image.txt) |
+| Embedded Tengo scripting engine (`github.com/d5/tengo/v2`, excluded by `-tags noscripting`) | [MIT License](../LICENSES/MIT-Tengo.txt) |
 | `testdata/environ_snippet.7` | GPL-2.0-or-later; adapted from Linux environ(7), © 1993 Michael Haardt and Andries Brouwer |
 
 ## GNU groff material

@@ -1,15 +1,15 @@
 # Persistent Tengo sessions
 
-The optional Tengo executable supports persistent native programs on stdin:
+The standard `gtroff` executable supports persistent native programs on stdin:
 
 ```sh
-CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
+CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
 ./gtroff script --repl script/examples/environment.1
 ./gtroff script --repl --prompt=false script/examples/environment.1 < script/examples/session.tengo
 ```
 
-The generated core command exposes these flags/help without importing Tengo. A
-core build reports the missing backend before opening inputs. The optional build
+Builds compiled with `-tags noscripting` expose these flags/help without linking
+Tengo and report the missing backend before opening inputs. The standard build
 uses the same source loader, query/extraction/editor APIs and guarded output as
 one-program mode. No external interpreter, shell, terminal library or agent
 service is needed. `--repl` accepts one optional **named** document; stdin belongs
@@ -132,7 +132,7 @@ destination; REPL documents themselves cannot read stdin.
 
 ## Go session API
 
-Import `github.com/arran4/golang-gtroff/script` from the optional module:
+Import `github.com/arran4/golang-gtroff/script`:
 
 ```go
 session, err := script.NewSession(ctx, script.Request{Sources: captured},

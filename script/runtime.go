@@ -1,4 +1,4 @@
-// Package script embeds Tengo in an optional module over captured roff documents.
+// Package script embeds Tengo over captured roff documents.
 // It has no ambient filesystem, network, shell or import capabilities. The
 // interpreter runs in the host process; its allocation/deadline limits are not
 // an OS sandbox or a hard heap-byte quota.

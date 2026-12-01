@@ -234,7 +234,7 @@ func GetInventory() []CommandInventoryItem {
 			{Name: "max-work", Type: "int", Default: "268435456", Description: "Cumulative query, byte-processing and reparse work"},
 			{Name: "max-output-bytes", Type: "int", Default: "33554432", Description: "Serialized preview/output byte cap"},
 		}, Capabilities: []string{"source-backed-editing", "stateless-query", "selection-restrictions", "in-memory-plans", "explicit-guarded-output", "bounded-includes", "json-output", "diff-output", "raw-output"}},
-		{Name: "script", Synopsis: "gtroff script [OPTIONS] SCRIPT [DOCUMENT]", Description: "Execute optional Tengo with explicit document capabilities", Flags: []CommandFlag{
+		{Name: "script", Synopsis: "gtroff script [OPTIONS] SCRIPT [DOCUMENT]", Description: "Execute Tengo scripts and persistent REPL sessions with explicit document capabilities", Flags: []CommandFlag{
 			{Name: "repl", Type: "bool", Default: "false", Description: "Persistent native cells from stdin"},
 			{Name: "prompt", Type: "bool", Default: "true", Description: "REPL prompts on stderr"},
 			{Name: "max-cells", Type: "int", Default: "1000", Description: "Cumulative attempted REPL cells"},
@@ -404,11 +404,32 @@ func GetInventory() []CommandInventoryItem {
 	}
 }
 
+// InventoryFor returns the command inventory adjusted for runtime-available capabilities in e.
+func InventoryFor(e Environment) []CommandInventoryItem {
+	inventory := GetInventory()
+	scriptingEnabled := e.Script != nil && e.ScriptSession != nil
+	for i := range inventory {
+		item := inventory[i]
+		if len(item.Flags) > 0 {
+			item.Flags = append([]CommandFlag(nil), item.Flags...)
+		}
+		if len(item.Capabilities) > 0 {
+			item.Capabilities = append([]string(nil), item.Capabilities...)
+		}
+		if item.Name == "script" && !scriptingEnabled {
+			item.Description = "Tengo scripting is disabled in this build (-tags noscripting)"
+			item.Capabilities = []string{"scripting-disabled"}
+		}
+		inventory[i] = item
+	}
+	return inventory
+}
+
 func runCommands(format string, e Environment) int {
 	if format != "json" && format != "text" {
 		return usage(e, "format must be json or text")
 	}
-	inventory := GetInventory()
+	inventory := InventoryFor(e)
 	if format == "json" {
 		r := CommandsResult{
 			SchemaVersion: 1,

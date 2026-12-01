@@ -83,7 +83,7 @@ func runScriptREPL(c scriptCLI, files []string, e Environment) int {
 		return usage(e, "REPL session limits outside supported ranges")
 	}
 	if e.ScriptSession == nil {
-		return failure(e, "Tengo REPL is not included in this build; build: go -C script build -o ../gtroff ./cli")
+		return failure(e, "Tengo REPL is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/gtroff")
 	}
 	if sourceio.IsNil(e.In) {
 		return failure(e, "nil REPL input")

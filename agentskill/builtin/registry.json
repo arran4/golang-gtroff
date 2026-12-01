@@ -111,7 +111,7 @@
     },
     {
       "name": "gtroff-workflows",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Choose between direct roff editing, structural CLI tools and optional backends, detect capabilities and chain multi-step documentation pipelines.",
       "entrypoint": "SKILL.md",
       "contracts": {
