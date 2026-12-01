@@ -1,6 +1,6 @@
 # Authoring, conversion and rendering contract v1
 
-This recipe version is 1.0.0. It expects command-inventory schemaVersion 1, edit schemaVersion 1, and the capabilities `source-backed-editing`, `html-to-roff`, `roff-to-html`, `semantic-normalization`, `html-export`, `png-export`, and `jpeg-export`.
+This recipe version is 1.1.0. It expects command-inventory schemaVersion 1, edit schemaVersion 1, and the capabilities `source-backed-editing`, `html-to-roff`, `roff-to-html`, `semantic-normalization`, `html-export`, `png-export`, and `jpeg-export`.
 
 ## Create a canonical man page
 

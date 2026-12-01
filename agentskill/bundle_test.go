@@ -21,7 +21,7 @@ func TestManifestAndArtifactCopies(t *testing.T) {
 	if len(skills) < 5 {
 		t.Fatalf("expected generalized bundled skills, got %d", len(skills))
 	}
-	license, e := os.ReadFile("../LICENSE")
+	license, e := os.ReadFile("LICENSE")
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -51,7 +51,7 @@ func TestManifestAndArtifactCopies(t *testing.T) {
 		}
 		bundledLicense, e := b.ReadFile("LICENSE")
 		if e != nil || !bytes.Equal(license, bundledLicense) {
-			t.Fatalf("%s exported licence differs from the current root licence (%v)", info.Name, e)
+			t.Fatalf("%s exported licence differs from the canonical skill licence (%v)", info.Name, e)
 		}
 	}
 	b, e := Lookup(Name)

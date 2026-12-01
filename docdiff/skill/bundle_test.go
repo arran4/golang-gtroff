@@ -19,7 +19,7 @@ func TestDiffSkillBundleAndRecipes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	license, err := os.ReadFile("../../LICENSE")
+	license, err := os.ReadFile("../../agentskill/LICENSE")
 	if err != nil {
 		t.Fatal(err)
 	}

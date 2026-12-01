@@ -1,6 +1,6 @@
 # Workflow selection and capability detection v1
 
-This recipe version is 1.0.0. It expects command-inventory schemaVersion 1 and capabilities `command-inventory`, `agent-discovery`, `stateless-query`, `source-backed-editing`, and `structural-lint`.
+This recipe version is 1.1.0. It expects command-inventory schemaVersion 1 and capabilities `command-inventory`, `agent-discovery`, `stateless-query`, `source-backed-editing`, and `structural-lint`.
 
 ## Detect capabilities before choosing optional tools
 
