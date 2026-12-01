@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/fstest"
 )
 
 func TestManifestAndArtifactCopies(t *testing.T) {
@@ -50,7 +51,7 @@ func TestManifestAndArtifactCopies(t *testing.T) {
 		}
 		bundledLicense, e := b.ReadFile("LICENSE")
 		if e != nil || !bytes.Equal(license, bundledLicense) {
-			t.Fatalf("%s license copy drift (%v); go generate ./...", info.Name, e)
+			t.Fatalf("%s exported licence differs from the current root licence (%v)", info.Name, e)
 		}
 	}
 	b, e := Lookup(Name)
@@ -197,5 +198,36 @@ func TestWriteArtifactFailures(t *testing.T) {
 	expected, _ := b.ReadFile("SKILL.md")
 	if !bytes.Equal(out.Bytes(), expected) {
 		t.Fatal("artifact bytes changed")
+	}
+}
+
+func TestProjectLicenceAndExternalBundle(t *testing.T) {
+	meta := Metadata{Name: "test-skill", Version: Version, Entrypoint: "SKILL.md"}
+	files := fstest.MapFS{"test/SKILL.md": {Data: []byte("# Test")}}
+	project, err := LoadProjectFS(files, "test", meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	license, err := project.ReadFile("LICENSE")
+	if err != nil || !bytes.Equal(license, projectLicense) {
+		t.Fatal("canonical licence missing", err)
+	}
+	external, err := LoadFS(files, "test", meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := external.ReadFile("LICENSE"); err == nil {
+		t.Fatal("external bundle unexpectedly inherited the project licence")
+	}
+	files["test/LICENSE"] = &fstest.MapFile{Data: []byte("external licence")}
+	external, err = LoadFS(files, "test", meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, err := external.ReadFile("LICENSE"); err != nil || string(got) != "external licence" {
+		t.Fatal("external licence changed", err)
+	}
+	if _, err := LoadProjectFS(files, "test", meta); err == nil {
+		t.Fatal("duplicate project licence accepted")
 	}
 }

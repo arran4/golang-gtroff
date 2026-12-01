@@ -35,6 +35,9 @@ const Version = "1.0.0"
 //go:embed builtin
 var bundled embed.FS
 
+//go:embed LICENSE
+var projectLicense []byte
+
 // Contracts names capability/schema requirements rather than claiming that a
 // particular executable build implements every optional feature.
 type Contracts struct {
@@ -127,7 +130,7 @@ func List() ([]Info, error) {
 	}
 	infos := make([]Info, 0, len(entries))
 	for _, meta := range entries {
-		bundle, err := LoadFS(bundled, "builtin/"+meta.Name, meta)
+		bundle, err := LoadProjectFS(bundled, "builtin/"+meta.Name, meta)
 		if err != nil {
 			return nil, err
 		}
@@ -147,7 +150,7 @@ func Lookup(name string) (*Bundle, error) {
 	}
 	for _, meta := range entries {
 		if meta.Name == name {
-			return LoadFS(bundled, "builtin/"+meta.Name, meta)
+			return LoadProjectFS(bundled, "builtin/"+meta.Name, meta)
 		}
 	}
 	return nil, fmt.Errorf("%w: %q", ErrNotFound, name)
@@ -155,6 +158,17 @@ func Lookup(name string) (*Bundle, error) {
 
 // LoadFS constructs a deterministic portable Bundle from dir inside fsys.
 func LoadFS(fsys fs.FS, dir string, meta Metadata) (*Bundle, error) {
+	return loadFS(fsys, dir, meta, nil)
+}
+
+// LoadProjectFS loads a project-owned skill and supplies the canonical project
+// skill licence as its exported LICENSE. External bundles should use LoadFS
+// with their own licence instead. An explicit bundle LICENSE is rejected.
+func LoadProjectFS(fsys fs.FS, dir string, meta Metadata) (*Bundle, error) {
+	return loadFS(fsys, dir, meta, projectLicense)
+}
+
+func loadFS(fsys fs.FS, dir string, meta Metadata, license []byte) (*Bundle, error) {
 	if fsys == nil || !validName(meta.Name) {
 		return nil, fmt.Errorf("%w: %q", ErrNotFound, meta.Name)
 	}
@@ -190,6 +204,9 @@ func LoadFS(fsys fs.FS, dir string, meta Metadata) (*Bundle, error) {
 		if !validPath(relative) {
 			return ErrPath
 		}
+		if license != nil && relative == "LICENSE" {
+			return fmt.Errorf("project skill %s contains a duplicate LICENSE", meta.Name)
+		}
 		data, err := fs.ReadFile(fsys, path)
 		if err != nil {
 			return err
@@ -199,6 +216,9 @@ func LoadFS(fsys fs.FS, dir string, meta Metadata) (*Bundle, error) {
 	})
 	if err != nil {
 		return nil, err
+	}
+	if license != nil {
+		b.files = append(b.files, File{"LICENSE", append([]byte(nil), license...)})
 	}
 	sort.Slice(b.files, func(i, j int) bool { return b.files[i].Path < b.files[j].Path })
 	found := false

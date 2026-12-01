@@ -16,8 +16,6 @@ const Name = "gtroff-script-repl"
 //go:embed registry.json builtin
 var bundled embed.FS
 
-//go:generate go run github.com/arran4/golang-gtroff/agentskill/internal/gen -license ../../LICENSE -registry registry.json
-
 // Load returns the deterministic bundle using the shared manifest contract.
 func Load() (*agentskill.Bundle, error) {
 	data, err := bundled.ReadFile("registry.json")
@@ -33,7 +31,7 @@ func Load() (*agentskill.Bundle, error) {
 	if len(registry.Skills) != 1 || registry.Skills[0].Name != Name {
 		return nil, fmt.Errorf("invalid optional skill registry")
 	}
-	return agentskill.LoadFS(bundled, "builtin/"+Name, registry.Skills[0])
+	return agentskill.LoadProjectFS(bundled, "builtin/"+Name, registry.Skills[0])
 }
 
 // Configure exposes the bundle only when both scripting capabilities are present.
