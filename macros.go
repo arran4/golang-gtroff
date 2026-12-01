@@ -9,7 +9,7 @@ import (
 )
 
 // TokenMacro1C
-// Single-column mode.
+// Switch to single-column layout.
 type TokenMacro1C struct {
 }
 
@@ -67,7 +67,7 @@ func ParseTokenMs1C(lineArgs string) (Token, error) {
 }
 
 // TokenMacro2C
-// Two-column mode.
+// Switch to two-column layout.
 type TokenMacro2C struct {
 }
 
@@ -125,10 +125,7 @@ func ParseTokenMs2C(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAB
-// Begin the abstract. ms collects text on input lines following this call
-// into the abstract until reaching an .AE call. By default, ms places the
-// word “ABSTRACT” centered and in italics above the text of the
-// abstract. The optional argument “no” suppresses this heading.
+// Begin the ms document abstract block.
 type TokenMacroAB struct {
 	No string
 }
@@ -200,7 +197,7 @@ func ParseTokenMsAB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAE
-// End the abstract.
+// End the ms document abstract block.
 type TokenMacroAE struct {
 }
 
@@ -258,11 +255,7 @@ func ParseTokenMsAE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAI
-// Specify the preceding author's institution. An .AU call is usefully
-// followed by at most one .AI call; if there are more, the last .AI call
-// controls. ms collects text on input lines following this call into the
-// author's institution until reaching .AU, .AB, or a heading or
-// paragraphing macro call.
+// Start an author institution block in ms.
 type TokenMacroAI struct {
 }
 
@@ -320,16 +313,9 @@ func ParseTokenMsAI(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAM
-// Specify this macro at the beginning of your document to enable extended
-// accent marks and special characters. This is a Berkeley extension.
+// Enable extended ms accent and special-character strings.
 //
-// To use the accent marks, place them after the character being accented.
-//
-// Note that groff’s native support for accents is superior to the
-// following definitions.
-//
-// Improved accent marks. See ms Strings and Special Characters, for
-// details.
+// Enable extended ms accent strings.
 type TokenMacroAM struct {
 }
 
@@ -387,12 +373,7 @@ func ParseTokenMsAM(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAT
-// Alter the footer for use with legacy AT&T man pages, overriding any
-// definition of the footer-inside argument to .TH. This macro exists only
-// to render man pages from historical systems. system can be any of the
-// following: 3 (7th edition), 4 (System III), 5 (System V). The optional
-// release argument specifies the release number, as in “System V Release
-// 3”.
+// Set legacy AT&T manual footer metadata.
 type TokenMacroAT struct {
 	System  string
 	Release string
@@ -468,10 +449,7 @@ func ParseTokenManAT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAU
-// Specify an author's name. ms collects text on input lines following this
-// call into the author's name until reaching .AI, .AB, another .AU, or a
-// heading or paragraphing macro call. Call it repeatedly to specify
-// multiple authors.
+// Start an author name block in ms.
 type TokenMacroAU struct {
 }
 
@@ -529,9 +507,7 @@ func ParseTokenMsAU(lineArgs string) (Token, error) {
 }
 
 // TokenMacroB1
-// Marks the beginning and ending of text that is to have a box drawn
-// around it. The B1 macro begins the box; the B2 macro ends it. Text in
-// the box is automatically placed in a diversion (keep).
+// Begin (.B1) and end (.B2) a boxed text block.
 type TokenMacroB1 struct {
 }
 
@@ -589,9 +565,7 @@ func ParseTokenMsB1(lineArgs string) (Token, error) {
 }
 
 // TokenMacroB2
-// Marks the beginning and ending of text that is to have a box drawn
-// around it. The B1 macro begins the box; the B2 macro ends it. Text in
-// the box is automatically placed in a diversion (keep).
+// Begin (.B1) and end (.B2) a boxed text block.
 type TokenMacroB2 struct {
 }
 
@@ -649,11 +623,7 @@ func ParseTokenMsB2(lineArgs string) (Token, error) {
 }
 
 // TokenMacroBD
-// Sets a block-centered display: the entire display is left-justified, but
-// indented so that the longest line in the display is centered on the
-// page. The ‘.DS B’ call generates a page break, if necessary, to keep
-// the entire display on one page. The BD macro allows the display to break
-// across pages. The DE macro ends the display.
+// Begin a block-centered display block (.DS B or .BD) ended by .DE.
 type TokenMacroBD struct {
 }
 
@@ -711,7 +681,7 @@ func ParseTokenMsBD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroBR
-// Set each argument in bold and roman, alternately.
+// Format arguments alternating between bold and roman styles.
 type TokenMacroBR struct {
 	Text string
 }
@@ -783,8 +753,7 @@ func ParseTokenManBR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroBX
-// Prints its argument and draws a box around it. If you want to box a
-// string that contains spaces, use a digit-width space (\0).
+// Draw a box around the supplied text argument.
 type TokenMacroBX struct {
 	Txt string
 }
@@ -856,10 +825,7 @@ func ParseTokenMsBX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroCD
-// Sets a centered display: each line in the display is centered. The
-// ‘.DS C’ call generates a page break, if necessary, to keep the
-// entire display on one page. The CD macro allows the display to break
-// across pages. The DE macro ends the display.
+// Begin a centered display block (.DS C or .CD) ended by .DE.
 type TokenMacroCD struct {
 }
 
@@ -917,7 +883,7 @@ func ParseTokenMsCD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroCT
-// Print ‘<CTRL/key>’.
+// Format a control-key notation as <CTRL/key>.
 type TokenMacroCT struct {
 	Key string
 }
@@ -989,9 +955,7 @@ func ParseTokenManCT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDA
-// Typeset the current date, or any arguments x, in the center footer, and,
-// if .RP is also called, left-aligned at the end of the document
-// description on the cover page.
+// Place the current date or supplied text in the footer and cover block.
 type TokenMacroDA struct {
 	Ellipse string
 }
@@ -1063,30 +1027,15 @@ func ParseTokenMsDA(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDE
-// Left-justified display. The ‘.DS L’ call generates a page break, if
-// necessary, to keep the entire display on one page. The LD macro allows
-// the display to break across pages. The DE macro ends the display.
+// Begin a left-aligned display block (.DS L or .LD) ended by .DE.
 //
-// Indents the display as defined by the DI register. The ‘.DS I’ call
-// generates a page break, if necessary, to keep the entire display on one
-// page. The ID macro allows the display to break across pages. The DE
-// macro ends the display.
+// Begin an indented display block (.DS I or .ID) ended by .DE.
 //
-// Sets a block-centered display: the entire display is left-justified, but
-// indented so that the longest line in the display is centered on the
-// page. The ‘.DS B’ call generates a page break, if necessary, to keep
-// the entire display on one page. The BD macro allows the display to break
-// across pages. The DE macro ends the display.
+// Begin a block-centered display block (.DS B or .BD) ended by .DE.
 //
-// Sets a centered display: each line in the display is centered. The
-// ‘.DS C’ call generates a page break, if necessary, to keep the
-// entire display on one page. The CD macro allows the display to break
-// across pages. The DE macro ends the display.
+// Begin a centered display block (.DS C or .CD) ended by .DE.
 //
-// Right-justifies each line in the display. The ‘.DS R’ call generates
-// a page break, if necessary, to keep the entire display on one page. The
-// RD macro allows the display to break across pages. The DE macro ends the
-// display.
+// Begin a right-aligned display block (.DS R or .RD) ended by .DE.
 type TokenMacroDE struct {
 }
 
@@ -1144,33 +1093,17 @@ func ParseTokenMsDE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDS
-// Indented display. The default behavior of AT&T troff -ms was to indent;
-// the groff default prints displays flush left with the body text.
+// Begin an indented ms display block.
 //
-// Right-justifies each line in the display. The ‘.DS R’ call generates
-// a page break, if necessary, to keep the entire display on one page. The
-// RD macro allows the display to break across pages. The DE macro ends the
-// display.
+// Begin a right-aligned display block (.DS R or .RD) ended by .DE.
 //
-// Sets a centered display: each line in the display is centered. The
-// ‘.DS C’ call generates a page break, if necessary, to keep the
-// entire display on one page. The CD macro allows the display to break
-// across pages. The DE macro ends the display.
+// Begin a centered display block (.DS C or .CD) ended by .DE.
 //
-// Sets a block-centered display: the entire display is left-justified, but
-// indented so that the longest line in the display is centered on the
-// page. The ‘.DS B’ call generates a page break, if necessary, to keep
-// the entire display on one page. The BD macro allows the display to break
-// across pages. The DE macro ends the display.
+// Begin a block-centered display block (.DS B or .BD) ended by .DE.
 //
-// Indents the display as defined by the DI register. The ‘.DS I’ call
-// generates a page break, if necessary, to keep the entire display on one
-// page. The ID macro allows the display to break across pages. The DE
-// macro ends the display.
+// Begin an indented display block (.DS I or .ID) ended by .DE.
 //
-// Left-justified display. The ‘.DS L’ call generates a page break, if
-// necessary, to keep the entire display on one page. The LD macro allows
-// the display to break across pages. The DE macro ends the display.
+// Begin a left-aligned display block (.DS L or .LD) ended by .DE.
 type TokenMacroDS struct {
 	Placement string
 }
@@ -1242,13 +1175,7 @@ func ParseTokenMsDS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDT
-// Reset tab stops to the default (every 0.5i). Use of this
-// presentation-oriented macro is deprecated. It translates poorly to HTML,
-// under which exact space control and tabulation are not readily
-// available. Thus, information or distinctions that you use tab stops to
-// express are likely to be lost. If you feel tempted to change the tab
-// stops such that calling this macro later is desirable to restore them,
-// you should probably be composing a table using tbl(1) instead.
+// Reset tab stops to default half-inch intervals.
 type TokenMacroDT struct {
 }
 
@@ -1306,7 +1233,7 @@ func ParseTokenManDT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEE
-// End a non-filled display started with EX.
+// End an unfilled monospaced example block started by .EX.
 type TokenMacroEE struct {
 }
 
@@ -1364,12 +1291,7 @@ func ParseTokenManEE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEF
-// The OH and EH macros define headers for the odd and even pages; the OF
-// and EF macros define footers for the odd and even pages. This is more
-// flexible than defining the individual strings.
-//
-// You can replace the quote (') marks with any character not appearing in
-// the header or footer text.
+// Define odd and even page header or footer three-part lines.
 type TokenMacroEF struct {
 	Leftcenterright string
 }
@@ -1441,12 +1363,7 @@ func ParseTokenMsEF(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEH
-// The OH and EH macros define headers for the odd and even pages; the OF
-// and EF macros define footers for the odd and even pages. This is more
-// flexible than defining the individual strings.
-//
-// You can replace the quote (') marks with any character not appearing in
-// the header or footer text.
+// Define odd and even page header or footer three-part lines.
 type TokenMacroEH struct {
 	Leftcenterright string
 }
@@ -1518,9 +1435,7 @@ func ParseTokenMsEH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEN
-// Denotes an equation, to be processed by the eqn preprocessor. The
-// optional align argument can be C, L, or I to center (the default),
-// left-justify, or indent the equation.
+// Delimit an eqn equation block (.EQ/.EN) with optional alignment.
 type TokenMacroEN struct {
 }
 
@@ -1578,9 +1493,7 @@ func ParseTokenMsEN(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEQ
-// Denotes an equation, to be processed by the eqn preprocessor. The
-// optional align argument can be C, L, or I to center (the default),
-// left-justify, or indent the equation.
+// Delimit an eqn equation block (.EQ/.EN) with optional alignment.
 type TokenMacroEQ struct {
 	Align string
 }
@@ -1652,10 +1565,7 @@ func ParseTokenMsEQ(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEX
-// Begin and end example. After .EX, filling is disabled and a
-// constant-width (monospaced) font is selected. Calling .EE enables
-// filling and restores the previous font. These macros are extensions
-// introduced in Ninth Edition Research Unix.
+// Begin an unfilled monospaced example block.
 type TokenMacroEX struct {
 	Indent string
 }
@@ -1727,11 +1637,7 @@ func ParseTokenManEX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroFE
-// Specifies the text of the footnote. The default action is to create a
-// numbered footnote; you can create a symbolic footnote by specifying a
-// mark glyph (such as \[dg] for the dagger glyph) in the body text and as
-// an argument to the FS macro, followed by the text of the footnote and
-// the FE macro.
+// Delimit an ms footnote body (.FS/.FE).
 type TokenMacroFE struct {
 }
 
@@ -1789,11 +1695,7 @@ func ParseTokenMsFE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroFS
-// Specifies the text of the footnote. The default action is to create a
-// numbered footnote; you can create a symbolic footnote by specifying a
-// mark glyph (such as \[dg] for the dagger glyph) in the body text and as
-// an argument to the FS macro, followed by the text of the footnote and
-// the FE macro.
+// Delimit an ms footnote body (.FS/.FE).
 type TokenMacroFS struct {
 }
 
@@ -1851,8 +1753,7 @@ func ParseTokenMsFS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroG
-// Set text in Helvetica. If no text is present on the line where the macro
-// is called, then the text of the next line appears in Helvetica.
+// Format text in Helvetica regular typeface.
 type TokenMacroG struct {
 	Text string
 }
@@ -1924,9 +1825,7 @@ func ParseTokenManG(lineArgs string) (Token, error) {
 }
 
 // TokenMacroGL
-// Set text in Helvetica Oblique. If no text is present on the line where
-// the macro is called, then the text of the next line appears in Helvetica
-// Oblique.
+// Format text in Helvetica oblique typeface.
 type TokenMacroGL struct {
 	Text string
 }
@@ -1998,9 +1897,7 @@ func ParseTokenManGL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroHB
-// Set text in Helvetica Bold. If no text is present on the line where the
-// macro is called, then all text up to the next HB appears in Helvetica
-// Bold.
+// Format text in Helvetica bold typeface.
 type TokenMacroHB struct {
 	Text string
 }
@@ -2072,12 +1969,7 @@ func ParseTokenManHB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroHD
-// The PT macro defines a custom header; the BT macro defines a custom
-// footer. These macros must handle odd/even/first page differences if
-// necessary.
-//
-// The HD macro defines additional header processing to take place after
-// executing the PT macro.
+// Hook macros invoked for page top, body header, and page bottom.
 type TokenMacroHD struct {
 }
 
@@ -2135,14 +2027,7 @@ func ParseTokenMsHD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroHP
-// Set up a paragraph with a hanging left indentation. The indentation
-// argument, if present, is handled as with .TP.
-//
-// Use of this presentation-oriented macro is deprecated. A hanging
-// indentation cannot be expressed naturally under HTML, and non-roff-based
-// man page interpreters may treat .HP as an ordinary paragraph. Thus,
-// information or distinctions you mean to express with indentation may be
-// lost.
+// Start a paragraph with a hanging first-line indentation.
 type TokenMacroHP struct {
 	Nnn string
 }
@@ -2214,7 +2099,7 @@ func ParseTokenManHP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroIB
-// Set each argument in italics and bold, alternately.
+// Format arguments alternating between italic and bold styles.
 type TokenMacroIB struct {
 	Text string
 }
@@ -2286,10 +2171,7 @@ func ParseTokenManIB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroID
-// Indents the display as defined by the DI register. The ‘.DS I’ call
-// generates a page break, if necessary, to keep the entire display on one
-// page. The ID macro allows the display to break across pages. The DE
-// macro ends the display.
+// Begin an indented display block (.DS I or .ID) ended by .DE.
 type TokenMacroID struct {
 }
 
@@ -2347,7 +2229,7 @@ func ParseTokenMsID(lineArgs string) (Token, error) {
 }
 
 // TokenMacroIR
-// Set each argument in italics and roman, alternately.
+// Format arguments alternating between italic and roman styles.
 type TokenMacroIR struct {
 	Text string
 }
@@ -2419,8 +2301,7 @@ func ParseTokenManIR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroIX
-// Indexing term (printed on standard error). You can write a script to
-// capture and process an index generated in this manner.
+// Emit an index entry to standard error.
 type TokenMacroIX struct {
 }
 
@@ -2478,16 +2359,9 @@ func ParseTokenMsIX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroKE
-// The KS macro begins a block of text to be kept on a single page, and the
-// KE macro ends the block.
+// Begin (.KS) and end (.KE) a fixed keep block kept on one page.
 //
-// Specifies a floating keep; if the keep cannot fit on the current page,
-// groff holds the contents of the keep and allows text following the keep
-// (in the source file) to fill in the remainder of the current page. When
-// the page breaks, whether by an explicit bp request or by reaching the
-// end of the page, groff prints the floating keep at the top of the new
-// page. This is useful for printing large graphics or tables that do not
-// need to appear exactly where specified.
+// Begin a floating keep block (.KF) ended by .KE.
 type TokenMacroKE struct {
 }
 
@@ -2545,13 +2419,7 @@ func ParseTokenMsKE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroKF
-// Specifies a floating keep; if the keep cannot fit on the current page,
-// groff holds the contents of the keep and allows text following the keep
-// (in the source file) to fill in the remainder of the current page. When
-// the page breaks, whether by an explicit bp request or by reaching the
-// end of the page, groff prints the floating keep at the top of the new
-// page. This is useful for printing large graphics or tables that do not
-// need to appear exactly where specified.
+// Begin a floating keep block (.KF) ended by .KE.
 type TokenMacroKF struct {
 }
 
@@ -2609,8 +2477,7 @@ func ParseTokenMsKF(lineArgs string) (Token, error) {
 }
 
 // TokenMacroKS
-// The KS macro begins a block of text to be kept on a single page, and the
-// KE macro ends the block.
+// Begin (.KS) and end (.KE) a fixed keep block kept on one page.
 type TokenMacroKS struct {
 }
 
@@ -2668,9 +2535,7 @@ func ParseTokenMsKS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroLD
-// Left-justified display. The ‘.DS L’ call generates a page break, if
-// necessary, to keep the entire display on one page. The LD macro allows
-// the display to break across pages. The DE macro ends the display.
+// Begin a left-aligned display block (.DS L or .LD) ended by .DE.
 type TokenMacroLD struct {
 }
 
@@ -2728,10 +2593,7 @@ func ParseTokenMsLD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroLG
-// Prints all text following in larger type (two points larger than the
-// current point size) until the next font size, highlighting, paragraph,
-// or heading macro. You can specify this macro multiple times to enlarge
-// the point size as needed.
+// Increase text type size by two points until the next size or paragraph change.
 type TokenMacroLG struct {
 }
 
@@ -2789,7 +2651,7 @@ func ParseTokenMsLG(lineArgs string) (Token, error) {
 }
 
 // TokenMacroLP
-// Sets a paragraph without an initial indentation.
+// Start a left-aligned ms paragraph without first-line indentation.
 type TokenMacroLP struct {
 }
 
@@ -2847,10 +2709,7 @@ func ParseTokenMsLP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMC
-// Multi-column mode. If you specify no arguments, it is equivalent to the
-// 2C macro. Otherwise, width is the width of each column and gutter is the
-// space between columns. The MINGW number register controls the default
-// gutter width.
+// Switch to multi-column layout with optional column width and gutter.
 type TokenMacroMC struct {
 	Width  string
 	Gutter string
@@ -2926,7 +2785,7 @@ func ParseTokenMsMC(lineArgs string) (Token, error) {
 }
 
 // TokenMacroME
-// End a mail-to hyperlink.
+// End a mailto hyperlink span started by .MT.
 type TokenMacroME struct {
 	Trailingtext string
 }
@@ -2998,12 +2857,7 @@ func ParseTokenManME(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMR
-// Set a man page cross reference as “topic(manual-section)”. If
-// trailing-text (typically punctuation) is specified, it follows the
-// closing parenthesis without intervening space. Hyphenation is disabled
-// while the cross reference is set. topic is set in the font specified by
-// the MF string. The cross reference hyperlinks to a URI of the form
-// “man:topic(manual-section)”.
+// Format a man-page cross-reference hyperlink.
 type TokenMacroMR struct {
 	Topic         string
 	Manualsection string
@@ -3083,9 +2937,7 @@ func ParseTokenManMR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMS
-// Set a manpage reference in Ultrix format. The title is in Courier
-// instead of italic. Optional punctuation follows the section number
-// without an intervening space.
+// Format a manual cross-reference in Ultrix style.
 type TokenMacroMS struct {
 	Title string
 	Sect  string
@@ -3165,14 +3017,7 @@ func ParseTokenManMS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMT
-// Identify address as an RFC 6068 addr-spec for a “mailto:” URI with
-// the text between the two macro calls as the link text. An argument to
-// .ME is placed after the link text without intervening space. address may
-// not be visible in the rendered document if hyperlinks are enabled and
-// supported by the output driver. If they are not, address is set in angle
-// brackets after the link text and before trailing-text. If hyperlinking
-// is enabled but there is no link text, address is formatted and
-// hyperlinked without angle brackets.
+// Begin a mailto hyperlink span in man pages.
 type TokenMacroMT struct {
 	Address string
 }
@@ -3244,9 +3089,7 @@ func ParseTokenManMT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroND
-// Typeset the current date, or any arguments x, if .RP is also called,
-// left-aligned at the end of the document description on the cover page.
-// This is groff ms's default.
+// Record the date for the cover page without placing it in the page footer.
 type TokenMacroND struct {
 	Ellipse string
 }
@@ -3318,7 +3161,7 @@ func ParseTokenMsND(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNE
-// End a note begun with NT.
+// End a note block started by .NT.
 type TokenMacroNE struct {
 }
 
@@ -3376,9 +3219,7 @@ func ParseTokenManNE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNH
-// Set an automatically numbered heading. ms produces a numbered heading in the form a.b.c..., to any level desired, with the numbering of each depth increasing automatically and being reset to zero when a more significant depth is increased. “1” is the most significant or coarsest division of the document. Only non-zero values are output. If depth is omitted, it is taken to be 1. If you specify depth such that an ascending gap occurs relative to the previous NH call—that is, you “skip a depth”, as by “.NH 1” and then “.NH 3”, groff ms emits a warning on the standard error stream.
-//
-// Alternatively, you can give NH a first argument of “S”, followed by integers to number the heading depths explicitly. Further automatic numbering, if used, resumes using the specified indices as their predecessors. This feature is a Berkeley extension.
+// Begin an automatically numbered ms section heading.
 type TokenMacroNH struct {
 	Level string
 }
@@ -3450,8 +3291,7 @@ func ParseTokenMsNH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNL
-// Prints all text following in the normal point size (that is, the value
-// of the PS register).
+// Restore text type size to the normal body size.
 type TokenMacroNL struct {
 }
 
@@ -3509,11 +3349,7 @@ func ParseTokenMsNL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNT
-// Begin a note. Print the optional title, or the word “Note”, centered
-// on the page. Text following the macro makes up the body of the note, and
-// is indented on both sides. If the first argument is C, the body of the
-// note is printed centered (the second argument replaces the word
-// “Note” if specified).
+// Begin a note block with an optional centered heading.
 type TokenMacroNT struct {
 	C     string
 	Title string
@@ -3589,12 +3425,7 @@ func ParseTokenManNT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroOF
-// The OH and EH macros define headers for the odd and even pages; the OF
-// and EF macros define footers for the odd and even pages. This is more
-// flexible than defining the individual strings.
-//
-// You can replace the quote (') marks with any character not appearing in
-// the header or footer text.
+// Define odd and even page header or footer three-part lines.
 type TokenMacroOF struct {
 	Leftcenterright string
 }
@@ -3666,12 +3497,7 @@ func ParseTokenMsOF(lineArgs string) (Token, error) {
 }
 
 // TokenMacroOH
-// The OH and EH macros define headers for the odd and even pages; the OF
-// and EF macros define footers for the odd and even pages. This is more
-// flexible than defining the individual strings.
-//
-// You can replace the quote (') marks with any character not appearing in
-// the header or footer text.
+// Define odd and even page header or footer three-part lines.
 type TokenMacroOH struct {
 	Leftcenterright string
 }
@@ -3743,12 +3569,7 @@ func ParseTokenMsOH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroOP
-// Indicate an optional command parameter called option-name, which is set
-// in bold. If the option takes an argument, specify option-argument using
-// a noun, abbreviation, or hyphenated noun phrase. If present,
-// option-argument is preceded by a space and set in italics. Square
-// brackets in roman surround both arguments. Use of this quasi-semantic
-// macro is deprecated.
+// Format an optional command parameter bracketed in synopsis style.
 type TokenMacroOP struct {
 	Optionname     string
 	Optionargument string
@@ -3824,9 +3645,7 @@ func ParseTokenManOP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroP
-// Begin a new paragraph; these macros are synonymous. The indentation is
-// reset to the default value; the left margin, as affected by .RS and .RE,
-// is not.
+// Start an ordinary paragraph, resetting indentation to the paragraph default.
 type TokenMacroP struct {
 }
 
@@ -3884,9 +3703,7 @@ func ParseTokenManP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroP1
-// Typeset the header even on page 1. To be effective, this macro must be
-// called before the header trap is sprung on any page numbered “1”.
-// This is a Berkeley extension.
+// Enable page header printing on the first page.
 type TokenMacroP1 struct {
 }
 
@@ -3944,14 +3761,7 @@ func ParseTokenMsP1(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPD
-// Define the vertical space between paragraphs or (sub)sections. The
-// optional argument vertical-space specifies the amount; the default
-// scaling unit is “v”. Without an argument, the spacing is reset to
-// its default value; see subsection “Horizontal and vertical spacing”
-// above. Use of this presentation-oriented macro is deprecated. It
-// translates poorly to HTML, under which exact control of inter-paragraph
-// spacing is not readily available. Thus, information or distinctions that
-// you use .PD to express are likely to be lost.
+// Set the vertical spacing between man paragraphs and headings.
 type TokenMacroPD struct {
 	Nnn string
 }
@@ -4023,9 +3833,7 @@ func ParseTokenManPD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPE
-// Denotes a graphic, to be processed by the pic preprocessor. You can
-// create a pic file by hand, using the AT&T pic manual available on the
-// Web as a reference, or by using a graphics program such as xfig.
+// Delimit a pic graphic block (.PS/.PE).
 type TokenMacroPE struct {
 }
 
@@ -4083,8 +3891,7 @@ func ParseTokenMsPE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPN
-// Set the path name in constant width (Courier), followed by optional
-// punctuation.
+// Format a filesystem path in constant-width typeface with optional trailing punctuation.
 type TokenMacroPN struct {
 	Path  string
 	Punct string
@@ -4160,8 +3967,7 @@ func ParseTokenManPN(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPP
-// Set a paragraph with a first-line left indentation in the amount stored
-// in the PI register.
+// Start an ms paragraph with first-line indentation.
 type TokenMacroPP struct {
 }
 
@@ -4219,9 +4025,7 @@ func ParseTokenMsPP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPS
-// Denotes a graphic, to be processed by the pic preprocessor. You can
-// create a pic file by hand, using the AT&T pic manual available on the
-// Web as a reference, or by using a graphics program such as xfig.
+// Delimit a pic graphic block (.PS/.PE).
 type TokenMacroPS struct {
 }
 
@@ -4279,12 +4083,7 @@ func ParseTokenMsPS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPX
-// Prints the table of contents on a new page, using the current page
-// numbering sequence. Use this macro to print a manually generated table
-// of contents at the beginning of your document.
-//
-// The optional argument no suppresses printing the title specified by the
-// string register TOC.
+// Print a table of contents at the current location using existing page numbers.
 type TokenMacroPX struct {
 	No string
 }
@@ -4356,9 +4155,7 @@ func ParseTokenMsPX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPn
-// If called with two arguments, identical to PN. If called with three
-// arguments, set the second argument in constant width (Courier),
-// bracketed by the first and third arguments in the current font.
+// Format a filesystem path in constant-width typeface with optional surrounding punctuation.
 type TokenMacroPn struct {
 	Punct  string
 	Path   string
@@ -4435,7 +4232,7 @@ func ParseTokenManPn(lineArgs string) (Token, error) {
 }
 
 // TokenMacroQE
-// End a region where each paragraph is indented from both margins by \n[QI].
+// End a quoted indentation region started by .QS.
 type TokenMacroQE struct {
 }
 
@@ -4493,7 +4290,7 @@ func ParseTokenMsQE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroQP
-// Set a paragraph indented from both left and right margins by \n[QI].
+// Start a single ms paragraph indented on both left and right margins.
 type TokenMacroQP struct {
 }
 
@@ -4551,7 +4348,7 @@ func ParseTokenMsQP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRB
-// Set each argument in roman and bold, alternately.
+// Format arguments alternating between roman and bold styles.
 type TokenMacroRB struct {
 	Text string
 }
@@ -4623,10 +4420,7 @@ func ParseTokenManRB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRD
-// Right-justifies each line in the display. The ‘.DS R’ call generates
-// a page break, if necessary, to keep the entire display on one page. The
-// RD macro allows the display to break across pages. The DE macro ends the
-// display.
+// Begin a right-aligned display block (.DS R or .RD) ended by .DE.
 type TokenMacroRD struct {
 }
 
@@ -4684,7 +4478,7 @@ func ParseTokenMsRD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRI
-// Set each argument in roman and italics, alternately.
+// Format arguments alternating between roman and italic styles.
 type TokenMacroRI struct {
 	Text string
 }
@@ -4756,7 +4550,7 @@ func ParseTokenManRI(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRN
-// Print the string ‘<RETURN>’.
+// Emit the literal <RETURN> key label.
 type TokenMacroRN struct {
 }
 
@@ -4814,17 +4608,7 @@ func ParseTokenManRN(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRP
-// Use the “report” (AT&T: “released paper”) format for your
-// document, creating a separate cover page. The default arrangement is to
-// place most of the document description (title, author names and
-// institutions, and abstract, but not the date) at the top of the first
-// page. If the optional no-repeat-info argument is given, ms produces a
-// cover page but does not repeat any of its information on subsequently
-// (but see the DA macro below regarding the date). Normally, .RP sets the
-// page number following the cover page to 1. Specifying the optional
-// no-renumber argument suppresses this alteration. Optional arguments can
-// occur in any order. “no” is recognized as a synonym of
-// no-repeat-info for AT&T compatibility.
+// Select ms report cover-page layout.
 type TokenMacroRP struct {
 	No string
 }
@@ -4896,11 +4680,7 @@ func ParseTokenMsRP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSB
-// Set text in bold and (on typesetting devices) one point smaller than the
-// default type size. If no argument is given, a one-line input trap is
-// planted; text on the next line, which can be further formatted with a
-// macro, is set smaller and in bold. This macro is an extension introduced
-// in SunOS 4.0.
+// Format text in bold one point size smaller than the body font.
 type TokenMacroSB struct {
 	Text string
 }
@@ -4972,16 +4752,7 @@ func ParseTokenManSB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSS
-// Set subheading-text as a subsection heading indented between a section
-// heading and an ordinary paragraph (.P). If no argument is given, a
-// one-line input trap is planted; text on the next line becomes
-// subheading-text. The left margin is reset to the value of the SN
-// register to set the heading text in bold (or the font specified by the
-// string HF). If the heading font *[HF] is bold, use of an italic style in
-// subheading-text is mapped to the bold-italic style if available in the
-// font family. The inset level is reset to 1, setting the left margin to
-// the value of the IN register. Text after subheading-text is set as an
-// ordinary paragraph (.P).
+// Begin a subsection heading within a man section.
 type TokenMacroSS struct {
 	Heading string
 }
@@ -5053,11 +4824,7 @@ func ParseTokenManSS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSY
-// Begin synopsis. A new paragraph begins at the left margin unless .SY has
-// already been called without a corresponding .YS, in which case only a
-// break is performed. Adjustment and automatic hyphenation are disabled.
-// command is set in bold. If a break is required, lines after the first
-// are indented by the width of command plus a space.
+// Begin a command synopsis block in man pages.
 type TokenMacroSY struct {
 	Command string
 }
@@ -5129,9 +4896,7 @@ func ParseTokenManSY(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSquareBracketClose
-// Denotes a reference, to be processed by the refer preprocessor. The GNU
-// refer(1) man page provides a comprehensive reference to the preprocessor
-// and the format of the bibliographic database.
+// Delimit a refer bibliographic citation block (.[/.]).
 type TokenMacroSquareBracketClose struct {
 }
 
@@ -5189,9 +4954,7 @@ func ParseTokenMsSquareBracketClose(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSquareBracketOpen
-// Denotes a reference, to be processed by the refer preprocessor. The GNU
-// refer(1) man page provides a comprehensive reference to the preprocessor
-// and the format of the bibliographic database.
+// Delimit a refer bibliographic citation block (.[/.]).
 type TokenMacroSquareBracketOpen struct {
 }
 
@@ -5249,9 +5012,7 @@ func ParseTokenMsSquareBracketOpen(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTA
-// Use this macro to reset the tab stops to the default for ms (every 5n).
-// You can redefine the TA macro to create a different set of default tab
-// stops.
+// Reset ms tab stops to default intervals.
 type TokenMacroTA struct {
 }
 
@@ -5309,7 +5070,7 @@ func ParseTokenMsTA(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTB
-// Identical to HB.
+// Alias for .HB formatting text in Helvetica bold typeface.
 type TokenMacroTB struct {
 	Text string
 }
@@ -5381,13 +5142,7 @@ func ParseTokenManTB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTC
-// Prints the table of contents on a new page, setting the page number to i
-// (Roman lowercase numeral one). You should usually place this macro at
-// the end of the file, since groff is a single-pass formatter and can only
-// print what has been collected up to the point that the TC macro appears.
-//
-// The optional argument no suppresses printing the title specified by the
-// string register TOC.
+// Print the collected table of contents using lowercase Roman page numbers.
 type TokenMacroTC struct {
 	No string
 }
@@ -5459,11 +5214,7 @@ func ParseTokenMsTC(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTE
-// Denotes a table, to be processed by the tbl preprocessor. The optional
-// argument H to TS instructs groff to create a running header with the
-// information up to the TH macro. groff prints the header at the beginning
-// of the table; if the table runs onto another page, groff prints the
-// header on the next page as well.
+// Delimit a tbl table block (.TS/.TE) with optional repeating header flag H.
 type TokenMacroTE struct {
 }
 
@@ -5521,32 +5272,7 @@ func ParseTokenMsTE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTH
-// Determine the contents of the page header and footer. The subject of the
-// man page is topic and the section of the manual to which it belongs is
-// section. See man(1) or intro(1) for the manual sectioning applicable to
-// your system. topic and section are positioned together at the left and
-// right in the header (with section in parentheses immediately appended to
-// topic). footer-middle is centered in the footer. The arrangement of the
-// rest of the footer depends on whether double-sided layout is enabled
-// with the option -rD1. When disabled (the default), footer-inside is
-// positioned at the bottom left. Otherwise, footer-inside appears at the
-// bottom left on recto (odd-numbered) pages, and at the bottom right on
-// verso (even-numbered) pages. The outside footer is the page number,
-// except in the continuous-rendering mode enabled by the option -rcR=1, in
-// which case it is the topic and section, as in the header. header-middle
-// is centered in the header. If section is an integer between 1 and 9
-// (inclusive), there is no need to specify header-middle; an.tmac will
-// supply text for it. The macro package may also abbreviate topic and
-// footer-inside with ellipses if they would overrun the space available in
-// the header and footer, respectively. For HTML output, headers and
-// footers are suppressed.
-//
-// Additionally, this macro breaks the page, resetting the number to 1
-// (unless the -rC1 option is given). This feature is intended only for
-// formatting multiple man documents in sequence.
-//
-// A valid man document calls .TH once, early in the file, prior to any
-// other macro calls.
+// Declare the man-page title, manual section, and optional header or footer metadata.
 type TokenMacroTH struct {
 	Title   string
 	Section string
@@ -5634,9 +5360,7 @@ func ParseTokenManTH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTL
-// Specify the document title. ms collects text on input lines following
-// this call into the title until reaching .AU, .AB, or a heading or
-// paragraphing macro call.
+// Start the document title block in ms.
 type TokenMacroTL struct {
 }
 
@@ -5694,16 +5418,7 @@ func ParseTokenMsTL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTP
-// Set a paragraph with a leading tag, and the remainder of the paragraph
-// indented. A one-line input trap is planted; text on the next line, which
-// can be formatted with a macro, becomes the tag, which is placed at the
-// current left margin. The tag can be extended with the \c escape
-// sequence. Subsequent text is indented by indentation, if specified, and
-// by the amount of the IN register otherwise. If the tag is not as wide as
-// the indentation, the paragraph starts on the same line as the tag, at
-// the applicable indentation, and continues on the following lines.
-// Otherwise, the descriptive part of the paragraph begins on the line
-// following the tag.
+// Begin a tagged paragraph whose tag is supplied on the following line and body is indented.
 type TokenMacroTP struct {
 	Nnn string
 }
@@ -5775,9 +5490,7 @@ func ParseTokenManTP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTQ
-// Set an additional tag for a paragraph tagged with .TP. An input trap is
-// planted as with .TP. This macro is a GNU extension not defined on
-// systems running AT&T, Plan 9, or Solaris troff.
+// Add an additional tag line to a .TP tagged paragraph.
 type TokenMacroTQ struct {
 }
 
@@ -5835,11 +5548,7 @@ func ParseTokenManTQ(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTS
-// Denotes a table, to be processed by the tbl preprocessor. The optional
-// argument H to TS instructs groff to create a running header with the
-// information up to the TH macro. groff prints the header at the beginning
-// of the table; if the table runs onto another page, groff prints the
-// header on the next page as well.
+// Delimit a tbl table block (.TS/.TE) with optional repeating header flag H.
 type TokenMacroTS struct {
 	H string
 }
@@ -5911,12 +5620,7 @@ func ParseTokenMsTS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUC
-// Alter the footer for use with legacy BSD man pages, overriding any
-// definition of the footer-inside argument to .TH. This macro exists only
-// to render man pages from historical systems. version can be any of the
-// following: 3 (3rd Berkeley Distribution), 4 (4th Berkeley Distribution),
-// 5 (4.2 Berkeley Distribution), 6 (4.3 Berkeley Distribution), 7 (4.4
-// Berkeley Distribution).
+// Set legacy BSD manual footer metadata.
 type TokenMacroUC struct {
 	Version string
 }
@@ -5988,7 +5692,7 @@ func ParseTokenManUC(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUE
-// End a URI hyperlink.
+// End a URI hyperlink span started by .UR.
 type TokenMacroUE struct {
 	Trailingtext string
 }
@@ -6060,9 +5764,7 @@ func ParseTokenManUE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUL
-// Prints its first argument with an underline. If you specify a second
-// argument, groff prints it in the previous font after the underlined
-// text, with no intervening space.
+// Underline the first argument and follow with optional unspaced text.
 type TokenMacroUL struct {
 	Txt  string
 	Post string
@@ -6138,13 +5840,7 @@ func ParseTokenMsUL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUR
-// Identify uri as an RFC 3986 URI hyperlink with the text between the two
-// macro calls as the link text. An argument to .UE is placed after the
-// link text without intervening space. uri may not be visible in the
-// rendered document if hyperlinks are enabled and supported by the output
-// driver. If they are not, uri is set in angle brackets after the link
-// text and before trailing-text. If hyperlinking is enabled but there is
-// no link text, uri is formatted and hyperlinked without angle brackets.
+// Begin a URI hyperlink span in man pages.
 type TokenMacroUR struct {
 	Uri string
 }
@@ -6216,7 +5912,7 @@ func ParseTokenManUR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroVE
-// End printing the change bar begun by VS.
+// End marginal change bars started by .VS.
 type TokenMacroVE struct {
 }
 
@@ -6274,8 +5970,7 @@ func ParseTokenManVE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroVS
-// Start printing a change bar in the margin if the number 4 is specified.
-// Otherwise, this macro does nothing.
+// Begin marginal change bars when passed argument 4.
 type TokenMacroVS struct {
 	Arg4 string
 }
@@ -6347,42 +6042,7 @@ func ParseTokenManVS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXA
-// These macros define a table of contents or an individual entry in the
-// table of contents, depending on their use. The macros are very simple;
-// they cannot indent a heading based on its level. The easiest way to work
-// around this is to add tabs to the table of contents string. The
-// following is an example:
-//
-// .NH 1
-// Introduction
-// .XS
-// Introduction
-// .XE
-// .LP
-// ...
-// .CW
-// .NH 2
-// Methodology
-// .XS
-// Methodology
-// .XE
-// .LP
-// ...
-//
-// You can manually create a table of contents by beginning with the XS
-// macro for the first entry, specifying the page number for that entry as
-// the argument to XS. Add subsequent entries using the XA macro,
-// specifying the page number for that entry as the argument to XA. The
-// following is an example:
-//
-// .XS 1
-// Introduction
-// .XA 2
-// A Brief History of the Universe
-// .XA 729
-// Details of Galactic Formation
-// ...
-// .XE
+// Delimit table-of-contents entries (.XS/.XA/.XE).
 type TokenMacroXA struct {
 	Page string
 }
@@ -6454,42 +6114,7 @@ func ParseTokenMsXA(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXE
-// These macros define a table of contents or an individual entry in the
-// table of contents, depending on their use. The macros are very simple;
-// they cannot indent a heading based on its level. The easiest way to work
-// around this is to add tabs to the table of contents string. The
-// following is an example:
-//
-// .NH 1
-// Introduction
-// .XS
-// Introduction
-// .XE
-// .LP
-// ...
-// .CW
-// .NH 2
-// Methodology
-// .XS
-// Methodology
-// .XE
-// .LP
-// ...
-//
-// You can manually create a table of contents by beginning with the XS
-// macro for the first entry, specifying the page number for that entry as
-// the argument to XS. Add subsequent entries using the XA macro,
-// specifying the page number for that entry as the argument to XA. The
-// following is an example:
-//
-// .XS 1
-// Introduction
-// .XA 2
-// A Brief History of the Universe
-// .XA 729
-// Details of Galactic Formation
-// ...
-// .XE
+// Delimit table-of-contents entries (.XS/.XA/.XE).
 type TokenMacroXE struct {
 }
 
@@ -6547,7 +6172,7 @@ func ParseTokenMsXE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXP
-// Set an “exdented” paragraph—one with a left indentation of \n[PI] on every line except the first (also known as a hanging indent). This is a Berkeley extension.
+// Start an ms exdented paragraph with hanging left indentation.
 type TokenMacroXP struct {
 }
 
@@ -6605,42 +6230,7 @@ func ParseTokenMsXP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXS
-// These macros define a table of contents or an individual entry in the
-// table of contents, depending on their use. The macros are very simple;
-// they cannot indent a heading based on its level. The easiest way to work
-// around this is to add tabs to the table of contents string. The
-// following is an example:
-//
-// .NH 1
-// Introduction
-// .XS
-// Introduction
-// .XE
-// .LP
-// ...
-// .CW
-// .NH 2
-// Methodology
-// .XS
-// Methodology
-// .XE
-// .LP
-// ...
-//
-// You can manually create a table of contents by beginning with the XS
-// macro for the first entry, specifying the page number for that entry as
-// the argument to XS. Add subsequent entries using the XA macro,
-// specifying the page number for that entry as the argument to XA. The
-// following is an example:
-//
-// .XS 1
-// Introduction
-// .XA 2
-// A Brief History of the Universe
-// .XA 729
-// Details of Galactic Formation
-// ...
-// .XE
+// Delimit table-of-contents entries (.XS/.XA/.XE).
 type TokenMacroXS struct {
 	Page string
 }
@@ -6712,8 +6302,7 @@ func ParseTokenMsXS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroYS
-// End synopsis. Indentation, adjustment, and hyphenation are restored to
-// their previous states.
+// End a command synopsis block started by .SY.
 type TokenMacroYS struct {
 }
 
@@ -6771,9 +6360,7 @@ func ParseTokenManYS(lineArgs string) (Token, error) {
 }
 
 // TokenManB
-// Set text in bold. If no argument is given, a one-line input trap is
-// planted; text on the next line, which can be further formatted with a
-// macro, is set in bold.
+// Format text in bold style.
 type TokenManB struct {
 	Text string
 }
@@ -6845,7 +6432,7 @@ func ParseTokenMacroB(lineArgs string) (Token, error) {
 }
 
 // TokenManBI
-// Set each argument in bold and italics, alternately.
+// Format arguments alternating between bold and italic styles.
 type TokenManBI struct {
 	Text string
 }
@@ -6917,7 +6504,7 @@ func ParseTokenMacroBI(lineArgs string) (Token, error) {
 }
 
 // TokenManBT
-// Set the page footer text (“bottom trap”).
+// Page-footer trap macro invoked at the bottom of a page.
 type TokenManBT struct {
 }
 
@@ -6975,7 +6562,7 @@ func ParseTokenMacroBT(lineArgs string) (Token, error) {
 }
 
 // TokenManCW
-// Print subsequent text using the constant width (Courier) typeface.
+// Select a constant-width typeface for subsequent text.
 type TokenManCW struct {
 	Txt  string
 	Post string
@@ -7055,7 +6642,7 @@ func ParseTokenMacroCW(lineArgs string) (Token, error) {
 }
 
 // TokenManDe
-// End a non-filled display started with Ds.
+// End an unfilled display block started by .Ds.
 type TokenManDe struct {
 }
 
@@ -7113,7 +6700,7 @@ func ParseTokenMacroDe(lineArgs string) (Token, error) {
 }
 
 // TokenManDs
-// Begin a non-filled display.
+// Begin an unfilled display block.
 type TokenManDs struct {
 }
 
@@ -7171,9 +6758,7 @@ func ParseTokenMacroDs(lineArgs string) (Token, error) {
 }
 
 // TokenManI
-// Set text in an italic or oblique face. If no argument is given, a
-// one-line input trap is planted; text on the next line, which can be
-// further formatted with a macro, is set in an italic or oblique face.
+// Format text in italic or oblique style.
 type TokenManI struct {
 	Text string
 }
@@ -7245,9 +6830,7 @@ func ParseTokenMacroI(lineArgs string) (Token, error) {
 }
 
 // TokenManIP
-// Set an indented paragraph with an optional tag. The tag and indentation
-// arguments, if present, are handled as with .TP, with the exception that
-// the tag argument to .IP cannot include a macro call.
+// Start an indented paragraph with an optional inline tag and indentation width.
 type TokenManIP struct {
 	Designator string
 	Nnn        string
@@ -7323,7 +6906,7 @@ func ParseTokenMacroIP(lineArgs string) (Token, error) {
 }
 
 // TokenManPT
-// Set the page header text (“page trap”).
+// Page-header trap macro invoked at the top of a page.
 type TokenManPT struct {
 }
 
@@ -7381,7 +6964,7 @@ func ParseTokenMacroPT(lineArgs string) (Token, error) {
 }
 
 // TokenManQS
-// Begin a region where each paragraph is indented from both margins by \n[QI]. The text between .QS and .QE can be structured further by use of other paragraphing macros.
+// Begin a quoted ms region where paragraphs are indented on both sides by \n[QI].
 type TokenManQS struct {
 }
 
@@ -7439,7 +7022,7 @@ func ParseTokenMacroQS(lineArgs string) (Token, error) {
 }
 
 // TokenManR
-// Switch to roman font and turn off any underlining in effect.
+// Switch to roman typeface and disable underlining.
 type TokenManR struct {
 }
 
@@ -7497,8 +7080,7 @@ func ParseTokenMacroR(lineArgs string) (Token, error) {
 }
 
 // TokenManRE
-// End a relative inset. The left margin corresponding to inset level level
-// is restored. If no argument is given, the inset level is reduced by 1.
+// End a relative indentation block and restore the saved margin.
 type TokenManRE struct {
 	Nnn string
 }
@@ -7570,11 +7152,7 @@ func ParseTokenMacroRE(lineArgs string) (Token, error) {
 }
 
 // TokenManRS
-// Start a new relative inset level. The position of the left margin is
-// saved, then moved right by inset-amount, if specified, and by the amount
-// of the IN register otherwise. Calls to .RS can be nested; each
-// increments by 1 the inset level used by .RE. The level prior to any .RS
-// calls is 1.
+// Begin a relative indentation block, saving the prior left margin.
 type TokenManRS struct {
 	Nnn string
 }
@@ -7646,15 +7224,7 @@ func ParseTokenMacroRS(lineArgs string) (Token, error) {
 }
 
 // TokenManSH
-// Set heading-text as a section heading. If no argument is given, a
-// one-line input trap is planted; text on the next line becomes
-// heading-text. The left margin is reset to zero to set the heading text
-// in bold (or the font specified by the string HF), and, on typesetting
-// devices, slightly larger than the base type size. If the heading font
-// *[HF] is bold, use of an italic style in heading-text is mapped to the
-// bold-italic style if available in the font family. The inset level is
-// reset to 1, setting the left margin to the value of the IN register.
-// Text after heading-text is set as an ordinary paragraph (.P).
+// Begin a major section heading in a man document.
 type TokenManSH struct {
 	Heading string
 }
@@ -7726,10 +7296,7 @@ func ParseTokenMacroSH(lineArgs string) (Token, error) {
 }
 
 // TokenManSM
-// Set text one point smaller than the default type size on typesetting
-// devices. If no argument is given, a one-line input trap is planted; text
-// on the next line, which can be further formatted with a macro, is set
-// smaller.
+// Format text one point size smaller than the body font.
 type TokenManSM struct {
 	Text string
 }
@@ -7801,19 +7368,7 @@ func ParseTokenMacroSM(lineArgs string) (Token, error) {
 }
 
 // TokenMsB
-// Sets its first argument in bold type. If you specify a second argument,
-// groff prints it in the previous font after the bold text, with no
-// intervening space (this allows you to set punctuation after the
-// highlighted text without highlighting the punctuation). Similarly, it
-// prints the third argument (if any) in the previous font before the first
-// argument. For example,
-//
-// .B foo ) (
-//
-// prints (foo).
-//
-// If you give this macro no arguments, groff prints all text following in
-// bold until the next highlighting, paragraph, or heading macro.
+// Format text in bold with optional unspaced prefix and suffix text.
 type TokenMsB struct {
 	Txt  string
 	Post string
@@ -7887,8 +7442,7 @@ var _ Token = (*TokenMsB)(nil)
 var _ Node = (*TokenMsB)(nil)
 
 // TokenMsBI
-// Sets its first argument in bold italic type. It operates similarly to
-// the B macro otherwise.
+// Format text in bold italic with optional unspaced prefix and suffix text.
 type TokenMsBI struct {
 	Txt  string
 	Post string
@@ -7962,12 +7516,7 @@ var _ Token = (*TokenMsBI)(nil)
 var _ Node = (*TokenMsBI)(nil)
 
 // TokenMsBT
-// The PT macro defines a custom header; the BT macro defines a custom
-// footer. These macros must handle odd/even/first page differences if
-// necessary.
-//
-// The HD macro defines additional header processing to take place after
-// executing the PT macro.
+// Hook macros invoked for page top, body header, and page bottom.
 type TokenMsBT struct {
 }
 
@@ -8019,10 +7568,9 @@ var _ Token = (*TokenMsBT)(nil)
 var _ Node = (*TokenMsBT)(nil)
 
 // TokenMsCW
-// Sets its first argument in a constant width face. It operates similarly
-// to the B macro otherwise.
+// Format text in constant-width font with optional unspaced prefix and suffix text.
 //
-// Print text in constant width (Courier) font.
+// Select constant-width font in ms.
 type TokenMsCW struct {
 	Txt  string
 	Post string
@@ -8096,12 +7644,7 @@ var _ Token = (*TokenMsCW)(nil)
 var _ Node = (*TokenMsCW)(nil)
 
 // TokenMsDe
-// These two macros were formerly provided as aliases for DS and DE,
-// respectively. They have been removed, and should no longer be used. The
-// original implementations of DS and DE are retained, and should be used
-// instead. X11 documents that actually use Ds and De always load a
-// specific macro file from the X11 distribution (macros.t) that provides
-// proper definitions for the two macros.
+// Legacy aliases for .DS and .DE display delimiters.
 type TokenMsDe struct {
 }
 
@@ -8153,12 +7696,7 @@ var _ Token = (*TokenMsDe)(nil)
 var _ Node = (*TokenMsDe)(nil)
 
 // TokenMsDs
-// These two macros were formerly provided as aliases for DS and DE,
-// respectively. They have been removed, and should no longer be used. The
-// original implementations of DS and DE are retained, and should be used
-// instead. X11 documents that actually use Ds and De always load a
-// specific macro file from the X11 distribution (macros.t) that provides
-// proper definitions for the two macros.
+// Legacy aliases for .DS and .DE display delimiters.
 type TokenMsDs struct {
 }
 
@@ -8210,8 +7748,7 @@ var _ Token = (*TokenMsDs)(nil)
 var _ Node = (*TokenMsDs)(nil)
 
 // TokenMsI
-// Sets its first argument in italic type. It operates similarly to the B
-// macro otherwise.
+// Format text in italic with optional unspaced prefix and suffix text.
 type TokenMsI struct {
 	Txt  string
 	Post string
@@ -8285,17 +7822,7 @@ var _ Token = (*TokenMsI)(nil)
 var _ Node = (*TokenMsI)(nil)
 
 // TokenMsIP
-// The marker is usually a bullet glyph (\[bu]) for unordered lists, a
-// number (or auto-incrementing number register) for numbered lists, or a
-// word or phrase for indented (glossary-style) lists.
-//
-// The width specifies the indentation for the body of each list item; its
-// default unit is ‘n’. Once specified, the indentation remains the
-// same for all list items in the document until specified again.
-//
-// The PORPHANS register (see ms Document Control Registers) operates in
-// conjunction with the IP macro, to inhibit the printing of orphaned list
-// markers at the bottom of any page.
+// Start an ms indented paragraph with a marker and optional width.
 type TokenMsIP struct {
 	Marker string
 	Width  string
@@ -8365,12 +7892,7 @@ var _ Token = (*TokenMsIP)(nil)
 var _ Node = (*TokenMsIP)(nil)
 
 // TokenMsPT
-// The PT macro defines a custom header; the BT macro defines a custom
-// footer. These macros must handle odd/even/first page differences if
-// necessary.
-//
-// The HD macro defines additional header processing to take place after
-// executing the PT macro.
+// Hook macros invoked for page top, body header, and page bottom.
 type TokenMsPT struct {
 }
 
@@ -8422,7 +7944,7 @@ var _ Token = (*TokenMsPT)(nil)
 var _ Node = (*TokenMsPT)(nil)
 
 // TokenMsQS
-// Begin a region where each paragraph is indented from both margins by \n[QI]. The text between .QS and .QE can be structured further by use of other paragraphing macros.
+// Begin a quoted ms region where paragraphs are indented on both sides by \n[QI].
 type TokenMsQS struct {
 }
 
@@ -8474,8 +7996,7 @@ var _ Token = (*TokenMsQS)(nil)
 var _ Node = (*TokenMsQS)(nil)
 
 // TokenMsR
-// Sets its first argument in roman (or regular) type. It operates
-// similarly to the B macro otherwise.
+// Format text in roman with optional unspaced prefix and suffix text.
 type TokenMsR struct {
 	Txt  string
 	Post string
@@ -8549,9 +8070,7 @@ var _ Token = (*TokenMsR)(nil)
 var _ Node = (*TokenMsR)(nil)
 
 // TokenMsRE
-// These macros begin and end an indented section. The PI register controls
-// the amount of indentation, allowing the indented text to line up under
-// hanging and indented paragraphs.
+// Begin or end an indented ms region using \n[PI].
 type TokenMsRE struct {
 }
 
@@ -8603,9 +8122,7 @@ var _ Token = (*TokenMsRE)(nil)
 var _ Node = (*TokenMsRE)(nil)
 
 // TokenMsRS
-// These macros begin and end an indented section. The PI register controls
-// the amount of indentation, allowing the indented text to line up under
-// hanging and indented paragraphs.
+// Begin or end an indented ms region using \n[PI].
 type TokenMsRS struct {
 }
 
@@ -8657,14 +8174,7 @@ var _ Token = (*TokenMsRS)(nil)
 var _ Node = (*TokenMsRS)(nil)
 
 // TokenMsSH
-// Unnumbered subheading.
-//
-// The optional match-level argument is a GNU extension. It is a number
-// indicating the level of the heading, in a manner analogous to the
-// curr-level argument to .NH. Its purpose is to match the point size, at
-// which the heading is printed, to the size of a numbered heading at the
-// same level, when the GROWPS and PSINCR heading size adjustment mechanism
-// is in effect. See ms Document Control Registers.
+// Begin an unnumbered ms section heading.
 type TokenMsSH struct {
 	Matchlevel string
 }
@@ -8730,10 +8240,7 @@ var _ Token = (*TokenMsSH)(nil)
 var _ Node = (*TokenMsSH)(nil)
 
 // TokenMsSM
-// Prints all text following in smaller type (two points smaller than the
-// current point size) until the next type size, highlighting, paragraph,
-// or heading macro. You can specify this macro multiple times to reduce
-// the point size as needed.
+// Decrease text type size by two points until the next size or paragraph change.
 type TokenMsSM struct {
 }
 
@@ -8785,9 +8292,7 @@ var _ Token = (*TokenMsSM)(nil)
 var _ Node = (*TokenMsSM)(nil)
 
 // TokenRequestAb
-// Similar to the tm request, except that it causes gtroff to stop
-// processing. With no argument it prints ‘User Abort.’ to standard
-// error.
+// Abort processing immediately after printing an optional message to stderr.
 type TokenRequestAb struct {
 	StringVal string
 }
@@ -8853,78 +8358,7 @@ var _ Token = (*TokenRequestAb)(nil)
 var _ Node = (*TokenRequestAb)(nil)
 
 // TokenRequestAd
-// Set adjusting mode.
-//
-// Activation and deactivation of adjusting is done implicitly with calls
-// to the fi or nf requests.
-//
-// mode can have one of the following values:
-//
-// l
-//
-// Adjust text to the left margin. This produces what is traditionally
-// called ragged-right text.
-//
-// r
-//
-// Adjust text to the right margin, producing ragged-left text.
-//
-// c
-//
-// Center filled text. This is different to the ce request, which only
-// centers text without filling.
-//
-// b n Justify to both margins. This is the default used by gtroff.
-//
-// Finally, mode can be the numeric argument returned by the
-// .j register.
-//
-// Using ad without argument is the same as saying
-// .ad \[.j].  In particular, gtroff adjusts lines
-// in the same way it did before adjusting was deactivated (with a call
-// to na, say).  For example, this input code
-//
-// .de AD
-// .  br
-// .  ad \\$1
-// ..
-// .
-// .de NA
-// .  br
-// .  na
-// ..
-// .
-// textA
-// .AD r
-// .nr ad \n[.j]
-// textB
-// .AD c
-// textC
-// .NA
-// textD
-// .AD         \" back to centering
-// textE
-// .AD \n[ad]  \" back to right justifying
-// textF
-//
-// produces the following output:
-//
-// textA
-//
-//	                          textB
-//	textC
-//
-// textD
-//
-//	textE
-//	                          textF
-//
-// As just demonstrated, the current adjustment mode is available in the
-// read-only number register .j; it can be stored and subsequently used to
-// set adjustment.
-//
-// The adjustment mode status is associated with the current environment
-// (see Environments).
+// Set text adjustment mode (left, right, center, or both) and expose it in \n[.j].
 type TokenRequestAd struct {
 	Mode string
 }
@@ -8990,59 +8424,7 @@ var _ Token = (*TokenRequestAd)(nil)
 var _ Node = (*TokenRequestAd)(nil)
 
 // TokenRequestAf
-// Change the output format of a number register. The first argument ident
-// is the name of the number register to be changed, and the second
-// argument format is the output format. The following output formats are
-// available:
-//
-// 1 Decimal arabic numbers. This is the default format: 0, 1, 2, 3, ...
-//
-// 0…0 Decimal numbers with as many digits as specified. So, ‘00’
-// would result in printing numbers as 01, 02, 03, ...
-//
-// In fact, any digit instead of zero does work; gtroff only counts how
-// many digits are specified. As a consequence, af’s default format
-// ‘1’ could be specified as ‘0’ also (and exactly this is returned
-// by the \g escape, see below).
-//
-// # I
-//
-// Upper-case Roman numerals: 0, I, II, III, IV, ...
-//
-// i Lower-case Roman numerals: 0, i, ii, iii, iv, ...
-//
-// A Upper-case letters: 0, A, B, C, …, Z, AA, AB, ...
-//
-// a Lower-case letters: 0, a, b, c, …, z, aa, ab, ...
-//
-// Omitting the number register format causes a warning of type
-// ‘missing’. See Debugging, for more details. Specifying a nonexistent
-// format causes an error.
-//
-// The following example produces ‘10, X, j, 010’:
-//
-// .nr a 10
-// .af a 1           \" the default format
-// \na,
-// .af a I
-// \na,
-// .af a a
-// \na,
-// .af a 001
-// \na
-//
-// The largest number representable for the ‘i’ and ‘I’ formats is
-// 39999 (or -39999); Unix troff uses ‘z’ and ‘w’ to represent
-// 10000 and 5000 in Roman numerals, and so does gtroff. Currently, the
-// correct glyphs of Roman numeral five thousand and Roman numeral ten
-// thousand (Unicode code points U+2182 and U+2181, respectively) are not
-// available.
-//
-// If ident doesn’t exist, it is created.
-//
-// Changing the output format of a read-only register causes an error. It
-// is necessary to first copy the register’s value to a writeable
-// register, then apply the af request to this other register.
+// Set the display format used when interpolating a number register.
 type TokenRequestAf struct {
 	Ident  string
 	Format string
@@ -9112,10 +8494,7 @@ var _ Token = (*TokenRequestAf)(nil)
 var _ Node = (*TokenRequestAf)(nil)
 
 // TokenRequestAln
-// Create an alias ident1 for a number register ident2. The new name and
-// the old name are exactly equivalent. If ident1 is undefined, a warning
-// of type ‘reg’ is generated, and the request is ignored. See
-// Debugging, for information about warnings.
+// Create an alias for an existing number register.
 type TokenRequestAln struct {
 	Ident1 string
 	Ident2 string
@@ -9185,40 +8564,7 @@ var _ Token = (*TokenRequestAln)(nil)
 var _ Node = (*TokenRequestAln)(nil)
 
 // TokenRequestAls
-// Create an alias named new for the request, string, macro, or diversion
-// object named old. The new name and the old name are exactly equivalent
-// (it is similar to a hard rather than a soft link). If old is undefined,
-// gtroff generates a warning of type ‘mac’ and ignores the request.
-//
-// To understand how the als request works it is probably best to think of
-// two different pools: one pool for objects (macros, strings, etc.), and
-// another one for names. As soon as an object is defined, gtroff adds it
-// to the object pool, adds its name to the name pool, and creates a link
-// between them. When als creates an alias, it adds a new name to the name
-// pool that gets linked to the same object as the old name.
-//
-// Now consider this example.
-//
-// .de foo
-// ..
-// .
-// .als bar foo
-// .
-// .de bar
-// .  foo
-// ..
-// .
-// .bar
-//
-//	⇒ input stack limit exceeded
-//
-// The definition of macro bar replaces the old object this name is linked
-// to. However, the alias to foo is still active! In other words, foo is
-// still linked to the same object as bar, and the result of calling bar is
-// an infinite, recursive loop that finally leads to an error.
-//
-// To undo an alias, simply call rm on the aliased name. The object itself
-// is not destroyed until there are no more aliases.
+// Create an alias name for an existing request, macro, string, or diversion.
 type TokenRequestAls struct {
 	New string
 	Old string
@@ -9288,27 +8634,7 @@ var _ Token = (*TokenRequestAls)(nil)
 var _ Node = (*TokenRequestAls)(nil)
 
 // TokenRequestAm
-// Works similarly to de except it appends onto the macro named name. So,
-// to make the previously defined ‘P’ macro actually do indented
-// instead of block paragraphs, add the necessary code to the existing
-// macro like this:
-//
-// .am P
-// .ti +5n
-// ..
-//
-// The am1 request turns off compatibility mode while executing the
-// appended macro piece. To be more precise, a compatibility save input
-// token is inserted at the beginning of the appended code, and a
-// compatibility restore input token at the end.
-//
-// The ami request appends indirectly, meaning that gtroff expands strings
-// whose names are name or end before performing the append.
-//
-// The ami1 request is similar to ami but compatibility mode is switched
-// off during execution of the defined macro.
-//
-// Using trace.tmac, you can trace calls to am and am1.
+// Append lines to an existing macro until the end marker.
 type TokenRequestAm struct {
 	Name string
 	End  string
@@ -9378,27 +8704,7 @@ var _ Token = (*TokenRequestAm)(nil)
 var _ Node = (*TokenRequestAm)(nil)
 
 // TokenRequestAm1
-// Works similarly to de except it appends onto the macro named name. So,
-// to make the previously defined ‘P’ macro actually do indented
-// instead of block paragraphs, add the necessary code to the existing
-// macro like this:
-//
-// .am P
-// .ti +5n
-// ..
-//
-// The am1 request turns off compatibility mode while executing the
-// appended macro piece. To be more precise, a compatibility save input
-// token is inserted at the beginning of the appended code, and a
-// compatibility restore input token at the end.
-//
-// The ami request appends indirectly, meaning that gtroff expands strings
-// whose names are name or end before performing the append.
-//
-// The ami1 request is similar to ami but compatibility mode is switched
-// off during execution of the defined macro.
-//
-// Using trace.tmac, you can trace calls to am and am1.
+// Append lines to an existing macro until the end marker.
 type TokenRequestAm1 struct {
 	Name string
 	End  string
@@ -9468,27 +8774,7 @@ var _ Token = (*TokenRequestAm1)(nil)
 var _ Node = (*TokenRequestAm1)(nil)
 
 // TokenRequestAmi
-// Works similarly to de except it appends onto the macro named name. So,
-// to make the previously defined ‘P’ macro actually do indented
-// instead of block paragraphs, add the necessary code to the existing
-// macro like this:
-//
-// .am P
-// .ti +5n
-// ..
-//
-// The am1 request turns off compatibility mode while executing the
-// appended macro piece. To be more precise, a compatibility save input
-// token is inserted at the beginning of the appended code, and a
-// compatibility restore input token at the end.
-//
-// The ami request appends indirectly, meaning that gtroff expands strings
-// whose names are name or end before performing the append.
-//
-// The ami1 request is similar to ami but compatibility mode is switched
-// off during execution of the defined macro.
-//
-// Using trace.tmac, you can trace calls to am and am1.
+// Append lines to an existing macro until the end marker.
 type TokenRequestAmi struct {
 	Name string
 	End  string
@@ -9558,27 +8844,7 @@ var _ Token = (*TokenRequestAmi)(nil)
 var _ Node = (*TokenRequestAmi)(nil)
 
 // TokenRequestAmi1
-// Works similarly to de except it appends onto the macro named name. So,
-// to make the previously defined ‘P’ macro actually do indented
-// instead of block paragraphs, add the necessary code to the existing
-// macro like this:
-//
-// .am P
-// .ti +5n
-// ..
-//
-// The am1 request turns off compatibility mode while executing the
-// appended macro piece. To be more precise, a compatibility save input
-// token is inserted at the beginning of the appended code, and a
-// compatibility restore input token at the end.
-//
-// The ami request appends indirectly, meaning that gtroff expands strings
-// whose names are name or end before performing the append.
-//
-// The ami1 request is similar to ami but compatibility mode is switched
-// off during execution of the defined macro.
-//
-// Using trace.tmac, you can trace calls to am and am1.
+// Append lines to an existing macro until the end marker.
 type TokenRequestAmi1 struct {
 	Name string
 	End  string
@@ -9648,16 +8914,7 @@ var _ Token = (*TokenRequestAmi1)(nil)
 var _ Node = (*TokenRequestAmi1)(nil)
 
 // TokenRequestAs
-// The as request is similar to ds but appends string to the string stored
-// as name instead of redefining it. If name doesn’t exist yet, it is
-// created.
-//
-// .as sign " with shallots, onions and garlic,
-//
-// The as1 request is similar to as, but compatibility mode is switched off
-// while the appended string is interpreted. To be more precise, a
-// compatibility save input token is inserted at the beginning of the
-// appended string, and a compatibility restore input token at the end.
+// Append text to an existing named string.
 type TokenRequestAs struct {
 	Name      string
 	StringVal string
@@ -9727,16 +8984,7 @@ var _ Token = (*TokenRequestAs)(nil)
 var _ Node = (*TokenRequestAs)(nil)
 
 // TokenRequestAs1
-// The as request is similar to ds but appends string to the string stored
-// as name instead of redefining it. If name doesn’t exist yet, it is
-// created.
-//
-// .as sign " with shallots, onions and garlic,
-//
-// The as1 request is similar to as, but compatibility mode is switched off
-// while the appended string is interpreted. To be more precise, a
-// compatibility save input token is inserted at the beginning of the
-// appended string, and a compatibility restore input token at the end.
+// Append text to an existing named string.
 type TokenRequestAs1 struct {
 	Name      string
 	StringVal string
@@ -9806,27 +9054,7 @@ var _ Token = (*TokenRequestAs1)(nil)
 var _ Node = (*TokenRequestAs1)(nil)
 
 // TokenRequestAsciify
-// Unformat the diversion specified by div in such a way that ASCII
-// characters, characters translated with the trin request, space
-// characters, and some escape sequences that were formatted and diverted
-// are treated like ordinary input characters when the diversion is reread.
-// It can be also used for gross hacks; for example, the following sets
-// register n to 1.
-//
-// .tr @.
-// .di x
-// @nr n 1
-// .br
-// .di
-// .tr @@
-// .asciify x
-// .x
-//
-// Note that asciify cannot return all items in a diversion back to their
-// source equivalent, nodes such as \N[...] will still remain as nodes, so
-// the result cannot be guaranteed to be a pure string.
-//
-// See Copy-in Mode.
+// Unformat ASCII characters and translated glyphs in a diversion.
 type TokenRequestAsciify struct {
 	Div string
 }
@@ -9892,26 +9120,7 @@ var _ Token = (*TokenRequestAsciify)(nil)
 var _ Node = (*TokenRequestAsciify)(nil)
 
 // TokenRequestBacktrace
-// Print a backtrace of the input stack to the standard error stream.
-//
-// Consider the following in file test:
-//
-// .de xxx
-// .  backtrace
-// ..
-// .de yyy
-// .  xxx
-// ..
-// .
-// .yyy
-//
-// On execution, gtroff prints the following:
-//
-// test:2: backtrace: macro `xxx' test:5: backtrace: macro `yyy' test:8:
-// backtrace: file `test'
-//
-// The option -b of gtroff internally calls a variant of this request on
-// each error and warning.
+// Print an input-stack backtrace to stderr.
 type TokenRequestBacktrace struct {
 }
 
@@ -9963,30 +9172,7 @@ var _ Token = (*TokenRequestBacktrace)(nil)
 var _ Node = (*TokenRequestBacktrace)(nil)
 
 // TokenRequestBd
-// Artificially create a bold font by printing each glyph twice, slightly
-// offset.
-//
-// Two syntax forms are available.
-//
-//	Imitate a bold font unconditionally.  The first argument specifies the
-//
-// font to embolden, and the second is the number of basic units, minus
-// one, by which the two glyphs are offset.  If the second argument is
-// missing, emboldening is turned off.
-//
-// font can be either a non-negative font position or the name of a font.
-//
-// offset is available in the .b read-only register if a special font is
-// active; in the bd request, its default unit is ‘u’.
-//
-// Imitate a bold form conditionally. Embolden font1 by offset only if font
-// font2 is the current font. This command can be issued repeatedly to set
-// up different emboldening values for different current fonts. If the
-// second argument is missing, emboldening is turned off for this
-// particular current font.
-//
-// This affects special fonts only (either set up with the special command
-// in font files or with the fspecial request).
+// Configure synthetic emboldening offset for a font.
 type TokenRequestBd struct {
 	Font   string
 	Font2  string
@@ -10060,8 +9246,7 @@ var _ Token = (*TokenRequestBd)(nil)
 var _ Node = (*TokenRequestBd)(nil)
 
 // TokenRequestBlm
-// Set a blank line trap. gtroff executes macro when it encounters a blank
-// line in the input file.
+// Install a trap invoked when a blank input line is encountered.
 type TokenRequestBlm struct {
 	Macro string
 }
@@ -10127,43 +9312,7 @@ var _ Token = (*TokenRequestBlm)(nil)
 var _ Node = (*TokenRequestBlm)(nil)
 
 // TokenRequestBox
-// Begin (or append to) a diversion like the di and da requests. The
-// difference is that box and boxa do not include a partially filled line
-// in the diversion.
-//
-// Compare this:
-//
-// Before the box.
-// .box xxx
-// In the box.
-// .br
-// .box
-// After the box.
-// .br
-//
-//	⇒ Before the box.  After the box.
-//
-// .xxx
-//
-//	⇒ In the box.
-//
-// with this:
-//
-// Before the diversion.
-// .di yyy
-// In the diversion.
-// .br
-// .di
-// After the diversion.
-// .br
-//
-//	⇒ After the diversion.
-//
-// .yyy
-//
-//	⇒ Before the diversion.  In the diversion.
-//
-// box or boxa without an argument ends the diversion.
+// Begin (.box) or append to (.boxa) a box diversion excluding partial lines.
 type TokenRequestBox struct {
 	Macro string
 }
@@ -10229,43 +9378,7 @@ var _ Token = (*TokenRequestBox)(nil)
 var _ Node = (*TokenRequestBox)(nil)
 
 // TokenRequestBoxa
-// Begin (or append to) a diversion like the di and da requests. The
-// difference is that box and boxa do not include a partially filled line
-// in the diversion.
-//
-// Compare this:
-//
-// Before the box.
-// .box xxx
-// In the box.
-// .br
-// .box
-// After the box.
-// .br
-//
-//	⇒ Before the box.  After the box.
-//
-// .xxx
-//
-//	⇒ In the box.
-//
-// with this:
-//
-// Before the diversion.
-// .di yyy
-// In the diversion.
-// .br
-// .di
-// After the diversion.
-// .br
-//
-//	⇒ After the diversion.
-//
-// .yyy
-//
-//	⇒ Before the diversion.  In the diversion.
-//
-// box or boxa without an argument ends the diversion.
+// Begin (.box) or append to (.boxa) a box diversion excluding partial lines.
 type TokenRequestBoxa struct {
 	Macro string
 }
@@ -10331,26 +9444,7 @@ var _ Token = (*TokenRequestBoxa)(nil)
 var _ Node = (*TokenRequestBoxa)(nil)
 
 // TokenRequestBp
-// Stop processing the current page and move to the next page. This request
-// causes a break. It can also take an argument to set (increase, decrease)
-// the page number of the next page (which actually becomes the current
-// page after bp has finished). The difference between bp and pn is that pn
-// does not cause a break or actually eject a page. See Page Layout.
-//
-// .de newpage                         \" define macro
-// 'bp                                 \" begin page
-// 'sp .5i                             \" vertical space
-// .tl 'left top'center top'right top' \" title
-// 'sp .3i                             \" vertical space
-// ..                                  \" end macro
-//
-// bp has no effect if not called within the top-level diversion (see
-// Diversions).
-//
-// The read-write register % holds the current page number.
-//
-// The number register .pe is set to 1 while bp is active. See Page
-// Location Traps.
+// Break the current page and optionally set the next page number.
 type TokenRequestBp struct {
 	Page string
 }
@@ -10416,16 +9510,7 @@ var _ Token = (*TokenRequestBp)(nil)
 var _ Node = (*TokenRequestBp)(nil)
 
 // TokenRequestBr
-// Break the current line, i.e., the input collected so far is emitted
-// without adjustment.
-//
-// If the no-break control character is used, gtroff suppresses the break:
-//
-// a
-// 'br
-// b
-//
-//	⇒ a b
+// Emit the partially collected output line without justification.
 type TokenRequestBr struct {
 }
 
@@ -10477,8 +9562,7 @@ var _ Token = (*TokenRequestBr)(nil)
 var _ Node = (*TokenRequestBr)(nil)
 
 // TokenRequestBreak
-// Break out of a while loop. Be sure not to confuse this with the br
-// request (causing a line break).
+// Exit the innermost .while loop immediately.
 type TokenRequestBreak struct {
 }
 
@@ -10530,7 +9614,7 @@ var _ Token = (*TokenRequestBreak)(nil)
 var _ Node = (*TokenRequestBreak)(nil)
 
 // TokenRequestBrp
-// Finish the current output line using the current adjustment mode.
+// Break and force justification adjustment on the current output line.
 type TokenRequestBrp struct {
 }
 
@@ -10582,9 +9666,7 @@ var _ Token = (*TokenRequestBrp)(nil)
 var _ Node = (*TokenRequestBrp)(nil)
 
 // TokenRequestC2
-// Set the no-break control character to c. With no argument the default
-// control character ‘'’ is restored. The value of the no-break control
-// character is associated with the current environment (see Environments).
+// Set the no-break request control character.
 type TokenRequestC2 struct {
 	C string
 }
@@ -10650,9 +9732,7 @@ var _ Token = (*TokenRequestC2)(nil)
 var _ Node = (*TokenRequestC2)(nil)
 
 // TokenRequestCc
-// Set the control character to c. With no argument the default control
-// character ‘.’ is restored. The value of the control character is
-// associated with the current environment (see Environments).
+// Set the normal request control character.
 type TokenRequestCc struct {
 	C string
 }
@@ -10718,51 +9798,7 @@ var _ Token = (*TokenRequestCc)(nil)
 var _ Node = (*TokenRequestCc)(nil)
 
 // TokenRequestCe
-// Center text. While the ‘.ad c’ request also centers text, it fills
-// the text as well. ce does not fill the text it affects. This request
-// causes a break. The number of lines still to be centered is associated
-// with the current environment (see Environments).
-//
-// The following example demonstrates the differences. Here is the input:
-//
-// .ll 4i
-// .ce 1000
-// This is a small text fragment that shows the differences
-// between the `.ce' and the `.ad c' request.
-// .ce 0
-//
-// .ad c
-// This is a small text fragment that shows the differences
-// between the `.ce' and the `.ad c' request.
-//
-// And here the result:
-//
-//	This is a small text fragment that
-//	       shows the differences
-//
-// between the `.ce' and the `.ad c' request.
-//
-//	This is a small text fragment that
-//
-// shows the differences between the `.ce'
-//
-//	and the `.ad c' request.
-//
-// With no arguments, ce centers the next line of text. nnn specifies the
-// number of lines to be centered. If the argument is zero or negative,
-// centering is disabled.
-//
-// The basic length for centering text is the line length (as set with the
-// ll request) minus the indentation (as set with the in request).
-// Temporary indentation is ignored.
-//
-// As can be seen in the previous example, it is a common idiom to turn on
-// centering for a large number of lines, and to turn off centering after
-// text to be centered. This is useful for any request that takes a number
-// of lines as an argument.
-//
-// The .ce read-only number register contains the number of lines remaining
-// to be centered, as set by the ce request.
+// Center the next n unfilled input lines.
 type TokenRequestCe struct {
 	Nnn string
 }
@@ -10828,37 +9864,7 @@ var _ Token = (*TokenRequestCe)(nil)
 var _ Node = (*TokenRequestCe)(nil)
 
 // TokenRequestCf
-// Transparently output the contents of file. Each line is output as if it
-// were preceded by \!; however, the lines are not subject to copy mode
-// interpretation. If the file does not end with a newline, then a newline
-// is added (trf only). For example, to define a macro x containing the
-// contents of file f, use
-//
-// .ev 1
-// .di x
-// .trf f
-// .di
-// .ev
-//
-// The calls to ev prevent that the current partial input line becomes part
-// of the diversion.
-//
-// Both trf and cf, when used in a diversion, embeds an object in the
-// diversion which, when reread, causes the contents of file to be
-// transparently copied through to the output. In Unix troff, the contents
-// of file is immediately copied through to the output regardless of
-// whether there is a current diversion; this behaviour is so anomalous
-// that it must be considered a bug.
-//
-// While cf copies the contents of file completely unprocessed, trf
-// disallows characters such as NUL that are not valid gtroff input
-// characters (see Identifiers).
-//
-// For cf, within a diversion, ‘completely unprocessed’ means that each
-// line of a file to be inserted is handled as if it were preceded by
-// \!\\!.
-//
-// Both requests cause a line break.
+// Copy file contents transparently into output (.cf) or input copy mode (.trf).
 type TokenRequestCf struct {
 	File string
 }
@@ -10924,84 +9930,7 @@ var _ Token = (*TokenRequestCf)(nil)
 var _ Node = (*TokenRequestCf)(nil)
 
 // TokenRequestCflags
-// Input characters and symbols have certain properties associated with
-// it.19 These properties can be modified with the cflags request. The
-// first argument is the sum of the desired flags and the remaining
-// arguments are the characters or symbols to have those properties. It is
-// possible to omit the spaces between the characters or symbols. Instead
-// of single characters or symbols you can also use character classes (see
-// Character Classes for more details).
-//
-// 1
-//
-// The character ends sentences (initially characters ‘.?!’ have this
-// property).
-//
-// 2
-//
-// Lines can be broken before the character (initially no characters have
-// this property). This only works if both the characters before and after
-// have non-zero hyphenation codes (as set with the hcode request). Use
-// value 64 to override this behaviour.
-//
-// 4
-//
-// Lines can be broken after the character (initially the character ‘-’
-// and the symbols ‘\[hy]’ and ‘\[em]’ have this property). This
-// only works if both the characters before and after have non-zero
-// hyphenation codes (as set with the hcode request). Use value 64 to
-// override this behaviour.
-//
-// 8
-//
-// The character overlaps horizontally if used as a horizontal line
-// building element. Initially the symbols ‘\[ul]’, ‘\[rn]’,
-// ‘\[ru]’, ‘\[radicalex]’, and ‘\[sqrtex]’ have this property.
-//
-// 16
-//
-// The character overlaps vertically if used as vertical line building
-// element. Initially symbol ‘\[br]’ has this property.
-//
-// 32
-//
-// An end-of-sentence character followed by any number of characters with
-// this property is treated as the end of a sentence if followed by a
-// newline or two spaces; in other words the character is transparent for
-// the purposes of end-of-sentence recognition – this is the same as
-// having a zero space factor in TeX (initially characters ‘"')]*’ and
-// the symbols ‘\[dg]’, ‘\[rq]’, and ‘\[cq]’ have this
-// property).
-//
-// 64 Ignore hyphenation code values of the surrounding characters. Use
-// this in combination with values 2 and 4 (initially no characters have
-// this property). For example, if you need an automatic break point after
-// the en-dash in number ranges like ‘3000–5000’, insert
-//
-// .cflags 68 \(en
-//
-// into your document. Note, however, that this can lead to bad layout if
-// done without thinking; in most situations, a better solution instead of
-// changing the cflags value is to insert \: right after the hyphen at the
-// places that really need a break point.
-//
-// 128 Prohibit a line break before the character, but allow a line break
-// after the character. This works only in combination with flags 256 and
-// 512 (see below) and has no effect otherwise.
-//
-// 256 Prohibit a line break after the character, but allow a line break
-// before the character. This works only in combination with flags 128 and
-// 512 (see below) and has no effect otherwise.
-//
-// 512 Allow line break before or after the character. This works only in
-// combination with flags 128 and 256 and has no effect otherwise.
-//
-// Contrary to flag values 2 and 4, the flags 128, 256, and 512 work
-// pairwise. If, for example, the left character has value 512, and the
-// right character 128, no line break gets inserted. If we use value 6
-// instead for the left character, a line break after the character can’t
-// be suppressed since the right neighbour character doesn’t get
-// examined.
+// Assign character-property flags to glyphs or characters.
 type TokenRequestCflags struct {
 	N       string
 	C1      string
@@ -11079,15 +10008,7 @@ var _ Token = (*TokenRequestCflags)(nil)
 var _ Node = (*TokenRequestCflags)(nil)
 
 // TokenRequestCh
-// Change the location of a trap. The first argument is the name of the
-// macro to be invoked at the trap, and the second argument is the new
-// location for the trap (note that the parameters are specified in
-// opposite order as in the wh request). This is useful for building up
-// footnotes in a diversion to allow more space at the bottom of the page
-// for them.
-//
-// Default scaling indicator for dist is ‘v’. If dist is missing, the
-// trap is removed.
+// Change the vertical position of an installed trap.
 type TokenRequestCh struct {
 	Macro string
 	Dist  string
@@ -11157,60 +10078,7 @@ var _ Token = (*TokenRequestCh)(nil)
 var _ Node = (*TokenRequestCh)(nil)
 
 // TokenRequestChar
-// Define a new glyph g to be string (which can be empty).20 Every time
-// glyph g needs to be printed, string is processed in a temporary
-// environment and the result is wrapped up into a single object.
-// Compatibility mode is turned off and the escape character is set to
-// ‘\’ while string is being processed. Any emboldening, constant
-// spacing or track kerning is applied to this object rather than to
-// individual characters in string.
-//
-// A glyph defined by these requests can be used just like a normal glyph
-// provided by the output device. In particular, other characters can be
-// translated to it with the tr or trin requests; it can be made the leader
-// character by the lc request; repeated patterns can be drawn with the
-// glyph using the \l and \L escape sequences; words containing the glyph
-// can be hyphenated correctly if the hcode request is used to give the
-// glyph’s symbol a hyphenation code.
-//
-// There is a special anti-recursion feature: Use of g within the glyph’s
-// definition is handled like normal characters and symbols not defined
-// with char.
-//
-// Note that the tr and trin requests take precedence if char accesses the
-// same symbol.
-//
-// .tr XY
-// X
-//
-//	⇒ Y
-//
-// .char X Z
-// X
-//
-//	⇒ Y
-//
-// .tr XX
-// X
-//
-//	⇒ Z
-//
-// The fchar request defines a fallback glyph: gtroff only checks for
-// glyphs defined with fchar if it cannot find the glyph in the current
-// font. gtroff carries out this test before checking special fonts.
-//
-// fschar defines a fallback glyph for font f: gtroff checks for glyphs
-// defined with fschar after the list of fonts declared as font-specific
-// special fonts with the fspecial request, but before the list of fonts
-// declared as global special fonts with the special request.
-//
-// Finally, the schar request defines a global fallback glyph: gtroff
-// checks for glyphs defined with schar after the list of fonts declared as
-// global special fonts with the special request, but before the already
-// mounted special fonts.
-//
-// See Using Symbols, for a detailed description of the glyph searching
-// mechanism in gtroff.
+// Define a custom glyph substitution or fallback definition.
 type TokenRequestChar struct {
 	G         string
 	StringVal string
@@ -11280,11 +10148,7 @@ var _ Token = (*TokenRequestChar)(nil)
 var _ Node = (*TokenRequestChar)(nil)
 
 // TokenRequestChop
-// Remove (chop) the last character from the macro, string, or diversion
-// named xx. This is useful for removing the newline from the end of
-// diversions that are to be interpolated as strings. This command can be
-// used repeatedly; see Gtroff Internals, for details on nodes inserted
-// additionally by gtroff.
+// Remove the last character from a macro, string, or diversion.
 type TokenRequestChop struct {
 	Xx string
 }
@@ -11350,55 +10214,7 @@ var _ Token = (*TokenRequestChop)(nil)
 var _ Node = (*TokenRequestChop)(nil)
 
 // TokenRequestClass
-// In groff, a character class (or simply “class”) is a set of
-// characters, grouped by some user aspect. The class request defines such
-// classes so that other requests can refer to all characters belonging to
-// this set with a single class name. Currently, only the cflags request
-// can handle character classes.
-//
-// A class request takes a class name followed by a list of entities. In
-// its simplest form, the entities are characters or symbols:
-//
-// .class [prepunct] , : ; > }
-//
-// Since class and glyph names share the same namespace, it is recommended
-// to start and end the class name with [ and ], respectively, to avoid
-// collisions with normal groff symbols (and symbols defined by the user).
-// In particular, the presence of ] in the symbol name intentionally
-// prevents the usage of \[...], thus you must use the \C escape to access
-// a class with such a name.
-//
-// You can also use a special character range notation, consisting of a
-// start character or symbol, followed by ‘-’, and an end character or
-// symbol. Internally, gtroff converts these two symbol names to Unicode
-// values (according to the groff glyph gist), which then give the start
-// and end value of the range. If that fails, the class definition is
-// skipped.
-//
-// Finally, classes can be nested, too.
-//
-// Here is a more complex example:
-//
-// .class [prepunctx] \C'[prepunct]' \[u2013]-\[u2016]
-//
-// The class ‘prepunctx’ now contains the contents of the class
-// prepunct as defined above (the set ‘, : ; > }’), and characters in
-// the range between U+2013 and U+2016.
-//
-// If you want to add ‘-’ to a class, it must be the first character
-// value in the argument list, otherwise it gets misinterpreted as a range.
-//
-// Note that it is not possible to use class names within range
-// definitions.
-//
-// Typical use of the class request is to control line-breaking and
-// hyphenation rules as defined by the cflags request. For example, to
-// inhibit line breaks before the characters belonging to the prepunctx
-// class, you can write:
-//
-// .cflags 2 \C'[prepunctx]'
-//
-// See the cflags request in Using Symbols, for more details.
+// Define a named character class.
 type TokenRequestClass struct {
 	N       string
 	C1      string
@@ -11476,20 +10292,7 @@ var _ Token = (*TokenRequestClass)(nil)
 var _ Node = (*TokenRequestClass)(nil)
 
 // TokenRequestClose
-// Close the specified stream; the stream is no longer an acceptable
-// argument to the write request.
-//
-// Here a simple macro to write an index entry.
-//
-// .open idx test.idx
-// .
-// .de IX
-// .  write idx \\n[%] \\$*
-// ..
-// .
-// .IX test entry
-// .
-// .close idx
+// Close an opened output stream.
 type TokenRequestClose struct {
 	Stream string
 }
@@ -11555,17 +10358,7 @@ var _ Token = (*TokenRequestClose)(nil)
 var _ Node = (*TokenRequestClose)(nil)
 
 // TokenRequestColor
-// If n is missing or non-zero, activate colors (this is the default);
-// otherwise, turn it off.
-//
-// The read-only number register .color is 1 if colors are active, 0
-// otherwise.
-//
-// Internally, color sets a global flag; it does not produce a token.
-// Similar to the cp request, you should use it at the beginning of your
-// document to control color output.
-//
-// Colors can be also turned off with the -c command-line option.
+// Enable or disable color output and expose active status in \n[.color].
 type TokenRequestColor struct {
 	N string
 }
@@ -11631,14 +10424,7 @@ var _ Token = (*TokenRequestColor)(nil)
 var _ Node = (*TokenRequestColor)(nil)
 
 // TokenRequestComposite
-// Map glyph name from to glyph name to if it is used in \[...] with more
-// than one component. See above for examples.
-//
-// This mapping is based on glyph names only; no check for the existence of
-// either glyph is done.
-//
-// A set of default mappings for many accents can be found in the file
-// composite.tmac, which is loaded at start-up.
+// Map a composite glyph name component.
 type TokenRequestComposite struct {
 	From string
 	To   string
@@ -11708,8 +10494,7 @@ var _ Token = (*TokenRequestComposite)(nil)
 var _ Node = (*TokenRequestComposite)(nil)
 
 // TokenRequestContinue
-// Finish the current iteration of a while loop, immediately restarting the
-// next iteration.
+// Skip to the next iteration of the innermost .while loop.
 type TokenRequestContinue struct {
 }
 
@@ -11761,27 +10546,7 @@ var _ Token = (*TokenRequestContinue)(nil)
 var _ Node = (*TokenRequestContinue)(nil)
 
 // TokenRequestCp
-// If n is missing or non-zero, turn on compatibility mode; otherwise, turn
-// it off.
-//
-// The read-only number register .C is 1 if compatibility mode is on, 0
-// otherwise.
-//
-// Compatibility mode can be also turned on with the -C command-line
-// option.
-//
-// The do request turns off compatibility mode while executing its
-// arguments as a gtroff command. However, it does not turn off
-// compatibility mode while processing the macro itself. To do that, use
-// the de1 request (or manipulate the .C register manually). See Writing
-// Macros.
-//
-// .do fam T
-//
-// executes the fam request when compatibility mode is enabled.
-//
-// gtroff restores the previous compatibility setting before interpreting
-// any files sourced by the cmd.
+// Control AT&T troff compatibility mode (.cp) or execute one request with compatibility off (.do).
 type TokenRequestCp struct {
 	N string
 }
@@ -11847,14 +10612,7 @@ var _ Token = (*TokenRequestCp)(nil)
 var _ Node = (*TokenRequestCp)(nil)
 
 // TokenRequestCs
-// Switch to and from constant glyph space mode. If activated, the width of
-// every glyph is width/36 ems. The em size is given absolutely by em-size;
-// if this argument is missing, the em value is taken from the current font
-// size (as set with the ps request) when the font is effectively in use.
-// Without second and third argument, constant glyph space mode is
-// deactivated.
-//
-// Default scaling indicator for em-size is ‘z’; width is an integer.
+// Configure constant-spacing mode for a font.
 type TokenRequestCs struct {
 	Font   string
 	Width  string
@@ -11928,8 +10686,7 @@ var _ Token = (*TokenRequestCs)(nil)
 var _ Node = (*TokenRequestCs)(nil)
 
 // TokenRequestCu
-// The cu request is similar to ul but underlines spaces as well (if a TTY
-// output device is used).
+// Continuously underline characters and spaces across the next n input lines.
 type TokenRequestCu struct {
 	Lines string
 }
@@ -11995,16 +10752,7 @@ var _ Token = (*TokenRequestCu)(nil)
 var _ Node = (*TokenRequestCu)(nil)
 
 // TokenRequestDa
-// Begin a diversion. Like the de request, it takes an argument of a macro
-// name to divert subsequent text into. The da macro appends to an existing
-// diversion.
-//
-// di or da without an argument ends the diversion.
-//
-// The current partially filled line is included into the diversion. See
-// the box request below for an example. Note that switching to another
-// (empty) environment (with the ev request) avoids the inclusion of the
-// current partially filled line.
+// Begin (.di) or append to (.da) a diversion capturing formatted output.
 type TokenRequestDa struct {
 	Macro string
 }
@@ -12070,100 +10818,7 @@ var _ Token = (*TokenRequestDa)(nil)
 var _ Node = (*TokenRequestDa)(nil)
 
 // TokenRequestDe
-// Define a new macro named name. gtroff copies subsequent lines (starting
-// with the next one) into an internal buffer until it encounters the line
-// ‘..’ (two dots). If the optional second argument to de is present it
-// is used as the macro closure request instead of ‘..’.
-//
-// There can be whitespace after the first dot in the line containing the
-// ending token (either ‘.’ or macro ‘end’). Don’t insert a tab
-// character immediately after the ‘..’, otherwise it isn’t
-// recognized as the end-of-macro symbol.24
-//
-// Here a small example macro called ‘P’ that causes a break and
-// inserts some vertical space. It could be used to separate paragraphs.
-//
-// .de P
-// .  br
-// .  sp .8v
-// ..
-//
-// The following example defines a macro within another. Remember that
-// expansion must be protected twice; once for reading the macro and once
-// for executing.
-//
-// \# a dummy macro to avoid a warning
-// .de end
-// ..
-// .
-// .de foo
-// .  de bar end
-// .    nop \f[B]Hello \\\\$1!\f[]
-// .  end
-// ..
-// .
-// .foo
-// .bar Joe
-//
-//	⇒ Hello Joe!
-//
-// Since \f has no expansion, it isn’t necessary to protect its
-// backslash. Had we defined another macro within bar that takes a
-// parameter, eight backslashes would be necessary before ‘$1’.
-//
-// The de1 request turns off compatibility mode while executing the macro.
-// On entry, the current compatibility mode is saved and restored at exit.
-//
-// .nr xxx 12345
-// .
-// .de aa
-// The value of xxx is \\n[xxx].
-// ..
-// .de1 bb
-// The value of xxx is \\n[xxx].
-// ..
-// .
-// .cp 1
-// .
-// .aa
-//
-//	⇒ warning: number register `[' not defined
-//	⇒ The value of xxx is 0xxx].
-//
-// .bb
-//
-//	⇒ The value of xxx is 12345.
-//
-// The dei request defines a macro indirectly. That is, it expands strings
-// whose names are name or end before performing the append.
-//
-// This:
-//
-// .ds xx aa
-// .ds yy bb
-// .dei xx yy
-//
-// is equivalent to:
-//
-// .de aa bb
-//
-// The dei1 request is similar to dei but with compatibility mode switched
-// off during execution of the defined macro.
-//
-// If compatibility mode is on, de (and dei) behave similar to de1 (and
-// dei1): A ‘compatibility save’ token is inserted at the beginning,
-// and a ‘compatibility restore’ token at the end, with compatibility
-// mode switched on during execution. See Gtroff Internals, for more
-// information on switching compatibility mode on and off in a single
-// document.
-//
-// Using trace.tmac, you can trace calls to de and de1.
-//
-// Note that macro identifiers are shared with identifiers for strings and
-// diversions.
-//
-// See the description of the als request, for possible pitfalls if
-// redefining a macro that has been aliased.
+// Define a new macro (or compatibility-off / indirect variant) until the end marker.
 type TokenRequestDe struct {
 	Name string
 	End  string
@@ -12233,100 +10888,7 @@ var _ Token = (*TokenRequestDe)(nil)
 var _ Node = (*TokenRequestDe)(nil)
 
 // TokenRequestDe1
-// Define a new macro named name. gtroff copies subsequent lines (starting
-// with the next one) into an internal buffer until it encounters the line
-// ‘..’ (two dots). If the optional second argument to de is present it
-// is used as the macro closure request instead of ‘..’.
-//
-// There can be whitespace after the first dot in the line containing the
-// ending token (either ‘.’ or macro ‘end’). Don’t insert a tab
-// character immediately after the ‘..’, otherwise it isn’t
-// recognized as the end-of-macro symbol.24
-//
-// Here a small example macro called ‘P’ that causes a break and
-// inserts some vertical space. It could be used to separate paragraphs.
-//
-// .de P
-// .  br
-// .  sp .8v
-// ..
-//
-// The following example defines a macro within another. Remember that
-// expansion must be protected twice; once for reading the macro and once
-// for executing.
-//
-// \# a dummy macro to avoid a warning
-// .de end
-// ..
-// .
-// .de foo
-// .  de bar end
-// .    nop \f[B]Hello \\\\$1!\f[]
-// .  end
-// ..
-// .
-// .foo
-// .bar Joe
-//
-//	⇒ Hello Joe!
-//
-// Since \f has no expansion, it isn’t necessary to protect its
-// backslash. Had we defined another macro within bar that takes a
-// parameter, eight backslashes would be necessary before ‘$1’.
-//
-// The de1 request turns off compatibility mode while executing the macro.
-// On entry, the current compatibility mode is saved and restored at exit.
-//
-// .nr xxx 12345
-// .
-// .de aa
-// The value of xxx is \\n[xxx].
-// ..
-// .de1 bb
-// The value of xxx is \\n[xxx].
-// ..
-// .
-// .cp 1
-// .
-// .aa
-//
-//	⇒ warning: number register `[' not defined
-//	⇒ The value of xxx is 0xxx].
-//
-// .bb
-//
-//	⇒ The value of xxx is 12345.
-//
-// The dei request defines a macro indirectly. That is, it expands strings
-// whose names are name or end before performing the append.
-//
-// This:
-//
-// .ds xx aa
-// .ds yy bb
-// .dei xx yy
-//
-// is equivalent to:
-//
-// .de aa bb
-//
-// The dei1 request is similar to dei but with compatibility mode switched
-// off during execution of the defined macro.
-//
-// If compatibility mode is on, de (and dei) behave similar to de1 (and
-// dei1): A ‘compatibility save’ token is inserted at the beginning,
-// and a ‘compatibility restore’ token at the end, with compatibility
-// mode switched on during execution. See Gtroff Internals, for more
-// information on switching compatibility mode on and off in a single
-// document.
-//
-// Using trace.tmac, you can trace calls to de and de1.
-//
-// Note that macro identifiers are shared with identifiers for strings and
-// diversions.
-//
-// See the description of the als request, for possible pitfalls if
-// redefining a macro that has been aliased.
+// Define a new macro (or compatibility-off / indirect variant) until the end marker.
 type TokenRequestDe1 struct {
 	Name string
 	End  string
@@ -12396,29 +10958,7 @@ var _ Token = (*TokenRequestDe1)(nil)
 var _ Node = (*TokenRequestDe1)(nil)
 
 // TokenRequestDefcolor
-// Define color with name ident. scheme can be one of the following values:
-// rgb (three components), cmy (three components), cmyk (four components),
-// and gray or grey (one component).
-//
-// Color components can be given either as a hexadecimal string or as
-// positive decimal integers in the range 0–65535. A hexadecimal string
-// contains all color components concatenated. It must start with either #
-// or ##; the former specifies hex values in the range 0–255 (which are
-// internally multiplied by 257), the latter in the range 0–65535.
-// Examples: #FFC0CB (pink), ##ffff0000ffff (magenta). The default color
-// name value is device-specific (usually black). It is possible that the
-// default color for \m and \M is not identical.
-//
-// A new scaling indicator f has been introduced, which multiplies its
-// value by 65536; this makes it convenient to specify color components as
-// fractions in the range 0 to 1 (1f equals 65536u). Example:
-//
-// .defcolor darkgreen rgb 0.1f 0.5f 0.2f
-//
-// Note that f is the default scaling indicator for the defcolor request,
-// thus the above statement is equivalent to
-//
-// .defcolor darkgreen rgb 0.1 0.5 0.2
+// Define a named color in rgb, cmy, cmyk, or gray color space.
 type TokenRequestDefcolor struct {
 	Ident            string
 	Scheme           string
@@ -12492,100 +11032,7 @@ var _ Token = (*TokenRequestDefcolor)(nil)
 var _ Node = (*TokenRequestDefcolor)(nil)
 
 // TokenRequestDei
-// Define a new macro named name. gtroff copies subsequent lines (starting
-// with the next one) into an internal buffer until it encounters the line
-// ‘..’ (two dots). If the optional second argument to de is present it
-// is used as the macro closure request instead of ‘..’.
-//
-// There can be whitespace after the first dot in the line containing the
-// ending token (either ‘.’ or macro ‘end’). Don’t insert a tab
-// character immediately after the ‘..’, otherwise it isn’t
-// recognized as the end-of-macro symbol.24
-//
-// Here a small example macro called ‘P’ that causes a break and
-// inserts some vertical space. It could be used to separate paragraphs.
-//
-// .de P
-// .  br
-// .  sp .8v
-// ..
-//
-// The following example defines a macro within another. Remember that
-// expansion must be protected twice; once for reading the macro and once
-// for executing.
-//
-// \# a dummy macro to avoid a warning
-// .de end
-// ..
-// .
-// .de foo
-// .  de bar end
-// .    nop \f[B]Hello \\\\$1!\f[]
-// .  end
-// ..
-// .
-// .foo
-// .bar Joe
-//
-//	⇒ Hello Joe!
-//
-// Since \f has no expansion, it isn’t necessary to protect its
-// backslash. Had we defined another macro within bar that takes a
-// parameter, eight backslashes would be necessary before ‘$1’.
-//
-// The de1 request turns off compatibility mode while executing the macro.
-// On entry, the current compatibility mode is saved and restored at exit.
-//
-// .nr xxx 12345
-// .
-// .de aa
-// The value of xxx is \\n[xxx].
-// ..
-// .de1 bb
-// The value of xxx is \\n[xxx].
-// ..
-// .
-// .cp 1
-// .
-// .aa
-//
-//	⇒ warning: number register `[' not defined
-//	⇒ The value of xxx is 0xxx].
-//
-// .bb
-//
-//	⇒ The value of xxx is 12345.
-//
-// The dei request defines a macro indirectly. That is, it expands strings
-// whose names are name or end before performing the append.
-//
-// This:
-//
-// .ds xx aa
-// .ds yy bb
-// .dei xx yy
-//
-// is equivalent to:
-//
-// .de aa bb
-//
-// The dei1 request is similar to dei but with compatibility mode switched
-// off during execution of the defined macro.
-//
-// If compatibility mode is on, de (and dei) behave similar to de1 (and
-// dei1): A ‘compatibility save’ token is inserted at the beginning,
-// and a ‘compatibility restore’ token at the end, with compatibility
-// mode switched on during execution. See Gtroff Internals, for more
-// information on switching compatibility mode on and off in a single
-// document.
-//
-// Using trace.tmac, you can trace calls to de and de1.
-//
-// Note that macro identifiers are shared with identifiers for strings and
-// diversions.
-//
-// See the description of the als request, for possible pitfalls if
-// redefining a macro that has been aliased.
+// Define a new macro (or compatibility-off / indirect variant) until the end marker.
 type TokenRequestDei struct {
 	Name string
 	End  string
@@ -12655,100 +11102,7 @@ var _ Token = (*TokenRequestDei)(nil)
 var _ Node = (*TokenRequestDei)(nil)
 
 // TokenRequestDei1
-// Define a new macro named name. gtroff copies subsequent lines (starting
-// with the next one) into an internal buffer until it encounters the line
-// ‘..’ (two dots). If the optional second argument to de is present it
-// is used as the macro closure request instead of ‘..’.
-//
-// There can be whitespace after the first dot in the line containing the
-// ending token (either ‘.’ or macro ‘end’). Don’t insert a tab
-// character immediately after the ‘..’, otherwise it isn’t
-// recognized as the end-of-macro symbol.24
-//
-// Here a small example macro called ‘P’ that causes a break and
-// inserts some vertical space. It could be used to separate paragraphs.
-//
-// .de P
-// .  br
-// .  sp .8v
-// ..
-//
-// The following example defines a macro within another. Remember that
-// expansion must be protected twice; once for reading the macro and once
-// for executing.
-//
-// \# a dummy macro to avoid a warning
-// .de end
-// ..
-// .
-// .de foo
-// .  de bar end
-// .    nop \f[B]Hello \\\\$1!\f[]
-// .  end
-// ..
-// .
-// .foo
-// .bar Joe
-//
-//	⇒ Hello Joe!
-//
-// Since \f has no expansion, it isn’t necessary to protect its
-// backslash. Had we defined another macro within bar that takes a
-// parameter, eight backslashes would be necessary before ‘$1’.
-//
-// The de1 request turns off compatibility mode while executing the macro.
-// On entry, the current compatibility mode is saved and restored at exit.
-//
-// .nr xxx 12345
-// .
-// .de aa
-// The value of xxx is \\n[xxx].
-// ..
-// .de1 bb
-// The value of xxx is \\n[xxx].
-// ..
-// .
-// .cp 1
-// .
-// .aa
-//
-//	⇒ warning: number register `[' not defined
-//	⇒ The value of xxx is 0xxx].
-//
-// .bb
-//
-//	⇒ The value of xxx is 12345.
-//
-// The dei request defines a macro indirectly. That is, it expands strings
-// whose names are name or end before performing the append.
-//
-// This:
-//
-// .ds xx aa
-// .ds yy bb
-// .dei xx yy
-//
-// is equivalent to:
-//
-// .de aa bb
-//
-// The dei1 request is similar to dei but with compatibility mode switched
-// off during execution of the defined macro.
-//
-// If compatibility mode is on, de (and dei) behave similar to de1 (and
-// dei1): A ‘compatibility save’ token is inserted at the beginning,
-// and a ‘compatibility restore’ token at the end, with compatibility
-// mode switched on during execution. See Gtroff Internals, for more
-// information on switching compatibility mode on and off in a single
-// document.
-//
-// Using trace.tmac, you can trace calls to de and de1.
-//
-// Note that macro identifiers are shared with identifiers for strings and
-// diversions.
-//
-// See the description of the als request, for possible pitfalls if
-// redefining a macro that has been aliased.
+// Define a new macro (or compatibility-off / indirect variant) until the end marker.
 type TokenRequestDei1 struct {
 	Name string
 	End  string
@@ -12818,7 +11172,7 @@ var _ Token = (*TokenRequestDei1)(nil)
 var _ Node = (*TokenRequestDei1)(nil)
 
 // TokenRequestDevice
-// Place device-control parameters in intermediate output for the output driver to interpret.
+// Emit a device-control directive directly to intermediate output.
 type TokenRequestDevice struct {
 	Xxx string
 }
@@ -12884,7 +11238,7 @@ var _ Token = (*TokenRequestDevice)(nil)
 var _ Node = (*TokenRequestDevice)(nil)
 
 // TokenRequestDevicem
-// Copy a named string or macro into a device-control command without interpreting its contents.
+// Emit a string or macro as a device-control directive without interpretation.
 type TokenRequestDevicem struct {
 	Xx string
 }
@@ -12950,16 +11304,7 @@ var _ Token = (*TokenRequestDevicem)(nil)
 var _ Node = (*TokenRequestDevicem)(nil)
 
 // TokenRequestDi
-// Begin a diversion. Like the de request, it takes an argument of a macro
-// name to divert subsequent text into. The da macro appends to an existing
-// diversion.
-//
-// di or da without an argument ends the diversion.
-//
-// The current partially filled line is included into the diversion. See
-// the box request below for an example. Note that switching to another
-// (empty) environment (with the ev request) avoids the inclusion of the
-// current partially filled line.
+// Begin (.di) or append to (.da) a diversion capturing formatted output.
 type TokenRequestDi struct {
 	Macro string
 }
@@ -13025,27 +11370,7 @@ var _ Token = (*TokenRequestDi)(nil)
 var _ Node = (*TokenRequestDi)(nil)
 
 // TokenRequestDo
-// If n is missing or non-zero, turn on compatibility mode; otherwise, turn
-// it off.
-//
-// The read-only number register .C is 1 if compatibility mode is on, 0
-// otherwise.
-//
-// Compatibility mode can be also turned on with the -C command-line
-// option.
-//
-// The do request turns off compatibility mode while executing its
-// arguments as a gtroff command. However, it does not turn off
-// compatibility mode while processing the macro itself. To do that, use
-// the de1 request (or manipulate the .C register manually). See Writing
-// Macros.
-//
-// .do fam T
-//
-// executes the fam request when compatibility mode is enabled.
-//
-// gtroff restores the previous compatibility setting before interpreting
-// any files sourced by the cmd.
+// Control AT&T troff compatibility mode (.cp) or execute one request with compatibility off (.do).
 type TokenRequestDo struct {
 	Cmd string
 }
@@ -13111,7 +11436,7 @@ var _ Token = (*TokenRequestDo)(nil)
 var _ Node = (*TokenRequestDo)(nil)
 
 // TokenRequestDs
-// Store text under a string name for later interpolation.
+// Define a named string (.ds or compatibility-off .ds1) for later interpolation.
 type TokenRequestDs struct {
 	Name      string
 	StringVal string
@@ -13181,7 +11506,7 @@ var _ Token = (*TokenRequestDs)(nil)
 var _ Node = (*TokenRequestDs)(nil)
 
 // TokenRequestDs1
-// Store text under a string name for later interpolation.
+// Define a named string (.ds or compatibility-off .ds1) for later interpolation.
 type TokenRequestDs1 struct {
 	Name      string
 	StringVal string
@@ -13251,15 +11576,7 @@ var _ Token = (*TokenRequestDs1)(nil)
 var _ Node = (*TokenRequestDs1)(nil)
 
 // TokenRequestDt
-// Set a trap within a diversion. dist is the location of the trap
-// (identical to the wh request; default scaling indicator is ‘v’) and
-// macro is the name of the macro to be invoked. If called without
-// arguments, the diversion trap is removed.
-//
-// Note that there exists only a single diversion trap.
-//
-// The number register .t still works within diversions. See Diversions,
-// for more information.
+// Install a vertical position trap within the active diversion.
 type TokenRequestDt struct {
 	Dist  string
 	Macro string
@@ -13329,15 +11646,7 @@ var _ Token = (*TokenRequestDt)(nil)
 var _ Node = (*TokenRequestDt)(nil)
 
 // TokenRequestEc
-// Set the escape character to c. With no argument the default escape
-// character ‘\’ is restored. It can be also used to re-enable the
-// escape mechanism after an eo request.
-//
-// Note that changing the escape character globally likely breaks macro
-// packages since gtroff has no mechanism to ‘intern’ macros, i.e., to
-// convert a macro definition into an internal form that is independent of
-// its representation (TeX has this mechanism). If a macro is called, it is
-// executed literally.
+// Set or restore the escape character.
 type TokenRequestEc struct {
 	C string
 }
@@ -13403,12 +11712,7 @@ var _ Token = (*TokenRequestEc)(nil)
 var _ Node = (*TokenRequestEc)(nil)
 
 // TokenRequestEcr
-// The ecs request saves the current escape character in an internal
-// register. Use this request in combination with the ec request to
-// temporarily change the escape character.
-//
-// The ecr request restores the escape character saved with ecs. Without a
-// previous call to ecs, this request sets the escape character to \.
+// Save (.ecs) or restore (.ecr) the active escape character.
 type TokenRequestEcr struct {
 }
 
@@ -13460,12 +11764,7 @@ var _ Token = (*TokenRequestEcr)(nil)
 var _ Node = (*TokenRequestEcr)(nil)
 
 // TokenRequestEcs
-// The ecs request saves the current escape character in an internal
-// register. Use this request in combination with the ec request to
-// temporarily change the escape character.
-//
-// The ecr request restores the escape character saved with ecs. Without a
-// previous call to ecs, this request sets the escape character to \.
+// Save (.ecs) or restore (.ecr) the active escape character.
 type TokenRequestEcs struct {
 }
 
@@ -13517,11 +11816,7 @@ var _ Token = (*TokenRequestEcs)(nil)
 var _ Node = (*TokenRequestEcs)(nil)
 
 // TokenRequestEl
-// Use the ie and el requests to write an if-then-else. The first request
-// is the ‘if’ part and the latter is the ‘else’ part.
-//
-// .ie n .ls 2 \" double-spacing in nroff
-// .el   .ls 1 \" single-spacing in troff
+// Evaluate an if-else conditional pair.
 type TokenRequestEl struct {
 	Anything string
 }
@@ -13587,98 +11882,7 @@ var _ Token = (*TokenRequestEl)(nil)
 var _ Node = (*TokenRequestEl)(nil)
 
 // TokenRequestEm
-// Set a trap at the end of input. macro is executed after the last line of
-// the input file has been processed.
-//
-// For example, if the document had to have a section at the bottom of the
-// last page for someone to approve it, the em request could be used.
-//
-// .de approval
-// \c
-// .  ne 3v
-// .  sp (\\n[.t]u - 3v)
-// .  in +4i
-// .  lc _
-// .  br
-// Approved:\t\a
-// .  sp
-// Date:\t\t\a
-// ..
-// .
-// .em approval
-//
-// The \c in the above example needs explanation. For historical reasons
-// (and for compatibility with AT&T troff), the end macro exits as soon as
-// it causes a page break and no remaining data is in the partially
-// collected line.
-//
-// Let us assume that there is no \c in the above approval macro, and that
-// the page is full and has been ended with, say, a br request. The ne
-// request now causes the start of a new page, which in turn makes troff
-// exit immediately for the reasons just described. In most situations this
-// is not intended.
-//
-// To always force processing the whole end macro independently of this
-// behaviour it is thus advisable to insert something that starts an empty
-// partially filled line (\c) whenever there is a chance that a page break
-// can happen. In the above example, the call of the ne request assures
-// that the remaining code stays on the same page, so we have to insert \c
-// only once.
-//
-// The next example shows how to append three lines, then starting a new
-// page unconditionally. Since ‘.ne 1’ doesn’t give the desired
-// effect – there is always one line available or we are already at the
-// beginning of the next page – we temporarily increase the page length
-// by one line so that we can use ‘.ne 2’.
-//
-// .de EM
-// .pl +1v
-// \c
-// .ne 2
-// line one
-// .br
-// \c
-// .ne 2
-// line two
-// .br
-// \c
-// .ne 2
-// line three
-// .br
-// .pl -1v
-// \c
-// 'bp
-// ..
-// .em EM
-//
-// Note that this specific feature affects only the first potential page
-// break caused by the end macro; further page breaks emitted by the end
-// macro are handled normally.
-//
-// Another possible use of the em request is to make gtroff emit a single
-// large page instead of multiple pages. For example, one may want to
-// produce a long plain-text file for reading on-screen. The idea is to set
-// the page length at the beginning of the document to a very large value
-// to hold all the text, and automatically adjust it to the exact height of
-// the document after the text has been output.
-//
-// .de adjust-page-length
-// .  br
-// .  pl \\n[nl]u \" \n[nl] holds the current vert. position
-// ..
-// .
-// .de single-page-mode
-// .  pl 99999
-// .  em adjust-page-length
-// ..
-// .
-// .\" activate the above code
-// .single-page-mode
-//
-// Since only one end-of-input trap does exist and other macro packages may
-// already use it, care must be taken not to break the mechanism. A simple
-// solution would be to append the above macro to the macro package’s
-// end-of-input macro using the .am request.
+// Install an end-of-input trap macro.
 type TokenRequestEm struct {
 	Macro string
 }
@@ -13744,26 +11948,7 @@ var _ Token = (*TokenRequestEm)(nil)
 var _ Node = (*TokenRequestEm)(nil)
 
 // TokenRequestEo
-// Disable the escape mechanism completely. After executing this request,
-// the backslash character ‘\’ no longer starts an escape sequence.
-//
-// This request can be very helpful in writing macros since it is not
-// necessary then to double the escape character. Here an example:
-//
-// .\" This is a simplified version of the
-// .\" .BR request from the man macro package
-// .eo
-// .de BR
-// .  ds result \&
-// .  while (\n[.$] >= 2) \{\
-// .    as result \fB\$1\fR\$2
-// .    shift 2
-// .  \}
-// .  if \n[.$] .as result \fB\$1
-// \*[result]
-// .  ft R
-// ..
-// .ec
+// Disable escape-sequence recognition.
 type TokenRequestEo struct {
 }
 
@@ -13815,33 +12000,7 @@ var _ Token = (*TokenRequestEo)(nil)
 var _ Node = (*TokenRequestEo)(nil)
 
 // TokenRequestEv
-// Switch to another environment. The argument env is the name of the
-// environment to switch to. With no argument, gtroff switches back to the
-// previous environment. There is no limit on the number of named
-// environments; they are created the first time that they are referenced.
-// The .ev read-only register contains the name or number of the current
-// environment. This is a string-valued register.
-//
-// Note that a call to ev (with argument) pushes the previously active
-// environment onto a stack. If, say, environments ‘foo’, ‘bar’,
-// and ‘zap’ are called (in that order), the first ev request without
-// parameter switches back to environment ‘bar’ (which is popped off
-// the stack), and a second call switches back to environment ‘foo’.
-//
-// Here is an example:
-//
-// .ev footnote-env
-// .fam N
-// .ps 6
-// .vs 8
-// .ll -.5i
-// .ev
-//
-// ...
-//
-// .ev footnote-env
-// \(dg Note the large, friendly letters.
-// .ev
+// Switch to or pop an active formatting environment.
 type TokenRequestEv struct {
 	Env string
 }
@@ -13907,25 +12066,7 @@ var _ Token = (*TokenRequestEv)(nil)
 var _ Node = (*TokenRequestEv)(nil)
 
 // TokenRequestEvc
-// Copy the environment env into the current environment.
-//
-// The following environment data is not copied:
-//
-//	Partially filled lines.
-//
-//	The status whether the previous line was interrupted.
-//
-//	The number of lines still to center, or to right-justify, or to
-//
-// underline (with or without underlined spaces); they are set to zero.
-//
-//	The status whether a temporary indentation is active.
-//
-//	Input traps and its associated data.
-//
-//	Line numbering mode is disabled; it can be reactivated with ‘.nm +0’.
-//
-//	The number of consecutive hyphenated lines (set to zero).
+// Copy formatting state from another environment into the current environment.
 type TokenRequestEvc struct {
 	Env string
 }
@@ -13991,7 +12132,7 @@ var _ Token = (*TokenRequestEvc)(nil)
 var _ Node = (*TokenRequestEvc)(nil)
 
 // TokenRequestEx
-// The ex request also causes gtroff to stop processing; see also I/O.
+// Terminate troff processing immediately.
 type TokenRequestEx struct {
 }
 
@@ -14043,37 +12184,7 @@ var _ Token = (*TokenRequestEx)(nil)
 var _ Node = (*TokenRequestEx)(nil)
 
 // TokenRequestFam
-// Switch font family to family (one-character name f, two-character name
-// fm). If no argument is given, switch back to the previous font family.
-// Use \F[] to do this with the escape. Note that \FP doesn’t work; it
-// selects font family ‘P’ instead.
-//
-// The value at start-up is ‘T’. The current font family is available
-// in the read-only number register ‘.fam’ (this is a string-valued
-// register); it is associated with the current environment.
-//
-// spam,
-// .fam H    \" helvetica family
-// spam,     \" used font is family H + style R = HR
-// .ft B     \" family H + style B = font HB
-// spam,
-// .fam T    \" times family
-// spam,     \" used font is family T + style B = TB
-// .ft AR    \" font AR (not a style)
-// baked beans,
-// .ft R     \" family T + style R = font TR
-// and spam.
-//
-// Note that \F doesn’t produce an input token in gtroff. As a
-// consequence, it can be used in requests like mc (which expects a single
-// character as an argument) to change the font family on the fly:
-//
-// .mc \F[P]x\F[]
-//
-// The ‘.fn’ register contains the current real font name of the
-// current font. This is a string-valued register. If the current font is a
-// style, the value of \n[.fn] is the proper concatenation of family and
-// style name.
+// Select the active font family.
 type TokenRequestFam struct {
 	Family string
 }
@@ -14139,24 +12250,7 @@ var _ Token = (*TokenRequestFam)(nil)
 var _ Node = (*TokenRequestFam)(nil)
 
 // TokenRequestFc
-// Define a delimiting and a padding character for fields. If the latter is
-// missing, the padding character defaults to a space character. If there
-// is no argument at all, the field mechanism is disabled (which is the
-// default). Note that contrary to e.g. the tab repetition character,
-// delimiting and padding characters are not associated to the current
-// environment (see Environments).
-//
-// Example:
-//
-// .fc # ^
-// .ta T 3i
-// #foo^bar^smurf#
-// .br
-// #foo^^bar^smurf#
-//
-// and here the result:
-//
-// foo bar smurf foo bar smurf
+// Define field delimiter and padding characters.
 type TokenRequestFc struct {
 	Delimchar   string
 	Paddingchar string
@@ -14226,60 +12320,7 @@ var _ Token = (*TokenRequestFc)(nil)
 var _ Node = (*TokenRequestFc)(nil)
 
 // TokenRequestFchar
-// Define a new glyph g to be string (which can be empty).20 Every time
-// glyph g needs to be printed, string is processed in a temporary
-// environment and the result is wrapped up into a single object.
-// Compatibility mode is turned off and the escape character is set to
-// ‘\’ while string is being processed. Any emboldening, constant
-// spacing or track kerning is applied to this object rather than to
-// individual characters in string.
-//
-// A glyph defined by these requests can be used just like a normal glyph
-// provided by the output device. In particular, other characters can be
-// translated to it with the tr or trin requests; it can be made the leader
-// character by the lc request; repeated patterns can be drawn with the
-// glyph using the \l and \L escape sequences; words containing the glyph
-// can be hyphenated correctly if the hcode request is used to give the
-// glyph’s symbol a hyphenation code.
-//
-// There is a special anti-recursion feature: Use of g within the glyph’s
-// definition is handled like normal characters and symbols not defined
-// with char.
-//
-// Note that the tr and trin requests take precedence if char accesses the
-// same symbol.
-//
-// .tr XY
-// X
-//
-//	⇒ Y
-//
-// .char X Z
-// X
-//
-//	⇒ Y
-//
-// .tr XX
-// X
-//
-//	⇒ Z
-//
-// The fchar request defines a fallback glyph: gtroff only checks for
-// glyphs defined with fchar if it cannot find the glyph in the current
-// font. gtroff carries out this test before checking special fonts.
-//
-// fschar defines a fallback glyph for font f: gtroff checks for glyphs
-// defined with fschar after the list of fonts declared as font-specific
-// special fonts with the fspecial request, but before the list of fonts
-// declared as global special fonts with the special request.
-//
-// Finally, the schar request defines a global fallback glyph: gtroff
-// checks for glyphs defined with schar after the list of fonts declared as
-// global special fonts with the special request, but before the already
-// mounted special fonts.
-//
-// See Using Symbols, for a detailed description of the glyph searching
-// mechanism in gtroff.
+// Define a custom glyph substitution or fallback definition.
 type TokenRequestFchar struct {
 	G         string
 	StringVal string
@@ -14349,23 +12390,7 @@ var _ Token = (*TokenRequestFchar)(nil)
 var _ Node = (*TokenRequestFchar)(nil)
 
 // TokenRequestFcolor
-// Set fill (background) color for filled objects drawn with the \D'…'
-// commands.
-//
-// A red ellipse can be created with the following code:
-//
-// \M[red]\h'0.5i'\D'E 2i 1i'\M[]
-//
-// The escape \M[] returns to the previous fill color, as does a call to
-// fcolor without an argument.
-//
-// The name of the current fill (background) color is available in the
-// read-only, string-valued number register ‘.M’.
-//
-// The fill color is associated with the current environment (see
-// Environments).
-//
-// Note that \M doesn’t produce an input token in gtroff.
+// Set or query the active shape fill color.
 type TokenRequestFcolor struct {
 	Color string
 }
@@ -14431,14 +12456,7 @@ var _ Token = (*TokenRequestFcolor)(nil)
 var _ Node = (*TokenRequestFcolor)(nil)
 
 // TokenRequestFi
-// Activate fill mode (which is the default). This request implicitly
-// enables adjusting; it also inserts a break in the text currently being
-// filled. The read-only number register .u is set to 1.
-//
-// The fill mode status is associated with the current environment (see
-// Environments).
-//
-// See Line Control, for interaction with the \c escape.
+// Enable line filling and reflect fill state in \n[.u].
 type TokenRequestFi struct {
 }
 
@@ -14490,12 +12508,7 @@ var _ Token = (*TokenRequestFi)(nil)
 var _ Node = (*TokenRequestFi)(nil)
 
 // TokenRequestFl
-// Instruct gtroff to flush its output immediately. The intent is for
-// interactive use, but this behaviour is currently not implemented in
-// gtroff. Contrary to Unix troff, TTY output is sent to a device driver
-// also (grotty), making it non-trivial to communicate interactively.
-//
-// This request causes a line break.
+// Flush pending output stream buffers.
 type TokenRequestFl struct {
 }
 
@@ -14547,43 +12560,7 @@ var _ Token = (*TokenRequestFl)(nil)
 var _ Node = (*TokenRequestFl)(nil)
 
 // TokenRequestFp
-// Mount font font at position pos (which must be a non-negative integer).
-// This numeric position can then be referred to with font changing
-// commands. When gtroff starts it is using font position 1 (which must
-// exist; position 0 is unused usually at start-up).
-//
-// The current font in use, as a font position, is available in the
-// read-only number register ‘.f’. This can be useful to remember the
-// current font for later recall. It is associated with the current
-// environment (see Environments).
-//
-// .nr save-font \n[.f]
-// .ft B
-// ... text text text ...
-// .ft \n[save-font]
-//
-// The number of the next free font position is available in the read-only
-// number register ‘.fp’. This is useful when mounting a new font, like
-// so:
-//
-// .fp \n[.fp] NEATOFONT
-//
-// Fonts not listed in the DESC file are automatically mounted on the next
-// available font position when they are referenced. If a font is to be
-// mounted explicitly with the fp request on an unused font position, it
-// should be mounted on the first unused font position, which can be found
-// in the .fp register. Although gtroff does not enforce this strictly, it
-// is not allowed to mount a font at a position whose number is much
-// greater (approx. 1000 positions) than that of any currently used
-// position.
-//
-// The fp request has an optional third argument. This argument gives the
-// external name of the font, which is used for finding the font
-// description file. The second argument gives the internal name of the
-// font, which is used to refer to the font in gtroff after it has been
-// mounted. If there is no third argument then the internal name is used as
-// the external name. This feature makes it possible to use fonts with long
-// names in compatibility mode.
+// Mount a font at a numbered font position.
 type TokenRequestFp struct {
 	Pos          string
 	Font         string
@@ -14657,60 +12634,7 @@ var _ Token = (*TokenRequestFp)(nil)
 var _ Node = (*TokenRequestFp)(nil)
 
 // TokenRequestFschar
-// Define a new glyph g to be string (which can be empty).20 Every time
-// glyph g needs to be printed, string is processed in a temporary
-// environment and the result is wrapped up into a single object.
-// Compatibility mode is turned off and the escape character is set to
-// ‘\’ while string is being processed. Any emboldening, constant
-// spacing or track kerning is applied to this object rather than to
-// individual characters in string.
-//
-// A glyph defined by these requests can be used just like a normal glyph
-// provided by the output device. In particular, other characters can be
-// translated to it with the tr or trin requests; it can be made the leader
-// character by the lc request; repeated patterns can be drawn with the
-// glyph using the \l and \L escape sequences; words containing the glyph
-// can be hyphenated correctly if the hcode request is used to give the
-// glyph’s symbol a hyphenation code.
-//
-// There is a special anti-recursion feature: Use of g within the glyph’s
-// definition is handled like normal characters and symbols not defined
-// with char.
-//
-// Note that the tr and trin requests take precedence if char accesses the
-// same symbol.
-//
-// .tr XY
-// X
-//
-//	⇒ Y
-//
-// .char X Z
-// X
-//
-//	⇒ Y
-//
-// .tr XX
-// X
-//
-//	⇒ Z
-//
-// The fchar request defines a fallback glyph: gtroff only checks for
-// glyphs defined with fchar if it cannot find the glyph in the current
-// font. gtroff carries out this test before checking special fonts.
-//
-// fschar defines a fallback glyph for font f: gtroff checks for glyphs
-// defined with fschar after the list of fonts declared as font-specific
-// special fonts with the fspecial request, but before the list of fonts
-// declared as global special fonts with the special request.
-//
-// Finally, the schar request defines a global fallback glyph: gtroff
-// checks for glyphs defined with schar after the list of fonts declared as
-// global special fonts with the special request, but before the already
-// mounted special fonts.
-//
-// See Using Symbols, for a detailed description of the glyph searching
-// mechanism in gtroff.
+// Define a custom glyph substitution or fallback definition.
 type TokenRequestFschar struct {
 	F         string
 	G         string
@@ -14784,19 +12708,7 @@ var _ Token = (*TokenRequestFschar)(nil)
 var _ Node = (*TokenRequestFschar)(nil)
 
 // TokenRequestFspecial
-// Use the special request to define special fonts. Initially, this list is
-// empty.
-//
-// Use the fspecial request to designate special fonts only when font f is
-// active. Initially, this list is empty.
-//
-// Previous calls to special or fspecial are overwritten; without
-// arguments, the particular list of special fonts is set to empty. Special
-// fonts are searched in the order they appear as arguments.
-//
-// All fonts that appear in a call to special or fspecial are loaded.
-//
-// See Using Symbols, for the exact search order of glyphs.
+// Declare fallback special fonts searched globally or per font.
 type TokenRequestFspecial struct {
 	F       string
 	S1      string
@@ -14874,50 +12786,9 @@ var _ Token = (*TokenRequestFspecial)(nil)
 var _ Node = (*TokenRequestFspecial)(nil)
 
 // TokenRequestFt
-// Select a font by its numeric position, using the current font family when that position names a style.
+// Select a font by numeric position, resolving styles via the active font family.
 //
-// The ft request and the \f escape change the current font to font
-// (one-character name f, two-character name fn).
-//
-// If font is a style name (as set with the sty request or with the styles
-// command in the DESC file), use it within the current font family (as set
-// with the fam request, the \F escape, or the family command in the DESC
-// file).
-//
-// It is not possible to switch to a font with the name ‘DESC’ (whereas
-// this name could be used as a style name; however, this is not
-// recommended).
-//
-// With no argument or using ‘P’ as an argument, .ft switches to the
-// previous font. Use \f[] to do this with the escape. The old syntax forms
-// \fP or \f[P] are also supported.
-//
-// Fonts are generally specified as upper-case strings, which are usually 1
-// to 4 characters representing an abbreviation or acronym of the font
-// name. This is no limitation, just a convention.
-//
-// The example below produces two identical lines.
-//
-// eggs, bacon,
-// .ft B
-// spam
-// .ft
-// and sausage.
-//
-// eggs, bacon, \fBspam\fP and sausage.
-//
-// Note that \f doesn’t produce an input token in gtroff. As a
-// consequence, it can be used in requests like mc (which expects a single
-// character as an argument) to change the font on the fly:
-//
-// .mc \f[I]x\f[]
-//
-// The current style name is available in the read-only number register
-// ‘.sty’ (this is a string-valued register); if the current font
-// isn’t a style, the empty string is returned. It is associated with the
-// current environment.
-//
-// See Font Positions, for an alternative syntax.
+// Select the active font or style by name or position.
 type TokenRequestFt struct {
 	Font string
 }
@@ -14983,18 +12854,7 @@ var _ Token = (*TokenRequestFt)(nil)
 var _ Node = (*TokenRequestFt)(nil)
 
 // TokenRequestFtr
-// Translate font f to font g. Whenever a font named f is referred to in a
-// \f escape sequence, in the F and S conditional operators, or in the ft,
-// ul, bd, cs, tkf, special, fspecial, fp, or sty requests, font g is used.
-// If g is missing or equal to f the translation is undone.
-//
-// Note that it is not possible to chain font translations. Example:
-//
-// .ftr XXX TR
-// .ftr XXX YYY
-// .ft XXX
-//
-//	⇒ warning: can't find font `XXX'
+// Map a font name or position alias to another font.
 type TokenRequestFtr struct {
 	F string
 	G string
@@ -15064,27 +12924,7 @@ var _ Token = (*TokenRequestFtr)(nil)
 var _ Node = (*TokenRequestFtr)(nil)
 
 // TokenRequestFzoom
-// Set magnification of font f to factor zoom, which must be a non-negative
-// integer multiple of 1/1000th. This request is useful to adjust the
-// optical size of a font in relation to the others. In the example below,
-// font CR is magnified by 10% (the zoom factor is thus 1.1).
-//
-// .fam P
-// .fzoom CR 1100
-// .ps 12
-// Palatino and \f[CR]Courier\f[]
-//
-// A missing or zero value of zoom is the same as a value of 1000, which
-// means no magnification. f must be a real font name, not a style.
-//
-// Note that the magnification of a font is completely transparent to
-// troff; a change of the zoom factor doesn’t cause any effect except
-// that the dimensions of glyphs, (word) spaces, kerns, etc., of the
-// affected font are adjusted accordingly.
-//
-// The zoom factor of the current font is available in the read-only number
-// register ‘.zoom’, in multiples of 1/1000th. It returns zero if there
-// is no magnification.
+// Set a magnification zoom factor for a font.
 type TokenRequestFzoom struct {
 	F    string
 	Zoom string
@@ -15154,30 +12994,7 @@ var _ Token = (*TokenRequestFzoom)(nil)
 var _ Node = (*TokenRequestFzoom)(nil)
 
 // TokenRequestGcolor
-// Set (glyph) drawing color. The following examples show how to turn the
-// next four words red.
-//
-// .gcolor red
-// these are in red
-// .gcolor
-// and these words are in black.
-//
-// \m[red]these are in red\m[] and these words are in black.
-//
-// The escape \m[] returns to the previous color, as does a call to gcolor
-// without an argument.
-//
-// The name of the current drawing color is available in the read-only,
-// string-valued number register ‘.m’.
-//
-// The drawing color is associated with the current environment (see
-// Environments).
-//
-// Note that \m doesn’t produce an input token in gtroff. As a
-// consequence, it can be used in requests like mc (which expects a single
-// character as an argument) to change the color on the fly:
-//
-// .mc \m[red]x\m[]
+// Set or query the active glyph drawing color.
 type TokenRequestGcolor struct {
 	Color string
 }
@@ -15243,13 +13060,7 @@ var _ Token = (*TokenRequestGcolor)(nil)
 var _ Node = (*TokenRequestGcolor)(nil)
 
 // TokenRequestHc
-// Change the hyphenation character to char. This character then works the
-// same as the \% escape, and thus, no longer appears in the output.
-// Without an argument, hc resets the hyphenation character to be \% (the
-// default) only.
-//
-// The hyphenation character is associated with the current environment
-// (see Environments).
+// Set the discretionary hyphenation indicator character.
 type TokenRequestHc struct {
 	Char string
 }
@@ -15315,37 +13126,7 @@ var _ Token = (*TokenRequestHc)(nil)
 var _ Node = (*TokenRequestHc)(nil)
 
 // TokenRequestHcode
-// Set the hyphenation code of character c1 to code1, that of c2 to code2,
-// etc. A hyphenation code must be a single input character (not a special
-// character) other than a digit or a space.
-//
-// To make hyphenation work, hyphenation codes must be set up. At start-up,
-// groff only assigns hyphenation codes to the letters ‘a’–‘z’
-// (mapped to themselves) and to the letters ‘A’–‘Z’ (mapped to
-// ‘a’–‘z’); all other hyphenation codes are set to zero.
-// Normally, hyphenation patterns contain only lowercase letters, which
-// should be applied regardless of case. In other words, the words
-// ‘FOO’ and ‘Foo’ should be hyphenated exactly the same way as the
-// word ‘foo’ is hyphenated, and this is what hcode is good for. Words
-// that contain other letters won’t be hyphenated properly if the
-// corresponding hyphenation patterns actually do contain them. For
-// example, the following hcode requests are necessary to assign
-// hyphenation codes to the letters ‘ÄäÖöÜüß’ (this is needed
-// for German):
-//
-// .hcode ä ä  Ä ä
-// .hcode ö ö  Ö ö
-// .hcode ü ü  Ü ü
-// .hcode ß ß
-//
-// Without those assignments, groff treats German words like
-// ‘Kindergärten’ (the plural form of ‘kindergarten’) as two
-// substrings ‘kinderg’ and ‘rten’ because the hyphenation code of
-// the umlaut a is zero by default. There is a German hyphenation pattern
-// that covers ‘kinder’, so groff finds the hyphenation ‘kin-der’.
-// The other two hyphenation points (‘kin-der-gär-ten’) are missed.
-//
-// This request is ignored if it has no parameter.
+// Assign hyphenation character equivalence codes.
 type TokenRequestHcode struct {
 	C1      string
 	Code1   string
@@ -15427,20 +13208,7 @@ var _ Token = (*TokenRequestHcode)(nil)
 var _ Node = (*TokenRequestHcode)(nil)
 
 // TokenRequestHla
-// Set the current hyphenation language to the string language. Hyphenation
-// exceptions specified with the hw request and hyphenation patterns
-// specified with the hpf and hpfa requests are both associated with the
-// current hyphenation language. The hla request is usually invoked by the
-// troffrc or the troffrc-end files; troffrc sets the default language to
-// ‘us’.
-//
-// The current hyphenation language is available as a string in the
-// read-only number register ‘.hla’.
-//
-// .ds curr_language \n[.hla]
-// \*[curr_language]
-//
-//	⇒ us
+// Set the active hyphenation language name.
 type TokenRequestHla struct {
 	Language string
 }
@@ -15506,17 +13274,7 @@ var _ Token = (*TokenRequestHla)(nil)
 var _ Node = (*TokenRequestHla)(nil)
 
 // TokenRequestHlm
-// Set the maximum number of consecutive hyphenated lines to nnn. If this
-// number is negative, there is no maximum. The default value is -1 if nnn
-// is omitted. This value is associated with the current environment (see
-// Environments). Only lines output from a given environment count towards
-// the maximum associated with that environment. Hyphens resulting from \%
-// are counted; explicit hyphens are not.
-//
-// The current setting of hlm is available in the .hlm read-only number
-// register. Also the number of immediately preceding consecutive
-// hyphenated lines are available in the read-only number register
-// ‘.hlc’.
+// Limit the maximum number of consecutive hyphenated lines.
 type TokenRequestHlm struct {
 	Nnn string
 }
@@ -15582,68 +13340,7 @@ var _ Token = (*TokenRequestHlm)(nil)
 var _ Node = (*TokenRequestHlm)(nil)
 
 // TokenRequestHpf
-// Read in a file of hyphenation patterns. This file is searched for in the
-// same way as name.tmac (or tmac.name) is searched for if the -mname
-// option is specified.
-//
-// It should have the same format as (simple) TeX patterns files. More
-// specifically, the following scanning rules are implemented.
-//
-//	A percent sign starts a comment (up to the end of the line) even if
-//
-// preceded by a backslash.
-//
-//	No support for ‘digraphs’ like \$.
-//
-//	^^xx (x is 0–9 or a–f) and ^^x
-//
-// (character code of x in the range 0–127) are recognized; other use
-// of ^ causes an error.
-//
-//	No macro expansion.
-//
-//	hpf checks for the expression \patterns{…}
-//
-// (possibly with whitespace before and after the braces).  Everything
-// between the braces is taken as hyphenation patterns.  Consequently,
-// { and } are not allowed in patterns.
-//
-//	Similarly, \hyphenation{…} gives a list of hyphenation
-//
-// exceptions.
-//
-//	\endinput is recognized also.
-//
-//	For backwards compatibility, if \patterns is missing, the whole
-//
-// file is treated as a list of hyphenation patterns (only recognizing the
-// % character as the start of a comment).
-//
-// If no hpf request is specified (either in the document or in a macro
-// package), gtroff won’t hyphenate at all.
-//
-// The hpfa request appends a file of patterns to the current list.
-//
-// The hpfcode request defines mapping values for character codes in
-// hyphenation patterns. hpf or hpfa then apply the mapping (after reading
-// the patterns) before replacing or appending them to the current list of
-// patterns. Its arguments are pairs of character codes – integers from 0
-// to 255. The request maps character code a to code b, code c to code d,
-// and so on. You can use character codes that would be invalid otherwise.
-// By default, everything maps to itself except letters ‘A’ to ‘Z’,
-// which map to ‘a’ to ‘z’.
-//
-// The set of hyphenation patterns is associated with the current language
-// set by the hla request. The hpf request is usually invoked by the
-// troffrc or troffrc-end file; by default, troffrc loads hyphenation
-// patterns and exceptions for American English (in files hyphen.us and
-// hyphenex.us).
-//
-// A second call to hpf (for the same language) replaces the hyphenation
-// patterns with the new ones.
-//
-// Invoking hpf causes an error if there is no current hyphenation
-// language.
+// Load or append hyphenation pattern files and code mappings.
 type TokenRequestHpf struct {
 	Pattern_file string
 }
@@ -15709,68 +13406,7 @@ var _ Token = (*TokenRequestHpf)(nil)
 var _ Node = (*TokenRequestHpf)(nil)
 
 // TokenRequestHpfa
-// Read in a file of hyphenation patterns. This file is searched for in the
-// same way as name.tmac (or tmac.name) is searched for if the -mname
-// option is specified.
-//
-// It should have the same format as (simple) TeX patterns files. More
-// specifically, the following scanning rules are implemented.
-//
-//	A percent sign starts a comment (up to the end of the line) even if
-//
-// preceded by a backslash.
-//
-//	No support for ‘digraphs’ like \$.
-//
-//	^^xx (x is 0–9 or a–f) and ^^x
-//
-// (character code of x in the range 0–127) are recognized; other use
-// of ^ causes an error.
-//
-//	No macro expansion.
-//
-//	hpf checks for the expression \patterns{…}
-//
-// (possibly with whitespace before and after the braces).  Everything
-// between the braces is taken as hyphenation patterns.  Consequently,
-// { and } are not allowed in patterns.
-//
-//	Similarly, \hyphenation{…} gives a list of hyphenation
-//
-// exceptions.
-//
-//	\endinput is recognized also.
-//
-//	For backwards compatibility, if \patterns is missing, the whole
-//
-// file is treated as a list of hyphenation patterns (only recognizing the
-// % character as the start of a comment).
-//
-// If no hpf request is specified (either in the document or in a macro
-// package), gtroff won’t hyphenate at all.
-//
-// The hpfa request appends a file of patterns to the current list.
-//
-// The hpfcode request defines mapping values for character codes in
-// hyphenation patterns. hpf or hpfa then apply the mapping (after reading
-// the patterns) before replacing or appending them to the current list of
-// patterns. Its arguments are pairs of character codes – integers from 0
-// to 255. The request maps character code a to code b, code c to code d,
-// and so on. You can use character codes that would be invalid otherwise.
-// By default, everything maps to itself except letters ‘A’ to ‘Z’,
-// which map to ‘a’ to ‘z’.
-//
-// The set of hyphenation patterns is associated with the current language
-// set by the hla request. The hpf request is usually invoked by the
-// troffrc or troffrc-end file; by default, troffrc loads hyphenation
-// patterns and exceptions for American English (in files hyphen.us and
-// hyphenex.us).
-//
-// A second call to hpf (for the same language) replaces the hyphenation
-// patterns with the new ones.
-//
-// Invoking hpf causes an error if there is no current hyphenation
-// language.
+// Load or append hyphenation pattern files and code mappings.
 type TokenRequestHpfa struct {
 	Pattern_file string
 }
@@ -15836,68 +13472,7 @@ var _ Token = (*TokenRequestHpfa)(nil)
 var _ Node = (*TokenRequestHpfa)(nil)
 
 // TokenRequestHpfcode
-// Read in a file of hyphenation patterns. This file is searched for in the
-// same way as name.tmac (or tmac.name) is searched for if the -mname
-// option is specified.
-//
-// It should have the same format as (simple) TeX patterns files. More
-// specifically, the following scanning rules are implemented.
-//
-//	A percent sign starts a comment (up to the end of the line) even if
-//
-// preceded by a backslash.
-//
-//	No support for ‘digraphs’ like \$.
-//
-//	^^xx (x is 0–9 or a–f) and ^^x
-//
-// (character code of x in the range 0–127) are recognized; other use
-// of ^ causes an error.
-//
-//	No macro expansion.
-//
-//	hpf checks for the expression \patterns{…}
-//
-// (possibly with whitespace before and after the braces).  Everything
-// between the braces is taken as hyphenation patterns.  Consequently,
-// { and } are not allowed in patterns.
-//
-//	Similarly, \hyphenation{…} gives a list of hyphenation
-//
-// exceptions.
-//
-//	\endinput is recognized also.
-//
-//	For backwards compatibility, if \patterns is missing, the whole
-//
-// file is treated as a list of hyphenation patterns (only recognizing the
-// % character as the start of a comment).
-//
-// If no hpf request is specified (either in the document or in a macro
-// package), gtroff won’t hyphenate at all.
-//
-// The hpfa request appends a file of patterns to the current list.
-//
-// The hpfcode request defines mapping values for character codes in
-// hyphenation patterns. hpf or hpfa then apply the mapping (after reading
-// the patterns) before replacing or appending them to the current list of
-// patterns. Its arguments are pairs of character codes – integers from 0
-// to 255. The request maps character code a to code b, code c to code d,
-// and so on. You can use character codes that would be invalid otherwise.
-// By default, everything maps to itself except letters ‘A’ to ‘Z’,
-// which map to ‘a’ to ‘z’.
-//
-// The set of hyphenation patterns is associated with the current language
-// set by the hla request. The hpf request is usually invoked by the
-// troffrc or troffrc-end file; by default, troffrc loads hyphenation
-// patterns and exceptions for American English (in files hyphen.us and
-// hyphenex.us).
-//
-// A second call to hpf (for the same language) replaces the hyphenation
-// patterns with the new ones.
-//
-// Invoking hpf causes an error if there is no current hyphenation
-// language.
+// Load or append hyphenation pattern files and code mappings.
 type TokenRequestHpfcode struct {
 	A       string
 	B       string
@@ -15979,28 +13554,7 @@ var _ Token = (*TokenRequestHpfcode)(nil)
 var _ Node = (*TokenRequestHpfcode)(nil)
 
 // TokenRequestHw
-// Define how word1, word2, etc. are to be hyphenated. The words must be
-// given with hyphens at the hyphenation points. For example:
-//
-// .hw in-sa-lub-rious
-//
-// Besides the space character, any character whose hyphenation code value
-// is zero can be used to separate the arguments of hw (see the
-// documentation for the hcode request below for more information). In
-// addition, this request can be used more than once.
-//
-// Hyphenation points specified with hw are not subject to the restrictions
-// given by the hy request.
-//
-// Hyphenation exceptions specified with the hw request are associated with
-// the current hyphenation language; it causes an error if there is no
-// current hyphenation language.
-//
-// This request is ignored if there is no parameter.
-//
-// In old versions of troff there was a limited amount of space to store
-// such information; fortunately, with gtroff, this is no longer a
-// restriction.
+// Register explicit hyphenation exception words.
 type TokenRequestHw struct {
 	Word1   string
 	Word2   string
@@ -16074,70 +13628,7 @@ var _ Token = (*TokenRequestHw)(nil)
 var _ Node = (*TokenRequestHw)(nil)
 
 // TokenRequestHy
-// Enable hyphenation. The request has an optional numeric argument, mode,
-// to restrict hyphenation if necessary:
-//
-// 1 The default argument if mode is omitted: hyphenation is enabled, and
-// the first and the last characters of a word are not hyphenated. This is
-// also the start-up value of gtroff.
-//
-// 2 Do not hyphenate the last word on a page or column.
-//
-// 4 Do not hyphenate the last two characters of a word.
-//
-// 8 Do not hyphenate the first two characters of a word.
-//
-// 16 Allow hyphenation before the last character of a word.
-//
-// 32 Allow hyphenation after the first character of a word.
-//
-// The values in the previous table are additive. For example, value 12
-// causes gtroff to neither hyphenate the last two nor the first two
-// characters of a word. Note that value 13 would do exactly the same; in
-// other words, value 1 need not be added if the value is larger than 1.
-//
-// Some values cannot be used together because they contradict; for
-// instance, values 4 and 16, and values 8 and 32.
-//
-// The number of characters at the beginning of a word after which the
-// first hyphenation point should be inserted is determined by the patterns
-// themselves; it can’t be reduced further without introducing
-// additional, invalid hyphenation points (unfortunately, this information
-// is not part of a pattern file, you have to know it in advance). The same
-// is true for the number of characters at the end of word before the last
-// hyphenation point should be inserted. For example, the code
-//
-// .ll 1
-// .hy 48
-// splitting
-//
-// returns
-//
-// s- plit- t- in- g
-//
-// instead of the correct ‘split-ting’. US-English patterns as
-// distributed with groff need two characters at the beginning and three
-// characters at the end; this means that value 4 of hy is mandatory. Value
-// 8 is possible as an additional restriction, but values 1 (the default!),
-// 16, and 32 should be avoided.
-//
-// Here is a table of left and right minimum values for hyphenation as
-// needed by the patterns distributed with groff; see the groff_tmac(5) man
-// page (type man groff_tmac at the command line) for more information on
-// groff’s language macro files.
-//
-// languagepattern nameleft minright min Czechcs22 US Englishus23
-// Frenchfr23 German traditionaldet22 German reformedden22 Swedishsv12
-//
-// Hyphenation exceptions within pattern files (i.e., the words within a
-// \hyphenation group) also obey the hyphenation restrictions given by hy.
-// However, exceptions specified with the hw do not.
-//
-// The current hyphenation restrictions can be found in the read-only
-// number register ‘.hy’.
-//
-// The hyphenation mode is associated with the current environment (see
-// Environments).
+// Enable automatic word hyphenation with the specified mode flags.
 type TokenRequestHy struct {
 	Mode string
 }
@@ -16203,18 +13694,7 @@ var _ Token = (*TokenRequestHy)(nil)
 var _ Node = (*TokenRequestHy)(nil)
 
 // TokenRequestHym
-// Set the (right) hyphenation margin to length. If the current adjustment
-// mode is not ‘b’ or ‘n’, the line is not hyphenated if it is
-// shorter than length. Without an argument, the hyphenation margin is
-// reset to its default value, which is 0. The default scaling indicator
-// for this request is ‘m’. The hyphenation margin is associated with
-// the current environment (see Environments).
-//
-// A negative argument resets the hyphenation margin to zero, emitting a
-// warning of type ‘range’.
-//
-// The current hyphenation margin is available in the .hym read-only number
-// register.
+// Set the right hyphenation margin threshold.
 type TokenRequestHym struct {
 	Length string
 }
@@ -16280,19 +13760,7 @@ var _ Token = (*TokenRequestHym)(nil)
 var _ Node = (*TokenRequestHym)(nil)
 
 // TokenRequestHys
-// Set the hyphenation space to hyphenation_space. If the current
-// adjustment mode is ‘b’ or ‘n’, don’t hyphenate the line if it
-// can be justified by adding no more than hyphenation_space extra space to
-// each word space. Without argument, the hyphenation space is set to its
-// default value, which is 0. The default scaling indicator for this
-// request is ‘m’. The hyphenation space is associated with the current
-// environment (see Environments).
-//
-// A negative argument resets the hyphenation space to zero, emitting a
-// warning of type ‘range’.
-//
-// The current hyphenation space is available in the .hys read-only number
-// register.
+// Set the allowable word-space expansion threshold before suppressing hyphenation.
 type TokenRequestHys struct {
 	Hyphenation_space string
 }
@@ -16358,11 +13826,7 @@ var _ Token = (*TokenRequestHys)(nil)
 var _ Node = (*TokenRequestHys)(nil)
 
 // TokenRequestIe
-// Use the ie and el requests to write an if-then-else. The first request
-// is the ‘if’ part and the latter is the ‘else’ part.
-//
-// .ie n .ls 2 \" double-spacing in nroff
-// .el   .ls 1 \" single-spacing in troff
+// Evaluate an if-else conditional pair.
 type TokenRequestIe struct {
 	Cond     string
 	Anything string
@@ -16432,17 +13896,7 @@ var _ Token = (*TokenRequestIe)(nil)
 var _ Node = (*TokenRequestIe)(nil)
 
 // TokenRequestIf
-// Evaluate the expression expr, and executes anything (the remainder of
-// the line) if expr evaluates to a value greater than zero (true).
-// anything is interpreted as though it was on a line by itself (except
-// that leading spaces are swallowed). See Operators in Conditionals, for
-// more info.
-//
-// .nr xxx 1
-// .nr yyy 2
-// .if ((\n[xxx] == 1) & (\n[yyy] == 2)) true
-//
-//	⇒ true
+// Evaluate a conditional expression and execute the remainder of the line when true.
 type TokenRequestIf struct {
 	Cond     string
 	Anything string
@@ -16512,30 +13966,7 @@ var _ Token = (*TokenRequestIf)(nil)
 var _ Node = (*TokenRequestIf)(nil)
 
 // TokenRequestIg
-// Ignore all input until gtroff encounters the macro named
-// .end on a line by itself (or .. if end is not
-// specified).  This is useful for commenting out large blocks of text:
-//
-// text text text...
-// .ig
-// This is part of a large block
-// of text that has been
-// temporarily(?) commented out.
-//
-// We can restore it simply by removing
-// the .ig request and the ".." at the
-// end of the block.
-// ..
-// More text text text...
-//
-// produces
-//
-// text text text… More text text text…
-//
-// Note that the commented-out block of text does not cause a break.
-//
-// The input is read in copy-mode; auto-incremented registers are affected
-// (see Auto-increment).
+// Ignore subsequent input lines until the specified end macro or '..' is reached.
 type TokenRequestIg struct {
 	End string
 }
@@ -16601,26 +14032,7 @@ var _ Token = (*TokenRequestIg)(nil)
 var _ Node = (*TokenRequestIg)(nil)
 
 // TokenRequestIn
-// Set indentation to indent (or increment or decrement the current value
-// by indent). This request causes a break. Initially, there is no
-// indentation.
-//
-// If in is called without an argument, the indentation is reset to the
-// previous value before the last call to in. The default scaling indicator
-// is ‘m’.
-//
-// The indentation is associated with the current environment (see
-// Environments).
-//
-// If a negative indentation value is specified (which is not allowed),
-// gtroff emits a warning of type ‘range’ and sets the indentation to
-// zero.
-//
-// The effect of in is delayed until a partially collected line (if it
-// exists) is output. A temporary indentation value is reset to zero also.
-//
-// The current indentation (as set by in) can be found in the read-only
-// number register ‘.i’.
+// Set or adjust the paragraph indentation.
 type TokenRequestIn struct {
 	Indent string
 }
@@ -16686,29 +14098,7 @@ var _ Token = (*TokenRequestIn)(nil)
 var _ Node = (*TokenRequestIn)(nil)
 
 // TokenRequestIt
-// Set an input line trap. n is the number of lines of input that may be
-// read before springing the trap, macro is the macro to be invoked.
-// Request lines are not counted as input lines.
-//
-// For example, one possible use is to have a macro that prints the next n
-// lines in a bold font.
-//
-// .de B
-// .  it \\$1 B-end
-// .  ft B
-// ..
-// .
-// .de B-end
-// .  ft R
-// ..
-//
-// The itc request is identical except that an interrupted text line
-// (ending with \c) is not counted as a separate line.
-//
-// Both requests are associated with the current environment (see
-// Environments); switching to another environment disables the current
-// input trap, and going back reactivates it, restoring the number of
-// already processed lines.
+// Install an input-line count trap.
 type TokenRequestIt struct {
 	N     string
 	Macro string
@@ -16778,29 +14168,7 @@ var _ Token = (*TokenRequestIt)(nil)
 var _ Node = (*TokenRequestIt)(nil)
 
 // TokenRequestItc
-// Set an input line trap. n is the number of lines of input that may be
-// read before springing the trap, macro is the macro to be invoked.
-// Request lines are not counted as input lines.
-//
-// For example, one possible use is to have a macro that prints the next n
-// lines in a bold font.
-//
-// .de B
-// .  it \\$1 B-end
-// .  ft B
-// ..
-// .
-// .de B-end
-// .  ft R
-// ..
-//
-// The itc request is identical except that an interrupted text line
-// (ending with \c) is not counted as a separate line.
-//
-// Both requests are associated with the current environment (see
-// Environments); switching to another environment disables the current
-// input trap, and going back reactivates it, restoring the number of
-// already processed lines.
+// Install an input-line count trap.
 type TokenRequestItc struct {
 	N     string
 	Macro string
@@ -16870,15 +14238,7 @@ var _ Token = (*TokenRequestItc)(nil)
 var _ Node = (*TokenRequestItc)(nil)
 
 // TokenRequestKern
-// Switch kerning on or off. If the parameter is non-zero or missing,
-// enable pairwise kerning, otherwise disable it. The read-only number
-// register .kern is set to 1 if pairwise kerning is enabled, 0 otherwise.
-//
-// If the font description file contains pairwise kerning information,
-// glyphs from that font are kerned. Kerning between two glyphs can be
-// inhibited by placing \& between them: ‘V\&A’.
-//
-// See Font File Format.
+// Enable or disable pairwise glyph kerning.
 type TokenRequestKern struct {
 	Flag string
 }
@@ -16944,10 +14304,7 @@ var _ Token = (*TokenRequestKern)(nil)
 var _ Node = (*TokenRequestKern)(nil)
 
 // TokenRequestLc
-// Declare the leader repetition character.16 Without an argument, leaders
-// act the same as tabs (i.e., using whitespace for filling). gtroff’s
-// start-up value is a dot (‘.’). The value of the leader repetition
-// character is associated with the current environment (see Environments).
+// Set the leader repetition glyph.
 type TokenRequestLc struct {
 	Fillglyph string
 }
@@ -17013,15 +14370,7 @@ var _ Token = (*TokenRequestLc)(nil)
 var _ Node = (*TokenRequestLc)(nil)
 
 // TokenRequestLength
-// Compute the number of characters of str and return it in the number
-// register reg. If reg doesn’t exist, it is created. str is read in copy
-// mode.
-//
-// .ds xxx abcd\h'3i'efgh
-// .length yyy \*[xxx]
-// \n[yyy]
-//
-//	⇒ 14
+// Compute character length of a string and store it in a register.
 type TokenRequestLength struct {
 	Reg string
 	Str string
@@ -17091,19 +14440,7 @@ var _ Token = (*TokenRequestLength)(nil)
 var _ Node = (*TokenRequestLength)(nil)
 
 // TokenRequestLf
-// Change the line number and optionally the file name gtroff shall use for
-// error and warning messages. line is the input line number of the next
-// line.
-//
-// Without argument, the request is ignored.
-//
-// This is a debugging aid for documents that are split into many files,
-// then put together with soelim and other preprocessors. Usually, it
-// isn’t invoked manually.
-//
-// Note that other troff implementations (including the original AT&T
-// version) handle lf differently. For them, line changes the line number
-// of the current line.
+// Override the reported input line number and filename for diagnostics.
 type TokenRequestLf struct {
 	Line     string
 	Filename string
@@ -17173,14 +14510,7 @@ var _ Token = (*TokenRequestLf)(nil)
 var _ Node = (*TokenRequestLf)(nil)
 
 // TokenRequestLg
-// Switch the ligature mechanism on or off; if the parameter is non-zero or
-// missing, ligatures are enabled, otherwise disabled.  Default is on.  The
-// current ligature mode can be found in the read-only number register
-// .lg (set to 1 or 2 if ligatures are enabled,
-// 0 otherwise).
-//
-// Setting the ligature mode to 2 enables the two-character ligatures (fi,
-// fl, and ff) and disables the three-character ligatures (ffi and ffl).
+// Enable or disable automatic font ligatures.
 type TokenRequestLg struct {
 	Flag string
 }
@@ -17246,32 +14576,7 @@ var _ Token = (*TokenRequestLg)(nil)
 var _ Node = (*TokenRequestLg)(nil)
 
 // TokenRequestLinetabs
-// If n is missing or not zero, enable line-tabs mode, or disable it
-// otherwise (the default). In line-tabs mode, gtroff computes tab
-// distances relative to the (current) output line instead of the input
-// line.
-//
-// For example, the following code:
-//
-// .ds x a\t\c
-// .ds y b\t\c
-// .ds z c
-// .ta 1i 3i
-// \*x
-// \*y
-// \*z
-//
-// in normal mode, results in the output
-//
-// a b c
-//
-// in line-tabs mode, the same code outputs
-//
-// a b c
-//
-// Line-tabs mode is associated with the current environment. The read-only
-// register .linetabs is set to 1 if in line-tabs mode, and 0 in normal
-// mode.
+// Enable or disable line-relative tab calculations.
 type TokenRequestLinetabs struct {
 	N string
 }
@@ -17337,26 +14642,7 @@ var _ Token = (*TokenRequestLinetabs)(nil)
 var _ Node = (*TokenRequestLinetabs)(nil)
 
 // TokenRequestLl
-// Set the line length to length (or increment or decrement the current
-// value by length). Initially, the line length is set to 6.5i. The effect
-// of ll is delayed until a partially collected line (if it exists) is
-// output. The default scaling indicator is ‘m’.
-//
-// If ll is called without an argument, the line length is reset to the
-// previous value before the last call to ll. If a negative line length is
-// specified (which is not allowed), gtroff emits a warning of type
-// ‘range’ and sets the line length to zero.
-//
-// The line length is associated with the current environment (see
-// Environments).
-//
-// The current line length (as set by ll) can be found in the
-// read-only number register ‘.l’.  The read-only number register
-// .ll is the line length that applies to the current output line.
-//
-// Similar to .i and .in, the difference between .l and .ll is that the
-// latter takes into account whether a partially collected line still uses
-// the old line length value.
+// Set or adjust the output line length.
 type TokenRequestLl struct {
 	Length string
 }
@@ -17422,18 +14708,7 @@ var _ Token = (*TokenRequestLl)(nil)
 var _ Node = (*TokenRequestLl)(nil)
 
 // TokenRequestLs
-// Output nnn-1 blank lines after each line of text. With no argument,
-// gtroff uses the previous value before the last ls call.
-//
-// .ls 2    \" This causes double-spaced output
-// .ls 3    \" This causes triple-spaced output
-// .ls      \" Again double-spaced
-//
-// The line spacing is associated with the current environment (see
-// Environments).
-//
-// The read-only number register .L contains the current line spacing
-// setting.
+// Set vertical line-spacing multiplier (line spacing factor).
 type TokenRequestLs struct {
 	Nnn string
 }
@@ -17499,27 +14774,7 @@ var _ Token = (*TokenRequestLs)(nil)
 var _ Node = (*TokenRequestLs)(nil)
 
 // TokenRequestLsm
-// Set a leading spaces trap. gtroff executes macro when it encounters
-// leading spaces in an input line; the implicit line break that normally
-// happens in this case is suppressed. A line consisting of spaces only,
-// however, is treated as an empty line, possibly subject to an empty line
-// macro set with the blm request.
-//
-// Leading spaces are removed from the input line before calling the
-// leading spaces macro. The number of removed spaces is stored in register
-// lsn; the horizontal space that would be emitted if there was no leading
-// space macro is stored in register lss. Note that lsn and lss are
-// available even if no leading space macro has been set.
-//
-// The first thing a leading space macro sees is a token. However, some
-// escapes like \f or \m are handled on the fly (see Gtroff Internals, for
-// a complete list) without creating a token at all. Consider that a line
-// starts with two spaces followed by \fIfoo. While skipping the spaces \fI
-// is handled too so that groff’s current font is properly set to
-// ‘I’, but the leading space macro only sees foo, without the
-// preceding \fI. If the macro should see the font escape you have to
-// ‘protect’ it with something that creates a token, for example with
-// \&\fIfoo.
+// Install a leading-space line trap and record line counts in \n[lsn]/\n[lss].
 type TokenRequestLsm struct {
 	Macro string
 }
@@ -17585,17 +14840,7 @@ var _ Token = (*TokenRequestLsm)(nil)
 var _ Node = (*TokenRequestLsm)(nil)
 
 // TokenRequestLt
-// The title line is printed using its own line length, which is specified
-// (or incremented or decremented) with the lt request. Initially, the
-// title line length is set to 6.5i. If a negative line length is specified
-// (which is not allowed), gtroff emits a warning of type ‘range’ and
-// sets the title line length to zero. The default scaling indicator is
-// ‘m’. If lt is called without an argument, the title length is reset
-// to the previous value before the last call to lt.
-//
-// The current setting of this is available in the .lt read-only number
-// register; it is associated with the current environment (see
-// Environments).
+// Set or adjust the title line length used by .tl.
 type TokenRequestLt struct {
 	Length string
 }
@@ -17661,62 +14906,7 @@ var _ Token = (*TokenRequestLt)(nil)
 var _ Node = (*TokenRequestLt)(nil)
 
 // TokenRequestMc
-// Print a margin character to the right of the text.25 The first argument
-// is the glyph to be printed. The second argument is the distance away
-// from the right margin. If missing, the previously set value is used;
-// default is 10pt). For text lines that are too long (that is, longer than
-// the text length plus dist), the margin character is directly appended to
-// the lines.
-//
-// With no arguments the margin character is turned off. If this occurs
-// before a break, no margin character is printed.
-//
-// For compatibility with AT&T troff, a call to mc to set the margin
-// character can’t be undone immediately; at least one line gets a margin
-// character. Thus
-//
-// .ll 1i
-// .mc \[br]
-// .mc
-// xxx
-// .br
-// xxx
-//
-// produces
-//
-// xxx | xxx
-//
-// For empty lines and lines produced by the tl request no margin character
-// is emitted.
-//
-// The margin character is associated with the current environment (see
-// Environments).
-//
-// This is quite useful for indicating text that has changed, and, in fact,
-// there are programs available for doing this (they are called nrchbar and
-// changebar and can be found in any ‘comp.sources.unix’ archive).
-//
-// .ll 3i
-// .mc |
-// This paragraph is highlighted with a margin
-// character.
-// .sp
-// Note that vertical space isn't marked.
-// .br
-// \&
-// .br
-// But we can fake it with `\&'.
-//
-// Result:
-//
-// This paragraph is highlighted | with a margin character. |
-//
-// Note that vertical space isn't |
-// marked.                        |
-//
-//	|
-//
-// But we can fake it with `\&'.  |
+// Set a marginal character printed beside output lines.
 type TokenRequestMc struct {
 	Glyph string
 	Dist  string
@@ -17786,70 +14976,7 @@ var _ Token = (*TokenRequestMc)(nil)
 var _ Node = (*TokenRequestMc)(nil)
 
 // TokenRequestMk
-// The request mk can be used to mark a location on a page, for movement to
-// later. This request takes a register name as an argument in which to
-// store the current page location. With no argument it stores the location
-// in an internal register. The results of this can be used later by the rt
-// or the sp request (or the \v escape).
-//
-// The rt request returns upwards to the location marked with the last mk
-// request. If used with an argument, return to a position which distance
-// from the top of the page is dist (no previous call to mk is necessary in
-// this case). Default scaling indicator is ‘v’.
-//
-// If a page break occurs between a mk request and its matching rt request,
-// the rt is silently ignored.
-//
-// Here a primitive solution for a two-column macro.
-//
-// .nr column-length 1.5i
-// .nr column-gap 4m
-// .nr bottom-margin 1m
-// .
-//
-// .de 2c
-// .  br
-// .  mk
-// .  ll \\n[column-length]u
-// .  wh -\\n[bottom-margin]u 2c-trap
-// .  nr right-side 0
-// ..
-// .
-//
-// .de 2c-trap
-// .  ie \\n[right-side] \{\
-// .    nr right-side 0
-// .    po -(\\n[column-length]u + \\n[column-gap]u)
-// .    \" remove trap
-// .    wh -\\n[bottom-margin]u
-// .  \}
-// .  el \{\
-// .    \" switch to right side
-// .    nr right-side 1
-// .    po +(\\n[column-length]u + \\n[column-gap]u)
-// .    rt
-// .  \}
-// ..
-// .
-//
-// .pl 1.5i
-// .ll 4i
-// This is a small test that shows how the
-// rt request works in combination with mk.
-//
-// .2c
-// Starting here, text is typeset in two columns.
-// Note that this implementation isn't robust
-// and thus not suited for a real two-column
-// macro.
-//
-// Result:
-//
-// This is a small test that shows how the rt request works in combination
-// with mk.
-//
-// Starting here, isn't robust text is typeset and thus not in two columns.
-// suited for a Note that this real two-column implementation macro.
+// Mark (.mk) and return to (.rt) a vertical page position.
 type TokenRequestMk struct {
 	Reg string
 }
@@ -17915,12 +15042,7 @@ var _ Token = (*TokenRequestMk)(nil)
 var _ Node = (*TokenRequestMk)(nil)
 
 // TokenRequestMso
-// Identical to the so request except that gtroff searches for the
-// specified file in the same directories as macro files for the -m
-// command-line option. If the file name to be included has the form
-// name.tmac and it isn’t found, mso tries to include tmac.name and vice
-// versa. If the file does not exist, a warning of type ‘file’ is
-// emitted. See Debugging, for information about warnings.
+// Include a macro file searched along configured macro directories.
 type TokenRequestMso struct {
 	File string
 }
@@ -17986,11 +15108,7 @@ var _ Token = (*TokenRequestMso)(nil)
 var _ Node = (*TokenRequestMso)(nil)
 
 // TokenRequestNa
-// Disable adjusting. This request won’t change the current adjustment
-// mode: A subsequent call to ad uses the previous adjustment setting.
-//
-// The adjustment mode status is associated with the current environment
-// (see Environments).
+// Disable text adjustment while keeping the saved adjustment mode.
 type TokenRequestNa struct {
 }
 
@@ -18042,22 +15160,7 @@ var _ Token = (*TokenRequestNa)(nil)
 var _ Node = (*TokenRequestNa)(nil)
 
 // TokenRequestNe
-// It is often necessary to force a certain amount of space before a new
-// page occurs. This is most useful to make sure that there is not a single
-// orphan line left at the bottom of a page. The ne request ensures that
-// there is a certain distance, specified by the first argument, before the
-// next page is triggered (see Traps, for further information). The default
-// scaling indicator for ne is ‘v’; the default value of space is 1v if
-// no argument is given.
-//
-// For example, to make sure that no fewer than 2 lines get orphaned, do
-// the following before each paragraph:
-//
-// .ne 2
-// text text text
-//
-// ne then automatically causes a page break if there is space for one line
-// only.
+// Ensure at least the requested vertical space remains on the page, breaking otherwise.
 type TokenRequestNe struct {
 	Space string
 }
@@ -18123,15 +15226,7 @@ var _ Token = (*TokenRequestNe)(nil)
 var _ Node = (*TokenRequestNe)(nil)
 
 // TokenRequestNf
-// Activate no-fill mode.  Input lines are output as-is, retaining line
-// breaks and ignoring the current line length.  This command implicitly
-// disables adjusting; it also causes a break.  The number register
-// .u is set to 0.
-//
-// The fill mode status is associated with the current environment (see
-// Environments).
-//
-// See Line Control, for interaction with the \c escape.
+// Disable line filling so input line breaks are preserved literally.
 type TokenRequestNf struct {
 }
 
@@ -18183,11 +15278,7 @@ var _ Token = (*TokenRequestNf)(nil)
 var _ Node = (*TokenRequestNf)(nil)
 
 // TokenRequestNh
-// Disable hyphenation (i.e., set the hyphenation mode to zero). Note that
-// the hyphenation mode of the last call to hy is not remembered.
-//
-// The hyphenation mode is associated with the current environment (see
-// Environments).
+// Disable automatic word hyphenation.
 type TokenRequestNh struct {
 }
 
@@ -18239,66 +15330,7 @@ var _ Token = (*TokenRequestNh)(nil)
 var _ Node = (*TokenRequestNh)(nil)
 
 // TokenRequestNm
-// Print line numbers. start is the line number of the next output line.
-// inc indicates which line numbers are printed. For example, the value 5
-// means to emit only line numbers that are multiples of 5; this defaults
-// to 1. space is the space to be left between the number and the text;
-// this defaults to one digit space. The fourth argument is the indentation
-// of the line numbers, defaulting to zero. Both space and indent are given
-// as multiples of digit spaces; they can be negative also. Without any
-// arguments, line numbers are turned off.
-//
-// gtroff reserves three digit spaces for the line number (which is printed
-// right-justified) plus the amount given by indent; the output lines are
-// concatenated to the line numbers, separated by space, and without
-// reducing the line length. Depending on the value of the horizontal page
-// offset (as set with the po request), line numbers that are longer than
-// the reserved space stick out to the left, or the whole line is moved to
-// the right.
-//
-// Parameters corresponding to missing arguments are not changed; any
-// non-digit argument (to be more precise, any argument starting with a
-// character valid as a delimiter for identifiers) is also treated as
-// missing.
-//
-// If line numbering has been disabled with a call to nm without an
-// argument, it can be reactivated with ‘.nm +0’, using the previously
-// active line numbering parameters.
-//
-// The parameters of nm are associated with the current environment (see
-// Environments). The current output line number is available in the number
-// register ln.
-//
-// .po 1m
-// .ll 2i
-// This test shows how line numbering works with groff.
-// .nm 999
-// This test shows how line numbering works with groff.
-// .br
-// .nm xxx 3 2
-// .ll -\w'0'u
-// This test shows how line numbering works with groff.
-// .nn 2
-// This test shows how line numbering works with groff.
-//
-// And here the result:
-//
-//	This  test shows how
-//	line numbering works
-//	999 with   groff.   This
-//
-// 1000 test shows how  line
-// 1001 numbering works with
-// 1002 groff.
-//
-//	     This test shows how
-//	     line      numbering
-//	works  with  groff.
-//	This test shows how
-//
-// 1005  line      numbering
-//
-//	works with groff.
+// Enable and configure output line numbering.
 type TokenRequestNm struct {
 	Start  string
 	Inc    string
@@ -18376,8 +15408,7 @@ var _ Token = (*TokenRequestNm)(nil)
 var _ Node = (*TokenRequestNm)(nil)
 
 // TokenRequestNn
-// Temporarily turn off line numbering. The argument is the number of lines
-// not to be numbered; this defaults to 1.
+// Suppress output line numbering for the next n lines.
 type TokenRequestNn struct {
 	Skip string
 }
@@ -18443,7 +15474,7 @@ var _ Token = (*TokenRequestNn)(nil)
 var _ Node = (*TokenRequestNn)(nil)
 
 // TokenRequestNop
-// Executes anything. This is similar to .if 1.
+// Execute the remainder of the line unconditionally.
 type TokenRequestNop struct {
 	Anything string
 }
@@ -18509,12 +15540,11 @@ var _ Token = (*TokenRequestNop)(nil)
 var _ Node = (*TokenRequestNop)(nil)
 
 // TokenRequestNr
-// Add or subtract a numeric amount from a register's current value, according to the leading sign.
+// Adjust an existing register by adding or subtracting an amount based on its leading sign.
 //
-// Set number register ident to value; the increment for auto-incrementing
-// is set to incr. Note that the \R escape doesn’t support this notation.
+// Set a number register value and configure its auto-incrementing step.
 //
-// Set a register to a numeric value, creating the register if necessary.
+// Set a number register to a value, creating the register if it does not exist.
 type TokenRequestNr struct {
 	Ident string
 	Value string
@@ -18588,11 +15618,7 @@ var _ Token = (*TokenRequestNr)(nil)
 var _ Node = (*TokenRequestNr)(nil)
 
 // TokenRequestNroff
-// Make the ‘n’ built-in condition true (and the ‘t’ built-in
-// condition false) for if, ie, and while conditional requests. This is the
-// default if gtroff uses a TTY output device; the code for switching to
-// nroff mode is in the file tty.tmac, which is loaded by the start-up file
-// troffrc.
+// Select nroff terminal conditional mode.
 type TokenRequestNroff struct {
 }
 
@@ -18644,18 +15670,7 @@ var _ Token = (*TokenRequestNroff)(nil)
 var _ Node = (*TokenRequestNroff)(nil)
 
 // TokenRequestNs
-// Enable no-space mode. In this mode, spacing (either via sp or via blank
-// lines) is disabled. The bp request to advance to the next page is also
-// disabled, except if it is accompanied by a page number (see Page
-// Control, for more information). This mode ends when actual text is
-// output or the rs request is encountered, which ends no-space mode. The
-// read-only number register .ns is set to 1 as long as no-space mode is
-// active.
-//
-// This request is useful for macros that conditionally insert vertical
-// space before the text starts (for example, a paragraph macro could
-// insert some space except when it is the first paragraph after a section
-// header).
+// Enable (.ns) or disable (.rs) no-space mode suppressing extra vertical spacing.
 type TokenRequestNs struct {
 }
 
@@ -18707,8 +15722,7 @@ var _ Token = (*TokenRequestNs)(nil)
 var _ Node = (*TokenRequestNs)(nil)
 
 // TokenRequestNx
-// Force gtroff to continue processing of the file specified as an
-// argument. If no argument is given, immediately jump to the end of file.
+// Switch input processing directly to another file or end the current file.
 type TokenRequestNx struct {
 	File string
 }
@@ -18774,14 +15788,7 @@ var _ Token = (*TokenRequestNx)(nil)
 var _ Node = (*TokenRequestNx)(nil)
 
 // TokenRequestOpen
-// Open the specified file for writing and associates the specified stream
-// with it.
-//
-// The opena request is like open, but if the file exists, append to it
-// instead of truncating it.
-//
-// Both open and opena cause an error if used in safer mode (which is the
-// default). Use groff’s or troff’s -U option to activate unsafe mode.
+// Open (.open) or append-open (.opena) a named output stream file (unsafe mode).
 type TokenRequestOpen struct {
 	Stream string
 	File   string
@@ -18851,14 +15858,7 @@ var _ Token = (*TokenRequestOpen)(nil)
 var _ Node = (*TokenRequestOpen)(nil)
 
 // TokenRequestOpena
-// Open the specified file for writing and associates the specified stream
-// with it.
-//
-// The opena request is like open, but if the file exists, append to it
-// instead of truncating it.
-//
-// Both open and opena cause an error if used in safer mode (which is the
-// default). Use groff’s or troff’s -U option to activate unsafe mode.
+// Open (.open) or append-open (.opena) a named output stream file (unsafe mode).
 type TokenRequestOpena struct {
 	Stream string
 	File   string
@@ -18928,16 +15928,7 @@ var _ Token = (*TokenRequestOpena)(nil)
 var _ Node = (*TokenRequestOpena)(nil)
 
 // TokenRequestOs
-// sv is similar to the ne request; it reserves the specified amount of
-// vertical space. If the desired amount of space exists before the next
-// trap (or the bottom page boundary if no trap is set), the space is
-// output immediately (ignoring a partially filled line, which stays
-// untouched). If there is not enough space, it is stored for later output
-// via the os request. The default value is 1v if no argument is given; the
-// default scaling indicator is ‘v’.
-//
-// Both sv and os ignore no-space mode. While the sv request allows
-// negative values for space, os ignores them.
+// Reserve vertical space unconditionally or defer until output via .os.
 type TokenRequestOs struct {
 }
 
@@ -18989,18 +15980,7 @@ var _ Token = (*TokenRequestOs)(nil)
 var _ Node = (*TokenRequestOs)(nil)
 
 // TokenRequestOutput
-// Emit string directly to the gtroff intermediate output (subject to copy
-// mode interpretation); this is similar to \! used at the top level. An
-// initial double quote in string is stripped off to allow initial blanks.
-//
-// This request can’t be used before the first page has started – if
-// you get an error, simply insert .br before the output request.
-//
-// Without argument, output is ignored.
-//
-// Use with caution! It is normally only needed for mark-up used by a
-// postprocessor that does something with the output before sending it to
-// the output device, filtering out string again.
+// Emit raw data directly into intermediate device output.
 type TokenRequestOutput struct {
 	StringVal string
 }
@@ -19066,9 +16046,7 @@ var _ Token = (*TokenRequestOutput)(nil)
 var _ Node = (*TokenRequestOutput)(nil)
 
 // TokenRequestPc
-// Change the page number character (used by the tl request) to a different
-// character. With no argument, this mechanism is disabled. Note that this
-// doesn’t affect the number register %.
+// Set the character replaced by the current page number in .tl titles.
 type TokenRequestPc struct {
 	Char string
 }
@@ -19134,8 +16112,7 @@ var _ Token = (*TokenRequestPc)(nil)
 var _ Node = (*TokenRequestPc)(nil)
 
 // TokenRequestPev
-// Print the contents of the current environment and all the currently
-// defined environments (both named and numbered) on stderr.
+// Dump formatting environment parameters to stderr.
 type TokenRequestPev struct {
 }
 
@@ -19187,23 +16164,7 @@ var _ Token = (*TokenRequestPev)(nil)
 var _ Node = (*TokenRequestPev)(nil)
 
 // TokenRequestPi
-// Pipe the output of gtroff to the shell command(s) specified by pipe.
-// This request must occur before gtroff has a chance to print anything.
-//
-// pi causes an error if used in safer mode (which is the default). Use
-// groff’s or troff’s -U option to activate unsafe mode.
-//
-// Multiple calls to pi are allowed, acting as a chain. For example,
-//
-// .pi foo
-// .pi bar
-// ...
-//
-// is the same as ‘.pi foo | bar’.
-//
-// Note that the intermediate output format of gtroff is piped to the
-// specified commands. Consequently, calling groff without the -Z option
-// normally causes a fatal error.
+// Pipe formatted output to an external shell command (unsafe mode).
 type TokenRequestPi struct {
 	Pipe string
 }
@@ -19269,23 +16230,7 @@ var _ Token = (*TokenRequestPi)(nil)
 var _ Node = (*TokenRequestPi)(nil)
 
 // TokenRequestPl
-// Set the page length to length (or increment or decrement the current
-// value by length). This is the length of the physical output page. The
-// default scaling indicator is ‘v’.
-//
-// The current setting can be found in the read-only number register
-// ‘.p’.
-//
-// Note that this only specifies the size of the page, not the top and
-// bottom margins. Those are not set by gtroff directly. See Traps, for
-// further information on how to do this.
-//
-// Negative pl values are possible also, but not very useful: No trap is
-// sprung, and each line is output on a single page (thus suppressing all
-// vertical spacing).
-//
-// If no argument or an invalid argument is given, pl sets the page length
-// to 11i.
+// Set or adjust the physical page length.
 type TokenRequestPl struct {
 	Length string
 }
@@ -19351,14 +16296,7 @@ var _ Token = (*TokenRequestPl)(nil)
 var _ Node = (*TokenRequestPl)(nil)
 
 // TokenRequestPm
-// Print the entire symbol table on stderr. Names of all defined macros,
-// strings, and diversions are print together with their size in bytes.
-// Since gtroff sometimes adds nodes by itself, the returned size can be
-// larger than expected.
-//
-// This request differs from Unix troff: gtroff reports the sizes of
-// diversions, ignores an additional argument to print only the total of
-// the sizes, and the size isn’t returned in blocks of 128 characters.
+// Dump defined macro, string, and diversion names and sizes to stderr.
 type TokenRequestPm struct {
 }
 
@@ -19410,12 +16348,7 @@ var _ Token = (*TokenRequestPm)(nil)
 var _ Node = (*TokenRequestPm)(nil)
 
 // TokenRequestPn
-// Change (increase or decrease) the page number of the next page. The only
-// argument is the page number; the request is ignored without a parameter.
-//
-// The read-only number register .pn contains the number of the next page:
-// either the value set by a pn request, or the number of the current page
-// plus 1.
+// Set or adjust the page number assigned to the next page.
 type TokenRequestPn struct {
 	Page string
 }
@@ -19481,8 +16414,7 @@ var _ Token = (*TokenRequestPn)(nil)
 var _ Node = (*TokenRequestPn)(nil)
 
 // TokenRequestPnr
-// Print the names and contents of all currently defined number registers
-// on stderr.
+// Dump defined number register names and values to stderr.
 type TokenRequestPnr struct {
 }
 
@@ -19534,34 +16466,7 @@ var _ Token = (*TokenRequestPnr)(nil)
 var _ Node = (*TokenRequestPnr)(nil)
 
 // TokenRequestPo
-// Set horizontal page offset to offset (or increment or decrement the
-// current value by offset). Note that this request does not cause a break,
-// so changing the page offset in the middle of text being filled may not
-// yield the expected result. The initial value is 1i. For TTY output
-// devices, it is set to 0 in the startup file troffrc; the default scaling
-// indicator is ‘m’ (and not ‘v’ as incorrectly documented in the
-// original Unix troff manual).
-//
-// The current page offset can be found in the read-only number register
-// ‘.o’.
-//
-// If po is called without an argument, the page offset is reset to the
-// previous value before the last call to po.
-//
-// .po 3i
-// \n[.o]
-//
-//	⇒ 720
-//
-// .po -1i
-// \n[.o]
-//
-//	⇒ 480
-//
-// .po
-// \n[.o]
-//
-//	⇒ 720
+// Set or adjust the horizontal page offset.
 type TokenRequestPo struct {
 	Offset string
 }
@@ -19627,52 +16532,7 @@ var _ Token = (*TokenRequestPo)(nil)
 var _ Node = (*TokenRequestPo)(nil)
 
 // TokenRequestPs
-// Use the ps request or the \s escape to change (increase,
-// decrease) the type size (in points).  Specify size as either an
-// absolute point size, or as a relative change from the current size.  The
-// size 0 (for both .ps and \s), or no argument (for
-// .ps only), goes back to the previous size.
-//
-// Default scaling indicator of size is ‘z’. If size is negative, it is
-// set to 1u.
-//
-// The read-only number register .s returns the point size in points as a
-// decimal fraction. This is a string. To get the point size in scaled
-// points, use the .ps register instead.
-//
-// .s is associated with the current environment
-// (see Environments).
-//
-// snap, snap,
-// .ps +2
-// grin, grin,
-// .ps +2
-// wink, wink, \s+2nudge, nudge,\s+8 say no more!
-// .ps 10
-//
-// The \s escape may be called in a variety of ways. Much like other
-// escapes there must be a way to determine where the argument ends and the
-// text begins. Any of the following forms are valid:
-//
-// \sn Set the point size to n points. n must be either 0 or in the range 4
-// to 39.
-//
-// \s+n \s-n Increase or decrease the point size by n points. n must be
-// exactly one digit.
-//
-// \s(nn Set the point size to nn points. nn must be exactly two digits.
-//
-// \s+(nn \s-(nn \s(+nn \s(-nn Increase or decrease the point size by nn
-// points. nn must be exactly two digits.
-//
-// Note that \s doesn’t produce an input token in gtroff. As a
-// consequence, it can be used in requests like mc (which expects a single
-// character as an argument) to change the font on the fly:
-//
-// .mc \s[20]x\s[0]
-//
-// See Fractional Type Sizes, for yet another syntactical form of using the
-// \s escape.
+// Set or adjust the active type point size.
 type TokenRequestPs struct {
 	Size string
 }
@@ -19738,15 +16598,7 @@ var _ Token = (*TokenRequestPs)(nil)
 var _ Node = (*TokenRequestPs)(nil)
 
 // TokenRequestPsbb
-// Retrieve the bounding box of the POSTSCRIPT image found in filename. The
-// file must conform to Adobe’s Document Structuring Conventions (DSC);
-// the command searches for a %BoundingBox comment and extracts the
-// bounding box values into the number registers llx, lly, urx, and ury. If
-// an error occurs (for example, psbb cannot find the %BoundingBox
-// comment), it sets the four number registers to zero.
-//
-// The search path for filename can be controlled with the -I command-line
-// option.
+// Read PostScript bounding box coordinates into llx, lly, urx, and ury registers.
 type TokenRequestPsbb struct {
 	Filename string
 }
@@ -19812,14 +16664,7 @@ var _ Token = (*TokenRequestPsbb)(nil)
 var _ Node = (*TokenRequestPsbb)(nil)
 
 // TokenRequestPso
-// Read the standard output from the specified command and includes it in
-// place of the pso request.
-//
-// This request causes an error if used in safer mode (which is the
-// default). Use groff’s or troff’s -U option to activate unsafe mode.
-//
-// The comment regarding a final newline for the so request is valid for
-// pso also.
+// Include standard output from an external command (unsafe mode).
 type TokenRequestPso struct {
 	Command string
 }
@@ -19885,10 +16730,7 @@ var _ Token = (*TokenRequestPso)(nil)
 var _ Node = (*TokenRequestPso)(nil)
 
 // TokenRequestPtr
-// Print the names and positions of all traps (not including input line
-// traps and diversion traps) on stderr. Empty slots in the page trap list
-// are printed as well, because they can affect the priority of
-// subsequently planted traps.
+// Dump installed page traps to stderr.
 type TokenRequestPtr struct {
 }
 
@@ -19940,18 +16782,7 @@ var _ Token = (*TokenRequestPtr)(nil)
 var _ Node = (*TokenRequestPtr)(nil)
 
 // TokenRequestPvs
-// Change (increase, decrease) the post-vertical spacing by space. The
-// default scaling indicator is ‘p’.
-//
-// If pvs is called without an argument, the post-vertical spacing is reset
-// to the previous value before the last call to pvs.
-//
-// gtroff creates a warning of type ‘range’ if space is zero or
-// negative; the vertical spacing is then set to zero.
-//
-// The read-only number register .pvs contains the current post-vertical
-// spacing; it is associated with the current environment (see
-// Environments).
+// Set or adjust post-vertical line spacing.
 type TokenRequestPvs struct {
 	Space string
 }
@@ -20017,13 +16848,7 @@ var _ Token = (*TokenRequestPvs)(nil)
 var _ Node = (*TokenRequestPvs)(nil)
 
 // TokenRequestRchar
-// Remove the definitions of glyphs c1, c2, ... This undoes the effect of a
-// char, fchar, or schar request.
-//
-// It is possible to omit the whitespace between arguments.
-//
-// The request rfschar removes glyph definitions defined with fschar for
-// glyph f.
+// Remove custom glyph definitions.
 type TokenRequestRchar struct {
 	C1      string
 	C2      string
@@ -20097,21 +16922,7 @@ var _ Token = (*TokenRequestRchar)(nil)
 var _ Node = (*TokenRequestRchar)(nil)
 
 // TokenRequestRd
-// Read from standard input, and include what is read as though it were
-// part of the input file. Text is read until a blank line is encountered.
-//
-// If standard input is a TTY input device (keyboard), write prompt to
-// standard error, followed by a colon (or send BEL for a beep if no
-// argument is given).
-//
-// Arguments after prompt are available for the input. For example, the
-// line
-//
-// .rd data foo bar
-//
-// with the input ‘This is \$2.’ prints
-//
-// This is bar.
+// Read interactive lines from standard input up to a blank line.
 type TokenRequestRd struct {
 	Prompt  string
 	Arg1    string
@@ -20189,11 +17000,7 @@ var _ Token = (*TokenRequestRd)(nil)
 var _ Node = (*TokenRequestRd)(nil)
 
 // TokenRequestReturn
-// Exit a macro, immediately returning to the caller.
-//
-// If called with an argument, exit twice, namely the current macro and the
-// macro one level higher. This is used to define a wrapper macro for
-// return in trace.tmac.
+// Return immediately from the current macro (and optionally the enclosing macro).
 type TokenRequestReturn struct {
 	Anything string
 }
@@ -20259,13 +17066,7 @@ var _ Token = (*TokenRequestReturn)(nil)
 var _ Node = (*TokenRequestReturn)(nil)
 
 // TokenRequestRfschar
-// Remove the definitions of glyphs c1, c2, ... This undoes the effect of a
-// char, fchar, or schar request.
-//
-// It is possible to omit the whitespace between arguments.
-//
-// The request rfschar removes glyph definitions defined with fschar for
-// glyph f.
+// Remove custom glyph definitions.
 type TokenRequestRfschar struct {
 	F       string
 	C1      string
@@ -20343,11 +17144,7 @@ var _ Token = (*TokenRequestRfschar)(nil)
 var _ Node = (*TokenRequestRfschar)(nil)
 
 // TokenRequestRj
-// Justify unfilled text to the right margin. Arguments are identical to
-// the ce request. The .rj read-only number register is the number of lines
-// to be right-justified as set by the rj request. This request causes a
-// break. The number of lines still to be right-justified is associated
-// with the current environment (see Environments).
+// Right-justify the next n unfilled input lines.
 type TokenRequestRj struct {
 	Nnn string
 }
@@ -20413,8 +17210,7 @@ var _ Token = (*TokenRequestRj)(nil)
 var _ Node = (*TokenRequestRj)(nil)
 
 // TokenRequestRm
-// Remove the request, macro, diversion, or string xx. gtroff treats
-// subsequent invocations as if the object had never been defined.
+// Remove a request, macro, string, or diversion.
 type TokenRequestRm struct {
 	Xx string
 }
@@ -20480,7 +17276,7 @@ var _ Token = (*TokenRequestRm)(nil)
 var _ Node = (*TokenRequestRm)(nil)
 
 // TokenRequestRn
-// Rename the request, macro, diversion, or string xx to yy.
+// Rename a request, macro, string, or diversion.
 type TokenRequestRn struct {
 	Xx string
 	Yy string
@@ -20550,8 +17346,7 @@ var _ Token = (*TokenRequestRn)(nil)
 var _ Node = (*TokenRequestRn)(nil)
 
 // TokenRequestRnn
-// Rename number register ident1 to ident2. If either ident1 or ident2
-// doesn’t exist, the request is ignored.
+// Rename a number register.
 type TokenRequestRnn struct {
 	Ident1 string
 	Ident2 string
@@ -20621,8 +17416,7 @@ var _ Token = (*TokenRequestRnn)(nil)
 var _ Node = (*TokenRequestRnn)(nil)
 
 // TokenRequestRr
-// Remove number register ident. If ident doesn’t exist, the request is
-// ignored.
+// Remove a named number register.
 type TokenRequestRr struct {
 	Ident string
 }
@@ -20688,18 +17482,7 @@ var _ Token = (*TokenRequestRr)(nil)
 var _ Node = (*TokenRequestRr)(nil)
 
 // TokenRequestRs
-// Enable no-space mode. In this mode, spacing (either via sp or via blank
-// lines) is disabled. The bp request to advance to the next page is also
-// disabled, except if it is accompanied by a page number (see Page
-// Control, for more information). This mode ends when actual text is
-// output or the rs request is encountered, which ends no-space mode. The
-// read-only number register .ns is set to 1 as long as no-space mode is
-// active.
-//
-// This request is useful for macros that conditionally insert vertical
-// space before the text starts (for example, a paragraph macro could
-// insert some space except when it is the first paragraph after a section
-// header).
+// Enable (.ns) or disable (.rs) no-space mode suppressing extra vertical spacing.
 type TokenRequestRs struct {
 }
 
@@ -20751,70 +17534,7 @@ var _ Token = (*TokenRequestRs)(nil)
 var _ Node = (*TokenRequestRs)(nil)
 
 // TokenRequestRt
-// The request mk can be used to mark a location on a page, for movement to
-// later. This request takes a register name as an argument in which to
-// store the current page location. With no argument it stores the location
-// in an internal register. The results of this can be used later by the rt
-// or the sp request (or the \v escape).
-//
-// The rt request returns upwards to the location marked with the last mk
-// request. If used with an argument, return to a position which distance
-// from the top of the page is dist (no previous call to mk is necessary in
-// this case). Default scaling indicator is ‘v’.
-//
-// If a page break occurs between a mk request and its matching rt request,
-// the rt is silently ignored.
-//
-// Here a primitive solution for a two-column macro.
-//
-// .nr column-length 1.5i
-// .nr column-gap 4m
-// .nr bottom-margin 1m
-// .
-//
-// .de 2c
-// .  br
-// .  mk
-// .  ll \\n[column-length]u
-// .  wh -\\n[bottom-margin]u 2c-trap
-// .  nr right-side 0
-// ..
-// .
-//
-// .de 2c-trap
-// .  ie \\n[right-side] \{\
-// .    nr right-side 0
-// .    po -(\\n[column-length]u + \\n[column-gap]u)
-// .    \" remove trap
-// .    wh -\\n[bottom-margin]u
-// .  \}
-// .  el \{\
-// .    \" switch to right side
-// .    nr right-side 1
-// .    po +(\\n[column-length]u + \\n[column-gap]u)
-// .    rt
-// .  \}
-// ..
-// .
-//
-// .pl 1.5i
-// .ll 4i
-// This is a small test that shows how the
-// rt request works in combination with mk.
-//
-// .2c
-// Starting here, text is typeset in two columns.
-// Note that this implementation isn't robust
-// and thus not suited for a real two-column
-// macro.
-//
-// Result:
-//
-// This is a small test that shows how the rt request works in combination
-// with mk.
-//
-// Starting here, isn't robust text is typeset and thus not in two columns.
-// suited for a Note that this real two-column implementation macro.
+// Mark (.mk) and return to (.rt) a vertical page position.
 type TokenRequestRt struct {
 	Dist string
 }
@@ -20880,60 +17600,7 @@ var _ Token = (*TokenRequestRt)(nil)
 var _ Node = (*TokenRequestRt)(nil)
 
 // TokenRequestSchar
-// Define a new glyph g to be string (which can be empty).20 Every time
-// glyph g needs to be printed, string is processed in a temporary
-// environment and the result is wrapped up into a single object.
-// Compatibility mode is turned off and the escape character is set to
-// ‘\’ while string is being processed. Any emboldening, constant
-// spacing or track kerning is applied to this object rather than to
-// individual characters in string.
-//
-// A glyph defined by these requests can be used just like a normal glyph
-// provided by the output device. In particular, other characters can be
-// translated to it with the tr or trin requests; it can be made the leader
-// character by the lc request; repeated patterns can be drawn with the
-// glyph using the \l and \L escape sequences; words containing the glyph
-// can be hyphenated correctly if the hcode request is used to give the
-// glyph’s symbol a hyphenation code.
-//
-// There is a special anti-recursion feature: Use of g within the glyph’s
-// definition is handled like normal characters and symbols not defined
-// with char.
-//
-// Note that the tr and trin requests take precedence if char accesses the
-// same symbol.
-//
-// .tr XY
-// X
-//
-//	⇒ Y
-//
-// .char X Z
-// X
-//
-//	⇒ Y
-//
-// .tr XX
-// X
-//
-//	⇒ Z
-//
-// The fchar request defines a fallback glyph: gtroff only checks for
-// glyphs defined with fchar if it cannot find the glyph in the current
-// font. gtroff carries out this test before checking special fonts.
-//
-// fschar defines a fallback glyph for font f: gtroff checks for glyphs
-// defined with fschar after the list of fonts declared as font-specific
-// special fonts with the fspecial request, but before the list of fonts
-// declared as global special fonts with the special request.
-//
-// Finally, the schar request defines a global fallback glyph: gtroff
-// checks for glyphs defined with schar after the list of fonts declared as
-// global special fonts with the special request, but before the already
-// mounted special fonts.
-//
-// See Using Symbols, for a detailed description of the glyph searching
-// mechanism in gtroff.
+// Define a custom glyph substitution or fallback definition.
 type TokenRequestSchar struct {
 	G         string
 	StringVal string
@@ -21003,15 +17670,7 @@ var _ Token = (*TokenRequestSchar)(nil)
 var _ Node = (*TokenRequestSchar)(nil)
 
 // TokenRequestShc
-// Set the soft hyphen character to glyph.14 If the argument is omitted,
-// the soft hyphen character is set to the default glyph \(hy (this is the
-// start-up value of gtroff also). The soft hyphen character is the glyph
-// that is inserted when a word is hyphenated at a line break. If the soft
-// hyphen character does not exist in the font of the character immediately
-// preceding a potential break point, then the line is not broken at that
-// point. Neither definitions (specified with the char request) nor
-// translations (specified with the tr request) are considered when finding
-// the soft hyphen character.
+// Set the soft-hyphen glyph emitted at line breaks.
 type TokenRequestShc struct {
 	Glyph string
 }
@@ -21077,12 +17736,7 @@ var _ Token = (*TokenRequestShc)(nil)
 var _ Node = (*TokenRequestShc)(nil)
 
 // TokenRequestShift
-// Shift the arguments 1 position, or as many positions as specified by its
-// argument. After executing this request, argument i becomes argument i-n;
-// arguments 1 to n are no longer available. Shifting by negative amounts
-// is currently undefined.
-//
-// The register .$ is adjusted accordingly.
+// Shift positional macro arguments down by n slots.
 type TokenRequestShift struct {
 	N string
 }
@@ -21148,19 +17802,7 @@ var _ Token = (*TokenRequestShift)(nil)
 var _ Node = (*TokenRequestShift)(nil)
 
 // TokenRequestSizes
-// Some devices may only have certain permissible sizes, in which case
-// gtroff rounds to the nearest permissible size. The DESC file specifies
-// which sizes are permissible for the device.
-//
-// Use the sizes request to change the permissible sizes for the current
-// output device. Arguments are in scaled points; the sizescale line in the
-// DESC file for the output device provides the scaling factor. For
-// example, if the scaling factor is 1000, then the value 12000 is 12
-// points.
-//
-// Each argument can be a single point size (such as ‘12000’), or a
-// range of sizes (such as ‘4000-72000’). You can optionally end the
-// list with a zero.
+// Declare permitted discrete point sizes for the output device.
 type TokenRequestSizes struct {
 	S1      string
 	S2      string
@@ -21242,23 +17884,7 @@ var _ Token = (*TokenRequestSizes)(nil)
 var _ Node = (*TokenRequestSizes)(nil)
 
 // TokenRequestSo
-// Read in the specified file and includes it in place of the so request.
-// This is quite useful for large documents, e.g. keeping each chapter in a
-// separate file. See gsoelim, for more information.
-//
-// Since gtroff replaces the so request with the contents of file, it makes
-// a difference whether the data is terminated with a newline or not:
-// Assuming that file xxx contains the word ‘foo’ without a final
-// newline, this
-//
-// This is
-// .so xxx
-// bar
-//
-// yields ‘This is foobar’.
-//
-// The search path for file can be controlled with the -I command-line
-// option.
+// Include another source file inline at the current input position.
 type TokenRequestSo struct {
 	File string
 }
@@ -21324,59 +17950,7 @@ var _ Token = (*TokenRequestSo)(nil)
 var _ Node = (*TokenRequestSo)(nil)
 
 // TokenRequestSp
-// Space downwards distance. With no argument it advances 1 line. A
-// negative argument causes gtroff to move up the page the specified
-// distance. If the argument is preceded by a ‘|’ then gtroff moves
-// that distance from the top of the page. This request causes a line
-// break, and that adds the current line spacing to the space you have just
-// specified. The default scaling indicator is ‘v’.
-//
-// For convenience you may wish to use the following macros to set the
-// height of the next line at a given distance from the top or the bottom
-// of the page:
-//
-// .de y-from-top-down
-// .  sp |\\$1-\\n[.v]u
-// ..
-// .
-// .de y-from-bot-up
-// .  sp |\\n[.p]u-\\$1-\\n[.v]u
-// ..
-//
-// A call to ‘.y-from-bot-up 10c’ means that the bottom of the next
-// line will be at 10 cm from the paper edge at the bottom.
-//
-// If a vertical trap is sprung during execution of sp, the amount of
-// vertical space after the trap is discarded. For example, this
-//
-// .de xxx
-// ..
-// .
-// .wh 0 xxx
-// .
-// .pl 5v
-// foo
-// .sp 2
-// bar
-// .sp 50
-// baz
-//
-// results in
-//
-// foo
-//
-// bar
-//
-// baz
-//
-// The amount of discarded space is available in the number register
-// .trunc.
-//
-// To protect sp against vertical traps, use the vpt request:
-//
-// .vpt 0
-// .sp -3
-// .vpt 1
+// Advance vertical output position downward (or upward if negative).
 type TokenRequestSp struct {
 	Distance string
 }
@@ -21442,19 +18016,7 @@ var _ Token = (*TokenRequestSp)(nil)
 var _ Node = (*TokenRequestSp)(nil)
 
 // TokenRequestSpecial
-// Use the special request to define special fonts. Initially, this list is
-// empty.
-//
-// Use the fspecial request to designate special fonts only when font f is
-// active. Initially, this list is empty.
-//
-// Previous calls to special or fspecial are overwritten; without
-// arguments, the particular list of special fonts is set to empty. Special
-// fonts are searched in the order they appear as arguments.
-//
-// All fonts that appear in a call to special or fspecial are loaded.
-//
-// See Using Symbols, for the exact search order of glyphs.
+// Declare fallback special fonts searched globally or per font.
 type TokenRequestSpecial struct {
 	S1      string
 	S2      string
@@ -21528,21 +18090,7 @@ var _ Token = (*TokenRequestSpecial)(nil)
 var _ Node = (*TokenRequestSpecial)(nil)
 
 // TokenRequestSpreadwarn
-// Make gtroff emit a warning if the additional space inserted for each
-// space between words in an output line is larger or equal to limit. A
-// negative value is changed to zero; no argument toggles the warning on
-// and off without changing limit. The default scaling indicator is
-// ‘m’. At startup, spreadwarn is deactivated, and limit is set to 3m.
-//
-// For example,
-//
-// .spreadwarn 0.2m
-//
-// causes a warning if gtroff must add 0.2m or more for each interword
-// space in a line.
-//
-// This request is active only if text is justified to both margins (using
-// ‘.ad b’).
+// Configure line-spread threshold warnings.
 type TokenRequestSpreadwarn struct {
 	Limit string
 }
@@ -21608,50 +18156,7 @@ var _ Token = (*TokenRequestSpreadwarn)(nil)
 var _ Node = (*TokenRequestSpreadwarn)(nil)
 
 // TokenRequestSs
-// Change the size of a space between words. It takes its units as one
-// twelfth of the space width parameter for the current font. Initially
-// both the word_space_size and sentence_space_size are 12. In fill mode,
-// the values specify the minimum distance.
-//
-// If two arguments are given to the ss request, the second argument sets
-// the sentence space size. If the second argument is not given, sentence
-// space size is set to word_space_size. The sentence space size is used in
-// two circumstances: If the end of a sentence occurs at the end of a line
-// in fill mode, then both an inter-word space and a sentence space are
-// added; if two spaces follow the end of a sentence in the middle of a
-// line, then the second space is a sentence space. If a second argument is
-// never given to the ss request, the behaviour of Unix troff is the same
-// as that exhibited by GNU troff. In GNU troff, as in Unix troff, a
-// sentence should always be followed by either a newline or two spaces.
-//
-// The read-only number registers .ss and .sss hold the values of the
-// parameters set by the first and second arguments of the ss request.
-//
-// The word space and sentence space values are associated with the current
-// environment (see Environments).
-//
-// Contrary to AT&T troff, this request is not ignored if a TTY output
-// device is used; the given values are then rounded down to a multiple of
-// 12 (see Implementation Differences).
-//
-// The request is ignored if there is no parameter.
-//
-// Another useful application of the ss request is to insert discardable
-// horizontal space, i.e., space that is discarded at a line break. For
-// example, paragraph-style footnotes could be separated this way:
-//
-// .ll 4.5i
-// 1.\ This is the first footnote.\c
-// .ss 48
-// .nop
-// .ss 12
-// 2.\ This is the second footnote.
-//
-// The result:
-//
-// 1. This is the first footnote. 2. This is the second footnote.
-//
-// Note that the \h escape produces unbreakable space.
+// Configure inter-word and inter-sentence space sizes.
 type TokenRequestSs struct {
 	Word_space_size     string
 	Sentence_space_size string
@@ -21721,58 +18226,7 @@ var _ Token = (*TokenRequestSs)(nil)
 var _ Node = (*TokenRequestSs)(nil)
 
 // TokenRequestSty
-// Associate style with font position n. A font position can be associated
-// either with a font or with a style. The current font is the index of a
-// font position and so is also either a font or a style. If it is a style,
-// the font that is actually used is the font which name is the
-// concatenation of the name of the current family and the name of the
-// current style. For example, if the current font is 1 and font position 1
-// is associated with style ‘R’ and the current font family is ‘T’,
-// then font ‘TR’ is used. If the current font is not a style, then the
-// current family is ignored. If the requests cs, bd, tkf, uf, or fspecial
-// are applied to a style, they are instead applied to the member of the
-// current family corresponding to that style.
-//
-// n must be a non-negative integer value.
-//
-// The default family can be set with the -f option (see Groff Options).
-// The styles command in the DESC file controls which font positions (if
-// any) are initially associated with styles rather than fonts. For
-// example, the default setting for POSTSCRIPT fonts
-//
-// styles R I B BI
-//
-// is equivalent to
-//
-// .sty 1 R
-// .sty 2 I
-// .sty 3 B
-// .sty 4 BI
-//
-// fam and \F always check whether the current font position is valid; this
-// can give surprising results if the current font position is associated
-// with a style.
-//
-// In the following example, we want to access the POSTSCRIPT font FooBar
-// from the font family Foo:
-//
-// .sty \n[.fp] Bar
-// .fam Foo
-//
-//	⇒ warning: can't find font `FooR'
-//
-// The default font position at start-up is 1; for the POSTSCRIPT device,
-// this is associated with style ‘R’, so gtroff tries to open FooR.
-//
-// A solution to this problem is to use a dummy font like the following:
-//
-// .fp 0 dummy TR    \" set up dummy font at position 0
-// .sty \n[.fp] Bar  \" register style `Bar'
-// .ft 0             \" switch to font at position 0
-// .fam Foo          \" activate family `Foo'
-// .ft Bar           \" switch to font `FooBar'
-//
-// See Font Positions.
+// Associate an abstract style name with a font mounting position.
 type TokenRequestSty struct {
 	N     string
 	Style string
@@ -21842,23 +18296,7 @@ var _ Token = (*TokenRequestSty)(nil)
 var _ Node = (*TokenRequestSty)(nil)
 
 // TokenRequestSubstring
-// Replace the string named str with the substring defined by the indices
-// n1 and n2. The first character in the string has index 0. If n2 is
-// omitted, it is implicitly set to the largest valid value (the string
-// length minus one). If the index value n1 or n2 is negative, it is
-// counted from the end of the string, going backwards: The last character
-// has index -1, the character before the last character has index -2, etc.
-//
-// .ds xxx abcdefgh
-// .substring xxx 1 -4
-// \*[xxx]
-//
-//	⇒ bcde
-//
-// .substring xxx 2
-// \*[xxx]
-//
-//	⇒ de
+// Replace a named string with a slice of its characters.
 type TokenRequestSubstring struct {
 	Str string
 	N1  string
@@ -21932,16 +18370,7 @@ var _ Token = (*TokenRequestSubstring)(nil)
 var _ Node = (*TokenRequestSubstring)(nil)
 
 // TokenRequestSv
-// sv is similar to the ne request; it reserves the specified amount of
-// vertical space. If the desired amount of space exists before the next
-// trap (or the bottom page boundary if no trap is set), the space is
-// output immediately (ignoring a partially filled line, which stays
-// untouched). If there is not enough space, it is stored for later output
-// via the os request. The default value is 1v if no argument is given; the
-// default scaling indicator is ‘v’.
-//
-// Both sv and os ignore no-space mode. While the sv request allows
-// negative values for space, os ignores them.
+// Reserve vertical space unconditionally or defer until output via .os.
 type TokenRequestSv struct {
 	Space string
 }
@@ -22007,37 +18436,7 @@ var _ Token = (*TokenRequestSv)(nil)
 var _ Node = (*TokenRequestSv)(nil)
 
 // TokenRequestSy
-// Execute the shell command(s) specified by cmds. The output is not saved
-// anyplace, so it is up to the user to do so.
-//
-// This request causes an error if used in safer mode (which is the
-// default). Use groff’s or troff’s -U option to activate unsafe mode.
-//
-// For example, the following code fragment introduces the current time
-// into a document:
-//
-//	.sy perl -e 'printf ".nr H %d\\n.nr M %d\\n.nr S %d\\n",\
-//	             (localtime(time))[2,1,0]' > /tmp/x\n[$$]
-//
-// .so /tmp/x\n[$$]
-// .sy rm /tmp/x\n[$$]
-// \nH:\nM:\nS
-//
-// Note that this works by having the perl script (run by sy) print out the
-// nr requests that set the number registers H, M, and S, and then reads
-// those commands in with the so request.
-//
-// For most practical purposes, the number registers seconds, minutes, and
-// hours, which are initialized at start-up of gtroff, should be
-// sufficient. Use the af request to get a formatted output:
-//
-// .af hours 00
-// .af minutes 00
-// .af seconds 00
-// \n[hours]:\n[minutes]:\n[seconds]
-//
-// The systat read-write number register contains the return value of the
-// system() function executed by the last sy request.
+// Execute an external shell command and store exit status in \n[systat] (unsafe mode).
 type TokenRequestSy struct {
 	Cmds string
 }
@@ -22103,115 +18502,7 @@ var _ Token = (*TokenRequestSy)(nil)
 var _ Node = (*TokenRequestSy)(nil)
 
 // TokenRequestTa
-// Change tab stop positions. This request takes a series of tab specifiers
-// as arguments (optionally divided into two groups with the letter
-// ‘T’) that indicate where each tab stop is to be (overriding any
-// previous settings).
-//
-// Tab stops can be specified absolutely, i.e., as the distance from the
-// left margin. For example, the following sets 6 tab stops every one inch.
-//
-// .ta 1i 2i 3i 4i 5i 6i
-//
-// Tab stops can also be specified using a leading ‘+’, which means
-// that the specified tab stop is set relative to the previous tab stop.
-// For example, the following is equivalent to the previous example.
-//
-// .ta 1i +1i +1i +1i +1i +1i
-//
-// gtroff supports an extended syntax to specify repeat values after the
-// ‘T’ mark (these values are always taken as relative) – this is the
-// usual way to specify tabs set at equal intervals. The following is, yet
-// again, the same as the previous examples. It does even more since it
-// defines an infinite number of tab stops separated by one inch.
-//
-// .ta T 1i
-//
-// Now we are ready to interpret the full syntax given at the beginning:
-// Set tabs at positions n1, n2, …, nn and then set tabs at nn+r1, nn+r2,
-// …, nn+rn and then at nn+rn+r1, nn+rn+r2, …, nn+rn+rn, and so on.
-//
-// Example: ‘4c +6c T 3c 5c 2c’ is equivalent to ‘4c 10c 13c 18c 20c
-// 23c 28c 30c …’.
-//
-// The material in each tab column (i.e., the column between two tab stops)
-// may be justified to the right or left or centered in the column. This is
-// specified by appending ‘R’, ‘L’, or ‘C’ to the tab
-// specifier. The default justification is ‘L’. Example:
-//
-// .ta 1i 2iC 3iR
-//
-// Some notes:
-//
-//	The default unit of the ta request is ‘m’.
-//
-//	A tab stop is converted into a non-breakable horizontal movement that
-//
-// can be neither stretched nor squeezed.  For example,
-//
-// .ds foo a\tb\tc
-// .ta T 5i
-// \*[foo]
-//
-// creates a single line, which is a bit longer than 10 inches (a string is
-// used to show exactly where the tab characters are). Now consider the
-// following:
-//
-// .ds bar a\tb b\tc
-// .ta T 5i
-// \*[bar]
-//
-// gtroff first converts the tab stops of the line into unbreakable
-// horizontal movements, then splits the line after the second ‘b’
-// (assuming a sufficiently short line length). Usually, this isn’t what
-// the user wants.
-//
-//	Superfluous tabs (i.e., tab characters that do not correspond to a tab
-//
-// stop) are ignored except the first one, which delimits the characters
-// belonging to the last tab stop for right-justifying or centering.
-// Consider the following example
-//
-// .ds Z   foo\tbar\tfoo
-// .ds ZZ  foo\tbar\tfoobar
-// .ds ZZZ foo\tbar\tfoo\tbar
-// .ta 2i 4iR
-// \*[Z]
-// .br
-// \*[ZZ]
-// .br
-// \*[ZZZ]
-// .br
-//
-// which produces the following output:
-//
-// foo bar foo foo bar foobar foo bar foobar
-//
-// The first line right-justifies the second ‘foo’ relative to the tab
-// stop. The second line right-justifies ‘foobar’. The third line
-// finally right-justifies only ‘foo’ because of the additional tab
-// character, which marks the end of the string belonging to the last
-// defined tab stop.
-//
-//	Tab stops are associated with the current environment
-//
-// (see Environments).
-//
-//	Calling ta without an argument removes all tab stops.
-//
-// The start-up value of gtroff is ‘T 0.5i’.
-//
-// The read-only number register .tabs contains a string representation of
-// the current tab settings suitable for use as an argument to the ta
-// request.
-//
-// .ds tab-string \n[.tabs]
-// \*[tab-string]
-//
-//	⇒ T120u
-//
-// The troff version of the Plan 9 operating system uses register .S for
-// the same purpose.
+// Set tab-stop positions and alignments.
 type TokenRequestTa struct {
 	N1       string
 	N2       string
@@ -22309,11 +18600,7 @@ var _ Token = (*TokenRequestTa)(nil)
 var _ Node = (*TokenRequestTa)(nil)
 
 // TokenRequestTc
-// Normally gtroff fills the space to the next tab stop with whitespace.
-// This can be changed with the tc request. With no argument gtroff reverts
-// to using whitespace, which is the default. The value of this tab
-// repetition character is associated with the current environment (see
-// Environments).15
+// Set the fill glyph used across horizontal tab gaps.
 type TokenRequestTc struct {
 	Fillglyph string
 }
@@ -22379,29 +18666,7 @@ var _ Token = (*TokenRequestTc)(nil)
 var _ Node = (*TokenRequestTc)(nil)
 
 // TokenRequestTi
-// Temporarily indent the next output line by offset. If an increment or
-// decrement value is specified, adjust the temporary indentation relative
-// to the value set by the in request.
-//
-// This request causes a break; its value is associated with the current
-// environment (see Environments). The default scaling indicator is
-// ‘m’. A call of ti without an argument is ignored.
-//
-// If the total indentation value is negative (which is not allowed),
-// gtroff emits a warning of type ‘range’ and sets the temporary
-// indentation to zero. ‘Total indentation’ is either offset if
-// specified as an absolute value, or the temporary plus normal
-// indentation, if offset is given as a relative value.
-//
-// The effect of ti is delayed until a partially collected line (if it
-// exists) is output.
-//
-// The read-only number register .in is the indentation that applies to the
-// current output line.
-//
-// The difference between .i and .in is that the latter takes into account
-// whether a partially collected line still uses the old indentation value
-// or a temporary indentation value is active.
+// Set or adjust a one-line temporary indentation.
 type TokenRequestTi struct {
 	Offset string
 }
@@ -22467,20 +18732,7 @@ var _ Token = (*TokenRequestTi)(nil)
 var _ Node = (*TokenRequestTi)(nil)
 
 // TokenRequestTkf
-// Enable track kerning for font f. If the current font is f the width of
-// every glyph is increased by an amount between n1 and n2 (n1, n2 can be
-// negative); if the current point size is less than or equal to s1 the
-// width is increased by n1; if it is greater than or equal to s2 the width
-// is increased by n2; if the point size is greater than or equal to s1 and
-// less than or equal to s2 the increase in width is a linear function of
-// the point size.
-//
-// The default scaling indicator is ‘z’ for s1 and s2, ‘p’ for n1
-// and n2.
-//
-// Note that the track kerning amount is added even to the rightmost glyph
-// in a line; for large values it is thus recommended to increase the line
-// length by the same amount to compensate it.
+// Configure track kerning parameters for a font.
 type TokenRequestTkf struct {
 	F  string
 	S1 string
@@ -22562,36 +18814,7 @@ var _ Token = (*TokenRequestTkf)(nil)
 var _ Node = (*TokenRequestTkf)(nil)
 
 // TokenRequestTl
-// Print a title line. It consists of three parts: a left justified
-// portion, a centered portion, and a right justified portion. The argument
-// separator ‘'’ can be replaced with any character not occurring in
-// the title line. The ‘%’ character is replaced with the current page
-// number. This character can be changed with the pc request (see below).
-//
-// Without argument, tl is ignored.
-//
-// Some notes:
-//
-//	The line length set by the ll request is not honoured by
-//
-// tl; use the lt request (described below) instead, to
-// control line length for text set by tl.
-//
-//	A title line is not restricted to the top or bottom of a page.
-//
-//	tl prints the title line immediately, ignoring a partially filled
-//
-// line (which stays untouched).
-//
-//	It is not an error to omit closing delimiters.  For example,
-//
-// ‘.tl /foo’ is equivalent to ‘.tl /foo///’: It prints a
-// title line with the left justified word ‘foo’; the centered and
-// right justified parts are empty.
-//
-//	tl accepts the same parameter delimiting characters as the
-//
-// \A escape; see Escapes.
+// Emit a three-part left/center/right title line.
 type TokenRequestTl struct {
 	Leftcenterright string
 }
@@ -22657,17 +18880,7 @@ var _ Token = (*TokenRequestTl)(nil)
 var _ Node = (*TokenRequestTl)(nil)
 
 // TokenRequestTm
-// Send string to the standard error output; this is very useful for
-// printing debugging messages among other things.
-//
-// string is read in copy mode.
-//
-// The tm request ignores leading spaces of string; tm1 handles its
-// argument similar to the ds request: a leading double quote in string is
-// stripped to allow initial blanks.
-//
-// The tmc request is similar to tm1 but does not append a newline (as is
-// done in tm and tm1).
+// Write a diagnostic message to standard error.
 type TokenRequestTm struct {
 	StringVal string
 }
@@ -22733,17 +18946,7 @@ var _ Token = (*TokenRequestTm)(nil)
 var _ Node = (*TokenRequestTm)(nil)
 
 // TokenRequestTm1
-// Send string to the standard error output; this is very useful for
-// printing debugging messages among other things.
-//
-// string is read in copy mode.
-//
-// The tm request ignores leading spaces of string; tm1 handles its
-// argument similar to the ds request: a leading double quote in string is
-// stripped to allow initial blanks.
-//
-// The tmc request is similar to tm1 but does not append a newline (as is
-// done in tm and tm1).
+// Write a diagnostic message to standard error.
 type TokenRequestTm1 struct {
 	StringVal string
 }
@@ -22809,17 +19012,7 @@ var _ Token = (*TokenRequestTm1)(nil)
 var _ Node = (*TokenRequestTm1)(nil)
 
 // TokenRequestTmc
-// Send string to the standard error output; this is very useful for
-// printing debugging messages among other things.
-//
-// string is read in copy mode.
-//
-// The tm request ignores leading spaces of string; tm1 handles its
-// argument similar to the ds request: a leading double quote in string is
-// stripped to allow initial blanks.
-//
-// The tmc request is similar to tm1 but does not append a newline (as is
-// done in tm and tm1).
+// Write a diagnostic message to standard error.
 type TokenRequestTmc struct {
 	StringVal string
 }
@@ -22885,95 +19078,7 @@ var _ Token = (*TokenRequestTmc)(nil)
 var _ Node = (*TokenRequestTmc)(nil)
 
 // TokenRequestTr
-// Translate character a to glyph b, character c to glyph d, etc. If there
-// is an odd number of arguments, the last one is translated to an
-// unstretchable space (‘\ ’).
-//
-// The trin request is identical to tr, but when you unformat a diversion
-// with asciify it ignores the translation. See Diversions, for details
-// about the asciify request.
-//
-// Some notes:
-//
-// Special characters (\(xx, \[xxx], \C'xxx', \', \`, \-, \_), glyphs
-// defined with the char request, and numbered glyphs (\N'xxx') can be
-// translated also.
-//
-// The \e escape can be translated also.
-//
-// Characters can be mapped onto the \% and \~ escapes (but \% and \~
-// can’t be mapped onto another glyph).
-//
-// The following characters can’t be translated: space (with one
-// exception, see below), backspace, newline, leader (and \a), tab (and
-// \t).
-//
-// Translations are not considered for finding the soft hyphen character
-// set with the shc request.
-//
-// The pair ‘c\&’ (this is an arbitrary character c
-// followed by the zero width space character) maps this character to
-// nothing.
-//
-// .tr a\&
-// foo bar
-//
-//	⇒ foo br
-//
-// It is even possible to map the space character to nothing:
-//
-// .tr aa \&
-// foo bar
-//
-//	⇒ foobar
-//
-// As shown in the example, the space character can’t be the first
-// character/glyph pair as an argument of tr. Additionally, it is not
-// possible to map the space character to any other glyph; requests like
-// ‘.tr aa x’ undo ‘.tr aa \&’ instead.
-//
-// If justification is active, lines are justified in spite of the
-// ‘empty’ space character (but there is no minimal distance, i.e. the
-// space character, between words).
-//
-//	After an output glyph has been constructed (this happens at the moment
-//
-// immediately before the glyph is appended to an output glyph list, either
-// by direct output, in a macro, diversion, or string), it is no longer
-// affected by tr.
-//
-//	Translating character to glyphs where one of them or both are undefined
-//
-// is possible also; tr does not check whether the entities in its
-// argument do exist.
-//
-// See Gtroff Internals.
-//
-//	troff no longer has a hard-coded dependency on Latin-1; all
-//
-// charXXX entities have been removed from the font
-// description files.  This has a notable consequence that shows up in
-// warnings like can't find character with input code XXX if
-// the tr request isn’t handled properly.
-//
-// Consider the following translation:
-//
-// .tr éÉ
-//
-// This maps input character é onto glyph É, which is identical to glyph
-// char201. But this glyph intentionally doesn’t exist! Instead,
-// \[char201] is treated as an input character entity and is by default
-// mapped onto \['E], and gtroff doesn’t handle translations of
-// translations.
-//
-// # The right way to write the above translation is
-//
-// .tr é\['E]
-//
-// In other words, the first argument of tr should be an input character or
-// entity, and the second one a glyph entity.
-//
-//	Without an argument, the tr request is ignored.
+// Define character-to-glyph output translations.
 type TokenRequestTr struct {
 	AbcdEllipse string
 }
@@ -23039,37 +19144,7 @@ var _ Token = (*TokenRequestTr)(nil)
 var _ Node = (*TokenRequestTr)(nil)
 
 // TokenRequestTrf
-// Transparently output the contents of file. Each line is output as if it
-// were preceded by \!; however, the lines are not subject to copy mode
-// interpretation. If the file does not end with a newline, then a newline
-// is added (trf only). For example, to define a macro x containing the
-// contents of file f, use
-//
-// .ev 1
-// .di x
-// .trf f
-// .di
-// .ev
-//
-// The calls to ev prevent that the current partial input line becomes part
-// of the diversion.
-//
-// Both trf and cf, when used in a diversion, embeds an object in the
-// diversion which, when reread, causes the contents of file to be
-// transparently copied through to the output. In Unix troff, the contents
-// of file is immediately copied through to the output regardless of
-// whether there is a current diversion; this behaviour is so anomalous
-// that it must be considered a bug.
-//
-// While cf copies the contents of file completely unprocessed, trf
-// disallows characters such as NUL that are not valid gtroff input
-// characters (see Identifiers).
-//
-// For cf, within a diversion, ‘completely unprocessed’ means that each
-// line of a file to be inserted is handled as if it were preceded by
-// \!\\!.
-//
-// Both requests cause a line break.
+// Copy file contents transparently into output (.cf) or input copy mode (.trf).
 type TokenRequestTrf struct {
 	File string
 }
@@ -23135,95 +19210,7 @@ var _ Token = (*TokenRequestTrf)(nil)
 var _ Node = (*TokenRequestTrf)(nil)
 
 // TokenRequestTrin
-// Translate character a to glyph b, character c to glyph d, etc. If there
-// is an odd number of arguments, the last one is translated to an
-// unstretchable space (‘\ ’).
-//
-// The trin request is identical to tr, but when you unformat a diversion
-// with asciify it ignores the translation. See Diversions, for details
-// about the asciify request.
-//
-// Some notes:
-//
-// Special characters (\(xx, \[xxx], \C'xxx', \', \`, \-, \_), glyphs
-// defined with the char request, and numbered glyphs (\N'xxx') can be
-// translated also.
-//
-// The \e escape can be translated also.
-//
-// Characters can be mapped onto the \% and \~ escapes (but \% and \~
-// can’t be mapped onto another glyph).
-//
-// The following characters can’t be translated: space (with one
-// exception, see below), backspace, newline, leader (and \a), tab (and
-// \t).
-//
-// Translations are not considered for finding the soft hyphen character
-// set with the shc request.
-//
-// The pair ‘c\&’ (this is an arbitrary character c
-// followed by the zero width space character) maps this character to
-// nothing.
-//
-// .tr a\&
-// foo bar
-//
-//	⇒ foo br
-//
-// It is even possible to map the space character to nothing:
-//
-// .tr aa \&
-// foo bar
-//
-//	⇒ foobar
-//
-// As shown in the example, the space character can’t be the first
-// character/glyph pair as an argument of tr. Additionally, it is not
-// possible to map the space character to any other glyph; requests like
-// ‘.tr aa x’ undo ‘.tr aa \&’ instead.
-//
-// If justification is active, lines are justified in spite of the
-// ‘empty’ space character (but there is no minimal distance, i.e. the
-// space character, between words).
-//
-//	After an output glyph has been constructed (this happens at the moment
-//
-// immediately before the glyph is appended to an output glyph list, either
-// by direct output, in a macro, diversion, or string), it is no longer
-// affected by tr.
-//
-//	Translating character to glyphs where one of them or both are undefined
-//
-// is possible also; tr does not check whether the entities in its
-// argument do exist.
-//
-// See Gtroff Internals.
-//
-//	troff no longer has a hard-coded dependency on Latin-1; all
-//
-// charXXX entities have been removed from the font
-// description files.  This has a notable consequence that shows up in
-// warnings like can't find character with input code XXX if
-// the tr request isn’t handled properly.
-//
-// Consider the following translation:
-//
-// .tr éÉ
-//
-// This maps input character é onto glyph É, which is identical to glyph
-// char201. But this glyph intentionally doesn’t exist! Instead,
-// \[char201] is treated as an input character entity and is by default
-// mapped onto \['E], and gtroff doesn’t handle translations of
-// translations.
-//
-// # The right way to write the above translation is
-//
-// .tr é\['E]
-//
-// In other words, the first argument of tr should be an input character or
-// entity, and the second one a glyph entity.
-//
-//	Without an argument, the tr request is ignored.
+// Define character-to-glyph output translations.
 type TokenRequestTrin struct {
 	AbcdEllipse string
 }
@@ -23289,20 +19276,7 @@ var _ Token = (*TokenRequestTrin)(nil)
 var _ Node = (*TokenRequestTrin)(nil)
 
 // TokenRequestTrnt
-// trnt is the same as the tr request except that the translations do not
-// apply to text that is transparently throughput into a diversion with \!.
-// See Diversions, for more information.
-//
-// For example,
-//
-// .tr ab
-// .di x
-// \!.tm a
-// .di
-// .x
-//
-// prints ‘b’ to the standard error stream; if trnt is used instead of
-// tr it prints ‘a’.
+// Define character translations bypassed by transparent diversion output.
 type TokenRequestTrnt struct {
 	AbcdEllipse string
 }
@@ -23368,12 +19342,7 @@ var _ Token = (*TokenRequestTrnt)(nil)
 var _ Node = (*TokenRequestTrnt)(nil)
 
 // TokenRequestTroff
-// Make the ‘t’ built-in condition true (and the ‘n’ built-in
-// condition false) for if, ie, and while conditional requests. This is the
-// default if gtroff (not groff) is started with the -R switch to avoid
-// loading of the start-up files troffrc and troffrc-end. Without -R,
-// gtroff stays in troff mode if the output device is not a TTY (e.g.
-// ‘ps’).
+// Select troff typesetting conditional mode.
 type TokenRequestTroff struct {
 }
 
@@ -23425,9 +19394,7 @@ var _ Token = (*TokenRequestTroff)(nil)
 var _ Node = (*TokenRequestTroff)(nil)
 
 // TokenRequestUf
-// Set the underline font (globally) used by ul and cu. By default, this is
-// the font at position 2. font can be either a non-negative font position
-// or the name of a font.
+// Select the font used for underlining.
 type TokenRequestUf struct {
 	Font string
 }
@@ -23493,25 +19460,7 @@ var _ Token = (*TokenRequestUf)(nil)
 var _ Node = (*TokenRequestUf)(nil)
 
 // TokenRequestUl
-// The ul request normally underlines subsequent lines if a TTY output
-// device is used. Otherwise, the lines are printed in italics (only the
-// term ‘underlined’ is used in the following). The single argument is
-// the number of input lines to be underlined; with no argument, the next
-// line is underlined. If lines is zero or negative, stop the effects of ul
-// (if it was active). Requests and empty lines do not count for computing
-// the number of underlined input lines, even if they produce some output
-// like tl. Lines inserted by macros (e.g. invoked by a trap) do count.
-//
-// At the beginning of ul, the current font is stored and the underline
-// font is activated. Within the span of a ul request, it is possible to
-// change fonts, but after the last line affected by ul the saved font is
-// restored.
-//
-// This number of lines still to be underlined is associated with the
-// current environment (see Environments). The underline font can be
-// changed with the uf request.
-//
-// The ul request does not underline spaces.
+// Underline (or italicize) the next n input lines.
 type TokenRequestUl struct {
 	Lines string
 }
@@ -23577,12 +19526,7 @@ var _ Token = (*TokenRequestUl)(nil)
 var _ Node = (*TokenRequestUl)(nil)
 
 // TokenRequestUnformat
-// Like asciify, unformat the specified diversion. However, unformat only
-// unformats spaces and tabs between words. Unformatted tabs are treated as
-// input tokens, and spaces are stretchable again.
-//
-// The vertical size of lines is not preserved; glyph information (font,
-// font size, space width, etc.) is retained.
+// Unformat spaces and tabs within a diversion.
 type TokenRequestUnformat struct {
 	Div string
 }
@@ -23648,15 +19592,7 @@ var _ Token = (*TokenRequestUnformat)(nil)
 var _ Node = (*TokenRequestUnformat)(nil)
 
 // TokenRequestVpt
-// Enable vertical position traps if flag is non-zero, or disables
-// them otherwise.  Vertical position traps are traps set by the wh
-// or dt requests.  Traps set by the it request are not
-// vertical position traps.  The parameter that controls whether vertical
-// position traps are enabled is global.  Initially vertical position traps
-// are enabled.  The current setting of this is available in the
-// .vpt read-only number register.
-//
-// Note that a page can’t be ejected if vpt is set to zero.
+// Enable or disable vertical position traps.
 type TokenRequestVpt struct {
 	Flag string
 }
@@ -23722,22 +19658,7 @@ var _ Token = (*TokenRequestVpt)(nil)
 var _ Node = (*TokenRequestVpt)(nil)
 
 // TokenRequestVs
-// Change (increase, decrease) the vertical spacing by space. The default
-// scaling indicator is ‘p’.
-//
-// If vs is called without an argument, the vertical spacing is reset to
-// the previous value before the last call to vs.
-//
-// gtroff creates a warning of type ‘range’ if space is negative; the
-// vertical spacing is then set to smallest positive value, the vertical
-// resolution (as given in the .V register).
-//
-// Note that ‘.vs 0’ isn’t saved in a diversion since it doesn’t
-// result in a vertical motion. You explicitly have to repeat this command
-// before inserting the diversion.
-//
-// The read-only number register .v contains the current vertical spacing;
-// it is associated with the current environment (see Environments).
+// Set or adjust baseline-to-baseline vertical spacing.
 type TokenRequestVs struct {
 	Space string
 }
@@ -23803,14 +19724,7 @@ var _ Token = (*TokenRequestVs)(nil)
 var _ Node = (*TokenRequestVs)(nil)
 
 // TokenRequestWarn
-// Control the level of warnings checked for. The flags are the sum of the
-// numbers associated with each warning that is to be enabled; all other
-// warnings are disabled. The number associated with each warning is listed
-// below. For example, .warn 0 disables all warnings, and .warn 1 disables
-// all warnings except that about missing glyphs. If no argument is given,
-// all warnings are enabled.
-//
-// The read-only number register .warn contains the current warning level.
+// Configure active diagnostic warning categories and expose flags in \n[.warn].
 type TokenRequestWarn struct {
 	Flags string
 }
@@ -23876,9 +19790,7 @@ var _ Token = (*TokenRequestWarn)(nil)
 var _ Node = (*TokenRequestWarn)(nil)
 
 // TokenRequestWarnscale
-// Set the scaling indicator used in warnings to si. Valid values for si
-// are ‘u’, ‘i’, ‘c’, ‘p’, and ‘P’. At startup, it is
-// set to ‘i’.
+// Set the scaling indicator used in diagnostic warning messages.
 type TokenRequestWarnscale struct {
 	Si string
 }
@@ -23944,85 +19856,7 @@ var _ Token = (*TokenRequestWarnscale)(nil)
 var _ Node = (*TokenRequestWarnscale)(nil)
 
 // TokenRequestWh
-// Set a page location trap. Non-negative values for dist set the trap
-// relative to the top of the page; negative values set the trap relative
-// to the bottom of the page. Default scaling indicator is ‘v’; values
-// of dist are always rounded to be multiples of the vertical resolution
-// (as given in register .V).
-//
-// macro is the name of the macro to execute when the trap is sprung. If
-// macro is missing, remove the first trap (if any) at dist.
-//
-// The following is a simple example of how many macro packages set headers
-// and footers.
-//
-// .de hd                \" Page header
-// '  sp .5i
-// .  tl 'Title”date'
-// '  sp .3i
-// ..
-// .
-// .de fo                \" Page footer
-// '  sp 1v
-// .  tl ”%”
-// '  bp
-// ..
-// .
-// .wh 0   hd            \" trap at top of the page
-// .wh -1i fo            \" trap one inch from bottom
-//
-// A trap at or below the bottom of the page is ignored; it can be made
-// active by either moving it up or increasing the page length so that the
-// trap is on the page.
-//
-// Negative trap values always use the current page length; they are not
-// converted to an absolute vertical position:
-//
-// .pl 5i
-// .wh -1i xx
-// .ptr
-//
-//	⇒ xx      -240
-//
-// .pl 100i
-// .ptr
-//
-//	⇒ xx      -240
-//
-// It is possible to have more than one trap at the same location; to do
-// so, the traps must be defined at different locations, then moved
-// together with the ch request; otherwise the second trap would replace
-// the first one. Earlier defined traps hide later defined traps if moved
-// to the same position (the many empty lines caused by the bp request are
-// omitted in the following example):
-//
-// .de a
-// .  nop a
-// ..
-// .de b
-// .  nop b
-// ..
-// .de c
-// .  nop c
-// ..
-// .
-// .wh 1i a
-// .wh 2i b
-// .wh 3i c
-// .bp
-//
-//	⇒ a b c
-//
-// .ch b 1i
-// .ch c 1i
-// .bp
-//
-//	⇒ a
-//
-// .ch a 0.5i
-// .bp
-//
-//	⇒ a b
+// Install a vertical page-position trap calling a macro.
 type TokenRequestWh struct {
 	Dist  string
 	Macro string
@@ -24092,64 +19926,7 @@ var _ Token = (*TokenRequestWh)(nil)
 var _ Node = (*TokenRequestWh)(nil)
 
 // TokenRequestWhile
-// Evaluate the expression expr, and repeatedly execute anything (the
-// remainder of the line) until expr evaluates to 0.
-//
-// .nr a 0 1
-// .while (\na < 9) \{\
-// \n+a,
-// .\}
-// \n+a
-//
-//	⇒ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
-//
-// Some remarks.
-//
-//	The body of a while request is treated like the body of a
-//
-// de request: gtroff temporarily stores it in a macro that
-// is deleted after the loop has been exited.  It can considerably slow
-// down a macro if the body of the while request (within the macro)
-// is large.  Each time the macro is executed, the while body is
-// parsed and stored again as a temporary macro.
-//
-// .de xxx
-// .  nr num 10
-// .  while (\\n[num] > 0) \{\
-// .    \" many lines of code
-// .    nr num -1
-// .  \}
-// ..
-//
-// The traditional and often better solution (Unix troff doesn’t have the
-// while request) is to use a recursive macro instead that is parsed only
-// once during its definition.
-//
-// .de yyy
-// .  if (\\n[num] > 0) \{\
-// .    \" many lines of code
-// .    nr num -1
-// .    yyy
-// .  \}
-// ..
-// .
-// .de xxx
-// .  nr num 10
-// .  yyy
-// ..
-//
-// Note that the number of available recursion levels is set to 1000 (this
-// is a compile-time constant value of gtroff).
-//
-//	The closing brace of a while body must end a line.
-//
-// .if 1 \{\
-// .  nr a 0 1
-// .  while (\n[a] < 10) \{\
-// .    nop \n+[a]
-// .\}\}
-//
-//	⇒ unbalanced \{ \}
+// Repeatedly execute the body while the conditional expression remains true.
 type TokenRequestWhile struct {
 	Expr     string
 	Anything string
@@ -24219,13 +19996,7 @@ var _ Token = (*TokenRequestWhile)(nil)
 var _ Node = (*TokenRequestWhile)(nil)
 
 // TokenRequestWrite
-// Write to the file associated with the specified stream. The stream must
-// previously have been the subject of an open request. The remainder of
-// the line is interpreted as the ds request reads its second argument: A
-// leading ‘"’ is stripped, and it is read in copy-in mode.
-//
-// The writec request is like write, but only write appends a newline to
-// the data.
+// Write text data to an opened output stream.
 type TokenRequestWrite struct {
 	Stream string
 	Data   string
@@ -24295,13 +20066,7 @@ var _ Token = (*TokenRequestWrite)(nil)
 var _ Node = (*TokenRequestWrite)(nil)
 
 // TokenRequestWritec
-// Write to the file associated with the specified stream. The stream must
-// previously have been the subject of an open request. The remainder of
-// the line is interpreted as the ds request reads its second argument: A
-// leading ‘"’ is stripped, and it is read in copy-in mode.
-//
-// The writec request is like write, but only write appends a newline to
-// the data.
+// Write text data to an opened output stream.
 type TokenRequestWritec struct {
 	Stream string
 	Data   string
@@ -24371,12 +20136,7 @@ var _ Token = (*TokenRequestWritec)(nil)
 var _ Node = (*TokenRequestWritec)(nil)
 
 // TokenRequestWritem
-// Write the contents of the macro or string xx to the file associated with
-// the specified stream.
-//
-// xx is read in copy mode, i.e., already formatted elements are ignored.
-// Consequently, diversions must be unformatted with the asciify request
-// before calling writem. Usually, this means a loss of information.
+// Write the contents of a macro or string to an opened output stream.
 type TokenRequestWritem struct {
 	Stream string
 	Xx     string
