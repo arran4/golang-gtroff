@@ -127,7 +127,7 @@ func Check(dir, project string, native bool, out io.Writer) error {
 		if err := inspect(data, a.Goos, a.Goarch); err != nil {
 			return fmt.Errorf("%s: %w", target, err)
 		}
-		files := []string{"LICENSE", "fontset/LICENSE-Go-Fonts.txt", "renderimage/LICENSE-Go-Image.txt", "readme.md", "examples/man-tool.1"}
+		files := []string{"LICENSE", "LICENSES/LGPL-3.0-or-later.txt", "fontset/LICENSE-Go-Fonts.txt", "renderimage/LICENSE-Go-Image.txt", "readme.md", "examples/man-tool.1"}
 		if project == "gtroff" {
 			files = append(files, "docs/generated/man/gtroff.1", "docs/generated/man/gtroff-render.1", "docs/generated/completions/gtroff.bash", "docs/generated/completions/_gtroff", "docs/generated/completions/gtroff.fish", "docs/generated/completions/gtroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
 		}
