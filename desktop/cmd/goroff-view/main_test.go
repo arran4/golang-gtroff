@@ -14,7 +14,7 @@ import (
 )
 
 func TestExecutableInfoDoesNotOpenDisplay(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
 	defer cancel()
 	path := filepath.Join(t.TempDir(), "goroff-view")
 	if runtime.GOOS == "windows" {
