@@ -89,9 +89,10 @@ func (w *Working) WriteSource(ctx context.Context, out io.Writer, name string) e
 	return writeBytes(ctx, out, []byte(s))
 }
 
-// WritePreview emits a deterministic review report. "diff" is a byte-range
-// review format, not a patch(1) unified-diff program. Quoting and JSON base64
-// preserve invalid bytes. MaxBytes bounds materialized output, default 32 MiB.
+// WritePreview emits a deterministic review report. "diff" shows unified source
+// hunks with digest headers; escaped control or invalid UTF-8 bytes are not exact
+// patch input. JSON base64 preserves exact bytes. MaxBytes bounds materialized
+// output, default 32 MiB.
 // Construction/limit errors leave the writer untouched.
 func (p *Plan) WritePreview(ctx context.Context, out io.Writer, format string, maxBytes int) error {
 	if p == nil {

@@ -40,7 +40,8 @@ Source operations use exact bytes; named operations escape literal text and emit
 canonical fragments. Complex descriptions require explicit --rewrite. Unchanged
 bytes, unknown requests, comments and line endings remain exact.
 
-Default --format diff is a quoted byte-range review, not a patch(1) script.
+Default --format diff shows unified source-review hunks with digest headers.
+Escaped control or invalid UTF-8 bytes are not exact patch input.
 --format json includes base64 bytes, hashes, patches and diagnostics.
 --format raw emits a single current physical source, never include expansion.
 Use --source NAME to explicitly select a physical source for raw/copy output.
