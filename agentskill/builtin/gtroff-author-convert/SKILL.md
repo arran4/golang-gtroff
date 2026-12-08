@@ -1,8 +1,9 @@
 ---
 name: gtroff-author-convert
 description: Create canonical man pages, convert between HTML and man source, and render deterministic HTML or paginated PNG/JPEG outputs with gtroff. Use when generating new manuals, migrating HTML docs to roff, or producing visual/web previews.
+license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   contract: "gtroff-author-convert-v1"
 ---
 

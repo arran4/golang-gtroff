@@ -1,8 +1,9 @@
 ---
 name: gtroff-diff
 description: Compare roff/man documentation revisions semantically or as unified source diffs with gtroff diff. Use when separating formatting noise from content changes, summarizing changelogs, or checking ambiguous/uninterpreted regions.
+license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   contract: "gtroff-diff-v1"
 ---
 

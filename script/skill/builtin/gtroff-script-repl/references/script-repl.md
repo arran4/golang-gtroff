@@ -1,6 +1,6 @@
 # Conditional update and interactive review
 
-The portable bundle is version 1.0.0, requiring the optional batch and REPL
+The portable bundle is version 1.1.0, requiring the optional batch and REPL
 backends. `gtroff commands --format json` describes flags; help alone does not
 prove backend availability. A read-only probe is:
 

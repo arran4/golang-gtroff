@@ -77,7 +77,7 @@ timestamps; only the receipt's directory reflects the chosen destination.
 Project-owned skills share the canonical licence in `agentskill/LICENSE`.
 The core and optional scripting bundles include its exact bytes as `LICENSE`
 when exported; external bundles loaded through `LoadFS` keep their own files.
-The licence remains identical to the repository's current licence.
+Original skill instructions and examples are dedicated under **CC0-1.0** (see [legal code](../agentskill/LICENSE)). This grant applies to the recipe content, not the Go implementation, GNU-derived materials or third-party works. The licence is also exported with each recipe.
 
 ## Go API
 

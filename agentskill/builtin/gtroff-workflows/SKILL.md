@@ -1,8 +1,9 @@
 ---
 name: gtroff-workflows
 description: Choose the right gtroff workflow across direct roff editing, structural CLI tools, and optional backends, and detect installed capabilities before running multi-step documentation pipelines.
+license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   contract: "gtroff-workflows-v1"
 ---
 

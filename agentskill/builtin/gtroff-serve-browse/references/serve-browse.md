@@ -1,6 +1,6 @@
 # Serving and browsing contract v1
 
-This recipe version is 1.0.0. It expects command-inventory schemaVersion 1 and capabilities `http-server`, `manlib-index`, `read-only-sandbox`, and `desktop-viewer-launcher`.
+This recipe version is 1.1.0. It expects command-inventory schemaVersion 1 and capabilities `http-server`, `manlib-index`, `read-only-sandbox`, and `desktop-viewer-launcher`.
 
 ## Serve local manual directories
 
