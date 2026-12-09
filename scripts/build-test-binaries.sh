@@ -23,7 +23,9 @@ for module in "$@"; do
             go build -o "$output/docgen$suffix" ./cmd/docgen
             ;;
         desktop)
-            go -C desktop build -o "$output/gtroff-view$suffix" ./cmd/gtroff-view
+            # Keep the optional viewer away from the headless CLI sibling lookup.
+            mkdir -p "$output/desktop"
+            go -C desktop build -o "$output/desktop/gtroff-view$suffix" ./cmd/gtroff-view
             ;;
         script)
             go -C script build -o "$output/gtroff-tengo$suffix" ./cli

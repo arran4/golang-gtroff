@@ -96,6 +96,11 @@ func TestExecutableFlows(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			if tc.name == "view unavailable" {
+				// Do not discover a viewer installed on the developer or CI host.
+				t.Setenv("GTROFF_VIEW_BIN", "")
+				t.Setenv("PATH", work)
+			}
 			runCtx, stop := context.WithTimeout(context.Background(), 10*time.Second)
 			defer stop()
 			command := exec.CommandContext(runCtx, binary, tc.args...)

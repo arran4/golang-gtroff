@@ -52,7 +52,7 @@ func TestX11Executable(t *testing.T) {
 		if os.Getenv("GTROFF_TEST_BIN_DIR") == "" {
 			t.Fatal("provide -gui-binary or GTROFF_TEST_BIN_DIR for explicit GUI smoke")
 		}
-		binaryPath = testbinary.Path(t, "gtroff-view")
+		binaryPath = testbinary.Path(t, "desktop/gtroff-view")
 	}
 	sourcePath, e := filepath.Abs("../../../examples/man-tool.1")
 	if e != nil {

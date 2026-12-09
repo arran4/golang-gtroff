@@ -15,7 +15,7 @@ import (
 )
 
 func TestExecutableInfoDoesNotOpenDisplay(t *testing.T) {
-	path := testbinary.Path(t, "gtroff-view")
+	path := testbinary.Path(t, "desktop/gtroff-view")
 	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
 	for _, arg := range []string{"--help", "--version"} {
