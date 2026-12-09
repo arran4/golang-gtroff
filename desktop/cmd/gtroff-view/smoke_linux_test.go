@@ -18,7 +18,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arran4/golang-gtroff/internal/testbinary"
 	"github.com/arran4/golang-gtroff/renderimage"
 	"github.com/arran4/golang-gtroff/viewer"
 	"github.com/jezek/xgb"
@@ -27,7 +26,7 @@ import (
 
 var guiSmoke = flag.Bool("gui-smoke", false, "opt in to real X11 executable/input/resize smoke; requires DISPLAY and xdotool")
 var screenshot = flag.String("screenshot", "", "optional explicit filename for a genuine X11 screenshot")
-var guiBinary = flag.String("gui-binary", "", "explicit prebuilt release candidate binary; otherwise use GTROFF_TEST_BIN_DIR")
+var guiBinary = flag.String("gui-binary", "", "explicit prebuilt release candidate binary")
 
 func TestX11Executable(t *testing.T) {
 	if !*guiSmoke {
@@ -41,18 +40,12 @@ func TestX11Executable(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 	defer cancel()
-	var binaryPath string
-	if *guiBinary != "" {
-		var err error
-		binaryPath, err = filepath.Abs(*guiBinary)
-		if err != nil {
-			t.Fatal(err)
-		}
-	} else {
-		if os.Getenv("GTROFF_TEST_BIN_DIR") == "" {
-			t.Fatal("provide -gui-binary or GTROFF_TEST_BIN_DIR for explicit GUI smoke")
-		}
-		binaryPath = testbinary.Path(t, "desktop/gtroff-view")
+	if *guiBinary == "" {
+		t.Fatal("provide -gui-binary for explicit GUI smoke")
+	}
+	binaryPath, e := filepath.Abs(*guiBinary)
+	if e != nil {
+		t.Fatal(e)
 	}
 	sourcePath, e := filepath.Abs("../../../examples/man-tool.1")
 	if e != nil {

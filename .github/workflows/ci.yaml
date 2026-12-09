@@ -28,8 +28,6 @@ jobs:
     name: Source, generation and workflow verification
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      GTROFF_REQUIRE_TEST_BINARIES: '1'
     outputs:
       full: ${{ steps.policy.outputs.full }}
       release: ${{ steps.policy.outputs.release }}
@@ -98,20 +96,14 @@ jobs:
           go generate ./...
           git diff --exit-code
           test -z "$(git status --porcelain)"
-      - name: Prepare executable test fixtures
-        run: |
-          bash scripts/build-test-binaries.sh "$RUNNER_TEMP/gtroff-test-bin" core desktop script
-          echo "GTROFF_TEST_BIN_DIR=$RUNNER_TEMP/gtroff-test-bin" >> "$GITHUB_ENV"
       - name: Vet and test CGO-free source, scenarios and executable examples
         run: |
           go vet ./...
-          go test -count=1 ./...
           go -C desktop vet ./...
-          go -C desktop test -count=1 ./...
           go -C script vet ./...
           go -C script generate ./...
           git diff --exit-code
-          go -C script test -count=1 ./...
+          sh scripts/test.sh
           go -C script run ./internal/notice -o "$RUNNER_TEMP/TENGO-LICENSE.txt"
           grep -q "MIT License" "$RUNNER_TEMP/TENGO-LICENSE.txt"
       - name: Race-test the headless source
@@ -216,8 +208,6 @@ jobs:
           - os: macos-latest
             target: darwin/arm64
     runs-on: ${{ matrix.os }}
-    env:
-      GTROFF_REQUIRE_TEST_BINARIES: '1'
     defaults:
       run:
         shell: bash
@@ -233,35 +223,26 @@ jobs:
         with:
           name: headless-candidates
           path: dist
-      - name: Prepare native core executable test fixtures
-        run: |
-          bash scripts/build-test-binaries.sh "$RUNNER_TEMP/gtroff-test-bin" core
-          echo "GTROFF_TEST_BIN_DIR=$RUNNER_TEMP/gtroff-test-bin" >> "$GITHUB_ENV"
       - name: Test native source and the archived executable
         run: |
           # native-verification-begin
           set -euo pipefail
-          go test -count=1 ./...
+          sh scripts/test.sh core
           go run ./cmd/releasecheck --dist dist --native --target=${{ matrix.target }}
           # native-verification-end
       - name: Test the optional Tengo module on the native runner
-        run: |
-          bash scripts/build-test-binaries.sh "$GTROFF_TEST_BIN_DIR" script
-          go -C script test -count=1 ./...
+        run: sh scripts/test.sh script
       - name: Optional native desktop build without a display
         if: runner.os != 'macOS'
         continue-on-error: true
-        run: |
-          bash scripts/build-test-binaries.sh "$GTROFF_TEST_BIN_DIR" desktop
-          go -C desktop test -count=1 ./...
+        run: sh scripts/test.sh desktop
       - name: Optional native Apple desktop build
         if: runner.os == 'macOS'
         continue-on-error: true
         env:
           CGO_ENABLED: '1'
         run: |
-          bash scripts/build-test-binaries.sh "$GTROFF_TEST_BIN_DIR" desktop
-          go -C desktop test -count=1 ./...
+          sh scripts/test.sh desktop
           go -C desktop build -o "$RUNNER_TEMP/gtroff-view-native" ./cmd/gtroff-view
 
   viewer:

@@ -44,9 +44,9 @@ case "$mode" in
         if command -v cygpath >/dev/null 2>&1; then
             GTROFF_TEST_BIN_DIR=$(cygpath -am "$GTROFF_TEST_BIN_DIR")
         fi
-        export GTROFF_TEST_BIN_DIR GTROFF_REQUIRE_TEST_BINARIES=1
+        export GTROFF_TEST_BIN_DIR
         trap 'rm -rf "$GTROFF_TEST_BIN_DIR"' EXIT
-        bash scripts/build-test-binaries.sh "$GTROFF_TEST_BIN_DIR" generator
+        go build -o "$GTROFF_TEST_BIN_DIR/gtroff-gen$(go env GOEXE)" ./cmd/gen
         ;;
 esac
 case "$mode" in

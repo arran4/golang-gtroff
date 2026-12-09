@@ -56,8 +56,8 @@ func TestExecutableFlows(t *testing.T) {
 		stdoutContains, stderrContains string
 		json                           bool
 	}{
-		{name: "version", args: []string{"version"}, stdoutContains: "gtroff integration-test (commit abc123, built 2026-10-21)"},
-		{name: "version alias", args: []string{"--version"}, stdoutContains: "gtroff integration-test (commit abc123, built 2026-10-21)"},
+		{name: "version", args: []string{"version"}, stdoutContains: "gtroff dev (commit none, built unknown)"},
+		{name: "version alias", args: []string{"--version"}, stdoutContains: "gtroff dev (commit none, built unknown)"},
 		{name: "version extra positional", args: []string{"--version", "extra"}, code: 2, stderrContains: "version takes no arguments"},
 		{name: "version unexpected flag value", args: []string{"--version=unexpected"}, code: 2, stderrContains: "unknown flag: --version"},
 		{name: "help", args: []string{"help", "ast"}, stdoutContains: "node:ID"},
@@ -183,7 +183,7 @@ func TestExecutableFlows(t *testing.T) {
 		if len(vErr) != 0 || len(vaErr) != 0 {
 			t.Fatalf("version produced stderr: version=%q, --version=%q", vErr, vaErr)
 		}
-		expectedVersion := "gtroff integration-test (commit abc123, built 2026-10-21)\n"
+		expectedVersion := "gtroff dev (commit none, built unknown)\n"
 		if string(vOut) != expectedVersion {
 			t.Fatalf("version stdout mismatch: got %q, want %q", string(vOut), expectedVersion)
 		}
@@ -242,91 +242,6 @@ func TestExecutableFlows(t *testing.T) {
 			if len(out) == 0 {
 				t.Fatalf("help %v produced empty stdout", args)
 			}
-		}
-	})
-	t.Run("internal cli.Run compatibility parity", func(t *testing.T) {
-		var out1, err1 bytes.Buffer
-		code1 := cli.Run([]string{"version"}, cli.Environment{
-			Out: &out1, Err: &err1,
-			Build: cli.BuildInfo{Version: "integration-test", Commit: "abc123", Date: "2026-10-21"},
-		})
-		var out2, err2 bytes.Buffer
-		code2 := cli.Run([]string{"--version"}, cli.Environment{
-			Out: &out2, Err: &err2,
-			Build: cli.BuildInfo{Version: "integration-test", Commit: "abc123", Date: "2026-10-21"},
-		})
-		if code1 != 0 || code2 != 0 {
-			t.Fatalf("cli.Run version non-zero: %d, %d", code1, code2)
-		}
-		if out1.String() != out2.String() {
-			t.Fatalf("cli.Run version mismatch:\n%s\nvs\n%s", out1.String(), out2.String())
-		}
-
-		var hOut1, hErr1 bytes.Buffer
-		hCode1 := cli.Run([]string{"help", "image", "generate"}, cli.Environment{Out: &hOut1, Err: &hErr1})
-		var hOut2, hErr2 bytes.Buffer
-		hCode2 := cli.Run([]string{"image", "generate", "--help"}, cli.Environment{Out: &hOut2, Err: &hErr2})
-		if hCode1 != 0 || hCode2 != 0 {
-			t.Fatalf("cli.Run help image generate non-zero: %d, %d", hCode1, hCode2)
-		}
-		if hOut1.String() != hOut2.String() {
-			t.Fatalf("cli.Run help image generate mismatch:\n%s\nvs\n%s", hOut1.String(), hOut2.String())
-		}
-	})
-	t.Run("HTML atomic output preserves failed destinations and source", func(t *testing.T) {
-		execute := func(args []string, input string) (int, string, string) {
-			runCtx, stop := context.WithTimeout(context.Background(), 10*time.Second)
-			defer stop()
-			c := exec.CommandContext(runCtx, binary, args...)
-			c.Dir = work
-			c.Stdin = strings.NewReader(input)
-			var out, stderr bytes.Buffer
-			c.Stdout = &out
-			c.Stderr = &stderr
-			err := c.Run()
-			code := 0
-			if err != nil {
-				var e *exec.ExitError
-				if !errors.As(err, &e) {
-					t.Fatal(err)
-				}
-				code = e.ExitCode()
-			}
-			return code, out.String(), stderr.String()
-		}
-		if code, out, stderr := execute([]string{"render", "-o", "page.html", "my page.1"}, ""); code != 0 || out != "" || stderr != "" {
-			t.Fatalf("atomic output code=%d stderr=%s", code, stderr)
-		}
-		saved, err := os.ReadFile(filepath.Join(work, "page.html"))
-		if err != nil || !bytes.HasPrefix(saved, []byte("<!doctype html>")) {
-			t.Fatal("no standalone HTML file")
-		}
-		if code, _, _ := execute([]string{"render", "--strict", "-o", "page.html"}, ".CUSTOM unsafe\n"); code != 1 {
-			t.Fatal("strict render did not fail")
-		}
-		again, err := os.ReadFile(filepath.Join(work, "page.html"))
-		if err != nil || !bytes.Equal(saved, again) {
-			t.Fatal("strict failure damaged existing output")
-		}
-		if code, _, _ := execute([]string{"render", "-o", "my page.1", "my page.1"}, ""); code != 3 {
-			t.Fatal("source replacement not rejected")
-		}
-		if runtime.GOOS != "windows" {
-			weird := filepath.Join(work, "<stdin>")
-			if err := os.WriteFile(weird, source, 0600); err != nil {
-				t.Fatal(err)
-			}
-			if code, _, _ := execute([]string{"render", "-o", "<stdin>", "<stdin>"}, ""); code != 3 {
-				t.Fatal("a real file named <stdin> bypassed source protection")
-			}
-			retained, err := os.ReadFile(weird)
-			if err != nil || !bytes.Equal(retained, source) {
-				t.Fatal("named source lost through stdin label collision")
-			}
-		}
-		unchanged, err := os.ReadFile(filepath.Join(work, "my page.1"))
-		if err != nil || !bytes.Equal(source, unchanged) {
-			t.Fatal("source file was overwritten")
 		}
 	})
 	t.Run("conversion atomic file loop", func(t *testing.T) {
@@ -535,6 +450,95 @@ func TestExecutableFlows(t *testing.T) {
 	})
 	t.Run("README quickstart fences", func(t *testing.T) { smokeReadme(t, binary) })
 
+}
+
+func TestCLICompatibilityParity(t *testing.T) {
+	var out1, err1 bytes.Buffer
+	code1 := cli.Run([]string{"version"}, cli.Environment{
+		Out: &out1, Err: &err1,
+		Build: cli.BuildInfo{Version: "integration-test", Commit: "abc123", Date: "2026-10-21"},
+	})
+	var out2, err2 bytes.Buffer
+	code2 := cli.Run([]string{"--version"}, cli.Environment{
+		Out: &out2, Err: &err2,
+		Build: cli.BuildInfo{Version: "integration-test", Commit: "abc123", Date: "2026-10-21"},
+	})
+	if code1 != 0 || code2 != 0 {
+		t.Fatalf("cli.Run version non-zero: %d, %d", code1, code2)
+	}
+	if want := "gtroff integration-test (commit abc123, built 2026-10-21)\n"; out1.String() != want {
+		t.Fatalf("injected version output: got %q, want %q", out1.String(), want)
+	}
+	if out1.String() != out2.String() {
+		t.Fatalf("cli.Run version mismatch:\n%s\nvs\n%s", out1.String(), out2.String())
+	}
+
+	var hOut1, hErr1 bytes.Buffer
+	hCode1 := cli.Run([]string{"help", "image", "generate"}, cli.Environment{Out: &hOut1, Err: &hErr1})
+	var hOut2, hErr2 bytes.Buffer
+	hCode2 := cli.Run([]string{"image", "generate", "--help"}, cli.Environment{Out: &hOut2, Err: &hErr2})
+	if hCode1 != 0 || hCode2 != 0 {
+		t.Fatalf("cli.Run help image generate non-zero: %d, %d", hCode1, hCode2)
+	}
+	if hOut1.String() != hOut2.String() {
+		t.Fatalf("cli.Run help image generate mismatch:\n%s\nvs\n%s", hOut1.String(), hOut2.String())
+	}
+})
+t.Run("HTML atomic output preserves failed destinations and source", func(t *testing.T) {
+	execute := func(args []string, input string) (int, string, string) {
+		runCtx, stop := context.WithTimeout(context.Background(), 10*time.Second)
+		defer stop()
+		c := exec.CommandContext(runCtx, binary, args...)
+		c.Dir = work
+		c.Stdin = strings.NewReader(input)
+		var out, stderr bytes.Buffer
+		c.Stdout = &out
+		c.Stderr = &stderr
+		err := c.Run()
+		code := 0
+		if err != nil {
+			var e *exec.ExitError
+			if !errors.As(err, &e) {
+				t.Fatal(err)
+			}
+			code = e.ExitCode()
+		}
+		return code, out.String(), stderr.String()
+	}
+	if code, out, stderr := execute([]string{"render", "-o", "page.html", "my page.1"}, ""); code != 0 || out != "" || stderr != "" {
+		t.Fatalf("atomic output code=%d stderr=%s", code, stderr)
+	}
+	saved, err := os.ReadFile(filepath.Join(work, "page.html"))
+	if err != nil || !bytes.HasPrefix(saved, []byte("<!doctype html>")) {
+		t.Fatal("no standalone HTML file")
+	}
+	if code, _, _ := execute([]string{"render", "--strict", "-o", "page.html"}, ".CUSTOM unsafe\n"); code != 1 {
+		t.Fatal("strict render did not fail")
+	}
+	again, err := os.ReadFile(filepath.Join(work, "page.html"))
+	if err != nil || !bytes.Equal(saved, again) {
+		t.Fatal("strict failure damaged existing output")
+	}
+	if code, _, _ := execute([]string{"render", "-o", "my page.1", "my page.1"}, ""); code != 3 {
+		t.Fatal("source replacement not rejected")
+	}
+	if runtime.GOOS != "windows" {
+		weird := filepath.Join(work, "<stdin>")
+		if err := os.WriteFile(weird, source, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if code, _, _ := execute([]string{"render", "-o", "<stdin>", "<stdin>"}, ""); code != 3 {
+			t.Fatal("a real file named <stdin> bypassed source protection")
+		}
+		retained, err := os.ReadFile(weird)
+		if err != nil || !bytes.Equal(retained, source) {
+			t.Fatal("named source lost through stdin label collision")
+		}
+	}
+	unchanged, err := os.ReadFile(filepath.Join(work, "my page.1"))
+	if err != nil || !bytes.Equal(source, unchanged) {
+		t.Fatal("source file was overwritten")
+	}
 }
 
 // Only explicitly marked shell fences run. Commands are passed as argv, with

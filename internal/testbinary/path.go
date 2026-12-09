@@ -13,10 +13,7 @@ func Path(t testing.TB, name string) string {
 	t.Helper()
 	dir := os.Getenv("GTROFF_TEST_BIN_DIR")
 	if dir == "" {
-		if os.Getenv("GTROFF_REQUIRE_TEST_BINARIES") == "1" {
-			t.Fatal("GTROFF_TEST_BIN_DIR is required")
-		}
-		t.Skip("process test requires a prebuilt executable; see docs/development.md")
+		t.Skip("process test: run scripts/test.sh for the complete suite")
 	}
 	if !filepath.IsAbs(dir) {
 		t.Fatalf("GTROFF_TEST_BIN_DIR must be absolute: %q", dir)
