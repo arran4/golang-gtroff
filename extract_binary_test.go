@@ -7,26 +7,18 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/arran4/golang-gtroff/extract"
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 	"github.com/arran4/golang-gtroff/query"
 	"github.com/arran4/golang-gtroff/source"
 )
 
 func TestExtractExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build extract: %v %s", err, out)
-	}
+	binary := testbinary.Path(t, "gtroff")
 	main := filepath.Join(dir, "main.1")
 	child := filepath.Join(dir, "child.roff")
 	page := ".TH TOOL 1\n.SH ENVIRONMENT\n.so child.roff\n"

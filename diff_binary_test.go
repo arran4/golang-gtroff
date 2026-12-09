@@ -7,25 +7,17 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/arran4/golang-gtroff/docdiff"
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 	"github.com/arran4/golang-gtroff/source"
 )
 
 func TestDiffExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build diff: %v %s", err, out)
-	}
+	binary := testbinary.Path(t, "gtroff")
 	header := ".TH TOOL 1\n.SH ENVIRONMENT\n"
 	for name, data := range map[string]string{"old.1": header + ".TP\n.B HOME\nOld.\n", "new.1": header + ".TP\n.B HOME\nNew.\n", "format.1": ".TH \"TOOL\" \"1\"\n.SH ENVIRONMENT\n.TP 8\n\\fBHOME\\fR\nOld.\n", "before/main.1": header + ".so body.roff\n", "after/main.1": header + ".so body.roff\n", "before/body.roff": ".TP\n.B HOME\nOld.\n", "after/body.roff": ".TP\n.B HOME\nNew.\n"} {
 		path := filepath.Join(dir, name)

@@ -23,30 +23,14 @@ import (
 	"github.com/arran4/golang-gtroff/cmd"
 	"github.com/arran4/golang-gtroff/fontset"
 	"github.com/arran4/golang-gtroff/internal/cli"
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 // This deliberately exercises the built executable: real argument parsing,
 // process streams, exit statuses and the filesystem adapter in main.
 func TestExecutableFlows(t *testing.T) {
 	work := t.TempDir()
-	binary := filepath.Join(work, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	// A cold native build can take considerably longer than a CLI invocation.
-	buildCtx, cancelBuild := context.WithTimeout(t.Context(), 3*time.Minute)
-	defer cancelBuild()
-	build := exec.CommandContext(buildCtx, "go", "build", "-trimpath", "-ldflags", "-X main.version=integration-test -X main.commit=abc123 -X main.date=2026-10-21", "-o", binary, ".")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	out, err := build.CombinedOutput()
-	buildContextErr := buildCtx.Err()
-	cancelBuild()
-	if buildContextErr != nil {
-		t.Fatalf("build executable: %v (command error: %v)\n%s", buildContextErr, err, out)
-	}
-	if err != nil {
-		t.Fatalf("build executable: %v\n%s", err, out)
-	}
+	binary := testbinary.Path(t, "gtroff")
 	source, err := os.ReadFile(filepath.Join("..", "..", "examples", "man-tool.1"))
 	if err != nil {
 		t.Fatal(err)

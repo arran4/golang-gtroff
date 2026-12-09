@@ -10,24 +10,17 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strconv"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 func TestSelfContainedScriptExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, ".")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if b, e := build.CombinedOutput(); e != nil {
-		t.Fatalf("build: %v %s", e, b)
-	}
+	binary := testbinary.Path(t, "gtroff-tengo")
 	main, child, program := filepath.Join(dir, "main.1"), filepath.Join(dir, "child"), filepath.Join(dir, "program.tengo")
 	originalRoot := ".SH ENVIRONMENT\n.so child\n"
 	originalChild := ".\\\" comment\r\n.UNKNOWN retained\r\n.TP\r\n.B TOOL_HOME\r\nOld directory.\r\n\xff\r\n"

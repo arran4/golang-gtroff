@@ -5,26 +5,19 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"testing"
 	"time"
+
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 func TestDocumentationGeneratorProcess(t *testing.T) {
 	work := t.TempDir()
-	binary := filepath.Join(t.TempDir(), "docgen")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
-	defer cancel()
-	build := exec.CommandContext(ctx, "go", "build", "-o", binary, ".")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build docgen: %v\n%s", err, out)
-	}
+	binary := testbinary.Path(t, "docgen")
 	run := func(wantSuccess bool, args ...string) {
 		t.Helper()
+		ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+		defer cancel()
 		cmd := exec.CommandContext(ctx, binary, args...)
 		cmd.Dir = work
 		out, err := cmd.CombinedOutput()

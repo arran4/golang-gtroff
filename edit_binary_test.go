@@ -5,22 +5,15 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
+
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 func TestEditExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if b, e := build.CombinedOutput(); e != nil {
-		t.Fatalf("build edit: %v %s", e, b)
-	}
+	binary := testbinary.Path(t, "gtroff")
 	run := func(args []string, input string, want int) string {
 		t.Helper()
 		c := exec.Command(binary, args...)

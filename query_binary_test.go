@@ -6,24 +6,16 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 	"github.com/arran4/golang-gtroff/query"
 )
 
 func TestQueryExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build query executable: %v %s", err, out)
-	}
+	binary := testbinary.Path(t, "gtroff")
 	for name, data := range map[string]string{"main.1": ".SH ENVIRONMENT\n.so terms\n", "terms": ".TP\n.B TOOL_HOME\nDirectory.\n"} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0600); err != nil {
 			t.Fatal(err)

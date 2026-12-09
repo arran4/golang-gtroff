@@ -39,6 +39,17 @@ esac
 cd "$root"
 export CGO_ENABLED=0
 case "$mode" in
+    smoke|generator)
+        GTROFF_TEST_BIN_DIR=$(mktemp -d)
+        if command -v cygpath >/dev/null 2>&1; then
+            GTROFF_TEST_BIN_DIR=$(cygpath -am "$GTROFF_TEST_BIN_DIR")
+        fi
+        export GTROFF_TEST_BIN_DIR GTROFF_REQUIRE_TEST_BINARIES=1
+        trap 'rm -rf "$GTROFF_TEST_BIN_DIR"' EXIT
+        bash scripts/build-test-binaries.sh "$GTROFF_TEST_BIN_DIR" generator
+        ;;
+esac
+case "$mode" in
     list) go test ./... -run '^$' -list '^Benchmark' ;;
     smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
     parser|generator)

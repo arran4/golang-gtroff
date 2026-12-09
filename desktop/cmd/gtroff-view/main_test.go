@@ -6,25 +6,18 @@ import (
 	"errors"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"runtime"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 func TestExecutableInfoDoesNotOpenDisplay(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	path := testbinary.Path(t, "gtroff-view")
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
-	path := filepath.Join(t.TempDir(), "gtroff-view")
-	if runtime.GOOS == "windows" {
-		path += ".exe"
-	}
-	build := exec.CommandContext(ctx, "go", "build", "-o", path, ".")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, e := build.CombinedOutput(); e != nil {
-		t.Fatal(e, string(out))
-	}
 	for _, arg := range []string{"--help", "--version"} {
 		cmd := exec.CommandContext(ctx, path, arg)
 		cmd.Env = append(os.Environ(), "DISPLAY=")

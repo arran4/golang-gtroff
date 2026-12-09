@@ -5,27 +5,20 @@ package groff_test
 import (
 	"os"
 	"os/exec"
-	"path/filepath"
 	"runtime"
 	"strconv"
 	"testing"
+
+	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 // BenchmarkGeneratorCheck measures the compiled generator's complete read-only
 // CLI pipeline, including process startup, normalize/render/gofmt and disk reads.
-// Binary compilation is outside timing. B/op and allocs/op describe the parent
+// The executable is prepared externally. B/op and allocs/op describe the parent
 // command scaffolding, NOT allocations in the generator child. In-process
 // generator-argument grammar allocations are measured separately.
 func BenchmarkGeneratorCheck(b *testing.B) {
-	binary := filepath.Join(b.TempDir(), "gtroff-gen")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.CommandContext(b.Context(), "go", "build", "-o", binary, "./cmd/gen")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if output, e := build.CombinedOutput(); e != nil {
-		b.Fatalf("build generator: %v\n%s", e, output)
-	}
+	binary := testbinary.Path(b, "gtroff-gen")
 	generatorEnv := append(os.Environ(), "GOMAXPROCS="+strconv.Itoa(runtime.GOMAXPROCS(0)))
 	check := func() ([]byte, error) {
 		command := exec.CommandContext(b.Context(), binary, "-check")
