@@ -1,6 +1,6 @@
-//go:build !js
+//go:build integration && !js
 
-package groff_test
+package integration
 
 import (
 	"os"
@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"strconv"
 	"testing"
-
-	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 // BenchmarkGeneratorCheck measures the compiled generator's complete read-only
@@ -18,10 +16,14 @@ import (
 // command scaffolding, NOT allocations in the generator child. In-process
 // generator-argument grammar allocations are measured separately.
 func BenchmarkGeneratorCheck(b *testing.B) {
-	binary := testbinary.Path(b, "gtroff-gen")
+	binary := *generatorBinary
+	if binary == "" {
+		b.Fatal("provide -generator with the prebuilt executable")
+	}
 	generatorEnv := append(os.Environ(), "GOMAXPROCS="+strconv.Itoa(runtime.GOMAXPROCS(0)))
 	check := func() ([]byte, error) {
 		command := exec.CommandContext(b.Context(), binary, "-check")
+		command.Dir = ".."
 		command.Env = generatorEnv
 		return command.CombinedOutput()
 	}

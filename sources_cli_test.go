@@ -4,17 +4,15 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/internal/testbinary"
+	"github.com/arran4/golang-gtroff/internal/cli"
 )
 
-func TestSourcesExecutable(t *testing.T) {
+func TestSourcesCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := testbinary.Path(t, "gtroff")
 	for name, data := range map[string]string{"main.1": ".so child\n", "child": ".TP\n.B TOOL_HOME\nDirectory.\n", "broken.1": ".so missing\n"} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0600); err != nil {
 			t.Fatal(err)
@@ -34,20 +32,8 @@ func TestSourcesExecutable(t *testing.T) {
 		{name: "strict missing", args: []string{"sources", "--strict", filepath.Join(dir, "broken.1")}, files: 1, exit: 1, state: "missing"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			command := exec.Command(binary, tc.args...)
-			command.Stdin = strings.NewReader(tc.input)
 			var out, stderr bytes.Buffer
-			command.Stdout = &out
-			command.Stderr = &stderr
-			err := command.Run()
-			exit := 0
-			if err != nil {
-				if e, ok := err.(*exec.ExitError); ok {
-					exit = e.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
-			}
+			exit := cli.Run(tc.args, cli.ProcessEnvironment(t.Context(), strings.NewReader(tc.input), &out, &stderr, cli.BuildInfo{}))
 			if exit != tc.exit || stderr.Len() != 0 {
 				t.Fatalf("exit %d stderr %s", exit, stderr.String())
 			}

@@ -3,33 +3,19 @@ package groff_test
 import (
 	"bytes"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/internal/testbinary"
+	"github.com/arran4/golang-gtroff/internal/cli"
 )
 
-func TestEditExecutable(t *testing.T) {
+func TestEditCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := testbinary.Path(t, "gtroff")
 	run := func(args []string, input string, want int) string {
 		t.Helper()
-		c := exec.Command(binary, args...)
-		c.Stdin = strings.NewReader(input)
 		var out, stderr bytes.Buffer
-		c.Stdout = &out
-		c.Stderr = &stderr
-		e := c.Run()
-		code := 0
-		if e != nil {
-			if exit, ok := e.(*exec.ExitError); ok {
-				code = exit.ExitCode()
-			} else {
-				t.Fatal(e)
-			}
-		}
+		code := cli.Run(args, cli.ProcessEnvironment(t.Context(), strings.NewReader(input), &out, &stderr, cli.BuildInfo{}))
 		if code != want {
 			t.Fatalf("%v: exit %d want %d: %s %s", args, code, want, out.String(), stderr.String())
 		}

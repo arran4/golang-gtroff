@@ -5,19 +5,17 @@ import (
 	"context"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/arran4/golang-gtroff/docdiff"
-	"github.com/arran4/golang-gtroff/internal/testbinary"
+	"github.com/arran4/golang-gtroff/internal/cli"
 	"github.com/arran4/golang-gtroff/source"
 )
 
-func TestDiffExecutable(t *testing.T) {
+func TestDiffCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := testbinary.Path(t, "gtroff")
 	header := ".TH TOOL 1\n.SH ENVIRONMENT\n"
 	for name, data := range map[string]string{"old.1": header + ".TP\n.B HOME\nOld.\n", "new.1": header + ".TP\n.B HOME\nNew.\n", "format.1": ".TH \"TOOL\" \"1\"\n.SH ENVIRONMENT\n.TP 8\n\\fBHOME\\fR\nOld.\n", "before/main.1": header + ".so body.roff\n", "after/main.1": header + ".so body.roff\n", "before/body.roff": ".TP\n.B HOME\nOld.\n", "after/body.roff": ".TP\n.B HOME\nNew.\n"} {
 		path := filepath.Join(dir, name)
@@ -45,20 +43,8 @@ func TestDiffExecutable(t *testing.T) {
 		{name: "strict", args: []string{"diff", "--format", "json", "--strict", "--no-includes", filepath.Join(dir, "before/main.1"), filepath.Join(dir, "after/main.1")}, exit: 1, complete: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			command := exec.Command(binary, tc.args...)
-			command.Stdin = strings.NewReader(tc.stdin)
 			var out, stderr bytes.Buffer
-			command.Stdout = &out
-			command.Stderr = &stderr
-			err := command.Run()
-			exit := 0
-			if err != nil {
-				if e, ok := err.(*exec.ExitError); ok {
-					exit = e.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
-			}
+			exit := cli.Run(tc.args, cli.ProcessEnvironment(t.Context(), strings.NewReader(tc.stdin), &out, &stderr, cli.BuildInfo{}))
 			if exit != tc.exit {
 				t.Fatalf("exit %d want %d: %s\n%s", exit, tc.exit, stderr.String(), out.String())
 			}

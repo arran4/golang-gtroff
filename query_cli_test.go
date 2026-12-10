@@ -4,18 +4,16 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/internal/testbinary"
+	"github.com/arran4/golang-gtroff/internal/cli"
 	"github.com/arran4/golang-gtroff/query"
 )
 
-func TestQueryExecutable(t *testing.T) {
+func TestQueryCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := testbinary.Path(t, "gtroff")
 	for name, data := range map[string]string{"main.1": ".SH ENVIRONMENT\n.so terms\n", "terms": ".TP\n.B TOOL_HOME\nDirectory.\n"} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0600); err != nil {
 			t.Fatal(err)
@@ -35,20 +33,8 @@ func TestQueryExecutable(t *testing.T) {
 		{name: "limit", args: []string{"query", "--max-results", "1", `paragraph`}, stdin: "one\n.PP\ntwo\n", count: 1, exit: 3},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			command := exec.Command(binary, tc.args...)
-			command.Stdin = strings.NewReader(tc.stdin)
 			var out, stderr bytes.Buffer
-			command.Stdout = &out
-			command.Stderr = &stderr
-			err := command.Run()
-			exit := 0
-			if err != nil {
-				if e, ok := err.(*exec.ExitError); ok {
-					exit = e.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
-			}
+			exit := cli.Run(tc.args, cli.ProcessEnvironment(t.Context(), strings.NewReader(tc.stdin), &out, &stderr, cli.BuildInfo{}))
 			if exit != tc.exit {
 				t.Fatalf("exit %d want %d: %s", exit, tc.exit, stderr.String())
 			}

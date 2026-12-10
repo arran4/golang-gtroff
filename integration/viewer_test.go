@@ -1,4 +1,6 @@
-package main
+//go:build integration && !js
+
+package integration
 
 import (
 	"bytes"
@@ -10,12 +12,13 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 func TestExecutableInfoDoesNotOpenDisplay(t *testing.T) {
-	path := testbinary.Path(t, "desktop/gtroff-view")
+	path := *viewerBinary
+	if path == "" {
+		t.Fatal("provide -viewer with the prebuilt executable")
+	}
 	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
 	for _, arg := range []string{"--help", "--version"} {

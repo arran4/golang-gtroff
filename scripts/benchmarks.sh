@@ -40,17 +40,548 @@ cd "$root"
 export CGO_ENABLED=0
 case "$mode" in
     smoke|generator)
-        GTROFF_TEST_BIN_DIR=$(mktemp -d)
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+        bin=$tmp
         if command -v cygpath >/dev/null 2>&1; then
-            GTROFF_TEST_BIN_DIR=$(cygpath -am "$GTROFF_TEST_BIN_DIR")
+            bin=$(cygpath -am "$tmp")
         fi
-        export GTROFF_TEST_BIN_DIR
-        trap 'rm -rf "$GTROFF_TEST_BIN_DIR"' EXIT
-        go build -o "$GTROFF_TEST_BIN_DIR/gtroff-gen$(go env GOEXE)" ./cmd/gen
+        generator="$bin/gtroff-gen$(go env GOEXE)"
+        go build -o "$generator" ./cmd/gen
         ;;
 esac
 case "$mode" in
-    list) go test ./... -run '^$' -list '^Benchmark' ;;
+    list)
+        go test ./... -run '^
+    smoke)
+        go test . -run '^
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1
+        go test -tags integration ./integration -run '^
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1 -args -generator "$generator"
+        ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        if [ "$mode" = generator ]; then
+            go test -tags integration ./integration -run '^        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1
+        go test -tags integration ./integration -run '^
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1 -args -generator "$generator"
+        ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench '^BenchmarkGeneratorCheck        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1
+        go test -tags integration ./integration -run '^
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1 -args -generator "$generator"
+        ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1 -args -generator "$generator"
+        fi
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1
+        go test -tags integration ./integration -run '^
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -bench . -benchmem -benchtime=1x -count=1 -args -generator "$generator"
+        ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        go test -tags integration ./integration -run '^
+    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    parser|generator)
+        pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
+        if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
+        git rev-parse HEAD >&2
+        go version >&2
+        go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        ;;
+    profile)
+        go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"
+        go tool pprof -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.cpu"
+        go tool pprof -alloc_space -top "$dir/gtroff-bench.test" "$dir/gtroff-ast.mem"
+        ;;
+esac
+ -list '^Benchmark'
+        ;;
     smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
     parser|generator)
         pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'

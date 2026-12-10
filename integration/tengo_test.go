@@ -1,6 +1,6 @@
-//go:build !js
+//go:build integration && !js
 
-package main
+package integration
 
 import (
 	"bufio"
@@ -14,13 +14,14 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/arran4/golang-gtroff/internal/testbinary"
 )
 
 func TestSelfContainedScriptExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := testbinary.Path(t, "gtroff-tengo")
+	binary := *tengoBinary
+	if binary == "" {
+		t.Fatal("provide -tengo with the prebuilt executable")
+	}
 	main, child, program := filepath.Join(dir, "main.1"), filepath.Join(dir, "child"), filepath.Join(dir, "program.tengo")
 	originalRoot := ".SH ENVIRONMENT\n.so child\n"
 	originalChild := ".\\\" comment\r\n.UNKNOWN retained\r\n.TP\r\n.B TOOL_HOME\r\nOld directory.\r\n\xff\r\n"
@@ -120,7 +121,7 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 	if !strings.Contains(out, "TOOL_HOME") {
 		t.Fatal(out)
 	}
-	fixture, e := os.ReadFile(filepath.Join("..", "..", "testdata", "environ_snippet.7"))
+	fixture, e := os.ReadFile(filepath.Join("..", "testdata", "environ_snippet.7"))
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -133,12 +134,12 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 	}
 	check(real, string(fixture))
 	for _, example := range []string{"inspect", "functional", "transform"} {
-		code, e := os.ReadFile(filepath.Join("..", "examples", example+".tengo"))
+		code, e := os.ReadFile(filepath.Join("..", "script", "examples", example+".tengo"))
 		if e != nil {
 			t.Fatal(e)
 		}
 		write(program, string(code))
-		page, e := os.ReadFile(filepath.Join("..", "examples", "environment.1"))
+		page, e := os.ReadFile(filepath.Join("..", "script", "examples", "environment.1"))
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -155,7 +156,7 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 		check(main, string(page))
 	}
 	created := filepath.Join(dir, "new.1")
-	code, e := os.ReadFile(filepath.Join("..", "examples", "create.tengo"))
+	code, e := os.ReadFile(filepath.Join("..", "script", "examples", "create.tengo"))
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -187,7 +188,7 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 	check(real, string(fixture))
 	run([]string{"script", "--repl", "-"}, "", 2)
 
-	sessionExample, e := os.ReadFile(filepath.Join("..", "examples", "session.tengo"))
+	sessionExample, e := os.ReadFile(filepath.Join("..", "script", "examples", "session.tengo"))
 	if e != nil {
 		t.Fatal(e)
 	}
