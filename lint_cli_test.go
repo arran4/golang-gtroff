@@ -4,26 +4,16 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
+	"github.com/arran4/golang-gtroff/internal/cli"
 	"github.com/arran4/golang-gtroff/lint"
 )
 
-func TestLintExecutable(t *testing.T) {
+func TestLintCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if output, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build lint: %v %s", err, output)
-	}
 	good := ".TH TOOL 1\n.SH NAME\ntool \\- example\n.SH SYNOPSIS\n.B tool\n.SH DESCRIPTION\nDescription.\n"
 	for name, data := range map[string]string{"main.1": ".TH TOOL 1\n.so body.roff\n", "body.roff": strings.SplitN(good, "\n", 2)[1], "other.1": strings.Replace(good, "TOOL", "OTHER", 1), "refs.1": good + ".MR other 1\n.MR absent 3\n", "policy.json": `{"schemaVersion":1,"policy":{"requiredSections":[]}}`} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0600); err != nil {
@@ -49,20 +39,8 @@ func TestLintExecutable(t *testing.T) {
 		{name: "collection resource", args: []string{"lint", "--format", "json", "--max-files", "1", filepath.Join(dir, "other.1"), filepath.Join(dir, "other.1")}, docs: 2, sources: 1, exit: 3},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			command := exec.Command(binary, tc.args...)
-			command.Stdin = strings.NewReader(tc.input)
 			var out, stderr bytes.Buffer
-			command.Stdout = &out
-			command.Stderr = &stderr
-			err := command.Run()
-			exit := 0
-			if err != nil {
-				if e, ok := err.(*exec.ExitError); ok {
-					exit = e.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
-			}
+			exit := cli.Run(tc.args, cli.ProcessEnvironment(t.Context(), strings.NewReader(tc.input), &out, &stderr, cli.BuildInfo{}))
 			if exit != tc.exit {
 				t.Fatalf("exit %d want %d: %s\n%s", exit, tc.exit, stderr.String(), out.String())
 			}

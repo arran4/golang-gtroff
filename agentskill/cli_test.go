@@ -6,41 +6,20 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/arran4/golang-gtroff/agentskill"
+	"github.com/arran4/golang-gtroff/internal/cli"
 )
 
-func TestSkillsExecutable(t *testing.T) {
+func TestSkillsCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "../cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if b, e := build.CombinedOutput(); e != nil {
-		t.Fatal(e, string(b))
-	}
 	run := func(args []string, want int) []byte {
 		t.Helper()
-		c := exec.Command(binary, args...)
 		var out, stderr bytes.Buffer
-		c.Stdout = &out
-		c.Stderr = &stderr
-		e := c.Run()
-		code := 0
-		if e != nil {
-			if exit, ok := e.(*exec.ExitError); ok {
-				code = exit.ExitCode()
-			} else {
-				t.Fatal(e)
-			}
-		}
+		code := cli.Run(args, cli.ProcessEnvironment(t.Context(), strings.NewReader(""), &out, &stderr, cli.BuildInfo{}))
 		if code != want {
 			t.Fatal(args, code, stderr.String(), out.String())
 		}
