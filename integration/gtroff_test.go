@@ -102,7 +102,7 @@ func TestExecutableFlows(t *testing.T) {
 		{name: "query dispatch", args: []string{"query", "definition > term"}, stdin: ".TP\n.B HOME\nDirectory.\n", json: true, stdoutContains: "\"query\""},
 		{name: "extract dispatch", args: []string{"extract", "--format", "json", "definition"}, stdin: ".TP\n.B HOME\nDirectory.\n", json: true, stdoutContains: "\"extract\""},
 		{name: "diff dispatch", args: []string{"diff", "--format", "json", "my page.1", "my page.1"}, json: true, stdoutContains: "\"diff\""},
-		{name: "lint dispatch", args: []string{"lint", "--format", "json", "my page.1"}, json: true, stdoutContains: "\"lint\""},
+		{name: "lint dispatch", args: []string{"lint", "--format", "json"}, stdin: ".TH TOOL 1\n.SH NAME\ntool \\- example\n.SH SYNOPSIS\n.B tool\n.SH DESCRIPTION\nDescription.\n", json: true, stdoutContains: "\"lint\""},
 		{name: "edit dispatch", args: []string{"edit", "--operation", "replace-source", "--text", "new", "--format", "raw"}, stdin: "old\n", stdoutContains: "new"},
 		{name: "skills dispatch", args: []string{"skills", "list", "--format", "json"}, json: true, stdoutContains: "\"skills\""},
 	}
@@ -615,4 +615,3 @@ func smokeReadme(t *testing.T, binary string) {
 		t.Fatal("README pagination did not produce numbered pages", err)
 	}
 }
-
