@@ -4,7 +4,7 @@ skills-list-text: portable skills discovery/export policy.
 -- stdout.txt --
 gtroff-author-convert 1.1.0 sha256:1a708b7331ce799910720e38aafa81e097e29f09f418e95f2eb76dcfc7367e0d
 gtroff-diff 1.1.0 sha256:1ab075de8b5dc4cc475699cf606c33712f1e39b9627b1a77e579e420107be53c
-gtroff-edit 1.1.0 sha256:043d1756f06aba67d2186010e3800c53d1a3c516ea9a09257b3e9a1bcf887771
+gtroff-edit 1.1.1 sha256:4ce5532e81e3e7483019c23531d3c36068809a17e7b3cf5e3a796f63929bcaa7
 gtroff-inspect-lint 1.1.0 sha256:8acb405cf4f5a94e4c6f84cc3ebf3165d90d6e4fb28f3c4324c65565e6b4ecfa
 gtroff-query-extract 1.1.0 sha256:e5b03487956da54b83ee106e8faf8faa797ab6981e31ab83897eb9e78680c273
 gtroff-serve-browse 1.1.0 sha256:6acef8b3082a7cefdadadc748bffc19baa333a266cceb1b7c3992249137c5382

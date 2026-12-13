@@ -29,9 +29,9 @@ New section/definition helpers return a handle to the appended element.
 `opts` accepts one explicit restriction: `{all:true}`, `{nth:1}`, `{from:1,to:3}`
 or `{firstN:2}`. Indices are one-based. A standalone `{rewrite:true}` authorizes
 canonical replacement of a complex description and still requires a unique
-target. Explicit all/range/firstN makes a collection operation intentional;
-`--strict` still requires exactly one match and rejects diagnostics. Unknown
-options, conflicting restrictions and invalid argument counts/types fail.
+target. Explicit `all`/`range`/`firstN` authorizes multi-target selection even
+under `--strict`; `--strict` rejects source diagnostics. Unknown options,
+conflicting restrictions and invalid argument counts/types fail.
 
 Errors include invalid argument/selector, no current document, missing or
 ambiguous selection, stale handle, denied capability, invalid replacement,
@@ -89,7 +89,7 @@ included-file ownership checks also apply.
 | `doc.insert_roff_before(target, roff)` / `doc.insert_roff_after(target, roff)` | Insert raw fragment around target; returns patch count | `doc.insert_roff_before("section[name=NOTES]", ".PP\nNotice.\n")` |
 | `doc.replace_roff(target, roff)` | Replace exact selected span with a raw fragment; returns patch count | `doc.replace_roff("paragraph[text*=Old]", "New text.\n")` |
 | `doc.find_replace_roff(target, find, replacement[, opts])` | Replace nonempty exact byte substring within selected spans; returns patch count | `doc.find_replace_roff("source", "old/path", "new/path")` |
-| `doc.edit(command)` | Advanced [editor command map](edit.md); returns patch count | `doc.edit({selector:"definition", operation:"replace-description",text:"Shared.",restrict:{all:true}})`; retains the advanced editor's non-strict broadcast/no-match diagnostics |
+| `doc.edit(command)` | Advanced [editor command map](edit.md); returns patch count | `doc.edit({selector:"definition", operation:"replace-description",text:"Shared.",restrict:{all:true}})`; requires one target by default or explicit `restrict` |
 
 Raw replacement/deletion invalidates existing handles, even if a later element
 has the same name. `doc.select` generic handles are snapshot-scoped and become

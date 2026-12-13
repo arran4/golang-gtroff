@@ -29,7 +29,8 @@ var (
 // Options bounds a working document. Source configures reparsing using ONLY
 // captured files: its FS and Strict fields are ignored (use Options.Strict). Registry must remain unchanged while this
 // working document is in use. Nonpositive budgets select defaults. Strict
-// requires exactly one selected match after restrictions and rejects diagnostics.
+// rejects existing and newly introduced parser/include diagnostics; it does not
+// restrict explicitly authorized multi-target selections.
 type Options struct {
 	Source                                     source.Options
 	Strict, IncludeEdits                       bool
@@ -37,8 +38,10 @@ type Options struct {
 }
 
 // Restriction uses one-based, snapshot-scoped query indices. Zero means unset.
-// At most one of Nth, inclusive From/To, FirstN, or All may be supplied. Strict
-// mode still requires one result, including with explicit All.
+// At most one of Nth, inclusive From/To, FirstN, or All may be supplied. An
+// empty Restriction requires exactly one matching target; explicit All, From/To,
+// FirstN, and Nth authorize their intended selection counts when at least one
+// target matches.
 type Restriction struct {
 	Nth    int  `json:"nth,omitempty"`
 	From   int  `json:"from,omitempty"`

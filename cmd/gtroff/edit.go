@@ -649,7 +649,7 @@ func (c *RootCmd) NewEdit() *Edit {
 
 	set.BoolVar(&v.includeEdits, "include-edits", false, "Explicitly allow selected included-file edits")
 
-	set.BoolVar(&v.strict, "strict", false, "Require one match and reject source diagnostics")
+	set.BoolVar(&v.strict, "strict", false, "Reject source diagnostics without restricting explicit multi-target selections")
 
 	set.BoolVar(&v.noIncludes, "no-includes", false, "Disable include loading, retaining references")
 

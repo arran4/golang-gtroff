@@ -923,7 +923,7 @@ test: commands produces schemaVersion 1 json inventory
           "name": "strict",
           "type": "bool",
           "default": "false",
-          "description": "Require one match and reject source diagnostics"
+          "description": "Reject source diagnostics without restricting explicit multi-target selections"
         },
         {
           "name": "no-includes",
@@ -1059,7 +1059,7 @@ test: commands produces schemaVersion 1 json inventory
           "name": "strict",
           "type": "bool",
           "default": "false",
-          "description": "Reject source diagnostics and ambiguous edit selections"
+          "description": "Reject source diagnostics"
         },
         {
           "name": "no-includes",

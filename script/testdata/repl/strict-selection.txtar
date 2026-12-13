@@ -16,6 +16,6 @@ Old.
 -- stdout.quoted --
 ".SH ENVIRONMENT\n.TP\nA\nOld.\n.TP\nB\nOld.\n"
 -- stderr.quoted --
-"Runtime Error: edit selection is missing or ambiguous\n\tat <repl-1>:1:1\n"
+"Runtime Error: edit selection is missing or ambiguous: selector matched 2 targets; narrow the selector or supply an explicit restriction\n\tat <repl-1>:1:1\n"
 -- exit.txt --
 1

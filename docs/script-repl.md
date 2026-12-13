@@ -114,9 +114,9 @@ and retained backup paths come from the existing guarded writer; diagnostics nam
 those paths when restoration fails. This does not make a group crash-atomic.
 
 `--allow-edits` permits memory mutation. `--include-edits` additionally permits
-selected included owners. Direct mutations require a unique target or an explicit
-collection restriction; advanced `doc.edit` retains the editor's broadcast and
-strict policies. Untouched bytes, comments, unknown
+selected included owners. Both direct mutations and `doc.edit` require a unique
+target or an explicit collection restriction; `--strict` rejects source
+diagnostics without blocking explicit collection restrictions. Untouched bytes, comments, unknown
 requests and malformed captured material remain exact; intentionally canonical
 operations retain their explicit rewrite requirements.
 

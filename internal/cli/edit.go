@@ -27,9 +27,11 @@ const editHelp = `Usage: gtroff edit [OPTIONS] [FILE]
 Build an in-memory, source-backed patch plan and preview it on stdout.
 Use --operation with --select, or --commands with a schema-v1 JSON command file.
 Commands execute sequentially; later selectors see earlier candidate changes.
-Default selection is source[source-id=1]. Non-strict broadcasts all matches with
-warnings; --nth N, --range A:B, --first N or --all restrict one-based query indices.
-Strict requires exactly one result after restrictions, including explicit --all.
+Default selection is source[source-id=1]. Unrestricted commands require
+exactly one target match; zero or multiple matches fail unless an explicit
+restriction (--nth N, --range A:B, --first N or --all) authorizes the
+intended selection. --strict rejects parser/include source diagnostics
+without restricting explicit multi-target selections.
 Included files require --include-edits. Repeated physical patches apply once.
 
 Operations: replace-source, find-replace-source (--find), delete, insert-before,
@@ -67,7 +69,8 @@ Exit: 0 success (possibly warnings), 1 selection/validation/ownership failure,
 // Usage: gtroff edit [OPTIONS] [FILE]
 //
 // Default output previews a source-backed patch plan without writing files.
-// Non-strict broadcasts all matches; strict requires one after restrictions.
+// Unrestricted selections require one match; --nth/--range/--first/--all
+// explicitly authorize their intended counts. --strict rejects source diagnostics.
 // Includes require explicit edit ownership. Source bytes remain separate from
 // canonical literal fragments. Use -o or --in-place for explicit guarded output;
 // --dry-run suppresses writes. Per-file renames are atomic, not group crash-atomic.
@@ -102,7 +105,7 @@ Exit: 0 success (possibly warnings), 1 selection/validation/ownership failure,
 //	inPlace: --in-place (default: false) Explicit guarded replacement of changed original files
 //	dryRun: --dry-run (default: false) Preview without filesystem writes, even with output flags
 //	includeEdits: --include-edits (default: false) Explicitly allow selected included-file edits
-//	strict: --strict (default: false) Require one match and reject source diagnostics
+//	strict: --strict (default: false) Reject source diagnostics without restricting explicit multi-target selections
 //	noIncludes: --no-includes (default: false) Disable include loading, retaining references
 //	sourceRoot: --root (default: "") Explicit allowed source root
 //	pkg: --package (default: "man") Parser context: man, ms or roff

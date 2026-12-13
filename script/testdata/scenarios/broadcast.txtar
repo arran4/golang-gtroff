@@ -1,6 +1,6 @@
 Native Tengo scenario: broadcast. Expected outputs are captured by the actual adapter.
 -- program.tengo --
-doc.edit({selector:"definition",operation:"find-replace-source",find:".",text:"!"});doc.emit(doc.preview("diff"))
+doc.edit({selector:"definition",restrict:{all:true},operation:"find-replace-source",find:".",text:"!"});doc.emit(doc.preview("diff"))
 -- options.json --
 {"AllowEdits": true}
 -- input/page.1 --
@@ -26,7 +26,7 @@ Search path!
 {
   "Calls": 3,
   "Steps": 2,
-  "Constants": 12,
+  "Constants": 14,
   "Diagnostics": [
     {
       "code": "broadcast",

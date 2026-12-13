@@ -126,6 +126,7 @@ complete -c gtroff -n '__fish_seen_subcommand_from edit' -l root
 complete -c gtroff -n '__fish_seen_subcommand_from edit' -l section
 complete -c gtroff -n '__fish_seen_subcommand_from edit' -l select
 complete -c gtroff -n '__fish_seen_subcommand_from edit' -l source
+complete -c gtroff -n '__fish_seen_subcommand_from edit' -l strict
 complete -c gtroff -n '__fish_seen_subcommand_from edit' -l term
 complete -c gtroff -n '__fish_seen_subcommand_from edit' -l text
 complete -c gtroff -n '__fish_seen_subcommand_from edit' -l title

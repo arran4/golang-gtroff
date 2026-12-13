@@ -1,6 +1,6 @@
 Source-backed edit: overlap. Expectations are captured from the actual CLI.
 -- args.json --
-["edit", "--select", "*", "--operation", "delete"]
+["edit", "--all", "--select", "*", "--operation", "delete"]
 -- stdin.1 --
 .SH A
 body

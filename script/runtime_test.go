@@ -122,7 +122,10 @@ func TestAllocationLimitIsNotHeapQuota(t *testing.T) {
 	}
 }
 func TestScriptBroadcastDiagnosticsAndPreview(t *testing.T) {
-	result, e := script.Run(context.Background(), script.Request{Sources: input(t), Code: []byte(`doc.edit({selector:"definition",operation:"find-replace-source",find:".",text:"!"});doc.emit(doc.preview("diff"))`)}, script.Options{AllowEdits: true})
+	if _, e := script.Run(context.Background(), script.Request{Sources: input(t), Code: []byte(`doc.edit({selector:"definition",operation:"find-replace-source",find:".",text:"!"})`)}, script.Options{AllowEdits: true}); !errors.Is(e, edit.ErrSelection) {
+		t.Fatalf("unrestricted doc.edit broadcast should fail: %v", e)
+	}
+	result, e := script.Run(context.Background(), script.Request{Sources: input(t), Code: []byte(`doc.edit({selector:"definition",restrict:{all:true},operation:"find-replace-source",find:".",text:"!"});doc.emit(doc.preview("diff"))`)}, script.Options{AllowEdits: true, Edit: edit.Options{Strict: true}})
 	if e != nil || len(result.Diagnostics) != 1 || result.Diagnostics[0].Code != "broadcast" || !strings.Contains(string(result.Output), "@@ -1,7 +1,7 @@") {
 		t.Fatal(result, e)
 	}

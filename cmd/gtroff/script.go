@@ -478,7 +478,7 @@ func (c *RootCmd) NewScript() *Script {
 
 	set.BoolVar(&v.dryRun, "dry-run", false, "Suppress filesystem output, including authorized requests")
 
-	set.BoolVar(&v.strict, "strict", false, "Reject source diagnostics and ambiguous edit selections")
+	set.BoolVar(&v.strict, "strict", false, "Reject source diagnostics")
 
 	set.BoolVar(&v.noIncludes, "no-includes", false, "Disable include loading, retaining references")
 

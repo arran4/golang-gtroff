@@ -3,6 +3,7 @@ package edit
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"sort"
 
@@ -57,13 +58,9 @@ func (w *Working) Plan(ctx context.Context, commands ...Command) (*Plan, error) 
 		if err = m.spend(selected.WorkUnits); err != nil {
 			return nil, err
 		}
-		matches, err := restrict(selected.Matches, c.Restrict, w.o.Strict)
+		matches, err := restrict(selected.Matches, c.Restrict)
 		if err != nil {
 			return nil, err
-		}
-		if len(matches) == 0 {
-			p.diagnostics = append(p.diagnostics, Diagnostic{Code: "no-matches", Message: "selector matched no targets"})
-			continue
 		}
 		if len(matches) > 1 {
 			p.diagnostics = append(p.diagnostics, Diagnostic{Code: "broadcast", Message: fmt.Sprintf("command %d selects %d logical matches", i+1, len(matches))})
@@ -120,7 +117,7 @@ func (w *Working) PlanPatches(ctx context.Context, patches []Patch) (*Plan, erro
 	return &Plan{owner: w.owner, version: w.version, before: cloneFiles(w.files), after: cloneFiles(candidate.files), set: candidate.set, patches: prepared, diagnostics: ds}, nil
 }
 
-func restrict(matches []query.Match, r Restriction, strict bool) ([]query.Match, error) {
+func restrict(matches []query.Match, r Restriction) ([]query.Match, error) {
 	n := 0
 	if r.Nth != 0 {
 		n++
@@ -137,23 +134,32 @@ func restrict(matches []query.Match, r Restriction, strict bool) ([]query.Match,
 	if n > 1 || r.Nth < 0 || r.From < 0 || r.To < 0 || r.FirstN < 0 {
 		return nil, ErrOptions
 	}
+	if (r.From != 0 || r.To != 0) && (r.From < 1 || r.To < r.From) {
+		return nil, ErrOptions
+	}
+	if len(matches) == 0 {
+		return nil, fmt.Errorf("%w: selector matched no targets", ErrSelection)
+	}
+	if r == (Restriction{}) {
+		if len(matches) != 1 {
+			return nil, fmt.Errorf("%w: selector matched %d targets; narrow the selector or supply an explicit restriction", ErrSelection, len(matches))
+		}
+		return matches, nil
+	}
 	if r.Nth > 0 {
 		if r.Nth > len(matches) {
-			return nil, ErrSelection
+			return nil, fmt.Errorf("%w: nth %d exceeds %d matches", ErrSelection, r.Nth, len(matches))
 		}
-		matches = matches[r.Nth-1 : r.Nth]
+		return matches[r.Nth-1 : r.Nth], nil
 	}
 	if r.From != 0 || r.To != 0 {
-		if r.From < 1 || r.To < r.From || r.To > len(matches) {
-			return nil, ErrSelection
+		if r.To > len(matches) {
+			return nil, fmt.Errorf("%w: range %d:%d exceeds %d matches", ErrSelection, r.From, r.To, len(matches))
 		}
-		matches = matches[r.From-1 : r.To]
+		return matches[r.From-1 : r.To], nil
 	}
 	if r.FirstN > 0 && r.FirstN < len(matches) {
-		matches = matches[:r.FirstN]
-	}
-	if strict && len(matches) != 1 {
-		return nil, ErrSelection
+		return matches[:r.FirstN], nil
 	}
 	return matches, nil
 }
@@ -178,9 +184,9 @@ func validateCommand(c Command) error {
 	default:
 		return fmt.Errorf("%w: unknown operation %q", ErrOptions, c.Operation)
 	}
-	_, err := restrict(nil, c.Restrict, false)
+	_, err := restrict(nil, c.Restrict)
 	// Range validity against actual matches is checked after querying.
-	if err == ErrSelection {
+	if errors.Is(err, ErrSelection) {
 		return nil
 	}
 	return err

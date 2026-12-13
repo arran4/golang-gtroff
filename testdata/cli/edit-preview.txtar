@@ -1,6 +1,6 @@
 Source-backed edit: preview. Expectations are captured from the actual CLI.
 -- args.json --
-["edit", "--select", "definition", "--operation", "find-replace-source", "--find", "Old", "--text", "New"]
+["edit", "--all", "--select", "definition", "--operation", "find-replace-source", "--find", "Old", "--text", "New"]
 -- stdin.1 --
 .TH TOOL 1
 .SH ENVIRONMENT
