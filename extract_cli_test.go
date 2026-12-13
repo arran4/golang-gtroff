@@ -5,28 +5,18 @@ import (
 	"context"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/arran4/golang-gtroff/extract"
+	"github.com/arran4/golang-gtroff/internal/cli"
 	"github.com/arran4/golang-gtroff/query"
 	"github.com/arran4/golang-gtroff/source"
 )
 
-func TestExtractExecutable(t *testing.T) {
+func TestExtractCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build extract: %v %s", err, out)
-	}
 	main := filepath.Join(dir, "main.1")
 	child := filepath.Join(dir, "child.roff")
 	page := ".TH TOOL 1\n.SH ENVIRONMENT\n.so child.roff\n"
@@ -55,20 +45,8 @@ func TestExtractExecutable(t *testing.T) {
 		{name: "partial json", args: []string{"extract", "--max-records", "1", "--format", "json", "definition"}, input: body + body, records: 1, exit: 3},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			command := exec.Command(binary, tc.args...)
-			command.Stdin = strings.NewReader(tc.input)
 			var out, stderr bytes.Buffer
-			command.Stdout = &out
-			command.Stderr = &stderr
-			err := command.Run()
-			exit := 0
-			if err != nil {
-				if e, ok := err.(*exec.ExitError); ok {
-					exit = e.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
-			}
+			exit := cli.Run(tc.args, cli.ProcessEnvironment(t.Context(), strings.NewReader(tc.input), &out, &stderr, cli.BuildInfo{}))
 			if exit != tc.exit {
 				t.Fatalf("exit %d want %d: %s %s", exit, tc.exit, stderr.String(), out.String())
 			}

@@ -44,10 +44,10 @@ func TestBundleDiscoveryAndProtectedExport(t *testing.T) {
 		t.Fatal(err)
 	}
 	again, _ := skill.Load()
-	if b.Info() != again.Info() || b.Info().Version != "1.0.0" {
+	if b.Info() != again.Info() || b.Info().Version != "1.1.0" {
 		t.Fatal("nondeterministic identity")
 	}
-	license, err := os.ReadFile("../../LICENSE")
+	license, err := os.ReadFile("../../agentskill/LICENSE")
 	if err != nil {
 		t.Fatal(err)
 	}

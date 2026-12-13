@@ -5,7 +5,7 @@ usage() {
     cat <<'EOF'
 Usage: scripts/benchmarks.sh [list|smoke|parser|generator|profile DIR|compare BEFORE AFTER]
   list        List available benchmarks.
-  smoke       Run one iteration per root benchmark.
+  smoke       Run one iteration per source and integration benchmark.
   parser      Repeat parser/AST/model/catalogue benchmarks (default).
   generator   Repeat generator signature and process-level check benchmarks.
   profile DIR Capture CPU and allocation profiles in an existing directory.
@@ -39,14 +39,35 @@ esac
 cd "$root"
 export CGO_ENABLED=0
 case "$mode" in
-    list) go test ./... -run '^$' -list '^Benchmark' ;;
-    smoke) go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1 ;;
+    smoke|generator)
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' 0
+        bin=$tmp
+        if command -v cygpath >/dev/null 2>&1; then
+            bin=$(cygpath -am "$tmp")
+        fi
+        generator="$bin/gtroff-gen$(go env GOEXE)"
+        go build -o "$generator" ./cmd/gen
+        ;;
+esac
+case "$mode" in
+    list)
+        go test ./... -run '^$' -list '^Benchmark'
+        go test -tags integration ./integration -run '^$' -list '^Benchmark'
+        ;;
+    smoke)
+        go test . -run '^$' -bench . -benchmem -benchtime=1x -count=1
+        go test -tags integration ./integration -run '^$' -bench . -benchmem -benchtime=1x -count=1 -args -generator "$generator"
+        ;;
     parser|generator)
         pattern='Benchmark(Parse(Line|Document|AST|Arguments)|LexArguments|ManBuild|CatalogueLookup)'
         if [ "$mode" = generator ]; then pattern='^BenchmarkGenerator'; fi
         git rev-parse HEAD >&2
         go version >&2
         go test . -run '^$' -bench "$pattern" -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1
+        if [ "$mode" = generator ]; then
+            go test -tags integration ./integration -run '^$' -bench '^BenchmarkGeneratorCheck$' -benchmem -benchtime="${BENCHTIME:-500ms}" -count="${COUNT:-10}" -cpu=1 -args -generator "$generator"
+        fi
         ;;
     profile)
         go test . -run '^$' -bench '^BenchmarkParseAST/man-medium$' -benchtime="${BENCHTIME:-2s}" -cpu=1 -cpuprofile="$dir/gtroff-ast.cpu" -memprofile="$dir/gtroff-ast.mem" -o "$dir/gtroff-bench.test"

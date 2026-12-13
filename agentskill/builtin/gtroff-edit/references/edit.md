@@ -1,6 +1,6 @@
 # Source-preserving edit contract v1
 
-This recipe version is 1.0.2. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
+This recipe version is 1.1.1. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
 
 ## Preview and inspect changes first
 
@@ -43,3 +43,6 @@ gtroff edit --strict --in-place --select 'definition[term="TOOL_HOME"]' --operat
 - `--in-place` records SHA-256 digests and sizes of every loaded file before planning and refuses to commit if any file changed on disk concurrently.
 - Batch edits can be supplied via `--commands commands.json` (`schemaVersion: 1`, `commands: [...]`, up to 64 KiB / 256 commands).
 - Exit codes: `0` success, `1` selection/validation/rewrite-required/stale-guard rejection, `2` usage/flag error, `3` I/O/resource limit/cancellation.
+
+---
+This reference and its examples are dedicated to the public domain under CC0 1.0 (`../LICENSE`).

@@ -99,15 +99,11 @@ jobs:
       - name: Vet and test CGO-free source, scenarios and executable examples
         run: |
           go vet ./...
-          go test -count=1 ./...
           go -C desktop vet ./...
-          go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
           go -C script vet ./...
           go -C script generate ./...
           git diff --exit-code
-          go -C script test -count=1 ./...
-          go -C script build -o "$RUNNER_TEMP/gtroff-tengo" ./cli
+          sh scripts/test.sh
           go -C script run ./internal/notice -o "$RUNNER_TEMP/TENGO-LICENSE.txt"
           grep -q "MIT License" "$RUNNER_TEMP/TENGO-LICENSE.txt"
       - name: Race-test the headless source
@@ -231,25 +227,23 @@ jobs:
         run: |
           # native-verification-begin
           set -euo pipefail
-          go test -count=1 ./...
+          sh scripts/test.sh core
           go run ./cmd/releasecheck --dist dist --native --target=${{ matrix.target }}
           # native-verification-end
       - name: Test the optional Tengo module on the native runner
-        run: go -C script test -count=1 ./...
+        run: sh scripts/test.sh script
       - name: Optional native desktop build without a display
         if: runner.os != 'macOS'
         continue-on-error: true
-        run: |
-          go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
+        run: sh scripts/test.sh desktop
       - name: Optional native Apple desktop build
         if: runner.os == 'macOS'
         continue-on-error: true
         env:
           CGO_ENABLED: '1'
         run: |
-          go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
+          sh scripts/test.sh desktop
+          go -C desktop build -o "$RUNNER_TEMP/gtroff-view-native" ./cmd/gtroff-view
 
   viewer:
     name: Optional Linux X11 candidate
