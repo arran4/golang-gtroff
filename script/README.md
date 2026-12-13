@@ -45,7 +45,7 @@ go vet ./script/...
 go test -tags noscripting -count=1 ./cmd/goroff ./internal/cli ./agentskill
 ```
 
-Go examples are executable in `example_test.go`; `cmd/goroff/scripting_test.go` builds and runs both the standard executable and the `-tags noscripting` executable.
+Go examples are executable in `example_test.go`. In-process CLI/REPL coverage (for both standard and `-tags noscripting` configurations) lives in `cmd/goroff/scripting_test.go` and `cmd/goroff/scripting_disabled_test.go`, while executable integration smoke runs via `./scripts/test.sh script` (using `integration/tengo_test.go`).
 
 ## Attribution and packaging notice
 

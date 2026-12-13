@@ -4,7 +4,7 @@ package skill
 import "github.com/arran4/golang-roff/agentskill"
 
 const Name = "goroff-diff"
-const Version = "1.2.0"
+const Version = "1.1.0"
 
 type Bundle = agentskill.Bundle
 
