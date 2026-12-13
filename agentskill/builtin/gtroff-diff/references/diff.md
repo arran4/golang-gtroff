@@ -1,6 +1,6 @@
 # Documentation comparison contract v1
 
-This recipe version is 1.0.0. It expects `gtroff diff` and capabilities `semantic-diff`, `source-diff`, `source-provenance`, `bounded-includes`, `json-output`, and `jsonl-output`.
+This recipe version is 1.1.0. It expects `gtroff diff` and capabilities `semantic-diff`, `source-diff`, `source-provenance`, `bounded-includes`, `json-output`, and `jsonl-output`.
 
 ## Compare semantic changes vs source bytes
 

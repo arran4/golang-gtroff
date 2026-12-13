@@ -9,7 +9,7 @@ import (
 )
 
 // TokenMacro1C
-// Switch to single-column layout.
+// Restores single-column page layout (ending multi-column mode).
 type TokenMacro1C struct {
 }
 
@@ -67,7 +67,7 @@ func ParseTokenMs1C(lineArgs string) (Token, error) {
 }
 
 // TokenMacro2C
-// Switch to two-column layout.
+// Switches `ms` document layout to two-column mode.
 type TokenMacro2C struct {
 }
 
@@ -125,7 +125,7 @@ func ParseTokenMs2C(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAB
-// Begin the ms document abstract block.
+// Begins an ms(7) abstract; lines collected up to .AE form the abstract text. By default, places a centered, italicized "ABSTRACT" heading above the body; passing no suppresses that heading.
 type TokenMacroAB struct {
 	No string
 }
@@ -197,7 +197,7 @@ func ParseTokenMsAB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAE
-// End the ms document abstract block.
+// Marks the end of an abstract block in `ms`.
 type TokenMacroAE struct {
 }
 
@@ -255,7 +255,7 @@ func ParseTokenMsAE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAI
-// Start an author institution block in ms.
+// Records the institution for the preceding `.AU` author entry in `ms`. At most one `.AI` should follow each `.AU` (if multiple appear, the last one prevails). Subsequent lines are collected as institution text until `.AU`, `.AB`, or a heading or paragraph macro is reached.
 type TokenMacroAI struct {
 }
 
@@ -313,9 +313,9 @@ func ParseTokenMsAI(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAM
-// Enable extended ms accent and special-character strings.
+// Berkeley extension macro in `ms` placed near the start of a document to define legacy extended accent and special-character strings. These accent strings are placed immediately after the character they modify; groff's native glyph escapes are preferred for higher typographic quality.
 //
-// Enable extended ms accent strings.
+// Macro in `ms` that enables legacy Berkeley improved accent-mark string definitions for characters.
 type TokenMacroAM struct {
 }
 
@@ -373,7 +373,9 @@ func ParseTokenMsAM(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAT
-// Set legacy AT&T manual footer metadata.
+// man(7) macro adapting the page footer for legacy AT&T manual pages, overriding any footer-inside (extra3) argument passed to .TH.
+//
+// system selects the AT&T release: 3 (7th Edition), 4 (System III), or 5 (System V). Optional release specifies the release number (e.g., for "System V Release 3").
 type TokenMacroAT struct {
 	System  string
 	Release string
@@ -449,7 +451,7 @@ func ParseTokenManAT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroAU
-// Start an author name block in ms.
+// Specify an author's name in ms(7). Input lines after .AU are collected into the author entry until .AI, .AB, a subsequent .AU, or any heading or paragraphing macro is reached. Invoke .AU multiple times to list multiple authors.
 type TokenMacroAU struct {
 }
 
@@ -507,7 +509,7 @@ func ParseTokenMsAU(lineArgs string) (Token, error) {
 }
 
 // TokenMacroB1
-// Begin (.B1) and end (.B2) a boxed text block.
+// In `ms`, `.B1` opens and `.B2` closes a boxed-text region that draws a border around the enclosed material. The boxed content is collected automatically inside a diversion (keep).
 type TokenMacroB1 struct {
 }
 
@@ -565,7 +567,7 @@ func ParseTokenMsB1(lineArgs string) (Token, error) {
 }
 
 // TokenMacroB2
-// Begin (.B1) and end (.B2) a boxed text block.
+// In `ms`, `.B1` opens and `.B2` closes a boxed-text region that draws a border around the enclosed material. The boxed content is collected automatically inside a diversion (keep).
 type TokenMacroB2 struct {
 }
 
@@ -623,7 +625,9 @@ func ParseTokenMsB2(lineArgs string) (Token, error) {
 }
 
 // TokenMacroBD
-// Begin a block-centered display block (.DS B or .BD) ended by .DE.
+// In `ms`, `.DE` ends a display block.
+//
+// For block-centered displays—where lines stay left-aligned to one another while the entire block is centered on its widest line—`.DS B` keeps the display on a single page (inserting a page break beforehand if required), whereas `.BD` permits the block-centered display to break across pages. Both are closed by `.DE`.
 type TokenMacroBD struct {
 }
 
@@ -681,7 +685,7 @@ func ParseTokenMsBD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroBR
-// Format arguments alternating between bold and roman styles.
+// Alternately formats arguments in bold and roman typefaces (odd arguments bold, even arguments roman) with no spaces inserted between consecutive arguments.
 type TokenMacroBR struct {
 	Text string
 }
@@ -753,7 +757,7 @@ func ParseTokenManBR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroBX
-// Draw a box around the supplied text argument.
+// Draws a box around its argument txt. Any spaces intended inside the boxed text must be written as digit-width spaces (\0).
 type TokenMacroBX struct {
 	Txt string
 }
@@ -825,7 +829,7 @@ func ParseTokenMsBX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroCD
-// Begin a centered display block (.DS C or .CD) ended by .DE.
+// Ends a display block in `ms`. Used with `.DS C` or `.CD` to create centered displays where each line is centered individually: `.DS C` keeps the entire display on one page (inserting a page break if necessary), whereas `.CD` allows page breaks inside the display.
 type TokenMacroCD struct {
 }
 
@@ -883,7 +887,7 @@ func ParseTokenMsCD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroCT
-// Format a control-key notation as <CTRL/key>.
+// Formats a control-key sequence as `<CTRL/key>`.
 type TokenMacroCT struct {
 	Key string
 }
@@ -955,7 +959,7 @@ func ParseTokenManCT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDA
-// Place the current date or supplied text in the footer and cover block.
+// Prints the current date—or any provided arguments—in the center page footer in `ms`. When `.RP` (report cover page) is active, `.DA` also prints the date left-aligned at the bottom of the cover-page document description.
 type TokenMacroDA struct {
 	Ellipse string
 }
@@ -1027,15 +1031,17 @@ func ParseTokenMsDA(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDE
-// Begin a left-aligned display block (.DS L or .LD) ended by .DE.
+// Ends a left-aligned display in `ms` begun by `.DS L` or `.LD`. `.DS L` uses a keep and triggers a page transition when required so the whole block remains on one page, whereas `.LD` permits page breaks inside the display.
 //
-// Begin an indented display block (.DS I or .ID) ended by .DE.
+// Ends an indented display in `ms` (indented by `\n[DI]`) begun by either `.DS I` or `.ID`. `.DS I` wraps the display in a keep and forces a page break when needed to fit the entire block on a single page, whereas `.ID` permits page breaks inside the display.
 //
-// Begin a block-centered display block (.DS B or .BD) ended by .DE.
+// In `ms`, `.DE` ends a display block.
 //
-// Begin a centered display block (.DS C or .CD) ended by .DE.
+// For block-centered displays—where lines stay left-aligned to one another while the entire block is centered on its widest line—`.DS B` keeps the display on a single page (inserting a page break beforehand if required), whereas `.BD` permits the block-centered display to break across pages. Both are closed by `.DE`.
 //
-// Begin a right-aligned display block (.DS R or .RD) ended by .DE.
+// Ends a display block in `ms`. Used with `.DS C` or `.CD` to create centered displays where each line is centered individually: `.DS C` keeps the entire display on one page (inserting a page break if necessary), whereas `.CD` allows page breaks inside the display.
+//
+// Ends a display block in `ms`. Paired with `.DS R` or `.RD` for right-justified displays where every line aligns to the right margin: `.DS R` keeps the display unbroken on a single page (breaking to a new page if needed), while `.RD` permits splitting across pages.
 type TokenMacroDE struct {
 }
 
@@ -1093,17 +1099,19 @@ func ParseTokenMsDE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDS
-// Begin an indented ms display block.
+// Starts an indented kept display in `ms`. Unlike AT&T `troff -ms`, which indented displays by default, `groff ms` sets plain `.DS` displays flush left unless `I` is specified.
 //
-// Begin a right-aligned display block (.DS R or .RD) ended by .DE.
+// Ends a display block in `ms`. Paired with `.DS R` or `.RD` for right-justified displays where every line aligns to the right margin: `.DS R` keeps the display unbroken on a single page (breaking to a new page if needed), while `.RD` permits splitting across pages.
 //
-// Begin a centered display block (.DS C or .CD) ended by .DE.
+// Ends a display block in `ms`. Used with `.DS C` or `.CD` to create centered displays where each line is centered individually: `.DS C` keeps the entire display on one page (inserting a page break if necessary), whereas `.CD` allows page breaks inside the display.
 //
-// Begin a block-centered display block (.DS B or .BD) ended by .DE.
+// In `ms`, `.DE` ends a display block.
 //
-// Begin an indented display block (.DS I or .ID) ended by .DE.
+// For block-centered displays—where lines stay left-aligned to one another while the entire block is centered on its widest line—`.DS B` keeps the display on a single page (inserting a page break beforehand if required), whereas `.BD` permits the block-centered display to break across pages. Both are closed by `.DE`.
 //
-// Begin a left-aligned display block (.DS L or .LD) ended by .DE.
+// Ends an indented display in `ms` (indented by `\n[DI]`) begun by either `.DS I` or `.ID`. `.DS I` wraps the display in a keep and forces a page break when needed to fit the entire block on a single page, whereas `.ID` permits page breaks inside the display.
+//
+// Ends a left-aligned display in `ms` begun by `.DS L` or `.LD`. `.DS L` uses a keep and triggers a page transition when required so the whole block remains on one page, whereas `.LD` permits page breaks inside the display.
 type TokenMacroDS struct {
 	Placement string
 }
@@ -1175,7 +1183,7 @@ func ParseTokenMsDS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroDT
-// Reset tab stops to default half-inch intervals.
+// Man macro that resets tab stops to the standard interval of every `0.5i`. Deprecated as a presentation-focused macro because fixed tab stops translate poorly to HTML output; use `tbl(1)` for structured tabular layouts instead.
 type TokenMacroDT struct {
 }
 
@@ -1233,7 +1241,7 @@ func ParseTokenManDT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEE
-// End an unfilled monospaced example block started by .EX.
+// Closes an unfilled example display block opened with .EX.
 type TokenMacroEE struct {
 }
 
@@ -1291,7 +1299,11 @@ func ParseTokenManEE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEF
-// Define odd and even page header or footer three-part lines.
+// In `ms`, defines odd- and even-page running headers and footers using a three-part delimited string:
+// - `.OH` / `.EH`: odd-page and even-page headers
+// - `.OF` / `.EF`: odd-page and even-page footers
+//
+// Any delimiter character absent from the title text may replace `'`. These macros offer finer control than the single-sided header and footer strings.
 type TokenMacroEF struct {
 	Leftcenterright string
 }
@@ -1363,7 +1375,11 @@ func ParseTokenMsEF(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEH
-// Define odd and even page header or footer three-part lines.
+// In `ms`, defines odd- and even-page running headers and footers using a three-part delimited string:
+// - `.OH` / `.EH`: odd-page and even-page headers
+// - `.OF` / `.EF`: odd-page and even-page footers
+//
+// Any delimiter character absent from the title text may replace `'`. These macros offer finer control than the single-sided header and footer strings.
 type TokenMacroEH struct {
 	Leftcenterright string
 }
@@ -1435,7 +1451,7 @@ func ParseTokenMsEH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEN
-// Delimit an eqn equation block (.EQ/.EN) with optional alignment.
+// Closes an equation block begun with .EQ [align] for preprocessing by eqn. The optional align parameter to .EQ may be C to center (default), L to left-justify, or I to indent the equation.
 type TokenMacroEN struct {
 }
 
@@ -1493,7 +1509,7 @@ func ParseTokenMsEN(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEQ
-// Delimit an eqn equation block (.EQ/.EN) with optional alignment.
+// Closes an equation block begun with .EQ [align] for preprocessing by eqn. The optional align parameter to .EQ may be C to center (default), L to left-justify, or I to indent the equation.
 type TokenMacroEQ struct {
 	Align string
 }
@@ -1565,7 +1581,7 @@ func ParseTokenMsEQ(lineArgs string) (Token, error) {
 }
 
 // TokenMacroEX
-// Begin an unfilled monospaced example block.
+// Starts an example block (paired with .EE), disabling line filling and switching to a constant-width monospaced font; .EE re-enables filling and restores the prior typeface. Accepts an optional indent argument. Introduced as a Ninth Edition Research Unix extension.
 type TokenMacroEX struct {
 	Indent string
 }
@@ -1637,7 +1653,9 @@ func ParseTokenManEX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroFE
-// Delimit an ms footnote body (.FS/.FE).
+// ms(7) footnote delimiters: .FS opens a footnote and .FE closes it.
+//
+// Footnotes are numbered automatically by default. To create a symbolic footnote, place a marker glyph (such as \[dg]) in the running text and pass the same glyph as an argument to .FS before the footnote body and .FE.
 type TokenMacroFE struct {
 }
 
@@ -1695,7 +1713,9 @@ func ParseTokenMsFE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroFS
-// Delimit an ms footnote body (.FS/.FE).
+// ms(7) footnote delimiters: .FS opens a footnote and .FE closes it.
+//
+// Footnotes are numbered automatically by default. To create a symbolic footnote, place a marker glyph (such as \[dg]) in the running text and pass the same glyph as an argument to .FS before the footnote body and .FE.
 type TokenMacroFS struct {
 }
 
@@ -1753,7 +1773,7 @@ func ParseTokenMsFS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroG
-// Format text in Helvetica regular typeface.
+// man(7) macro rendering text in Helvetica; if called with no argument, sets the next input line in Helvetica instead.
 type TokenMacroG struct {
 	Text string
 }
@@ -1825,7 +1845,7 @@ func ParseTokenManG(lineArgs string) (Token, error) {
 }
 
 // TokenMacroGL
-// Format text in Helvetica oblique typeface.
+// Format text in Helvetica Oblique. If text is omitted on the .GL line, the immediately following input line is formatted in Helvetica Oblique instead.
 type TokenMacroGL struct {
 	Text string
 }
@@ -1897,7 +1917,7 @@ func ParseTokenManGL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroHB
-// Format text in Helvetica bold typeface.
+// Sets text in Helvetica Bold. If no inline text argument is supplied, all subsequent text is rendered in Helvetica Bold until the next .HB invocation.
 type TokenMacroHB struct {
 	Text string
 }
@@ -1969,7 +1989,7 @@ func ParseTokenManHB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroHD
-// Hook macros invoked for page top, body header, and page bottom.
+// ms(7) user-definable page footer macro invoked at the bottom margin. Paired with .PT (custom page header) and .HD (extra header hook executed immediately after .PT), custom definitions of .BT and .PT must explicitly handle differences among odd, even, and first pages when distinct layouts are needed.
 type TokenMacroHD struct {
 }
 
@@ -2027,7 +2047,9 @@ func ParseTokenMsHD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroHP
-// Start a paragraph with a hanging first-line indentation.
+// In `man(7)`, begins a hanging-indent paragraph whose optional indent width `nnn` is parsed identically to `.TP`.
+//
+// `.HP` is deprecated because presentation-specific hanging indents cannot be represented cleanly in HTML and are often flattened to ordinary paragraphs by non-roff man-page viewers, obscuring semantic distinctions conveyed by indentation.
 type TokenMacroHP struct {
 	Nnn string
 }
@@ -2099,7 +2121,7 @@ func ParseTokenManHP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroIB
-// Format arguments alternating between italic and bold styles.
+// Alternately formats arguments in italic and bold typefaces (odd arguments italic, even arguments bold) with no spaces inserted between consecutive arguments.
 type TokenMacroIB struct {
 	Text string
 }
@@ -2171,7 +2193,7 @@ func ParseTokenManIB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroID
-// Begin an indented display block (.DS I or .ID) ended by .DE.
+// Ends an indented display in `ms` (indented by `\n[DI]`) begun by either `.DS I` or `.ID`. `.DS I` wraps the display in a keep and forces a page break when needed to fit the entire block on a single page, whereas `.ID` permits page breaks inside the display.
 type TokenMacroID struct {
 }
 
@@ -2229,7 +2251,7 @@ func ParseTokenMsID(lineArgs string) (Token, error) {
 }
 
 // TokenMacroIR
-// Format arguments alternating between italic and roman styles.
+// man(7) macro setting arguments in alternating italic and roman fonts without spaces between them.
 type TokenMacroIR struct {
 	Text string
 }
@@ -2301,7 +2323,7 @@ func ParseTokenManIR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroIX
-// Emit an index entry to standard error.
+// Emits an indexing entry to stderr so external scripts can capture and assemble an index from the formatting run.
 type TokenMacroIX struct {
 }
 
@@ -2359,9 +2381,11 @@ func ParseTokenMsIX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroKE
-// Begin (.KS) and end (.KE) a fixed keep block kept on one page.
+// Closes a single-page keep block in `ms` that was started with `.KS` to prevent the enclosed text from splitting across a page boundary.
 //
-// Begin a floating keep block (.KF) ended by .KE.
+// In `ms`, `.KE` closes a keep block—such as a floating keep opened with `.KF`.
+//
+// When the contents between `.KF` and `.KE` exceed the space remaining on the current page, `ms` holds the keep in a diversion and lets subsequent source text fill the rest of the page. At the next page break (whether automatic or triggered by `.bp`), the deferred keep is flushed onto the top of the subsequent page, making floating keeps well suited to large tables or figures whose exact position is flexible.
 type TokenMacroKE struct {
 }
 
@@ -2419,7 +2443,9 @@ func ParseTokenMsKE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroKF
-// Begin a floating keep block (.KF) ended by .KE.
+// In `ms`, `.KE` closes a keep block—such as a floating keep opened with `.KF`.
+//
+// When the contents between `.KF` and `.KE` exceed the space remaining on the current page, `ms` holds the keep in a diversion and lets subsequent source text fill the rest of the page. At the next page break (whether automatic or triggered by `.bp`), the deferred keep is flushed onto the top of the subsequent page, making floating keeps well suited to large tables or figures whose exact position is flexible.
 type TokenMacroKF struct {
 }
 
@@ -2477,7 +2503,7 @@ func ParseTokenMsKF(lineArgs string) (Token, error) {
 }
 
 // TokenMacroKS
-// Begin (.KS) and end (.KE) a fixed keep block kept on one page.
+// Closes a single-page keep block in `ms` that was started with `.KS` to prevent the enclosed text from splitting across a page boundary.
 type TokenMacroKS struct {
 }
 
@@ -2535,7 +2561,7 @@ func ParseTokenMsKS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroLD
-// Begin a left-aligned display block (.DS L or .LD) ended by .DE.
+// Ends a left-aligned display in `ms` begun by `.DS L` or `.LD`. `.DS L` uses a keep and triggers a page transition when required so the whole block remains on one page, whereas `.LD` permits page breaks inside the display.
 type TokenMacroLD struct {
 }
 
@@ -2593,7 +2619,7 @@ func ParseTokenMsLD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroLG
-// Increase text type size by two points until the next size or paragraph change.
+// Enlarges subsequent text in `ms` by 2 points until superseded by another paragraph, heading, highlighting, or font-size macro. Can be called multiple times consecutively for larger increments.
 type TokenMacroLG struct {
 }
 
@@ -2651,7 +2677,7 @@ func ParseTokenMsLG(lineArgs string) (Token, error) {
 }
 
 // TokenMacroLP
-// Start a left-aligned ms paragraph without first-line indentation.
+// ms(7) macro beginning a flush-left paragraph with no first-line indentation.
 type TokenMacroLP struct {
 }
 
@@ -2709,7 +2735,7 @@ func ParseTokenMsLP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMC
-// Switch to multi-column layout with optional column width and gutter.
+// Enables multi-column mode in ms(7). Without arguments, behaves identically to .2C. Otherwise, width specifies column width and gutter sets inter-column spacing (defaulting to \n[MINGW] when omitted).
 type TokenMacroMC struct {
 	Width  string
 	Gutter string
@@ -2785,7 +2811,7 @@ func ParseTokenMsMC(lineArgs string) (Token, error) {
 }
 
 // TokenMacroME
-// End a mailto hyperlink span started by .MT.
+// Closes a mailto hyperlink in `man`, optionally appending `trailing-text` directly after the link with no intervening space.
 type TokenMacroME struct {
 	Trailingtext string
 }
@@ -2857,7 +2883,9 @@ func ParseTokenManME(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMR
-// Format a man-page cross-reference hyperlink.
+// In `man(7)`, emits a manual-page reference formatted `topic(manual-section)`, appending `trailing-text` (usually punctuation) directly after the closing parenthesis with no space.
+//
+// Hyphenation is suppressed across the reference, `topic` is rendered using the font defined in `\*[MF]`, and a hyperlink is attached targeting `man:topic(manual-section)`.
 type TokenMacroMR struct {
 	Topic         string
 	Manualsection string
@@ -2937,7 +2965,7 @@ func ParseTokenManMR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMS
-// Format a manual cross-reference in Ultrix style.
+// man(7) macro formatting an Ultrix-style manual page reference: title is set in Courier rather than italic, followed by section sect and optional punct with no intervening space.
 type TokenMacroMS struct {
 	Title string
 	Sect  string
@@ -3017,7 +3045,9 @@ func ParseTokenManMS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroMT
-// Begin a mailto hyperlink span in man pages.
+// In `man(7)`, `.MT address` opens an email hyperlink targeting a `mailto:` URI for the RFC 6068 `addr-spec` `address`, terminated by `.ME [trailing-text]`. Input lines between `.MT` and `.ME` form the clickable link text, and any optional argument to `.ME` is appended immediately after the link with no intervening space.
+//
+// When the output device supports active hyperlinks, `address` may be omitted visually if link text exists; if no link text is given, `address` itself is displayed and linked without angle brackets. When hyperlinking is unavailable, `address` is printed in angle brackets immediately following the link text and preceding any `.ME` trailing text.
 type TokenMacroMT struct {
 	Address string
 }
@@ -3089,7 +3119,7 @@ func ParseTokenManMT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroND
-// Record the date for the cover page without placing it in the page footer.
+// In `ms`, prints either today's date or any supplied argument text left-aligned at the bottom of the cover-page description when `.RP` is active. This is the default date behavior in `groff -ms`.
 type TokenMacroND struct {
 	Ellipse string
 }
@@ -3161,7 +3191,7 @@ func ParseTokenMsND(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNE
-// End a note block started by .NT.
+// Closes a note block previously opened with `.NT`.
 type TokenMacroNE struct {
 }
 
@@ -3219,7 +3249,9 @@ func ParseTokenManNE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNH
-// Begin an automatically numbered ms section heading.
+// Creates an automatically numbered section heading in `ms` formatted as `a.b.c...` to arbitrary depth. Calling `.NH [curr-level]` increments the counter at `curr-level` (default `1`, the coarsest division), resets all deeper counters to `0`, and prints only non-zero levels. If `curr-level` skips an intermediate depth relative to the prior call (for example, `.NH 1` followed directly by `.NH 3`), `groff ms` prints a warning to standard error.
+//
+// Passing `S` as the first argument followed by integer values (`S level0 ...`) explicitly sets each heading level counter (a Berkeley extension); subsequent automatic `.NH` calls increment relative to those assigned indices.
 type TokenMacroNH struct {
 	Level string
 }
@@ -3291,7 +3323,7 @@ func ParseTokenMsNH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNL
-// Restore text type size to the normal body size.
+// Restores the point size of subsequent text to the normal document size stored in register \n[PS].
 type TokenMacroNL struct {
 }
 
@@ -3349,7 +3381,7 @@ func ParseTokenMsNL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroNT
-// Begin a note block with an optional centered heading.
+// Starts an ms note block, printing title (or "Note" if omitted) centered above body text that is indented on both margins. Passing C as the first argument centers the note body as well, in which case an optional second argument specifies the heading replacing "Note".
 type TokenMacroNT struct {
 	C     string
 	Title string
@@ -3425,7 +3457,11 @@ func ParseTokenManNT(lineArgs string) (Token, error) {
 }
 
 // TokenMacroOF
-// Define odd and even page header or footer three-part lines.
+// In `ms`, defines odd- and even-page running headers and footers using a three-part delimited string:
+// - `.OH` / `.EH`: odd-page and even-page headers
+// - `.OF` / `.EF`: odd-page and even-page footers
+//
+// Any delimiter character absent from the title text may replace `'`. These macros offer finer control than the single-sided header and footer strings.
 type TokenMacroOF struct {
 	Leftcenterright string
 }
@@ -3497,7 +3533,11 @@ func ParseTokenMsOF(lineArgs string) (Token, error) {
 }
 
 // TokenMacroOH
-// Define odd and even page header or footer three-part lines.
+// In `ms`, defines odd- and even-page running headers and footers using a three-part delimited string:
+// - `.OH` / `.EH`: odd-page and even-page headers
+// - `.OF` / `.EF`: odd-page and even-page footers
+//
+// Any delimiter character absent from the title text may replace `'`. These macros offer finer control than the single-sided header and footer strings.
 type TokenMacroOH struct {
 	Leftcenterright string
 }
@@ -3569,7 +3609,9 @@ func ParseTokenMsOH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroOP
-// Format an optional command parameter bracketed in synopsis style.
+// In `man(7)`, formats an optional command-line parameter enclosed in roman square brackets. `option-name` is set in bold; if `option-argument` (typically a noun, hyphenated phrase, or abbreviation) is provided, it follows after a space in italics.
+//
+// Use of `.OP` (a quasi-semantic macro) is deprecated.
 type TokenMacroOP struct {
 	Optionname     string
 	Optionargument string
@@ -3645,7 +3687,7 @@ func ParseTokenManOP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroP
-// Start an ordinary paragraph, resetting indentation to the paragraph default.
+// Begins a new paragraph (synonymous with `.LP`/`.PP` in `man`), resetting indentation to the package default while preserving any relative left-margin shift from `.RS` and `.RE`.
 type TokenMacroP struct {
 }
 
@@ -3703,7 +3745,7 @@ func ParseTokenManP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroP1
-// Enable page header printing on the first page.
+// In `ms`, enables printing of the running page header on page 1 (which is otherwise suppressed). Derived from a Berkeley `ms` extension, `.P1` must be invoked before the header trap triggers on any page numbered `1`.
 type TokenMacroP1 struct {
 }
 
@@ -3761,7 +3803,9 @@ func ParseTokenMsP1(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPD
-// Set the vertical spacing between man paragraphs and headings.
+// Set the vertical spacing between man(7) paragraphs or sections/subsections to nnn (default scaling unit: v). Invoking .PD without arguments restores the default vertical gap.
+//
+// Because this layout-focused macro depends on exact vertical gaps, it is deprecated: HTML targets cannot faithfully preserve custom inter-paragraph spacing, risking loss of visual distinctions expressed with .PD.
 type TokenMacroPD struct {
 	Nnn string
 }
@@ -3833,7 +3877,7 @@ func ParseTokenManPD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPE
-// Delimit a pic graphic block (.PS/.PE).
+// `.PS` and `.PE` bracket a diagram specification in `ms` meant for preprocessing by `pic` (authored manually or generated by diagram tools such as `xfig`).
 type TokenMacroPE struct {
 }
 
@@ -3891,7 +3935,7 @@ func ParseTokenMsPE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPN
-// Format a filesystem path in constant-width typeface with optional trailing punctuation.
+// Formats a filesystem path in a constant-width (Courier) font, optionally followed immediately by punct in the surrounding font.
 type TokenMacroPN struct {
 	Path  string
 	Punct string
@@ -3967,7 +4011,7 @@ func ParseTokenManPN(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPP
-// Start an ms paragraph with first-line indentation.
+// Begin an ms(7) paragraph whose first line is indented from the left margin by the amount stored in register PI.
 type TokenMacroPP struct {
 }
 
@@ -4025,7 +4069,7 @@ func ParseTokenMsPP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPS
-// Delimit a pic graphic block (.PS/.PE).
+// `.PS` and `.PE` bracket a diagram specification in `ms` meant for preprocessing by `pic` (authored manually or generated by diagram tools such as `xfig`).
 type TokenMacroPS struct {
 }
 
@@ -4083,7 +4127,7 @@ func ParseTokenMsPS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPX
-// Print a table of contents at the current location using existing page numbers.
+// ms(7) macro that begins a new page and emits the collected table of contents under the active page numbering sequence, typically used to place a manually positioned table of contents at the front of a document. Passing the optional 'no' argument omits the title defined by string \*[TOC].
 type TokenMacroPX struct {
 	No string
 }
@@ -4155,7 +4199,7 @@ func ParseTokenMsPX(lineArgs string) (Token, error) {
 }
 
 // TokenMacroPn
-// Format a filesystem path in constant-width typeface with optional surrounding punctuation.
+// Formats a pathname with surrounding punctuation: with two arguments it behaves identically to .PN; with three arguments it sets path (the second argument) in constant-width Courier flanked by the first and third punctuation arguments in the prevailing font.
 type TokenMacroPn struct {
 	Punct  string
 	Path   string
@@ -4232,7 +4276,7 @@ func ParseTokenManPn(lineArgs string) (Token, error) {
 }
 
 // TokenMacroQE
-// End a quoted indentation region started by .QS.
+// ms(7) macro ending a quoted-paragraph block where paragraphs are indented on both margins by \n[QI].
 type TokenMacroQE struct {
 }
 
@@ -4290,7 +4334,7 @@ func ParseTokenMsQE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroQP
-// Start a single ms paragraph indented on both left and right margins.
+// Start an ms(7) block-quote paragraph indented inward by \n[QI] on both the left and right margins.
 type TokenMacroQP struct {
 }
 
@@ -4348,7 +4392,7 @@ func ParseTokenMsQP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRB
-// Format arguments alternating between roman and bold styles.
+// In `man(7)`, formats its arguments alternately in roman (odd positions) and bold (even positions) without intervening spaces.
 type TokenMacroRB struct {
 	Text string
 }
@@ -4420,7 +4464,7 @@ func ParseTokenManRB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRD
-// Begin a right-aligned display block (.DS R or .RD) ended by .DE.
+// Ends a display block in `ms`. Paired with `.DS R` or `.RD` for right-justified displays where every line aligns to the right margin: `.DS R` keeps the display unbroken on a single page (breaking to a new page if needed), while `.RD` permits splitting across pages.
 type TokenMacroRD struct {
 }
 
@@ -4478,7 +4522,7 @@ func ParseTokenMsRD(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRI
-// Format arguments alternating between roman and italic styles.
+// In `man(7)`, formats its arguments alternately in roman (odd positions) and italic (even positions) without intervening spaces.
 type TokenMacroRI struct {
 	Text string
 }
@@ -4550,7 +4594,7 @@ func ParseTokenManRI(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRN
-// Emit the literal <RETURN> key label.
+// Emits the literal keycap string '<RETURN>'.
 type TokenMacroRN struct {
 }
 
@@ -4608,7 +4652,11 @@ func ParseTokenManRN(lineArgs string) (Token, error) {
 }
 
 // TokenMacroRP
-// Select ms report cover-page layout.
+// Selects the ms(7) report layout (AT&T "released paper" format), generating a separate cover page. By default, document metadata (title, authors, institutions, and abstract, but not the date) is repeated at the top of the first body page, and page numbering resets to 1 on the page after the cover page.
+//
+// Optional arguments may appear in any order:
+// - no-repeat-info (or AT&T synonym no): suppresses repeating the cover-page metadata on the following page (see .DA for date handling).
+// - no-renumber: preserves continuous page numbering across the cover page rather than resetting to 1.
 type TokenMacroRP struct {
 	No string
 }
@@ -4680,7 +4728,9 @@ func ParseTokenMsRP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSB
-// Format text in bold one point size smaller than the body font.
+// man(7) macro (originating in SunOS 4.0) setting text in bold and, on typesetting devices, 1 point smaller than the default body size.
+//
+// When called without arguments, plants a one-line input trap so the next input line (which may itself contain macro formatting) is rendered smaller and bold.
 type TokenMacroSB struct {
 	Text string
 }
@@ -4752,7 +4802,9 @@ func ParseTokenManSB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSS
-// Begin a subsection heading within a man section.
+// Subsection heading macro in man(7) that renders heading indented midway between top-level .SH section headers and standard .P paragraphs. When called with no argument, it installs a one-line input trap so the next input line becomes the heading text.
+//
+// Formatting resets the left margin to \n[SN] and sets the heading in bold or in the font named by string \*[HF]. When \*[HF] selects a bold font, italic escapes inside heading are mapped to bold-italic if available in the active font family. Afterward, the inset level resets to 1 (left margin \n[IN]) and following body text is formatted as an ordinary .P paragraph.
 type TokenMacroSS struct {
 	Heading string
 }
@@ -4824,7 +4876,7 @@ func ParseTokenManSS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSY
-// Begin a command synopsis block in man pages.
+// Start a command synopsis in man(7). Opens a new paragraph flush with the left margin unless .SY is currently open without a closing .YS; if already open, it emits only a line break. Adjustment and automatic hyphenation are turned off, command is rendered in bold, and subsequent wrapped lines receive a hanging indentation equal to the rendered width of command plus an inter-word space.
 type TokenMacroSY struct {
 	Command string
 }
@@ -4896,7 +4948,7 @@ func ParseTokenManSY(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSquareBracketClose
-// Delimit a refer bibliographic citation block (.[/.]).
+// Closing delimiter macro for a bibliographic citation block opened with .[, intended to be resolved against a reference database by the refer(1) preprocessor.
 type TokenMacroSquareBracketClose struct {
 }
 
@@ -4954,7 +5006,7 @@ func ParseTokenMsSquareBracketClose(lineArgs string) (Token, error) {
 }
 
 // TokenMacroSquareBracketOpen
-// Delimit a refer bibliographic citation block (.[/.]).
+// Closing delimiter macro for a bibliographic citation block opened with .[, intended to be resolved against a reference database by the refer(1) preprocessor.
 type TokenMacroSquareBracketOpen struct {
 }
 
@@ -5012,7 +5064,7 @@ func ParseTokenMsSquareBracketOpen(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTA
-// Reset ms tab stops to default intervals.
+// ms(7) macro resetting tab stops to the package default of every 5n. Users may redefine .TA to customize default tab stops.
 type TokenMacroTA struct {
 }
 
@@ -5070,7 +5122,7 @@ func ParseTokenMsTA(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTB
-// Alias for .HB formatting text in Helvetica bold typeface.
+// Sets text in Helvetica bold; behaves identically to .HB.
 type TokenMacroTB struct {
 	Text string
 }
@@ -5142,7 +5194,7 @@ func ParseTokenManTB(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTC
-// Print the collected table of contents using lowercase Roman page numbers.
+// Print the ms(7) table of contents on a fresh page and reset the page number to lowercase Roman numeral i. Because groff processes input in a single pass and can only list entries already collected, .TC is normally placed at the end of the document. Passing the optional no argument omits the heading stored in string \*[TOC].
 type TokenMacroTC struct {
 	No string
 }
@@ -5214,7 +5266,7 @@ func ParseTokenMsTC(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTE
-// Delimit a tbl table block (.TS/.TE) with optional repeating header flag H.
+// Mark the end of a tbl preprocessor table opened by .TS [H]. When .TS is invoked with the optional H flag, lines between .TS H and .TH define a repeating header printed at the start of the table and automatically repeated at the top of each new page if the table breaks across pages.
 type TokenMacroTE struct {
 }
 
@@ -5272,7 +5324,16 @@ func ParseTokenMsTE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTH
-// Declare the man-page title, manual section, and optional header or footer metadata.
+// Configures header and footer fields for a man(7) manual page. A valid man document invokes .TH once near the start of the file before any other macro calls. Calling .TH also triggers a page break and resets the page number to 1 unless the -rC1 command-line option is supplied (intended for batching multiple man pages sequentially).
+//
+// Arguments:
+// - title: Subject or command name of the manual page.
+// - section: Manual section identifier (see man(1) or intro(1)). Placed with title as 'title(section)' at both outer header corners.
+// - extra1: Centered footer text (footer-middle).
+// - extra2: Inner footer text (footer-inside). Placed at the bottom left by default; with double-sided layout enabled (-rD1), it appears at the bottom left on odd (recto) pages and bottom right on even (verso) pages.
+// - extra3: Centered header text (header-middle). If section is an integer from 1 through 9, an.tmac supplies an appropriate default heading automatically when extra3 is omitted.
+//
+// The outer footer shows the current page number by default, or 'title(section)' when continuous rendering is active (-rcR=1). If title or extra2 exceeds the space available in the header or footer, an.tmac may truncate it with an ellipsis. In HTML output, headers and footers are omitted.
 type TokenMacroTH struct {
 	Title   string
 	Section string
@@ -5360,7 +5421,7 @@ func ParseTokenManTH(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTL
-// Start the document title block in ms.
+// Specify the document title in ms(7). Subsequent input lines are accumulated into the title block until reaching any paragraphing or heading macro, .AU, or .AB.
 type TokenMacroTL struct {
 }
 
@@ -5418,7 +5479,9 @@ func ParseTokenMsTL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTP
-// Begin a tagged paragraph whose tag is supplied on the following line and body is indented.
+// Format a tagged paragraph in man(7), optionally setting the hanging indentation to nnn (defaulting to the value of register IN when omitted). The macro sets a one-line input trap so that the following input line—which may itself invoke a formatting macro and may be continued across lines with \c—provides the tag placed at the left margin.
+//
+// If the formatted tag width is less than the indentation, the paragraph body begins on the same line at the indented column and wraps at that indentation; if the tag is as wide as or wider than the indentation, the paragraph body starts on the line below the tag.
 type TokenMacroTP struct {
 	Nnn string
 }
@@ -5490,7 +5553,7 @@ func ParseTokenManTP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTQ
-// Add an additional tag line to a .TP tagged paragraph.
+// Adds another tag line to a tagged paragraph started with .TP, planting a one-line input trap for the tag text just as .TP does. This is a GNU extension absent from AT&T, Plan 9, and Solaris troff.
 type TokenMacroTQ struct {
 }
 
@@ -5548,7 +5611,7 @@ func ParseTokenManTQ(lineArgs string) (Token, error) {
 }
 
 // TokenMacroTS
-// Delimit a tbl table block (.TS/.TE) with optional repeating header flag H.
+// Mark the end of a tbl preprocessor table opened by .TS [H]. When .TS is invoked with the optional H flag, lines between .TS H and .TH define a repeating header printed at the start of the table and automatically repeated at the top of each new page if the table breaks across pages.
 type TokenMacroTS struct {
 	H string
 }
@@ -5620,7 +5683,7 @@ func ParseTokenMsTS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUC
-// Set legacy BSD manual footer metadata.
+// Legacy man-page macro that sets the footer to identify historical BSD releases, overriding any footer-inside value passed to .TH. Provided solely for formatting archival documentation, version accepts 3 (Third), 4 (Fourth), 5 (4.2BSD), 6 (4.3BSD), or 7 (4.4BSD) to name the corresponding Berkeley release.
 type TokenMacroUC struct {
 	Version string
 }
@@ -5692,7 +5755,7 @@ func ParseTokenManUC(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUE
-// End a URI hyperlink span started by .UR.
+// Closes a URI hyperlink in `man`, optionally appending `trailing-text` directly after the link with no intervening space.
 type TokenMacroUE struct {
 	Trailingtext string
 }
@@ -5764,7 +5827,7 @@ func ParseTokenManUE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUL
-// Underline the first argument and follow with optional unspaced text.
+// ms(7) macro that renders txt underlined. If the optional post argument is given, it is appended immediately after txt with no intervening space in the previously active font.
 type TokenMacroUL struct {
 	Txt  string
 	Post string
@@ -5840,7 +5903,9 @@ func ParseTokenMsUL(lineArgs string) (Token, error) {
 }
 
 // TokenMacroUR
-// Begin a URI hyperlink span in man pages.
+// Begin an RFC 3986 URI hyperlink in man(7), paired with a closing .UE [trailing-text] call. Input lines between .UR and .UE form the visible link text, and any argument passed to .UE immediately follows the link text with no intervening space.
+//
+// When the output driver enables and supports hyperlinks, uri may be omitted from visible text; if no link text is provided between .UR and .UE, uri itself is displayed as the hyperlinked text without angle brackets. When hyperlinking is unavailable or turned off, uri is printed inside angle brackets following the link text and preceding any trailing text given to .UE.
 type TokenMacroUR struct {
 	Uri string
 }
@@ -5912,7 +5977,7 @@ func ParseTokenManUR(lineArgs string) (Token, error) {
 }
 
 // TokenMacroVE
-// End marginal change bars started by .VS.
+// Ends the margin change bar started by `.VS`.
 type TokenMacroVE struct {
 }
 
@@ -5970,7 +6035,7 @@ func ParseTokenManVE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroVS
-// Begin marginal change bars when passed argument 4.
+// Begins drawing a margin change bar when passed the literal argument 4; with any other argument or none, the macro has no effect.
 type TokenMacroVS struct {
 	Arg4 string
 }
@@ -6042,7 +6107,34 @@ func ParseTokenManVS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXA
-// Delimit table-of-contents entries (.XS/.XA/.XE).
+// ms(7) table-of-contents macros: .XS begins a TOC entry (optionally taking an explicit page number), .XA starts another TOC entry with an optional page number, and .XE closes the TOC definition.
+//
+// These macros do not indent entries automatically by heading level; insert tabs manually inside the entry text when hierarchy indentation is needed.
+//
+// Inline usage after headings (records current page numbers automatically):
+//
+// .NH 1
+// Overview
+// .XS
+// Overview
+// .XE
+// .LP
+// ...
+// .NH 2
+// Design
+// .XS
+// \tDesign
+// .XE
+//
+// Manual TOC usage supplying explicit page numbers:
+//
+// .XS 1
+// Overview
+// .XA 4
+// Design
+// .XA 19
+// Appendix
+// .XE
 type TokenMacroXA struct {
 	Page string
 }
@@ -6114,7 +6206,34 @@ func ParseTokenMsXA(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXE
-// Delimit table-of-contents entries (.XS/.XA/.XE).
+// ms(7) table-of-contents macros: .XS begins a TOC entry (optionally taking an explicit page number), .XA starts another TOC entry with an optional page number, and .XE closes the TOC definition.
+//
+// These macros do not indent entries automatically by heading level; insert tabs manually inside the entry text when hierarchy indentation is needed.
+//
+// Inline usage after headings (records current page numbers automatically):
+//
+// .NH 1
+// Overview
+// .XS
+// Overview
+// .XE
+// .LP
+// ...
+// .NH 2
+// Design
+// .XS
+// \tDesign
+// .XE
+//
+// Manual TOC usage supplying explicit page numbers:
+//
+// .XS 1
+// Overview
+// .XA 4
+// Design
+// .XA 19
+// Appendix
+// .XE
 type TokenMacroXE struct {
 }
 
@@ -6172,7 +6291,7 @@ func ParseTokenMsXE(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXP
-// Start an ms exdented paragraph with hanging left indentation.
+// Starts an exdented (hanging-indent) paragraph in `ms` (a Berkeley extension), keeping the first line unindented and indenting all subsequent lines by `\n[PI]`.
 type TokenMacroXP struct {
 }
 
@@ -6230,7 +6349,34 @@ func ParseTokenMsXP(lineArgs string) (Token, error) {
 }
 
 // TokenMacroXS
-// Delimit table-of-contents entries (.XS/.XA/.XE).
+// ms(7) table-of-contents macros: .XS begins a TOC entry (optionally taking an explicit page number), .XA starts another TOC entry with an optional page number, and .XE closes the TOC definition.
+//
+// These macros do not indent entries automatically by heading level; insert tabs manually inside the entry text when hierarchy indentation is needed.
+//
+// Inline usage after headings (records current page numbers automatically):
+//
+// .NH 1
+// Overview
+// .XS
+// Overview
+// .XE
+// .LP
+// ...
+// .NH 2
+// Design
+// .XS
+// \tDesign
+// .XE
+//
+// Manual TOC usage supplying explicit page numbers:
+//
+// .XS 1
+// Overview
+// .XA 4
+// Design
+// .XA 19
+// Appendix
+// .XE
 type TokenMacroXS struct {
 	Page string
 }
@@ -6302,7 +6448,7 @@ func ParseTokenMsXS(lineArgs string) (Token, error) {
 }
 
 // TokenMacroYS
-// End a command synopsis block started by .SY.
+// man(7) macro ending a synopsis block and restoring previous indentation, adjustment, and hyphenation settings.
 type TokenMacroYS struct {
 }
 
@@ -6360,7 +6506,7 @@ func ParseTokenManYS(lineArgs string) (Token, error) {
 }
 
 // TokenManB
-// Format text in bold style.
+// Sets text in bold type. When called with no argument, plants a one-line input trap so that the following input line (which may undergo further macro formatting) is rendered in bold.
 type TokenManB struct {
 	Text string
 }
@@ -6432,7 +6578,7 @@ func ParseTokenMacroB(lineArgs string) (Token, error) {
 }
 
 // TokenManBI
-// Format arguments alternating between bold and italic styles.
+// Format arguments in alternating bold and italic fonts (odd arguments bold, even arguments italic).
 type TokenManBI struct {
 	Text string
 }
@@ -6504,7 +6650,7 @@ func ParseTokenMacroBI(lineArgs string) (Token, error) {
 }
 
 // TokenManBT
-// Page-footer trap macro invoked at the bottom of a page.
+// Page-footer macro (bottom trap) in `ms` responsible for rendering footer text at the bottom of each page.
 type TokenManBT struct {
 }
 
@@ -6562,7 +6708,7 @@ func ParseTokenMacroBT(lineArgs string) (Token, error) {
 }
 
 // TokenManCW
-// Select a constant-width typeface for subsequent text.
+// Switches subsequent text to a constant-width (Courier) typeface in `ms`.
 type TokenManCW struct {
 	Txt  string
 	Post string
@@ -6642,7 +6788,7 @@ func ParseTokenMacroCW(lineArgs string) (Token, error) {
 }
 
 // TokenManDe
-// End an unfilled display block started by .Ds.
+// Closes an unfilled display previously started with `.Ds`.
 type TokenManDe struct {
 }
 
@@ -6700,7 +6846,7 @@ func ParseTokenMacroDe(lineArgs string) (Token, error) {
 }
 
 // TokenManDs
-// Begin an unfilled display block.
+// Begins an unfilled display block.
 type TokenManDs struct {
 }
 
@@ -6758,7 +6904,7 @@ func ParseTokenMacroDs(lineArgs string) (Token, error) {
 }
 
 // TokenManI
-// Format text in italic or oblique style.
+// Sets text in an italic or oblique typeface. When called with no argument, installs a one-line input trap so that the following input line (which may itself be processed by a macro) is set in italic or oblique.
 type TokenManI struct {
 	Text string
 }
@@ -6830,7 +6976,7 @@ func ParseTokenMacroI(lineArgs string) (Token, error) {
 }
 
 // TokenManIP
-// Start an indented paragraph with an optional inline tag and indentation width.
+// In man(7), set an indented paragraph using an optional inline designator tag and optional hanging indent nnn. Tag placement and body indentation behave identically to .TP, except that the tag is supplied as an argument to .IP rather than on the following line and thus cannot invoke a macro.
 type TokenManIP struct {
 	Designator string
 	Nnn        string
@@ -6906,7 +7052,7 @@ func ParseTokenMacroIP(lineArgs string) (Token, error) {
 }
 
 // TokenManPT
-// Page-header trap macro invoked at the top of a page.
+// In `ms`, page-trap macro responsible for formatting the running page header.
 type TokenManPT struct {
 }
 
@@ -6964,7 +7110,7 @@ func ParseTokenMacroPT(lineArgs string) (Token, error) {
 }
 
 // TokenManQS
-// Begin a quoted ms region where paragraphs are indented on both sides by \n[QI].
+// Starts a quotation block in `ms` (closed by `.QE`) in which each paragraph is inset equally from the left and right page margins by `\n[QI]`. Additional paragraphing macros may be used inside `.QS`..`.QE` to structure multi-paragraph quotations.
 type TokenManQS struct {
 }
 
@@ -7022,7 +7168,7 @@ func ParseTokenMacroQS(lineArgs string) (Token, error) {
 }
 
 // TokenManR
-// Switch to roman typeface and disable underlining.
+// Switches the current font to roman and cancels any active underlining.
 type TokenManR struct {
 }
 
@@ -7080,7 +7226,7 @@ func ParseTokenMacroR(lineArgs string) (Token, error) {
 }
 
 // TokenManRE
-// End a relative indentation block and restore the saved margin.
+// In `man(7)`, closes a relative margin inset started by `.RS`, restoring the left margin to inset level `nnn` if given, or decrementing the inset level by `1` if omitted.
 type TokenManRE struct {
 	Nnn string
 }
@@ -7152,7 +7298,7 @@ func ParseTokenMacroRE(lineArgs string) (Token, error) {
 }
 
 // TokenManRS
-// Begin a relative indentation block, saving the prior left margin.
+// Starts a new relative inset block in `man`: saves the current left margin position and shifts the margin right by `nnn` if supplied, defaulting to `\n[IN]` when omitted. Nested `.RS` invocations are supported; each call advances the inset level (used by `.RE`) by 1, starting from level 1 prior to any `.RS`.
 type TokenManRS struct {
 	Nnn string
 }
@@ -7224,7 +7370,7 @@ func ParseTokenMacroRS(lineArgs string) (Token, error) {
 }
 
 // TokenManSH
-// Begin a major section heading in a man document.
+// Formats heading as a section heading. When called with no argument, .SH installs a one-line input trap so the following input line supplies the heading text. It resets the left margin to zero, selects boldface (or the typeface named in string \*[HF]), and on typesetting devices sets the heading slightly larger than the body point size. When \*[HF] is bold, italic spans inside the heading are mapped to bold-italic if the font family provides that style. Following the heading, the inset level resets to 1 (setting the left margin to \n[IN]) and subsequent input is formatted as a normal paragraph (.P).
 type TokenManSH struct {
 	Heading string
 }
@@ -7296,7 +7442,7 @@ func ParseTokenMacroSH(lineArgs string) (Token, error) {
 }
 
 // TokenManSM
-// Format text one point size smaller than the body font.
+// Typesets text at a point size 1 pt below the body default when targeting typesetting output devices. When called with no arguments, plants a one-line input trap so the next input line (which may itself invoke another macro) is formatted at the reduced size.
 type TokenManSM struct {
 	Text string
 }
@@ -7368,7 +7514,9 @@ func ParseTokenMacroSM(lineArgs string) (Token, error) {
 }
 
 // TokenMsB
-// Format text in bold with optional unspaced prefix and suffix text.
+// Sets `txt` in boldface. Optional `post` (second argument) is printed immediately after `txt` in the previous font without an intervening space (useful for trailing punctuation); optional `pre` (third argument) is printed immediately before `txt` in the previous font without space (useful for opening delimiters). For example, `.B opt ] [` produces `[opt]`.
+//
+// When invoked with no arguments, `.B` switches to boldface for all subsequent text until the next font/highlighting, paragraph, or heading macro.
 type TokenMsB struct {
 	Txt  string
 	Post string
@@ -7442,7 +7590,7 @@ var _ Token = (*TokenMsB)(nil)
 var _ Node = (*TokenMsB)(nil)
 
 // TokenMsBI
-// Format text in bold italic with optional unspaced prefix and suffix text.
+// ms(7) macro that renders its first argument txt in bold-italic type, accepting optional post and pre arguments and otherwise behaving like the ms .B macro.
 type TokenMsBI struct {
 	Txt  string
 	Post string
@@ -7516,7 +7664,7 @@ var _ Token = (*TokenMsBI)(nil)
 var _ Node = (*TokenMsBI)(nil)
 
 // TokenMsBT
-// Hook macros invoked for page top, body header, and page bottom.
+// ms(7) user-definable page footer macro invoked at the bottom margin. Paired with .PT (custom page header) and .HD (extra header hook executed immediately after .PT), custom definitions of .BT and .PT must explicitly handle differences among odd, even, and first pages when distinct layouts are needed.
 type TokenMsBT struct {
 }
 
@@ -7568,9 +7716,9 @@ var _ Token = (*TokenMsBT)(nil)
 var _ Node = (*TokenMsBT)(nil)
 
 // TokenMsCW
-// Format text in constant-width font with optional unspaced prefix and suffix text.
+// In `ms` (extension), sets `txt` in a constant-width typeface, with optional unspaced trailing (`post`) and leading (`pre`) text in the prevailing font, behaving like `.B`.
 //
-// Select constant-width font in ms.
+// Renders text in a constant-width (Courier) font.
 type TokenMsCW struct {
 	Txt  string
 	Post string
@@ -7644,7 +7792,9 @@ var _ Token = (*TokenMsCW)(nil)
 var _ Node = (*TokenMsCW)(nil)
 
 // TokenMsDe
-// Legacy aliases for .DS and .DE display delimiters.
+// Historical ms(7) aliases (.Ds and .De) for .DS and .DE (display start and end). Removed from groff's ms package and should be replaced with .DS and .DE.
+//
+// Legacy X11 documents that invoke .Ds and .De load X11's own macros.t file, which supplies their definitions.
 type TokenMsDe struct {
 }
 
@@ -7696,7 +7846,9 @@ var _ Token = (*TokenMsDe)(nil)
 var _ Node = (*TokenMsDe)(nil)
 
 // TokenMsDs
-// Legacy aliases for .DS and .DE display delimiters.
+// Historical ms(7) aliases (.Ds and .De) for .DS and .DE (display start and end). Removed from groff's ms package and should be replaced with .DS and .DE.
+//
+// Legacy X11 documents that invoke .Ds and .De load X11's own macros.t file, which supplies their definitions.
 type TokenMsDs struct {
 }
 
@@ -7748,7 +7900,7 @@ var _ Token = (*TokenMsDs)(nil)
 var _ Node = (*TokenMsDs)(nil)
 
 // TokenMsI
-// Format text in italic with optional unspaced prefix and suffix text.
+// Macro in `ms` that sets `txt` in italic typeface, optionally followed immediately by `post` and preceded immediately by `pre` in the prior font, following the same conventions as `.B`.
 type TokenMsI struct {
 	Txt  string
 	Post string
@@ -7822,7 +7974,11 @@ var _ Token = (*TokenMsI)(nil)
 var _ Node = (*TokenMsI)(nil)
 
 // TokenMsIP
-// Start an ms indented paragraph with a marker and optional width.
+// Starts an ms(7) indented paragraph with an optional hanging label marker and body indentation width.
+//
+// marker is commonly \[bu] for bulleted lists, a number or auto-increment register for numbered items, or a term/phrase for glossary entries. width sets the body text indentation (default scaling unit: n) and persists across subsequent .IP calls until overridden by another width argument.
+//
+// Works with the \n[PORPHANS] register to prevent orphaned list markers from appearing alone at the bottom of a page.
 type TokenMsIP struct {
 	Marker string
 	Width  string
@@ -7892,7 +8048,7 @@ var _ Token = (*TokenMsIP)(nil)
 var _ Node = (*TokenMsIP)(nil)
 
 // TokenMsPT
-// Hook macros invoked for page top, body header, and page bottom.
+// ms(7) user-definable page footer macro invoked at the bottom margin. Paired with .PT (custom page header) and .HD (extra header hook executed immediately after .PT), custom definitions of .BT and .PT must explicitly handle differences among odd, even, and first pages when distinct layouts are needed.
 type TokenMsPT struct {
 }
 
@@ -7944,7 +8100,7 @@ var _ Token = (*TokenMsPT)(nil)
 var _ Node = (*TokenMsPT)(nil)
 
 // TokenMsQS
-// Begin a quoted ms region where paragraphs are indented on both sides by \n[QI].
+// Starts a quotation block in `ms` (closed by `.QE`) in which each paragraph is inset equally from the left and right page margins by `\n[QI]`. Additional paragraphing macros may be used inside `.QS`..`.QE` to structure multi-paragraph quotations.
 type TokenMsQS struct {
 }
 
@@ -7996,7 +8152,7 @@ var _ Token = (*TokenMsQS)(nil)
 var _ Node = (*TokenMsQS)(nil)
 
 // TokenMsR
-// Format text in roman with optional unspaced prefix and suffix text.
+// Macro in `ms` that sets `txt` in roman (regular) typeface, optionally followed immediately by `post` and preceded immediately by `pre` in the prior font, matching `.B` argument conventions.
 type TokenMsR struct {
 	Txt  string
 	Post string
@@ -8070,7 +8226,7 @@ var _ Token = (*TokenMsR)(nil)
 var _ Node = (*TokenMsR)(nil)
 
 // TokenMsRE
-// Begin or end an indented ms region using \n[PI].
+// `.RS` opens and `.RE` closes a relatively indented block, shifting indentation by the value of `\n[PI]` so nested text aligns beneath hanging or indented paragraphs.
 type TokenMsRE struct {
 }
 
@@ -8122,7 +8278,7 @@ var _ Token = (*TokenMsRE)(nil)
 var _ Node = (*TokenMsRE)(nil)
 
 // TokenMsRS
-// Begin or end an indented ms region using \n[PI].
+// `.RS` opens and `.RE` closes a relatively indented block, shifting indentation by the value of `\n[PI]` so nested text aligns beneath hanging or indented paragraphs.
 type TokenMsRS struct {
 }
 
@@ -8174,7 +8330,9 @@ var _ Token = (*TokenMsRS)(nil)
 var _ Node = (*TokenMsRS)(nil)
 
 // TokenMsSH
-// Begin an unnumbered ms section heading.
+// ms(7) unnumbered section heading macro (heading text follows on subsequent input lines).
+//
+// The optional GNU extension argument match-level accepts a numeric depth corresponding to .NH's curr-level argument so that an unnumbered .SH heading matches the stepped point size of a numbered heading at that same level when \n[GROWPS] and \n[PSINCR] are enabled.
 type TokenMsSH struct {
 	Matchlevel string
 }
@@ -8240,7 +8398,7 @@ var _ Token = (*TokenMsSH)(nil)
 var _ Node = (*TokenMsSH)(nil)
 
 // TokenMsSM
-// Decrease text type size by two points until the next size or paragraph change.
+// Reduces the type size by two points relative to the active point size for subsequent text, remaining in effect until overridden by a heading, paragraph, font-highlighting, or type-size macro. `.SM` can be invoked repeatedly to step down the point size further.
 type TokenMsSM struct {
 }
 
@@ -8292,7 +8450,7 @@ var _ Token = (*TokenMsSM)(nil)
 var _ Node = (*TokenMsSM)(nil)
 
 // TokenRequestAb
-// Abort processing immediately after printing an optional message to stderr.
+// Prints string to stderr (in the manner of .tm) and immediately halts gtroff processing. When called with no argument, prints 'User Abort.' to stderr before exiting.
 type TokenRequestAb struct {
 	StringVal string
 }
@@ -8358,7 +8516,34 @@ var _ Token = (*TokenRequestAb)(nil)
 var _ Node = (*TokenRequestAb)(nil)
 
 // TokenRequestAd
-// Set text adjustment mode (left, right, center, or both) and expose it in \n[.j].
+// Read-only register holding the numeric representation of the active text-adjustment mode, which can be saved and passed back to .ad to restore an exact setting. The .ad request configures adjustment (also implicitly toggled by .fi and .nf) within the current environment and accepts these modes:
+//
+// - l: align to the left margin (ragged right).
+// - r: align to the right margin (ragged left).
+// - c: center filled lines (unlike .ce, which centers without filling).
+// - b or n: justify to both margins (gtroff's initial default).
+// - <number>: restore a previously captured \n[.j] value.
+//
+// Invoking .ad without an argument is equivalent to '.ad \n[.j]', re-enabling the last active mode after .na has suspended adjustment.
+//
+// Example:
+// .de SETJ
+// .  br
+// .  ad \\$1
+// ..
+// First line
+// .SETJ r
+// .nr prevj \n[.j]
+// Right aligned
+// .SETJ c
+// Centered
+// .br
+// .na
+// Unadjusted
+// .SETJ
+// Centered again
+// .SETJ \n[prevj]
+// Right aligned again
 type TokenRequestAd struct {
 	Mode string
 }
@@ -8424,7 +8609,32 @@ var _ Token = (*TokenRequestAd)(nil)
 var _ Node = (*TokenRequestAd)(nil)
 
 // TokenRequestAf
-// Set the display format used when interpolating a number register.
+// Sets the output display format for number register `ident` to `format`, creating `ident` if it does not yet exist.
+//
+// Supported `format` values:
+// - `1` or `0`: Standard unpadded decimal integers (`0, 1, 2, 3, ...`). This is the default format; note that `\g` reports `0` for it, and any single digit behaves identically because `gtroff` counts only the digit count.
+// - `0…0` (two or more digits): Zero-padded decimal output whose minimum width equals the number of digits supplied (for example, `00` yields `01, 02, 03, ...`). Any digit characters may be used; only the total digit count is significant.
+// - `I`: Uppercase Roman numerals (such as `I`, `II`, `III`, `IV`, with `0` rendered as `0`).
+// - `i`: Lowercase Roman numerals (such as `i`, `ii`, `iii`, `iv`, with `0` rendered as `0`).
+// - `A`: Uppercase alphabetic sequence (`A`–`Z`, then `AA`, `AB`, ...; `0` renders as `0`).
+// - `a`: Lowercase alphabetic sequence (`a`–`z`, then `aa`, `ab`, ...; `0` renders as `0`).
+//
+// Roman numeral formatting (`i` and `I`) supports integers from `-39999` to `39999`; matching Unix troff, `gtroff` represents `5000` with `w` and `10000` with `z` because the dedicated Unicode Roman numeral glyphs (U+2181 and U+2182) are unavailable.
+//
+// Omitting `format` raises a `missing` warning, and supplying an invalid format causes an error. Applying `.af` directly to a read-only register also fails with an error; copy its value into a writable register first.
+//
+// Example producing `12, XII, l, 012`:
+// ```roff
+// .nr val 12
+// .af val 1
+// \n[val],
+// .af val I
+// \n[val],
+// .af val a
+// \n[val],
+// .af val 000
+// \n[val]
+// ```
 type TokenRequestAf struct {
 	Ident  string
 	Format string
@@ -8494,7 +8704,7 @@ var _ Token = (*TokenRequestAf)(nil)
 var _ Node = (*TokenRequestAf)(nil)
 
 // TokenRequestAln
-// Create an alias for an existing number register.
+// Defines ident1 as an alias for number register ident2 so both identifiers reference the exact same register. Generates a 'reg' warning and ignores the request if the target register is undefined.
 type TokenRequestAln struct {
 	Ident1 string
 	Ident2 string
@@ -8564,7 +8774,22 @@ var _ Token = (*TokenRequestAln)(nil)
 var _ Node = (*TokenRequestAln)(nil)
 
 // TokenRequestAls
-// Create an alias name for an existing request, macro, string, or diversion.
+// Defines `new` as an alias for an existing request, macro, string, or diversion named `old`. If `old` does not exist, a `mac` warning is emitted and the request is ignored.
+//
+// Internally, names and objects occupy separate pools: defining an object binds a name to that object, and `.als` binds `new` to the exact same object as `old` (analogous to a filesystem hard link rather than a symbolic link).
+//
+// Redefining an aliased macro replaces the underlying object bound to that name while keeping existing aliases linked to it, which can cause infinite recursion if the new body calls the alias:
+//
+//	.de alpha
+//	..
+//	.als beta alpha
+//	.de beta
+//	.  alpha
+//	..
+//	.beta
+//	\" triggers input stack limit overflow
+//
+// Removing an alias with `.rm` unlinks only that name; the underlying object persists until every alias pointing to it has been removed.
 type TokenRequestAls struct {
 	New string
 	Old string
@@ -8634,7 +8859,20 @@ var _ Token = (*TokenRequestAls)(nil)
 var _ Node = (*TokenRequestAls)(nil)
 
 // TokenRequestAm
-// Append lines to an existing macro until the end marker.
+// Appends lines to an existing macro `name`, reading input until `..` or an optional custom terminator macro `end`:
+// - `.am name [end]`: Direct append preserving the caller's compatibility mode.
+// - `.am1 name [end]`: Direct append that disables compatibility mode whenever the appended lines run by wrapping them with compatibility-save and compatibility-restore input tokens.
+// - `.ami name [end]`: Indirect append that expands the strings named `name` and (if given) `end` to resolve the target macro and closing delimiter.
+// - `.ami1 name [end]`: Indirect append combining string expansion of `name` and `end` (like `.ami`) with compatibility-mode suppression during execution (like `.am1`).
+//
+// Calls to `.am` and `.am1` can be traced with `trace.tmac`.
+//
+// Example extending a paragraph macro `PARA` with a first-line indent:
+// ```roff
+// .am PARA
+// .ti +4n
+// ..
+// ```
 type TokenRequestAm struct {
 	Name string
 	End  string
@@ -8704,7 +8942,20 @@ var _ Token = (*TokenRequestAm)(nil)
 var _ Node = (*TokenRequestAm)(nil)
 
 // TokenRequestAm1
-// Append lines to an existing macro until the end marker.
+// Appends lines to an existing macro `name`, reading input until `..` or an optional custom terminator macro `end`:
+// - `.am name [end]`: Direct append preserving the caller's compatibility mode.
+// - `.am1 name [end]`: Direct append that disables compatibility mode whenever the appended lines run by wrapping them with compatibility-save and compatibility-restore input tokens.
+// - `.ami name [end]`: Indirect append that expands the strings named `name` and (if given) `end` to resolve the target macro and closing delimiter.
+// - `.ami1 name [end]`: Indirect append combining string expansion of `name` and `end` (like `.ami`) with compatibility-mode suppression during execution (like `.am1`).
+//
+// Calls to `.am` and `.am1` can be traced with `trace.tmac`.
+//
+// Example extending a paragraph macro `PARA` with a first-line indent:
+// ```roff
+// .am PARA
+// .ti +4n
+// ..
+// ```
 type TokenRequestAm1 struct {
 	Name string
 	End  string
@@ -8774,7 +9025,20 @@ var _ Token = (*TokenRequestAm1)(nil)
 var _ Node = (*TokenRequestAm1)(nil)
 
 // TokenRequestAmi
-// Append lines to an existing macro until the end marker.
+// Appends lines to an existing macro `name`, reading input until `..` or an optional custom terminator macro `end`:
+// - `.am name [end]`: Direct append preserving the caller's compatibility mode.
+// - `.am1 name [end]`: Direct append that disables compatibility mode whenever the appended lines run by wrapping them with compatibility-save and compatibility-restore input tokens.
+// - `.ami name [end]`: Indirect append that expands the strings named `name` and (if given) `end` to resolve the target macro and closing delimiter.
+// - `.ami1 name [end]`: Indirect append combining string expansion of `name` and `end` (like `.ami`) with compatibility-mode suppression during execution (like `.am1`).
+//
+// Calls to `.am` and `.am1` can be traced with `trace.tmac`.
+//
+// Example extending a paragraph macro `PARA` with a first-line indent:
+// ```roff
+// .am PARA
+// .ti +4n
+// ..
+// ```
 type TokenRequestAmi struct {
 	Name string
 	End  string
@@ -8844,7 +9108,20 @@ var _ Token = (*TokenRequestAmi)(nil)
 var _ Node = (*TokenRequestAmi)(nil)
 
 // TokenRequestAmi1
-// Append lines to an existing macro until the end marker.
+// Appends lines to an existing macro `name`, reading input until `..` or an optional custom terminator macro `end`:
+// - `.am name [end]`: Direct append preserving the caller's compatibility mode.
+// - `.am1 name [end]`: Direct append that disables compatibility mode whenever the appended lines run by wrapping them with compatibility-save and compatibility-restore input tokens.
+// - `.ami name [end]`: Indirect append that expands the strings named `name` and (if given) `end` to resolve the target macro and closing delimiter.
+// - `.ami1 name [end]`: Indirect append combining string expansion of `name` and `end` (like `.ami`) with compatibility-mode suppression during execution (like `.am1`).
+//
+// Calls to `.am` and `.am1` can be traced with `trace.tmac`.
+//
+// Example extending a paragraph macro `PARA` with a first-line indent:
+// ```roff
+// .am PARA
+// .ti +4n
+// ..
+// ```
 type TokenRequestAmi1 struct {
 	Name string
 	End  string
@@ -8914,7 +9191,12 @@ var _ Token = (*TokenRequestAmi1)(nil)
 var _ Node = (*TokenRequestAmi1)(nil)
 
 // TokenRequestAs
-// Append text to an existing named string.
+// Appends string to an existing string register name (or creates name if not yet defined), unlike .ds which replaces its contents. While .as interprets string under the active compatibility setting, .as1 suppresses compatibility mode for the appended text by wrapping it in compatibility-save and compatibility-restore input tokens at its start and end.
+//
+// Example:
+// .ds menu "soup
+// .as menu " with bread and herbs
+// .as1 note "\*[menu]
 type TokenRequestAs struct {
 	Name      string
 	StringVal string
@@ -8984,7 +9266,12 @@ var _ Token = (*TokenRequestAs)(nil)
 var _ Node = (*TokenRequestAs)(nil)
 
 // TokenRequestAs1
-// Append text to an existing named string.
+// Appends string to an existing string register name (or creates name if not yet defined), unlike .ds which replaces its contents. While .as interprets string under the active compatibility setting, .as1 suppresses compatibility mode for the appended text by wrapping it in compatibility-save and compatibility-restore input tokens at its start and end.
+//
+// Example:
+// .ds menu "soup
+// .as menu " with bread and herbs
+// .as1 note "\*[menu]
 type TokenRequestAs1 struct {
 	Name      string
 	StringVal string
@@ -9054,7 +9341,21 @@ var _ Token = (*TokenRequestAs1)(nil)
 var _ Node = (*TokenRequestAs1)(nil)
 
 // TokenRequestAsciify
-// Unformat ASCII characters and translated glyphs in a diversion.
+// Unformats diversion `div` so that ASCII characters, space characters, characters mapped with `.trin`, and certain formatted escapes inside `div` become ordinary input characters again when the diversion is re-executed. (Evaluated under copy-in mode rules.)
+//
+// Unlike `.tr`, whose character translations persist permanently into diversions, `.trin` preserves the original character identity across `.asciify`. However, `.asciify` cannot reverse every node type: items such as `\N[...]` remain glyph nodes, so the result is not guaranteed to be a plain text string.
+//
+// Example using `.asciify` to convert translated text into an executed request:
+// ```
+// .tr #.
+// .di buf
+// #nr flag 1
+// .br
+// .di
+// .tr ##
+// .asciify buf
+// .buf
+// ```
 type TokenRequestAsciify struct {
 	Div string
 }
@@ -9120,7 +9421,19 @@ var _ Token = (*TokenRequestAsciify)(nil)
 var _ Node = (*TokenRequestAsciify)(nil)
 
 // TokenRequestBacktrace
-// Print an input-stack backtrace to stderr.
+// Writes a call-stack backtrace of currently active files and macros to `stderr`.
+//
+// Example in file `demo.roff`:
+// ```
+// .de inner
+// .  backtrace
+// ..
+// .de outer
+// .  inner
+// ..
+// .outer
+// ```
+// Running `gtroff` prints stack frames to `stderr` (`demo.roff:2: backtrace: macro 'inner'`, `demo.roff:5: backtrace: macro 'outer'`, `demo.roff:7: backtrace: file 'demo.roff'`). Passing `-b` on the `gtroff` command line automatically triggers an equivalent backtrace on every warning and error.
 type TokenRequestBacktrace struct {
 }
 
@@ -9172,7 +9485,11 @@ var _ Token = (*TokenRequestBacktrace)(nil)
 var _ Node = (*TokenRequestBacktrace)(nil)
 
 // TokenRequestBd
-// Configure synthetic emboldening offset for a font.
+// Read-only register reporting the active emboldening offset when a special font is currently in effect.
+//
+// Artificial bolding is configured with the .bd request, which simulates boldface by printing each glyph twice with a horizontal displacement. It accepts two forms:
+// - .bd font [offset]: unconditionally emboldens font (given by name or non-negative position) by offset basic units minus one (default scaling unit: u). Omitting offset disables artificial bolding for font.
+// - .bd font1 font2 [offset]: conditionally emboldens font1 by offset only while font2 is the active current font. Repeated calls establish distinct offsets for different current fonts, and omitting offset turns off conditional emboldening for that font2. This conditional form applies strictly to special fonts (declared via the special font-file directive or .fspecial).
 type TokenRequestBd struct {
 	Font   string
 	Font2  string
@@ -9246,7 +9563,7 @@ var _ Token = (*TokenRequestBd)(nil)
 var _ Node = (*TokenRequestBd)(nil)
 
 // TokenRequestBlm
-// Install a trap invoked when a blank input line is encountered.
+// Installs a blank-line trap that invokes `macro` whenever `gtroff` encounters an empty line in the input stream.
 type TokenRequestBlm struct {
 	Macro string
 }
@@ -9312,7 +9629,17 @@ var _ Token = (*TokenRequestBlm)(nil)
 var _ Node = (*TokenRequestBlm)(nil)
 
 // TokenRequestBox
-// Begin (.box) or append to (.boxa) a box diversion excluding partial lines.
+// Starts (.box) or appends to (.boxa) a diversion named macro without capturing any partially collected output line, unlike .di and .da which include the partial line in the diversion. Calling .box or .boxa with no argument closes the diversion.
+//
+// Example:
+// Lead text.
+// .box blk
+// Inside box.
+// .br
+// .box
+// Trailing text.
+// .br
+// ." Emits 'Lead text.  Trailing text.' on current stream; '.blk' emits 'Inside box.'
 type TokenRequestBox struct {
 	Macro string
 }
@@ -9378,7 +9705,17 @@ var _ Token = (*TokenRequestBox)(nil)
 var _ Node = (*TokenRequestBox)(nil)
 
 // TokenRequestBoxa
-// Begin (.box) or append to (.boxa) a box diversion excluding partial lines.
+// Starts (.box) or appends to (.boxa) a diversion named macro without capturing any partially collected output line, unlike .di and .da which include the partial line in the diversion. Calling .box or .boxa with no argument closes the diversion.
+//
+// Example:
+// Lead text.
+// .box blk
+// Inside box.
+// .br
+// .box
+// Trailing text.
+// .br
+// ." Emits 'Lead text.  Trailing text.' on current stream; '.blk' emits 'Inside box.'
 type TokenRequestBoxa struct {
 	Macro string
 }
@@ -9444,7 +9781,20 @@ var _ Token = (*TokenRequestBoxa)(nil)
 var _ Node = (*TokenRequestBoxa)(nil)
 
 // TokenRequestBp
-// Break the current page and optionally set the next page number.
+// Read-write number register holding the active page number.
+//
+// Page breaks and numbering updates are performed by .bp ([page], +page, or -page), which triggers a line break, ends the current page, and advances to the next page. An optional argument assigns, increments (+page), or decrements (-page) the upcoming page's number, which takes effect in \n[%] once .bp finishes. Unlike .pn, which alters the next page's number without causing a break or page ejection, .bp forces a page transition.
+//
+// Calling .bp inside a diversion has no effect; it only operates at the top-level diversion. While .bp is actively ejecting a page, the read-only register \n[.pe] evaluates to 1.
+//
+// Example page-header macro using no-break control characters:
+//
+// .de top_of_page
+// 'bp
+// 'sp .4i
+// .tl 'Left'Center'Right'
+// 'sp .2i
+// ..
 type TokenRequestBp struct {
 	Page string
 }
@@ -9510,7 +9860,13 @@ var _ Token = (*TokenRequestBp)(nil)
 var _ Node = (*TokenRequestBp)(nil)
 
 // TokenRequestBr
-// Emit the partially collected output line without justification.
+// Forces a line break, flushing accumulated output text without adjustment. Invoking with the no-break control character ('br) suppresses the break so subsequent input continues on the same line:
+//
+// first
+// 'br
+// second
+//
+//	=> first second
 type TokenRequestBr struct {
 }
 
@@ -9562,7 +9918,7 @@ var _ Token = (*TokenRequestBr)(nil)
 var _ Node = (*TokenRequestBr)(nil)
 
 // TokenRequestBreak
-// Exit the innermost .while loop immediately.
+// Terminates execution of the innermost enclosing .while loop (not to be confused with .br, which forces a text line break).
 type TokenRequestBreak struct {
 }
 
@@ -9614,7 +9970,7 @@ var _ Token = (*TokenRequestBreak)(nil)
 var _ Node = (*TokenRequestBreak)(nil)
 
 // TokenRequestBrp
-// Break and force justification adjustment on the current output line.
+// Breaks and outputs the currently collected line using the active adjustment mode.
 type TokenRequestBrp struct {
 }
 
@@ -9666,7 +10022,7 @@ var _ Token = (*TokenRequestBrp)(nil)
 var _ Node = (*TokenRequestBrp)(nil)
 
 // TokenRequestC2
-// Set the no-break request control character.
+// Sets the no-break control character to c within the current environment. Invoking .c2 without an argument restores the default single quote (').
 type TokenRequestC2 struct {
 	C string
 }
@@ -9732,7 +10088,7 @@ var _ Token = (*TokenRequestC2)(nil)
 var _ Node = (*TokenRequestC2)(nil)
 
 // TokenRequestCc
-// Set the normal request control character.
+// Sets the regular control character to `c`, or restores the default `.` if called without an argument. The control character setting belongs to the current environment.
 type TokenRequestCc struct {
 	C string
 }
@@ -9798,7 +10154,18 @@ var _ Token = (*TokenRequestCc)(nil)
 var _ Node = (*TokenRequestCc)(nil)
 
 // TokenRequestCe
-// Center the next n unfilled input lines.
+// Read-only register containing the count of remaining input lines to be centered in the current environment, as set by `.ce [nnn]`. Calling `.ce` without arguments centers the next single line; supplying `0` or a negative count cancels centering. `.ce` triggers an output break and centers across the active line length (`.ll`) minus the current indent (`.in`), ignoring temporary indentation (`.ti`).
+//
+// Unlike `.ad c`, which centers while still filling words across input lines, `.ce` does not fill text—each input line becomes one centered output line. A standard idiom wraps multi-line blocks with a large count followed by `.ce 0`:
+//
+//	.ll 3.5i
+//	.ce 999
+//	First centered heading line
+//	Second line
+//	.ce 0
+//	.ad c
+//	These input lines are filled together
+//	and then centered across the line width.
 type TokenRequestCe struct {
 	Nnn string
 }
@@ -9864,7 +10231,19 @@ var _ Token = (*TokenRequestCe)(nil)
 var _ Node = (*TokenRequestCe)(nil)
 
 // TokenRequestCf
-// Copy file contents transparently into output (.cf) or input copy mode (.trf).
+// Copies the contents of file transparently to output, treating each line as if prefixed with \! without copy-mode interpretation. Both .cf and .trf trigger a line break.
+//
+// In gtroff, invoking either .cf or .trf while a diversion is active embeds a transparent-file object inside the diversion so that file is emitted when the diversion is later re-read (avoiding classic Unix troff's bug of writing directly to output regardless of active diversions). Switching to a separate environment before opening the diversion prevents any partially collected line from entering it:
+//
+// .ev 1
+// .di buf
+// .trf snippet.out
+// .di
+// .ev
+//
+// Differences between .cf and .trf:
+// - .cf passes file completely raw, without validating characters; inside a diversion, each line behaves as though prefixed with \!\!.
+// - .trf rejects characters that are invalid in gtroff input (such as NUL) and appends a newline if file lacks a trailing newline.
 type TokenRequestCf struct {
 	File string
 }
@@ -9930,7 +10309,21 @@ var _ Token = (*TokenRequestCf)(nil)
 var _ Node = (*TokenRequestCf)(nil)
 
 // TokenRequestCflags
-// Assign character-property flags to glyphs or characters.
+// Assigns line-breaking and sentence-recognition attributes to characters, symbol escapes, or character classes (`c1`, `c2`, ...). The first argument `n` is an integer sum of bit flags, and whitespace between subsequent character arguments may be omitted.
+//
+// Flag values:
+// - `1`: Marks a sentence-ending character (initial set: `.`, `?`, `!`).
+// - `2`: Permits a line break before the glyph (initially empty). Requires non-zero hyphenation codes (configured via `.hcode`) on both adjacent characters unless bit `64` is also set.
+// - `4`: Permits a line break after the glyph (initial set: `-`, `\[hy]`, `\[em]`). Likewise requires non-zero hyphenation codes on both neighbors unless bit `64` is set.
+// - `8`: Enables horizontal overlap when used as a horizontal rule component (initial set: `\[ul]`, `\[rn]`, `\[ru]`, `\[radicalex]`, `\[sqrtex]`).
+// - `16`: Enables vertical overlap when used as a vertical rule component (initial set: `\[br]`).
+// - `32`: Transparent to end-of-sentence detection. Any run of glyphs bearing this bit after a sentence-ending glyph still counts as a sentence end immediately before a newline or pair of spaces—analogous to zero space factor in TeX (initial set: `"`, `'`, `)`, `]`, `*`, `\[dg]`, `\[rq]`, `\[cq]`).
+// - `64`: Bypasses surrounding hyphenation-code requirements when combined with `2` or `4` (initially empty). For example, `.cflags 68 \(en` (64 + 4) allows wrapping after en-dashes in numeric ranges such as `1990–2000`; because global flags can cause awkward breaks, inserting `\:` selectively after specific dashes is usually preferred.
+// - `128`: Forbids breaking before the character while allowing a break after it; active only when interacting with bits `256` and `512`.
+// - `256`: Forbids breaking after the character while allowing a break before it; active only when interacting with bits `128` and `512`.
+// - `512`: Allows breaking either before or after the character; active only when interacting with bits `128` and `256`.
+//
+// Unlike bits `2` and `4`, bits `128`, `256`, and `512` evaluate neighboring pairs together: if a left glyph has `512` and its right neighbor has `128`, no break occurs between them, whereas if the left glyph uses `6` (`2 + 4`), the right glyph is not inspected and breaking after the left glyph remains allowed.
 type TokenRequestCflags struct {
 	N       string
 	C1      string
@@ -10008,7 +10401,9 @@ var _ Token = (*TokenRequestCflags)(nil)
 var _ Node = (*TokenRequestCflags)(nil)
 
 // TokenRequestCh
-// Change the vertical position of an installed trap.
+// Moves an existing vertical trap bound to `macro` to new vertical position `dist` (note that argument order is `macro dist`, the reverse of `.wh dist macro`). Commonly used to expand footer space dynamically while collecting footnotes in a diversion.
+//
+// The `dist` argument defaults to scaling unit `v`; omitting `dist` deletes the trap associated with `macro`.
 type TokenRequestCh struct {
 	Macro string
 	Dist  string
@@ -10078,7 +10473,15 @@ var _ Token = (*TokenRequestCh)(nil)
 var _ Node = (*TokenRequestCh)(nil)
 
 // TokenRequestChar
-// Define a custom glyph substitution or fallback definition.
+// Defines a global fallback glyph named g that expands to string (empty if omitted). Whenever g is rendered, string is formatted inside a temporary environment with compatibility mode disabled and the escape character set to '\', and the resulting output is encapsulated as a single composite glyph object. Emboldening, constant character spacing, and track kerning act on that composite object as a unit rather than on individual characters inside string.
+//
+// Defined glyphs act like native output-device symbols: they can serve as destinations for .tr or .trin, act as leader fill characters via .lc, repeat inside \l and \L line-drawing escapes, and participate in automatic hyphenation if assigned a code with .hcode. A built-in recursion guard treats occurrences of g inside its own replacement string as ordinary unaliased characters or symbols. However, character translations installed with .tr or .trin take precedence over .char-family definitions for the same symbol (e.g., after '.tr AB' and '.char A C', input 'A' prints 'B'; resetting with '.tr AA' allows 'A' to print 'C').
+//
+// Related glyph-definition requests differ in lookup priority:
+// - .char g [string]: Defines g unconditionally, shadowing font glyphs.
+// - .fchar g [string]: Global fallback consulted only when g is missing from the current font, before checking any special fonts.
+// - .fschar f g [string]: Font-specific fallback for font f, checked after f's per-font special fonts (.fspecial) and before global special fonts (.special).
+// - .schar g [string]: Global fallback checked after global special fonts (.special), but before already-mounted special fonts.
 type TokenRequestChar struct {
 	G         string
 	StringVal string
@@ -10148,7 +10551,7 @@ var _ Token = (*TokenRequestChar)(nil)
 var _ Node = (*TokenRequestChar)(nil)
 
 // TokenRequestChop
-// Remove the last character from a macro, string, or diversion.
+// Deletes the final character or node from macro, string, or diversion `xx`. Most commonly used to strip the trailing newline from a diversion so it can be interpolated inline as a string. `.chop` can be invoked repeatedly, though note that `gtroff` may append internal nodes inside diversions.
 type TokenRequestChop struct {
 	Xx string
 }
@@ -10214,7 +10617,20 @@ var _ Token = (*TokenRequestChop)(nil)
 var _ Node = (*TokenRequestChop)(nil)
 
 // TokenRequestClass
-// Define a named character class.
+// Define a named character class n containing a set of characters, glyphs, Unicode ranges, or nested classes (c1, c2, ...). Other requests can then apply formatting rules to every member of the set at once by naming the class; currently, .cflags is the only request that accepts character classes.
+//
+// Because class identifiers and glyph names occupy the same namespace, convention recommends wrapping the class name in square brackets (e.g., [endpunc]) to avoid colliding with built-in or user symbols. Including ] inside the name also intentionally disables \[...], so bracketed classes must be referenced with \C'[endpunc]'.
+//
+// Member arguments support:
+// - Individual characters or special character symbols (e.g., , : ;).
+// - Ranges written as start-end, where gtroff resolves both endpoints to Unicode code points using the groff glyph list and inserts all characters between them; if either endpoint fails to map, the class definition is ignored.
+// - Nested classes via \C'[otherclass]', though class names cannot serve as endpoints of a range.
+// - A literal hyphen (-), which must appear as the very first member argument so it is not parsed as a range separator.
+//
+// Example:
+// .class [stop_punc] , : ;
+// .class [stop_ext] \C'[stop_punc]' \[u2014]-\[u2015]
+// .cflags 2 \C'[stop_ext]'   \" disallow line breaks before these glyphs
 type TokenRequestClass struct {
 	N       string
 	C1      string
@@ -10292,7 +10708,17 @@ var _ Token = (*TokenRequestClass)(nil)
 var _ Node = (*TokenRequestClass)(nil)
 
 // TokenRequestClose
-// Close an opened output stream.
+// Closes the output file stream `stream` previously created with `.open` or `.opena`, making `stream` invalid for subsequent `.write` calls.
+//
+// Example writing page-numbered entries to a table-of-contents stream:
+// ```roff
+// .open toc out.toc
+// .de ADD_TOC
+// .  write toc \\n[%] \\$*
+// ..
+// .ADD_TOC sample heading
+// .close toc
+// ```
 type TokenRequestClose struct {
 	Stream string
 }
@@ -10358,7 +10784,9 @@ var _ Token = (*TokenRequestClose)(nil)
 var _ Node = (*TokenRequestClose)(nil)
 
 // TokenRequestColor
-// Enable or disable color output and expose active status in \n[.color].
+// Read-only number register equal to 1 when color output is enabled and 0 when disabled.
+//
+// Color support is toggled globally with .color [n] (omitting n or passing a non-zero value enables color, the default; 0 disables it). Like .cp, .color sets an internal global flag without producing an output token, so it should appear near the beginning of a document. Color can also be disabled from the command line using -c.
 type TokenRequestColor struct {
 	N string
 }
@@ -10424,7 +10852,9 @@ var _ Token = (*TokenRequestColor)(nil)
 var _ Node = (*TokenRequestColor)(nil)
 
 // TokenRequestComposite
-// Map a composite glyph name component.
+// Maps glyph name from to glyph name to whenever from appears inside a multi-component composite glyph escape \[...].
+//
+// Operates purely on glyph names without checking whether either glyph exists. Standard accent mappings are loaded at startup from composite.tmac.
 type TokenRequestComposite struct {
 	From string
 	To   string
@@ -10494,7 +10924,7 @@ var _ Token = (*TokenRequestComposite)(nil)
 var _ Node = (*TokenRequestComposite)(nil)
 
 // TokenRequestContinue
-// Skip to the next iteration of the innermost .while loop.
+// Aborts the remainder of the current `.while` loop iteration and immediately proceeds to evaluate the next iteration.
 type TokenRequestContinue struct {
 }
 
@@ -10546,7 +10976,11 @@ var _ Token = (*TokenRequestContinue)(nil)
 var _ Node = (*TokenRequestContinue)(nil)
 
 // TokenRequestCp
-// Control AT&T troff compatibility mode (.cp) or execute one request with compatibility off (.do).
+// Read-only register evaluating to 1 when AT&T troff compatibility mode is active and 0 when it is off.
+//
+// Compatibility mode is controlled via the .cp [n] request (enabling it when n is omitted or non-zero, disabling it when n is 0) or the -C command-line flag.
+//
+// The related .do cmd request temporarily disables compatibility mode only while interpreting cmd as a gtroff command (for instance, .do fam H). However, .do does not disable compatibility mode for the body of a surrounding macro itself—use .de1 or manipulate .cp directly for macro-wide suppression. Before sourcing any file referenced by cmd, gtroff restores the prior compatibility setting.
 type TokenRequestCp struct {
 	N string
 }
@@ -10612,7 +11046,9 @@ var _ Token = (*TokenRequestCp)(nil)
 var _ Node = (*TokenRequestCp)(nil)
 
 // TokenRequestCs
-// Configure constant-spacing mode for a font.
+// Toggles constant glyph-space (fixed-width) mode for `font`. When enabled, every glyph in `font` takes a uniform advance width of `width/36` ems (`width` must be an integer). If `em-size` is provided, it fixes the em size absolutely; if omitted, the em size tracks the active point size (set via `.ps`) whenever `font` is used. Default scaling unit for `em-size` is `z`.
+//
+// Calling `.cs font` without `width` and `em-size` turns off constant glyph-space mode for `font`.
 type TokenRequestCs struct {
 	Font   string
 	Width  string
@@ -10686,7 +11122,7 @@ var _ Token = (*TokenRequestCs)(nil)
 var _ Node = (*TokenRequestCs)(nil)
 
 // TokenRequestCu
-// Continuously underline characters and spaces across the next n input lines.
+// Continuously underlines text over the next lines input lines (defaulting to 1 when lines is omitted); unlike .ul, .cu also underlines inter-word spaces on TTY output devices.
 type TokenRequestCu struct {
 	Lines string
 }
@@ -10752,7 +11188,9 @@ var _ Token = (*TokenRequestCu)(nil)
 var _ Node = (*TokenRequestCu)(nil)
 
 // TokenRequestDa
-// Begin (.di) or append to (.da) a diversion capturing formatted output.
+// Begin a diversion that appends formatted output to an existing macro or diversion named macro, whereas .di macro starts a fresh diversion overwriting any prior content. Calling either .da or .di without an argument terminates the active diversion.
+//
+// Any currently buffered partial output line is captured into the diversion unless you switch to an empty environment with .ev before beginning the diversion.
 type TokenRequestDa struct {
 	Macro string
 }
@@ -10818,7 +11256,27 @@ var _ Token = (*TokenRequestDa)(nil)
 var _ Node = (*TokenRequestDa)(nil)
 
 // TokenRequestDe
-// Define a new macro (or compatibility-off / indirect variant) until the end marker.
+// Define a macro indirectly with compatibility mode disabled during execution. All four definition requests (.de, .de1, .dei, .dei1) read subsequent input lines starting after the request line into an internal buffer until a closing delimiter line is reached. By default the delimiter is .. (two dots); supplying the optional end argument makes .end the closing delimiter instead. Spaces may appear after the initial dot on the closing line, before the second dot or end name, whereas placing a tab immediately after .. prevents gtroff from recognizing the terminator.
+//
+// When nesting one macro definition inside another, escapes that expand in copy mode (such as \$1) must be doubly escaped per nesting level (\\$1 inside one enclosing macro, \\\\$1 inside two), while non-expanding escapes such as \f need no extra backslashes.
+//
+// Compatibility mode behavior distinguishes the variants:
+// - .de name [end]: defines macro name directly. When compatibility mode is active, gtroff prepends a compatibility-save token and appends a compatibility-restore token while keeping compatibility mode enabled during macro execution.
+// - .de1 name [end]: defines macro name directly while turning compatibility mode off for the duration of each call, saving the caller's compatibility state on entry and restoring it on return.
+// - .dei name [end]: performs an indirect definition by expanding the strings named name and (if provided) end before defining the target macro.
+// - .dei1 name [end]: combines indirect string lookup of name and end with automatic suppression of compatibility mode while the defined macro executes (saving and restoring compatibility state just like .de1).
+//
+// For example:
+// .nr val 42
+// .ds mname demo_m
+// .ds mend done
+// .dei1 mname mend
+// Value is \\n[val].
+// .done
+// .cp 1
+// .demo_m   \" prints 42 even with compatibility mode on
+//
+// Macro names share a single namespace with strings and diversions. Invocations of .de and .de1 can be traced via trace.tmac. Be cautious when redefining a macro that was previously aliased with .als, as alias relationships have specific redefinition semantics.
 type TokenRequestDe struct {
 	Name string
 	End  string
@@ -10888,7 +11346,27 @@ var _ Token = (*TokenRequestDe)(nil)
 var _ Node = (*TokenRequestDe)(nil)
 
 // TokenRequestDe1
-// Define a new macro (or compatibility-off / indirect variant) until the end marker.
+// Define a macro indirectly with compatibility mode disabled during execution. All four definition requests (.de, .de1, .dei, .dei1) read subsequent input lines starting after the request line into an internal buffer until a closing delimiter line is reached. By default the delimiter is .. (two dots); supplying the optional end argument makes .end the closing delimiter instead. Spaces may appear after the initial dot on the closing line, before the second dot or end name, whereas placing a tab immediately after .. prevents gtroff from recognizing the terminator.
+//
+// When nesting one macro definition inside another, escapes that expand in copy mode (such as \$1) must be doubly escaped per nesting level (\\$1 inside one enclosing macro, \\\\$1 inside two), while non-expanding escapes such as \f need no extra backslashes.
+//
+// Compatibility mode behavior distinguishes the variants:
+// - .de name [end]: defines macro name directly. When compatibility mode is active, gtroff prepends a compatibility-save token and appends a compatibility-restore token while keeping compatibility mode enabled during macro execution.
+// - .de1 name [end]: defines macro name directly while turning compatibility mode off for the duration of each call, saving the caller's compatibility state on entry and restoring it on return.
+// - .dei name [end]: performs an indirect definition by expanding the strings named name and (if provided) end before defining the target macro.
+// - .dei1 name [end]: combines indirect string lookup of name and end with automatic suppression of compatibility mode while the defined macro executes (saving and restoring compatibility state just like .de1).
+//
+// For example:
+// .nr val 42
+// .ds mname demo_m
+// .ds mend done
+// .dei1 mname mend
+// Value is \\n[val].
+// .done
+// .cp 1
+// .demo_m   \" prints 42 even with compatibility mode on
+//
+// Macro names share a single namespace with strings and diversions. Invocations of .de and .de1 can be traced via trace.tmac. Be cautious when redefining a macro that was previously aliased with .als, as alias relationships have specific redefinition semantics.
 type TokenRequestDe1 struct {
 	Name string
 	End  string
@@ -10958,7 +11436,19 @@ var _ Token = (*TokenRequestDe1)(nil)
 var _ Node = (*TokenRequestDe1)(nil)
 
 // TokenRequestDefcolor
-// Define a named color in rgb, cmy, cmyk, or gray color space.
+// Registers a named color ident under one of four color models (scheme):
+// - rgb (3 channels)
+// - cmy (3 channels)
+// - cmyk (4 channels)
+// - gray or grey (1 channel)
+//
+// Components may be written as decimal integers from 0 to 65535, as fractional values using the 'f' scaling indicator (where 1f equals 65536u, mapping 0..1 onto 0..65536), or as a single concatenated hexadecimal string. Hexadecimal strings begin with '#' (two hex digits per channel, 00-FF, internally multiplied by 257) or '##' (four hex digits per channel, 0000-FFFF), such as #4080C0 or ##40008000c000.
+//
+// Because 'f' is the default scaling indicator for .defcolor, fractional values omit the suffix cleanly:
+//
+// .defcolor pine rgb 0.2 0.6 0.3
+//
+// which is equivalent to '.defcolor pine rgb 0.2f 0.6f 0.3f'. The built-in 'default' color depends on the output device (usually black), and the defaults for foreground (\m) and fill/background (\M) colors need not match.
 type TokenRequestDefcolor struct {
 	Ident            string
 	Scheme           string
@@ -11032,7 +11522,27 @@ var _ Token = (*TokenRequestDefcolor)(nil)
 var _ Node = (*TokenRequestDefcolor)(nil)
 
 // TokenRequestDei
-// Define a new macro (or compatibility-off / indirect variant) until the end marker.
+// Define a macro indirectly with compatibility mode disabled during execution. All four definition requests (.de, .de1, .dei, .dei1) read subsequent input lines starting after the request line into an internal buffer until a closing delimiter line is reached. By default the delimiter is .. (two dots); supplying the optional end argument makes .end the closing delimiter instead. Spaces may appear after the initial dot on the closing line, before the second dot or end name, whereas placing a tab immediately after .. prevents gtroff from recognizing the terminator.
+//
+// When nesting one macro definition inside another, escapes that expand in copy mode (such as \$1) must be doubly escaped per nesting level (\\$1 inside one enclosing macro, \\\\$1 inside two), while non-expanding escapes such as \f need no extra backslashes.
+//
+// Compatibility mode behavior distinguishes the variants:
+// - .de name [end]: defines macro name directly. When compatibility mode is active, gtroff prepends a compatibility-save token and appends a compatibility-restore token while keeping compatibility mode enabled during macro execution.
+// - .de1 name [end]: defines macro name directly while turning compatibility mode off for the duration of each call, saving the caller's compatibility state on entry and restoring it on return.
+// - .dei name [end]: performs an indirect definition by expanding the strings named name and (if provided) end before defining the target macro.
+// - .dei1 name [end]: combines indirect string lookup of name and end with automatic suppression of compatibility mode while the defined macro executes (saving and restoring compatibility state just like .de1).
+//
+// For example:
+// .nr val 42
+// .ds mname demo_m
+// .ds mend done
+// .dei1 mname mend
+// Value is \\n[val].
+// .done
+// .cp 1
+// .demo_m   \" prints 42 even with compatibility mode on
+//
+// Macro names share a single namespace with strings and diversions. Invocations of .de and .de1 can be traced via trace.tmac. Be cautious when redefining a macro that was previously aliased with .als, as alias relationships have specific redefinition semantics.
 type TokenRequestDei struct {
 	Name string
 	End  string
@@ -11102,7 +11612,27 @@ var _ Token = (*TokenRequestDei)(nil)
 var _ Node = (*TokenRequestDei)(nil)
 
 // TokenRequestDei1
-// Define a new macro (or compatibility-off / indirect variant) until the end marker.
+// Define a macro indirectly with compatibility mode disabled during execution. All four definition requests (.de, .de1, .dei, .dei1) read subsequent input lines starting after the request line into an internal buffer until a closing delimiter line is reached. By default the delimiter is .. (two dots); supplying the optional end argument makes .end the closing delimiter instead. Spaces may appear after the initial dot on the closing line, before the second dot or end name, whereas placing a tab immediately after .. prevents gtroff from recognizing the terminator.
+//
+// When nesting one macro definition inside another, escapes that expand in copy mode (such as \$1) must be doubly escaped per nesting level (\\$1 inside one enclosing macro, \\\\$1 inside two), while non-expanding escapes such as \f need no extra backslashes.
+//
+// Compatibility mode behavior distinguishes the variants:
+// - .de name [end]: defines macro name directly. When compatibility mode is active, gtroff prepends a compatibility-save token and appends a compatibility-restore token while keeping compatibility mode enabled during macro execution.
+// - .de1 name [end]: defines macro name directly while turning compatibility mode off for the duration of each call, saving the caller's compatibility state on entry and restoring it on return.
+// - .dei name [end]: performs an indirect definition by expanding the strings named name and (if provided) end before defining the target macro.
+// - .dei1 name [end]: combines indirect string lookup of name and end with automatic suppression of compatibility mode while the defined macro executes (saving and restoring compatibility state just like .de1).
+//
+// For example:
+// .nr val 42
+// .ds mname demo_m
+// .ds mend done
+// .dei1 mname mend
+// Value is \\n[val].
+// .done
+// .cp 1
+// .demo_m   \" prints 42 even with compatibility mode on
+//
+// Macro names share a single namespace with strings and diversions. Invocations of .de and .de1 can be traced via trace.tmac. Be cautious when redefining a macro that was previously aliased with .als, as alias relationships have specific redefinition semantics.
 type TokenRequestDei1 struct {
 	Name string
 	End  string
@@ -11172,7 +11702,7 @@ var _ Token = (*TokenRequestDei1)(nil)
 var _ Node = (*TokenRequestDei1)(nil)
 
 // TokenRequestDevice
-// Emit a device-control directive directly to intermediate output.
+// Inserts device-control directive `xxx` into the intermediate output stream for interpretation by the output postprocessor/driver.
 type TokenRequestDevice struct {
 	Xxx string
 }
@@ -11238,7 +11768,7 @@ var _ Token = (*TokenRequestDevice)(nil)
 var _ Node = (*TokenRequestDevice)(nil)
 
 // TokenRequestDevicem
-// Emit a string or macro as a device-control directive without interpretation.
+// Emits the contents of string or macro `xx` as a device-control directive in intermediate output without interpreting its contents.
 type TokenRequestDevicem struct {
 	Xx string
 }
@@ -11304,7 +11834,9 @@ var _ Token = (*TokenRequestDevicem)(nil)
 var _ Node = (*TokenRequestDevicem)(nil)
 
 // TokenRequestDi
-// Begin (.di) or append to (.da) a diversion capturing formatted output.
+// Begin a diversion that appends formatted output to an existing macro or diversion named macro, whereas .di macro starts a fresh diversion overwriting any prior content. Calling either .da or .di without an argument terminates the active diversion.
+//
+// Any currently buffered partial output line is captured into the diversion unless you switch to an empty environment with .ev before beginning the diversion.
 type TokenRequestDi struct {
 	Macro string
 }
@@ -11370,7 +11902,11 @@ var _ Token = (*TokenRequestDi)(nil)
 var _ Node = (*TokenRequestDi)(nil)
 
 // TokenRequestDo
-// Control AT&T troff compatibility mode (.cp) or execute one request with compatibility off (.do).
+// Read-only register evaluating to 1 when AT&T troff compatibility mode is active and 0 when it is off.
+//
+// Compatibility mode is controlled via the .cp [n] request (enabling it when n is omitted or non-zero, disabling it when n is 0) or the -C command-line flag.
+//
+// The related .do cmd request temporarily disables compatibility mode only while interpreting cmd as a gtroff command (for instance, .do fam H). However, .do does not disable compatibility mode for the body of a surrounding macro itself—use .de1 or manipulate .cp directly for macro-wide suppression. Before sourcing any file referenced by cmd, gtroff restores the prior compatibility setting.
 type TokenRequestDo struct {
 	Cmd string
 }
@@ -11436,7 +11972,7 @@ var _ Token = (*TokenRequestDo)(nil)
 var _ Node = (*TokenRequestDo)(nil)
 
 // TokenRequestDs
-// Define a named string (.ds or compatibility-off .ds1) for later interpolation.
+// Defines or overwrites string register name with string for later interpolation via \*[name] (or \*n / \*(nm). Unlike .ds, which preserves the caller's compatibility mode setting during expansion, .ds1 disables compatibility mode inside the string definition (analogous to .de vs .de1) so groff syntax works safely even when compatibility mode is enabled globally.
 type TokenRequestDs struct {
 	Name      string
 	StringVal string
@@ -11506,7 +12042,7 @@ var _ Token = (*TokenRequestDs)(nil)
 var _ Node = (*TokenRequestDs)(nil)
 
 // TokenRequestDs1
-// Define a named string (.ds or compatibility-off .ds1) for later interpolation.
+// Defines or overwrites string register name with string for later interpolation via \*[name] (or \*n / \*(nm). Unlike .ds, which preserves the caller's compatibility mode setting during expansion, .ds1 disables compatibility mode inside the string definition (analogous to .de vs .de1) so groff syntax works safely even when compatibility mode is enabled globally.
 type TokenRequestDs1 struct {
 	Name      string
 	StringVal string
@@ -11576,7 +12112,9 @@ var _ Token = (*TokenRequestDs1)(nil)
 var _ Node = (*TokenRequestDs1)(nil)
 
 // TokenRequestDt
-// Install a vertical position trap within the active diversion.
+// Installs a diversion trap at vertical offset dist inside the active diversion (using .wh positioning semantics; default scaling unit: v) to invoke macro. Calling .dt with no arguments removes the diversion trap.
+//
+// Only one trap may be active per diversion at a time, and \n[.t] continues to measure the distance to that trap inside the diversion.
 type TokenRequestDt struct {
 	Dist  string
 	Macro string
@@ -11646,7 +12184,9 @@ var _ Token = (*TokenRequestDt)(nil)
 var _ Node = (*TokenRequestDt)(nil)
 
 // TokenRequestEc
-// Set or restore the escape character.
+// Sets the escape character to c, or restores the default \ when called without an argument (which also re-enables escape recognition after .eo).
+//
+// Because gtroff evaluates macro bodies literally at call time rather than pre-interning them into an escape-independent representation (as TeX does), changing the escape character globally generally breaks macro packages when macros execute.
 type TokenRequestEc struct {
 	C string
 }
@@ -11712,7 +12252,7 @@ var _ Token = (*TokenRequestEc)(nil)
 var _ Node = (*TokenRequestEc)(nil)
 
 // TokenRequestEcr
-// Save (.ecs) or restore (.ecr) the active escape character.
+// Restores the escape character previously saved in an internal register by `.ecs` (used alongside `.ec` for temporary escape-character changes). If `.ecs` was not called beforehand, `.ecr` sets the escape character to `\`.
 type TokenRequestEcr struct {
 }
 
@@ -11764,7 +12304,7 @@ var _ Token = (*TokenRequestEcr)(nil)
 var _ Node = (*TokenRequestEcr)(nil)
 
 // TokenRequestEcs
-// Save (.ecs) or restore (.ecr) the active escape character.
+// Restores the escape character previously saved in an internal register by `.ecs` (used alongside `.ec` for temporary escape-character changes). If `.ecs` was not called beforehand, `.ecr` sets the escape character to `\`.
 type TokenRequestEcs struct {
 }
 
@@ -11816,7 +12356,10 @@ var _ Token = (*TokenRequestEcs)(nil)
 var _ Node = (*TokenRequestEcs)(nil)
 
 // TokenRequestEl
-// Evaluate an if-else conditional pair.
+// Provides the else branch paired with a preceding .ie conditional request.
+//
+// .ie t .ps 11
+// .el   .ps 10
 type TokenRequestEl struct {
 	Anything string
 }
@@ -11882,7 +12425,53 @@ var _ Token = (*TokenRequestEl)(nil)
 var _ Node = (*TokenRequestEl)(nil)
 
 // TokenRequestEm
-// Install an end-of-input trap macro.
+// Registers macro as the end-of-input trap, which runs once all lines from every input file have been read.
+//
+// For AT&T troff compatibility, the end-of-input macro normally aborts immediately if it triggers a page break while the partially collected output line holds no remaining data. For instance, if a page is already full after a .br and the end macro calls .ne, starting the new page halts further execution of the macro. This early-exit rule applies only to the first potential page break generated within the end macro; any subsequent page breaks inside it proceed normally.
+//
+// To prevent premature termination before a potential page break, prefix the relevant section with \c so that an empty partially collected line exists. If a .ne request keeps subsequent lines together on the same page, a single \c beforehand suffices:
+//
+// .de signoff
+// \c
+// .  ne 4v
+// .  sp (\\n[.t]u - 4v)
+// .  in +3.5i
+// .  lc _
+// .  br
+// Reviewed:\t\a
+// .  sp
+// Signed:\t\t\a
+// ..
+// .em signoff
+//
+// When appending lines near the end and then forcing a page break, .ne 1 is ineffective because either one line remains or output is already at the top of a page. Temporarily extending page length by 1v lets .ne 2 hold each line, using \c before each .ne and before the final 'bp:
+//
+// .de endlines
+// .  pl +1v
+// \c
+// .  ne 2
+// alpha
+// .  br
+// \c
+// .  ne 2
+// beta
+// .  br
+// .  pl -1v
+// \c
+// 'bp
+// ..
+// .em endlines
+//
+// Another common pattern sets an oversized page length initially (for continuous screen reading) and trims .pl to the final vertical position \n[nl]u in the end macro:
+//
+// .de trim-page
+// .  br
+// .  pl \\n[nl]u
+// ..
+// .pl 99999
+// .em trim-page
+//
+// Only one global end-of-input trap exists. Because macro packages frequently install their own end macro, appending your cleanup to the package's existing end macro with .am avoids breaking package finalization.
 type TokenRequestEm struct {
 	Macro string
 }
@@ -11948,7 +12537,16 @@ var _ Token = (*TokenRequestEm)(nil)
 var _ Node = (*TokenRequestEm)(nil)
 
 // TokenRequestEo
-// Disable escape-sequence recognition.
+// Turns off escape-sequence recognition entirely so the backslash '\' is read as an ordinary character rather than introducing escapes. This simplifies macro definitions by removing the need to double backslashes; escape processing is typically restored afterward with .ec.
+//
+// Example:
+// .eo
+// .de EMPH
+// .  ft I
+// \$1
+// .  ft R
+// ..
+// .ec
 type TokenRequestEo struct {
 }
 
@@ -12000,7 +12598,21 @@ var _ Token = (*TokenRequestEo)(nil)
 var _ Node = (*TokenRequestEo)(nil)
 
 // TokenRequestEv
-// Switch to or pop an active formatting environment.
+// Read-only string-valued number register holding the name or number of the active formatting environment.
+//
+// Environments are selected with .ev [env]. Named environments are created automatically on first use with no fixed limit on how many can exist. Calling .ev env pushes the previously active environment onto an internal stack before switching to env; calling .ev with no argument pops the stack and restores the prior environment. For example, switching sequentially into 'note', 'table', and 'code' means the first bare .ev returns to 'table' and the second bare .ev returns to 'note'.
+//
+// Example configuring and using a temporary environment:
+//
+// .ev callout
+// .fam H
+// .ps 8
+// .vs 10
+// .ll -.4i
+// .ev
+// .ev callout
+// \(dg Side note text.
+// .ev
 type TokenRequestEv struct {
 	Env string
 }
@@ -12066,7 +12678,14 @@ var _ Token = (*TokenRequestEv)(nil)
 var _ Node = (*TokenRequestEv)(nil)
 
 // TokenRequestEvc
-// Copy formatting state from another environment into the current environment.
+// Copies the state of environment `env` into the active environment, excluding the following per-environment items:
+// - Partially collected output lines.
+// - Interrupted-line status (`\c` state from the previous line).
+// - Remaining line counts for centering (`.ce`), right-justification (`.rj`), and underlining with or without spaces (`.ul`/`.cu`), all reset to `0`.
+// - Active temporary indentation status (`.ti`).
+// - Input traps (`.it`) and their associated state.
+// - Line numbering mode (`.nm`), which is disabled (reactivate with `.nm +0`).
+// - Consecutive hyphenated line counter (reset to `0`).
 type TokenRequestEvc struct {
 	Env string
 }
@@ -12132,7 +12751,7 @@ var _ Token = (*TokenRequestEvc)(nil)
 var _ Node = (*TokenRequestEvc)(nil)
 
 // TokenRequestEx
-// Terminate troff processing immediately.
+// Halts gtroff execution immediately, ending input processing.
 type TokenRequestEx struct {
 }
 
@@ -12184,7 +12803,28 @@ var _ Token = (*TokenRequestEx)(nil)
 var _ Node = (*TokenRequestEx)(nil)
 
 // TokenRequestFam
-// Select the active font family.
+// Registers `\n[.fn]` and `\n[.fam]` expose the active resolved font name and font family, paired with the `.fam` request.
+//
+// - `.fam [family]`: switches the font family to `family` (1-character `f` or 2-character `fm` name). With no argument, it reverts to the previous family. The inline equivalent is `\F[family]` (`\F[]` reverts; note that `\FP` selects a family named `P` rather than the previous family). Startup default is `T` (Times).
+// - `\n[.fam]`: read-only string-valued register containing the active font family name, associated with the current environment.
+// - `\n[.fn]`: read-only string-valued register containing the actual resolved font name in use. When the current font was selected via an abstract style (`R`, `I`, `B`, `BI`), `\n[.fn]` yields the concatenation of the family and style names; when a concrete font name was selected directly, `\n[.fn]` returns that name.
+//
+// Because `\F` produces no input token, it can surround single-character arguments inside requests such as `.mc` (e.g., `.mc \F[P]|\F[]`).
+//
+// Example:
+// ```
+// alpha,
+// .fam H    \" family H + style R -> HR
+// beta,
+// .ft B     \" family H + style B -> HB
+// gamma,
+// .fam T    \" family T + style B -> TB
+// delta,
+// .ft AR    \" real font AR (not a style)
+// epsilon,
+// .ft R     \" family T + style R -> TR
+// zeta.
+// ```
 type TokenRequestFam struct {
 	Family string
 }
@@ -12250,7 +12890,18 @@ var _ Token = (*TokenRequestFam)(nil)
 var _ Node = (*TokenRequestFam)(nil)
 
 // TokenRequestFc
-// Define field delimiter and padding characters.
+// Configures field delimiting (`delim-char`) and extensible padding (`padding-char`) characters for tabular field expansion. Omitting `padding-char` defaults it to an ordinary space; omitting all arguments disables field processing (the startup default).
+//
+// Unlike tab-repetition settings, field delimiter and padding characters are global rather than scoped to the current environment.
+//
+// Example producing `alpha  beta  gamma` followed by `alpha    beta  gamma`:
+// ```roff
+// .fc @ ~
+// .ta T 2.5i
+// @alpha~beta~gamma@
+// .br
+// @alpha~~beta~gamma@
+// ```
 type TokenRequestFc struct {
 	Delimchar   string
 	Paddingchar string
@@ -12320,7 +12971,15 @@ var _ Token = (*TokenRequestFc)(nil)
 var _ Node = (*TokenRequestFc)(nil)
 
 // TokenRequestFchar
-// Define a custom glyph substitution or fallback definition.
+// Defines a global fallback glyph named g that expands to string (empty if omitted). Whenever g is rendered, string is formatted inside a temporary environment with compatibility mode disabled and the escape character set to '\', and the resulting output is encapsulated as a single composite glyph object. Emboldening, constant character spacing, and track kerning act on that composite object as a unit rather than on individual characters inside string.
+//
+// Defined glyphs act like native output-device symbols: they can serve as destinations for .tr or .trin, act as leader fill characters via .lc, repeat inside \l and \L line-drawing escapes, and participate in automatic hyphenation if assigned a code with .hcode. A built-in recursion guard treats occurrences of g inside its own replacement string as ordinary unaliased characters or symbols. However, character translations installed with .tr or .trin take precedence over .char-family definitions for the same symbol (e.g., after '.tr AB' and '.char A C', input 'A' prints 'B'; resetting with '.tr AA' allows 'A' to print 'C').
+//
+// Related glyph-definition requests differ in lookup priority:
+// - .char g [string]: Defines g unconditionally, shadowing font glyphs.
+// - .fchar g [string]: Global fallback consulted only when g is missing from the current font, before checking any special fonts.
+// - .fschar f g [string]: Font-specific fallback for font f, checked after f's per-font special fonts (.fspecial) and before global special fonts (.special).
+// - .schar g [string]: Global fallback checked after global special fonts (.special), but before already-mounted special fonts.
 type TokenRequestFchar struct {
 	G         string
 	StringVal string
@@ -12390,7 +13049,11 @@ var _ Token = (*TokenRequestFchar)(nil)
 var _ Node = (*TokenRequestFchar)(nil)
 
 // TokenRequestFcolor
-// Set or query the active shape fill color.
+// Read-only string-valued register storing the active fill (background) color name.
+//
+// The .fcolor request and \M[color] escape set the fill color used for solid graphic primitives drawn with \D'...'. Calling .fcolor without an argument or using \M[] restores the previous fill color. Fill color is tracked per environment, and \M produces no input token:
+//
+// \M[blue]\h'0.4i'\D'E 1.5i 0.8i'\M[]
 type TokenRequestFcolor struct {
 	Color string
 }
@@ -12456,7 +13119,7 @@ var _ Token = (*TokenRequestFcolor)(nil)
 var _ Node = (*TokenRequestFcolor)(nil)
 
 // TokenRequestFi
-// Enable line filling and reflect fill state in \n[.u].
+// Read-only register set to `1` when fill mode is active (per environment) and `0` otherwise. `.fi` turns on fill mode (the default), implicitly enables adjustment, and causes a break in the currently collected line (unless suppressed with `\c`).
 type TokenRequestFi struct {
 }
 
@@ -12508,7 +13171,7 @@ var _ Token = (*TokenRequestFi)(nil)
 var _ Node = (*TokenRequestFi)(nil)
 
 // TokenRequestFl
-// Flush pending output stream buffers.
+// Triggers a line break and requests immediate output flushing. Designed for interactive troff usage, this flushing behavior is unimplemented in gtroff because output is routed through device postprocessors (such as grotty on TTY devices), preventing direct interactive output.
 type TokenRequestFl struct {
 }
 
@@ -12560,7 +13223,17 @@ var _ Token = (*TokenRequestFl)(nil)
 var _ Node = (*TokenRequestFl)(nil)
 
 // TokenRequestFp
-// Mount a font at a numbered font position.
+// Read-only number register returning the lowest unallocated font mounting position. It works alongside the .fp request (pos font [external-name]), which mounts a font at non-negative integer position pos, and the read-only environment-scoped register \n[.f], which reports the position number of the currently selected font.
+//
+// At initialization, gtroff selects font position 1 (a mandatory font slot), leaving position 0 unused by default. Any font omitted from the device DESC file is automatically mounted at the next free slot when first referenced. When mounting manually with .fp, querying \n[.fp] supplies the next open slot (e.g., .fp \n[.fp] CUSTOMFONT); although gtroff does not strictly enforce sequential mounting, it rejects positions roughly 1000 or more above any occupied slot.
+//
+// Saving and restoring the active font via \n[.f]:
+// .nr saved_f \n[.f]
+// .ft I
+// italic text
+// .ft \n[saved_f]
+//
+// In .fp, the second argument sets the internal gtroff font name and the optional third argument specifies the external font description filename (defaulting to the internal name when omitted), allowing long external font names to be bound to short internal names in compatibility mode.
 type TokenRequestFp struct {
 	Pos          string
 	Font         string
@@ -12634,7 +13307,15 @@ var _ Token = (*TokenRequestFp)(nil)
 var _ Node = (*TokenRequestFp)(nil)
 
 // TokenRequestFschar
-// Define a custom glyph substitution or fallback definition.
+// Defines a global fallback glyph named g that expands to string (empty if omitted). Whenever g is rendered, string is formatted inside a temporary environment with compatibility mode disabled and the escape character set to '\', and the resulting output is encapsulated as a single composite glyph object. Emboldening, constant character spacing, and track kerning act on that composite object as a unit rather than on individual characters inside string.
+//
+// Defined glyphs act like native output-device symbols: they can serve as destinations for .tr or .trin, act as leader fill characters via .lc, repeat inside \l and \L line-drawing escapes, and participate in automatic hyphenation if assigned a code with .hcode. A built-in recursion guard treats occurrences of g inside its own replacement string as ordinary unaliased characters or symbols. However, character translations installed with .tr or .trin take precedence over .char-family definitions for the same symbol (e.g., after '.tr AB' and '.char A C', input 'A' prints 'B'; resetting with '.tr AA' allows 'A' to print 'C').
+//
+// Related glyph-definition requests differ in lookup priority:
+// - .char g [string]: Defines g unconditionally, shadowing font glyphs.
+// - .fchar g [string]: Global fallback consulted only when g is missing from the current font, before checking any special fonts.
+// - .fschar f g [string]: Font-specific fallback for font f, checked after f's per-font special fonts (.fspecial) and before global special fonts (.special).
+// - .schar g [string]: Global fallback checked after global special fonts (.special), but before already-mounted special fonts.
 type TokenRequestFschar struct {
 	F         string
 	G         string
@@ -12708,7 +13389,7 @@ var _ Token = (*TokenRequestFschar)(nil)
 var _ Node = (*TokenRequestFschar)(nil)
 
 // TokenRequestFspecial
-// Declare fallback special fonts searched globally or per font.
+// Designates special fallback fonts searched for glyphs missing from the active font. `.special [s1 s2 ...]` sets the global special font list, whereas `.fspecial f [s1 s2 ...]` sets special fonts searched only when font `f` is selected. Both lists are empty initially, every call replaces the prior list (omitting the font arguments clears the list), fonts are searched in argument order, and all listed fonts are loaded immediately.
 type TokenRequestFspecial struct {
 	F       string
 	S1      string
@@ -12786,9 +13467,24 @@ var _ Token = (*TokenRequestFspecial)(nil)
 var _ Node = (*TokenRequestFspecial)(nil)
 
 // TokenRequestFt
-// Select a font by numeric position, resolving styles via the active font family.
+// Switches the current font by numeric position nnn; when that position holds a style name rather than a full font, it combines with the active font family.
 //
-// Select the active font or style by name or position.
+// `\n[.sty]` is a read-only, string-valued register associated with the current environment that returns the active font style name, or an empty string when the active font was selected directly rather than as a style.
+//
+// Font selection is performed with `.ft [font]` or the `\f` escape (accepting a single-character identifier `f`, a two-character identifier `fn`, or bracketed `\f[name]`). When `font` names a registered style (defined via `.sty` or a `DESC` file's `styles` directive), `gtroff` combines it with the active font family (set by `.fam`, `\F`, or `DESC` `family`). By convention font identifiers are 1–4 uppercase letters, though longer names are permitted; selecting a font literally named `DESC` is disallowed (using `DESC` as a style name is allowed, though discouraged).
+//
+// Invoking `.ft` with no argument or `P`, or writing `\f[]` (as well as legacy `\fP` or `\f[P]`), restores the previous font.
+//
+// Because `\f` generates no input token, it can wrap single-character arguments inside other requests, such as `.mc \f[I]|\f[]`. Both blocks below render identically:
+// ```roff
+// alpha, beta,
+// .ft B
+// gamma
+// .ft
+// and delta.
+//
+// alpha, beta, \fBgamma\fP and delta.
+// ```
 type TokenRequestFt struct {
 	Font string
 }
@@ -12854,7 +13550,14 @@ var _ Token = (*TokenRequestFt)(nil)
 var _ Node = (*TokenRequestFt)(nil)
 
 // TokenRequestFtr
-// Map a font name or position alias to another font.
+// Maps font identifier `f` to `g` across `\f` escapes, `F` and `S` conditional operators, and font-referencing requests (`.bd`, `.cs`, `.fp`, `.fspecial`, `.ft`, `.special`, `.sty`, `.tkf`, and `.ul`). Omitting `g` or passing `g` equal to `f` removes the mapping.
+//
+// Font translations do not chain and overwriting `f` replaces any prior target:
+// ```roff
+// .ftr FOO TR
+// .ftr FOO BAR
+// .ft FOO    \" warning if BAR does not exist; does not fall back to TR
+// ```
 type TokenRequestFtr struct {
 	F string
 	G string
@@ -12924,7 +13627,18 @@ var _ Token = (*TokenRequestFtr)(nil)
 var _ Node = (*TokenRequestFtr)(nil)
 
 // TokenRequestFzoom
-// Set a magnification zoom factor for a font.
+// Read-only number register `\n[.zoom]` returns the magnification factor of the current font in thousandths (multiples of 1/1000), or `0` when no magnification is active.
+//
+// - `.fzoom f [zoom]`: scales concrete font `f` (not an abstract style) by `zoom`/1000, where `zoom` is a non-negative integer. Omitting `zoom` or passing `0` is equivalent to `1000` (unscaled, 1.0x).
+// - Scaling behavior: magnification is transparent to `troff` layout rules aside from scaling glyph dimensions, word spaces, and kerning for font `f`.
+//
+// Example scaling Courier by 15% (`1150`/1000):
+// ```
+// .fam P
+// .fzoom CR 1150
+// .ps 11
+// Palatino beside \f[CR]Courier\f[]
+// ```
 type TokenRequestFzoom struct {
 	F    string
 	Zoom string
@@ -12994,7 +13708,19 @@ var _ Token = (*TokenRequestFzoom)(nil)
 var _ Node = (*TokenRequestFzoom)(nil)
 
 // TokenRequestGcolor
-// Set or query the active glyph drawing color.
+// `\n[.m]` is a read-only, string-valued register associated with the current environment that holds the name of the active glyph drawing color.
+//
+// Glyph color is changed via `.gcolor [color]` or the `\m[color]` escape; invoking `.gcolor` without arguments or writing `\m[]` restores the previous color. Because `\m` produces no input token, it can wrap single-character arguments inside requests such as `.mc \m[blue]|\m[]`.
+//
+// Equivalent examples:
+// ```roff
+// .gcolor blue
+// highlighted text
+// .gcolor
+// and normal text.
+//
+// \m[blue]highlighted text\m[] and normal text.
+// ```
 type TokenRequestGcolor struct {
 	Color string
 }
@@ -13060,7 +13786,7 @@ var _ Token = (*TokenRequestGcolor)(nil)
 var _ Node = (*TokenRequestGcolor)(nil)
 
 // TokenRequestHc
-// Set the discretionary hyphenation indicator character.
+// Sets the discretionary hyphenation character to `char`, giving `char` the same behavior as `\%` (marking valid hyphenation points without appearing in output). Calling `.hc` with no argument restores `\%` alone as the default. The hyphenation character is scoped to the current environment.
 type TokenRequestHc struct {
 	Char string
 }
@@ -13126,7 +13852,19 @@ var _ Token = (*TokenRequestHc)(nil)
 var _ Node = (*TokenRequestHc)(nil)
 
 // TokenRequestHcode
-// Assign hyphenation character equivalence codes.
+// Assigns hyphenation codes to input characters: `.hcode c1 code1 [c2 code2 …]` maps character `c1` to hyphenation code `code1`, `c2` to `code2`, and so on. Each `code` argument must be a single ordinary input character (not a special character escape) other than a digit or whitespace. Calling `.hcode` without arguments is ignored.
+//
+// At startup, `groff` configures hyphenation codes only for ASCII lowercase characters (`a`–`z` referencing themselves) and ASCII uppercase characters (`A`–`Z` referencing `a`–`z`); every other character starts with hyphenation code `0`.
+//
+// Because hyphenation pattern files typically use lowercase characters exclusively, any uppercase or non-ASCII alphabetic characters that participate in hyphenation must be assigned lowercase pattern codes. Characters with code `0` act as word boundaries for hyphenation: if German letters such as `ä`, `ö`, `ü`, `ß` lack mappings, `groff` splits a word containing `ä` into separate fragments on either side of `ä` and misses hyphenation points spanning it.
+//
+// Example mapping for German characters:
+// ```
+// .hcode ä ä  Ä ä
+// .hcode ö ö  Ö ö
+// .hcode ü ü  Ü ü
+// .hcode ß ß
+// ```
 type TokenRequestHcode struct {
 	C1      string
 	Code1   string
@@ -13208,7 +13946,14 @@ var _ Token = (*TokenRequestHcode)(nil)
 var _ Node = (*TokenRequestHcode)(nil)
 
 // TokenRequestHla
-// Set the active hyphenation language name.
+// Read-only string-valued number register containing the active hyphenation language identifier.
+//
+// The language is set with .hla language, typically inside troffrc or troffrc-end (with troffrc defaulting the language to 'us'). Both .hw hyphenation exceptions and .hpf/.hpfa hyphenation pattern tables are bound to the active language.
+//
+// Example saving and printing the current language:
+//
+// .ds cur_lang \n[.hla]
+// \*[cur_lang]
 type TokenRequestHla struct {
 	Language string
 }
@@ -13274,7 +14019,9 @@ var _ Token = (*TokenRequestHla)(nil)
 var _ Node = (*TokenRequestHla)(nil)
 
 // TokenRequestHlm
-// Limit the maximum number of consecutive hyphenated lines.
+// Read-only number register tracking how many immediately preceding consecutive output lines ended with a hyphen.
+//
+// The maximum allowed consecutive hyphenated lines is configured per environment via .hlm [nnn] and readable from the read-only register \n[.hlm]. When nnn is negative—or omitted, which defaults to -1—there is no limit. Only lines produced within the same environment count toward that environment's limit; hyphens inserted by automatic hyphenation or \% are counted, whereas explicit literal hyphens are not.
 type TokenRequestHlm struct {
 	Nnn string
 }
@@ -13340,7 +14087,11 @@ var _ Token = (*TokenRequestHlm)(nil)
 var _ Node = (*TokenRequestHlm)(nil)
 
 // TokenRequestHpf
-// Load or append hyphenation pattern files and code mappings.
+// Defines character-code translation pairs applied when loading hyphenation pattern files via .hpf or .hpfa. Arguments are integer pairs in the range 0–255 (a b, c d, …), instructing gtroff to translate each first integer in a pair (a, c, …) into its paired target integer (b, d, …) after scanning the pattern file and before installing or appending the patterns. Codes that would otherwise be disallowed in patterns may be mapped this way. Initially, every code maps to itself except ASCII uppercase 'A'–'Z', which map to 'a'–'z'.
+//
+// Both .hpf and .hpfa locate pattern_file along the macro library search path (matching -mname lookup for name.tmac or tmac.name); .hpf replaces the active language's pattern table (and raises an error if no hyphenation language is selected via .hla), whereas .hpfa appends patterns to the current list. By default, startup files (troffrc / troffrc-end) load American English patterns (hyphen.us) and exceptions (hyphenex.us); without .hpf, gtroff performs no hyphenation.
+//
+// Pattern files follow simplified TeX conventions: '%' begins a line comment even when written as '\%'; digraph escapes like '\$' are unsupported; '^^xx' (hexadecimal 0–9, a–f) and '^^x' (character code 0–127) are decoded while other uses of '^' signal errors; macros are not expanded; '\patterns{...}' (braces may have surrounding whitespace, and '{'/'}' cannot appear inside patterns) supplies patterns; '\hyphenation{...}' supplies explicit exception words; '\endinput' stops file reading; and if '\patterns' is absent, the whole file is treated as raw patterns recognizing only '%' comments.
 type TokenRequestHpf struct {
 	Pattern_file string
 }
@@ -13406,7 +14157,11 @@ var _ Token = (*TokenRequestHpf)(nil)
 var _ Node = (*TokenRequestHpf)(nil)
 
 // TokenRequestHpfa
-// Load or append hyphenation pattern files and code mappings.
+// Defines character-code translation pairs applied when loading hyphenation pattern files via .hpf or .hpfa. Arguments are integer pairs in the range 0–255 (a b, c d, …), instructing gtroff to translate each first integer in a pair (a, c, …) into its paired target integer (b, d, …) after scanning the pattern file and before installing or appending the patterns. Codes that would otherwise be disallowed in patterns may be mapped this way. Initially, every code maps to itself except ASCII uppercase 'A'–'Z', which map to 'a'–'z'.
+//
+// Both .hpf and .hpfa locate pattern_file along the macro library search path (matching -mname lookup for name.tmac or tmac.name); .hpf replaces the active language's pattern table (and raises an error if no hyphenation language is selected via .hla), whereas .hpfa appends patterns to the current list. By default, startup files (troffrc / troffrc-end) load American English patterns (hyphen.us) and exceptions (hyphenex.us); without .hpf, gtroff performs no hyphenation.
+//
+// Pattern files follow simplified TeX conventions: '%' begins a line comment even when written as '\%'; digraph escapes like '\$' are unsupported; '^^xx' (hexadecimal 0–9, a–f) and '^^x' (character code 0–127) are decoded while other uses of '^' signal errors; macros are not expanded; '\patterns{...}' (braces may have surrounding whitespace, and '{'/'}' cannot appear inside patterns) supplies patterns; '\hyphenation{...}' supplies explicit exception words; '\endinput' stops file reading; and if '\patterns' is absent, the whole file is treated as raw patterns recognizing only '%' comments.
 type TokenRequestHpfa struct {
 	Pattern_file string
 }
@@ -13472,7 +14227,11 @@ var _ Token = (*TokenRequestHpfa)(nil)
 var _ Node = (*TokenRequestHpfa)(nil)
 
 // TokenRequestHpfcode
-// Load or append hyphenation pattern files and code mappings.
+// Defines character-code translation pairs applied when loading hyphenation pattern files via .hpf or .hpfa. Arguments are integer pairs in the range 0–255 (a b, c d, …), instructing gtroff to translate each first integer in a pair (a, c, …) into its paired target integer (b, d, …) after scanning the pattern file and before installing or appending the patterns. Codes that would otherwise be disallowed in patterns may be mapped this way. Initially, every code maps to itself except ASCII uppercase 'A'–'Z', which map to 'a'–'z'.
+//
+// Both .hpf and .hpfa locate pattern_file along the macro library search path (matching -mname lookup for name.tmac or tmac.name); .hpf replaces the active language's pattern table (and raises an error if no hyphenation language is selected via .hla), whereas .hpfa appends patterns to the current list. By default, startup files (troffrc / troffrc-end) load American English patterns (hyphen.us) and exceptions (hyphenex.us); without .hpf, gtroff performs no hyphenation.
+//
+// Pattern files follow simplified TeX conventions: '%' begins a line comment even when written as '\%'; digraph escapes like '\$' are unsupported; '^^xx' (hexadecimal 0–9, a–f) and '^^x' (character code 0–127) are decoded while other uses of '^' signal errors; macros are not expanded; '\patterns{...}' (braces may have surrounding whitespace, and '{'/'}' cannot appear inside patterns) supplies patterns; '\hyphenation{...}' supplies explicit exception words; '\endinput' stops file reading; and if '\patterns' is absent, the whole file is treated as raw patterns recognizing only '%' comments.
 type TokenRequestHpfcode struct {
 	A       string
 	B       string
@@ -13554,7 +14313,11 @@ var _ Token = (*TokenRequestHpfcode)(nil)
 var _ Node = (*TokenRequestHpfcode)(nil)
 
 // TokenRequestHw
-// Register explicit hyphenation exception words.
+// Registers explicit hyphenation points for one or more words (`word1`, `word2`, ...), with `-` indicating valid break positions (e.g., `.hw re-pro-duc-ible`).
+//
+// Arguments may be separated by spaces or by any character whose hyphenation code is `0` (as assigned by `.hcode`), and `.hw` may be called multiple times to accumulate entries. Hyphenation points added via `.hw` bypass limits imposed by `.hy`.
+//
+// Entries belong to the active hyphenation language; invoking `.hw` without a current hyphenation language raises an error, while calling `.hw` with no arguments is ignored. Unlike classic `troff`, which imposed a fixed table limit, `gtroff` places no cap on stored hyphenation exceptions.
 type TokenRequestHw struct {
 	Word1   string
 	Word2   string
@@ -13628,7 +14391,27 @@ var _ Token = (*TokenRequestHw)(nil)
 var _ Node = (*TokenRequestHw)(nil)
 
 // TokenRequestHy
-// Enable automatic word hyphenation with the specified mode flags.
+// Read-only number register reporting the active hyphenation restriction bitmask in the current environment, configured via the .hy [mode] request.
+//
+// When .hy is called with no argument, mode defaults to 1 (also gtroff's initial startup value). Mode flags are additive bit values:
+// - 1: Enable hyphenation while forbidding breaks after a word's first character or before its last character (default; adds no effect when combined with values greater than 1).
+// - 2: Suppress hyphenation on the final word of a page or column.
+// - 4: Forbid hyphenation before the final two characters of a word.
+// - 8: Forbid hyphenation after the initial two characters of a word.
+// - 16: Permit hyphenation before the final character of a word.
+// - 32: Permit hyphenation after the initial character of a word.
+//
+// Additive combinations stack constraints: mode 12 (4 + 8) prohibits breaks within both the first two and last two characters, and mode 13 behaves identically to 12. Contradictory flags must not be combined (specifically 4 with 16, or 8 with 32).
+//
+// Loaded hyphenation pattern files enforce minimum prefix and suffix lengths that cannot be safely lowered by .hy without producing spurious breaks, and pattern files do not expose those limits automatically. For instance, setting .ll 1 with .hy 48 (16 + 32) on "formatting" yields broken single-letter fragments ("f- or- mat- t- in- g") instead of "for-mat-ting". Minimum prefix/suffix lengths for bundled pattern files (see groff_tmac(5)) are:
+// - Czech (cs): left min 2, right min 2
+// - US English (us): left min 2, right min 3 (mode 4 is required; 8 may be added; avoid 1, 16, and 32)
+// - French (fr): left min 2, right min 3
+// - German traditional (det): left min 2, right min 2
+// - German reformed (den): left min 2, right min 2
+// - Swedish (sv): left min 1, right min 2
+//
+// Exceptions declared inside a pattern file's \hyphenation block respect .hy limits, whereas exceptions added with .hw ignore .hy restrictions.
 type TokenRequestHy struct {
 	Mode string
 }
@@ -13694,7 +14477,9 @@ var _ Token = (*TokenRequestHy)(nil)
 var _ Node = (*TokenRequestHy)(nil)
 
 // TokenRequestHym
-// Set the right hyphenation margin threshold.
+// `\n[.hym]` is a read-only number register reporting the active right hyphenation margin.
+//
+// `.hym [length]` sets that margin to `length` (default scaling unit `m`; omitting `length` resets it to `0`). When the adjustment mode is neither `b` nor `n`, lines shorter than `length` are not hyphenated. Supplying a negative value resets the margin to `0` and emits a `range` warning. The hyphenation margin is bound to the current environment.
 type TokenRequestHym struct {
 	Length string
 }
@@ -13760,7 +14545,7 @@ var _ Token = (*TokenRequestHym)(nil)
 var _ Node = (*TokenRequestHym)(nil)
 
 // TokenRequestHys
-// Set the allowable word-space expansion threshold before suppressing hyphenation.
+// Read-only register holding the current hyphenation space threshold in the active environment. Configured by `.hys [hyphenation_space]` (default scaling unit `m`; omitting the argument resets it to the default `0`), it suppresses hyphenation in `b` or `n` adjustment modes whenever a line can be justified by adding at most `hyphenation_space` extra width to each inter-word space. Negative arguments emit a `range` warning and reset the value to `0`.
 type TokenRequestHys struct {
 	Hyphenation_space string
 }
@@ -13826,7 +14611,10 @@ var _ Token = (*TokenRequestHys)(nil)
 var _ Node = (*TokenRequestHys)(nil)
 
 // TokenRequestIe
-// Evaluate an if-else conditional pair.
+// Provides the else branch paired with a preceding .ie conditional request.
+//
+// .ie t .ps 11
+// .el   .ps 10
 type TokenRequestIe struct {
 	Cond     string
 	Anything string
@@ -13896,7 +14684,13 @@ var _ Token = (*TokenRequestIe)(nil)
 var _ Node = (*TokenRequestIe)(nil)
 
 // TokenRequestIf
-// Evaluate a conditional expression and execute the remainder of the line when true.
+// Evaluates numeric conditional `expr` and—when `expr` yields a positive result (`> 0`)—interprets `anything` (the rest of the input line after stripping leading spaces) as if it stood on its own input line.
+//
+// Example:
+//
+//	.nr a 1
+//	.nr b 2
+//	.if ((\n[a] == 1) & (\n[b] == 2)) ok
 type TokenRequestIf struct {
 	Cond     string
 	Anything string
@@ -13966,7 +14760,17 @@ var _ Token = (*TokenRequestIf)(nil)
 var _ Node = (*TokenRequestIf)(nil)
 
 // TokenRequestIg
-// Ignore subsequent input lines until the specified end macro or '..' is reached.
+// Discards all input lines until encountering .end on a line by itself (defaulting to .. when end is omitted), without causing a line break.
+//
+// Because ignored input is still scanned in copy mode, auto-incrementing registers referenced inside the ignored block still update.
+//
+// alpha
+// .ig
+// Ignored lines here.
+// ..
+// beta
+//
+//	=> alpha beta
 type TokenRequestIg struct {
 	End string
 }
@@ -14032,7 +14836,11 @@ var _ Token = (*TokenRequestIg)(nil)
 var _ Node = (*TokenRequestIg)(nil)
 
 // TokenRequestIn
-// Set or adjust the paragraph indentation.
+// Read-only number register `\n[.i]` holds the current persistent left indentation established by the `.in` request.
+//
+// - `.in [indent]` / `+indent` / `-indent`: sets indentation to `indent` (or increments/decrements the existing value). Causes a break, defaults to `0` at startup, uses `m` as its default scaling unit, and is scoped to the current environment. Calling `.in` with no argument restores the indentation active before the previous `.in` call.
+// - Range check: negative indentation is prohibited; if specified, `gtroff` emits a `range` warning and sets indentation to `0`.
+// - Line flush and `.ti` interaction: if a partial line is already collected, `.in` delays until that line is output; any pending `.ti` temporary indentation is reset to `0`.
 type TokenRequestIn struct {
 	Indent string
 }
@@ -14098,7 +14906,22 @@ var _ Token = (*TokenRequestIn)(nil)
 var _ Node = (*TokenRequestIn)(nil)
 
 // TokenRequestIt
-// Install an input-line count trap.
+// `.it n macro` and `.itc n macro` schedule an input-line trap that invokes `macro` once `n` input text lines have been read (request/control lines do not count toward `n`).
+//
+// `.itc` differs from `.it` in that a line terminated by `\c` (an interrupted line continuation) is not counted as an independent input line.
+//
+// Both traps are stored per environment: switching to another environment pauses the trap, and switching back reactivates it with its prior line count intact.
+//
+// Example setting the next `n` input lines in bold:
+// ```roff
+// .de B_LINES
+// .  it \\$1 B_DONE
+// .  ft B
+// ..
+// .de B_DONE
+// .  ft R
+// ..
+// ```
 type TokenRequestIt struct {
 	N     string
 	Macro string
@@ -14168,7 +14991,22 @@ var _ Token = (*TokenRequestIt)(nil)
 var _ Node = (*TokenRequestIt)(nil)
 
 // TokenRequestItc
-// Install an input-line count trap.
+// `.it n macro` and `.itc n macro` schedule an input-line trap that invokes `macro` once `n` input text lines have been read (request/control lines do not count toward `n`).
+//
+// `.itc` differs from `.it` in that a line terminated by `\c` (an interrupted line continuation) is not counted as an independent input line.
+//
+// Both traps are stored per environment: switching to another environment pauses the trap, and switching back reactivates it with its prior line count intact.
+//
+// Example setting the next `n` input lines in bold:
+// ```roff
+// .de B_LINES
+// .  it \\$1 B_DONE
+// .  ft B
+// ..
+// .de B_DONE
+// .  ft R
+// ..
+// ```
 type TokenRequestItc struct {
 	N     string
 	Macro string
@@ -14238,7 +15076,7 @@ var _ Token = (*TokenRequestItc)(nil)
 var _ Node = (*TokenRequestItc)(nil)
 
 // TokenRequestKern
-// Enable or disable pairwise glyph kerning.
+// Read-only register equal to `1` when pairwise kerning is enabled and `0` when disabled. Controlled by `.kern [flag]`: non-zero or omitted `flag` activates pairwise kerning (using kerning pairs from the font description file), while `0` disables it. Kerning between two adjacent glyphs can be blocked locally by inserting `\&` between them (such as `V\&A`).
 type TokenRequestKern struct {
 	Flag string
 }
@@ -14304,7 +15142,7 @@ var _ Token = (*TokenRequestKern)(nil)
 var _ Node = (*TokenRequestKern)(nil)
 
 // TokenRequestLc
-// Set the leader repetition glyph.
+// Set the leader repetition glyph used to fill leader spans to fill-glyph. At startup, gtroff defaults to a period (.). Calling .lc with no argument clears the repetition glyph so leaders expand with whitespace like ordinary tabs. This setting belongs to the current environment.
 type TokenRequestLc struct {
 	Fillglyph string
 }
@@ -14370,7 +15208,14 @@ var _ Token = (*TokenRequestLc)(nil)
 var _ Node = (*TokenRequestLc)(nil)
 
 // TokenRequestLength
-// Compute character length of a string and store it in a register.
+// Counts the characters in `str` (read in copy mode) and stores the total in number register `reg`, creating `reg` if it does not already exist.
+//
+// Example:
+// ```
+// .ds msg abcd\h'2i'efg
+// .length cnt \*[msg]
+// \n[cnt]   \" yields 13
+// ```
 type TokenRequestLength struct {
 	Reg string
 	Str string
@@ -14440,7 +15285,9 @@ var _ Token = (*TokenRequestLength)(nil)
 var _ Node = (*TokenRequestLength)(nil)
 
 // TokenRequestLf
-// Override the reported input line number and filename for diagnostics.
+// Overrides the input line counter (and optionally the filename) used by gtroff in error and warning diagnostics, where line sets the number assigned to the next input line. Calling .lf with no arguments is ignored.
+//
+// This request is primarily emitted by preprocessors such as soelim when assembling multi-file input rather than invoked by hand. Note that AT&T troff and some other implementations apply line to the current line instead of the next line.
 type TokenRequestLf struct {
 	Line     string
 	Filename string
@@ -14510,7 +15357,7 @@ var _ Token = (*TokenRequestLf)(nil)
 var _ Node = (*TokenRequestLf)(nil)
 
 // TokenRequestLg
-// Enable or disable automatic font ligatures.
+// Read-only register reflecting the current ligature mode set by .lg [flag]: 0 when ligatures are disabled, and 1 or 2 when enabled. Calling .lg with no argument or a nonzero flag enables ligatures (default is enabled); passing 0 disables them. Setting flag to 2 enables two-character ligatures (fi, fl, ff) while disabling three-character ligatures (ffi, ffl).
 type TokenRequestLg struct {
 	Flag string
 }
@@ -14576,7 +15423,19 @@ var _ Token = (*TokenRequestLg)(nil)
 var _ Node = (*TokenRequestLg)(nil)
 
 // TokenRequestLinetabs
-// Enable or disable line-relative tab calculations.
+// Read-only, environment-associated register indicating whether line-tabs mode is enabled (1) or disabled (0, the startup default). The mode is toggled via .linetabs n (enabled when n is omitted or non-zero, disabled when n is 0).
+//
+// In line-tabs mode, tab stops are calculated from the start of the current output line rather than the current input line, which alters tab alignment when separate input lines are joined onto one output line with \c.
+//
+// Example:
+// .ta 1i 3i
+// .ds p1 foo\t\c
+// .ds p2 bar\t\c
+// .ds p3 baz
+// \*[p1]
+// \*[p2]
+// \*[p3]
+// With line-tabs off, tabs measure relative to each input line; with .linetabs 1, bar aligns at 1i and baz aligns at 3i on the single combined output line.
 type TokenRequestLinetabs struct {
 	N string
 }
@@ -14642,7 +15501,9 @@ var _ Token = (*TokenRequestLinetabs)(nil)
 var _ Node = (*TokenRequestLinetabs)(nil)
 
 // TokenRequestLl
-// Set or adjust the output line length.
+// Read-only register reporting the line length governing the current output line, accounting for any partially collected line that still carries the previous length. By contrast, \n[.l] reports the line length most recently configured via .ll (analogous to the relationship between \n[.i] and \n[.in]).
+//
+// The .ll request sets the line length (initially 6.5i; default scaling unit 'm') using an absolute value or relative '+length'/'-length' adjustment, and stores the setting per environment. Changes made with .ll take effect only after any partially filled line is output. Calling .ll without an argument restores the length active prior to the preceding .ll call; specifying a negative length triggers a 'range' warning and clamps the length to 0.
 type TokenRequestLl struct {
 	Length string
 }
@@ -14708,7 +15569,14 @@ var _ Token = (*TokenRequestLl)(nil)
 var _ Node = (*TokenRequestLl)(nil)
 
 // TokenRequestLs
-// Set vertical line-spacing multiplier (line spacing factor).
+// Read-only, environment-associated register holding the current line-spacing factor.
+//
+// The companion .ls [nnn] request causes gtroff to emit nnn - 1 blank lines after every output line of text (for instance, .ls 2 produces double-spaced output and .ls 3 produces triple-spaced output). Calling .ls with no argument restores the value that was active before the previous .ls request.
+//
+// Example:
+// .ls 2    \" double spacing (1 blank line per text line)
+// .ls 1    \" single spacing
+// .ls      \" revert to double spacing
 type TokenRequestLs struct {
 	Nnn string
 }
@@ -14774,7 +15642,11 @@ var _ Token = (*TokenRequestLs)(nil)
 var _ Node = (*TokenRequestLs)(nil)
 
 // TokenRequestLsm
-// Install a leading-space line trap and record line counts in \n[lsn]/\n[lss].
+// `\n[lss]` stores the horizontal spacing width that would have been output for stripped leading spaces had no leading-spaces trap been installed. Together with `\n[lsn]` (the integer count of removed leading space characters), both registers are updated on leading-space lines even when no trap macro is active.
+//
+// `.lsm macro` installs a leading-spaces trap: when a non-empty input line starts with spaces, `gtroff` suppresses the normal implicit line break, strips those spaces, populates `\n[lsn]` and `\n[lss]`, and invokes `macro`. Lines composed solely of spaces are treated as empty lines instead (handled by `.blm` if defined).
+//
+// Because `.lsm` triggers on the first input token after leading whitespace, escapes that take effect immediately without producing a token—such as `\f` or `\m`—are processed before `macro` runs. For example, on a line beginning with two spaces and `\fBdemo`, font `B` is already active and `macro` receives only `demo`. Prepending a dummy zero-width token such as `\&` (`\&\fBdemo`) keeps the escape from being consumed prior to the macro call.
 type TokenRequestLsm struct {
 	Macro string
 }
@@ -14840,7 +15712,9 @@ var _ Token = (*TokenRequestLsm)(nil)
 var _ Node = (*TokenRequestLsm)(nil)
 
 // TokenRequestLt
-// Set or adjust the title line length used by .tl.
+// Read-only number register holding the current title line length used by .tl, scoped to the active environment.
+//
+// Title width is adjusted with .lt ([length], +length, or -length), defaulting to 6.5i at startup with a default scaling indicator of 'm'. Calling .lt with no argument restores the title line length that was active prior to the most recent .lt request. If an explicit or relative argument yields a negative length, gtroff emits a 'range' warning and clamps the title line length to zero.
 type TokenRequestLt struct {
 	Length string
 }
@@ -14906,7 +15780,20 @@ var _ Token = (*TokenRequestLt)(nil)
 var _ Node = (*TokenRequestLt)(nil)
 
 // TokenRequestMc
-// Set a marginal character printed beside output lines.
+// Prints a margin marker glyph to the right of formatted text lines (commonly used to render change bars via utilities such as nrchbar or changebar). The optional dist argument sets the horizontal gap past the right margin; when omitted, the previous distance is kept (defaulting to 10pt). Lines wider than the line length plus dist receive glyph immediately after their trailing text.
+//
+// Invoking .mc with no arguments disables the margin character; if disabled before a line break occurs, no marker is emitted on the pending line. To preserve AT&T troff compatibility, enabling .mc guarantees at least one output line receives the marker even if .mc without arguments follows immediately:
+//
+// .ll 1i
+// .mc \|
+// .mc
+// alpha
+// .br
+// beta
+//
+// This emits the marker on 'alpha' and omits it on 'beta'.
+//
+// Blank lines, vertical spacing (.sp), and .tl title lines receive no margin character; to mark a blank line, output a zero-width non-printing escape such as '\&' followed by '.br'. Margin character state is scoped to the current environment.
 type TokenRequestMc struct {
 	Glyph string
 	Dist  string
@@ -14976,7 +15863,38 @@ var _ Token = (*TokenRequestMc)(nil)
 var _ Node = (*TokenRequestMc)(nil)
 
 // TokenRequestMk
-// Mark (.mk) and return to (.rt) a vertical page position.
+// The `.rt` request moves vertically upward to a previously marked page position or to a specific vertical offset below the page's top edge, working in tandem with `.mk`.
+//
+// - `.mk [reg]`: records the current vertical page position in register `reg`, or in an internal unnamed register when `reg` is omitted. Saved positions can later be targeted by `.rt`, `.sp`, or `\v`.
+// - `.rt [dist]`: without `dist`, returns upward to the position stored by the most recent `.mk` call; with `dist`, moves to vertical offset `dist` measured downward from the top edge of the page without needing a prior `.mk`. `dist` defaults to scaling unit `v`.
+//
+// Edge case: if a page break occurs between `.mk` and its corresponding `.rt`, `.rt` does nothing (it is silently ignored).
+//
+// Illustrative two-column sketch using `.mk` and `.rt`:
+// ```
+// .nr colw 1.6i
+// .nr colgap 3m
+// .nr botm 1m
+// .de twocol
+// .  br
+// .  mk
+// .  ll \\n[colw]u
+// .  wh -\\n[botm]u coltrap
+// .  nr inright 0
+// ..
+// .de coltrap
+// .  ie \\n[inright] \{\
+// .    nr inright 0
+// .    po -(\\n[colw]u + \\n[colgap]u)
+// .    wh -\\n[botm]u
+// .  \}
+// .  el \{\
+// .    nr inright 1
+// .    po +(\\n[colw]u + \\n[colgap]u)
+// .    rt
+// .  \}
+// ..
+// ```
 type TokenRequestMk struct {
 	Reg string
 }
@@ -15042,7 +15960,7 @@ var _ Token = (*TokenRequestMk)(nil)
 var _ Node = (*TokenRequestMk)(nil)
 
 // TokenRequestMso
-// Include a macro file searched along configured macro directories.
+// Includes `file` just like `.so`, except `gtroff` searches the macro package directories (the same search path used by `-m`). If `file` is written as `name.tmac` and cannot be located, `.mso` also checks for `tmac.name`, and vice versa. Emits a `file`-category warning if the file is not found.
 type TokenRequestMso struct {
 	File string
 }
@@ -15108,7 +16026,7 @@ var _ Token = (*TokenRequestMso)(nil)
 var _ Node = (*TokenRequestMso)(nil)
 
 // TokenRequestNa
-// Disable text adjustment while keeping the saved adjustment mode.
+// Turns off text adjustment while preserving the stored adjustment mode so a later call to .ad without arguments resumes the prior adjustment setting. Adjustment status belongs to the active environment.
 type TokenRequestNa struct {
 }
 
@@ -15160,7 +16078,12 @@ var _ Token = (*TokenRequestNa)(nil)
 var _ Node = (*TokenRequestNa)(nil)
 
 // TokenRequestNe
-// Ensure at least the requested vertical space remains on the page, breaking otherwise.
+// Guarantees that at least space vertical distance remains before the next page transition or vertical trap triggers, preventing isolated orphan lines at page bottoms. The default scaling indicator is 'v', and omitting space defaults to 1v. If less than space remains on the current page, .ne immediately forces a page break.
+//
+// Example:
+// .ne 3
+// First line of a kept block.
+// Second line.
 type TokenRequestNe struct {
 	Space string
 }
@@ -15226,7 +16149,7 @@ var _ Token = (*TokenRequestNe)(nil)
 var _ Node = (*TokenRequestNe)(nil)
 
 // TokenRequestNf
-// Disable line filling so input line breaks are preserved literally.
+// Enables no-fill mode so input lines are emitted verbatim with their original breaks, ignoring the active line length. This request forces an immediate line break, turns off text adjustment, and sets register \n[.u] to 0. Fill mode is scoped to the current environment and interacts with \c line continuations.
 type TokenRequestNf struct {
 }
 
@@ -15278,7 +16201,7 @@ var _ Token = (*TokenRequestNf)(nil)
 var _ Node = (*TokenRequestNf)(nil)
 
 // TokenRequestNh
-// Disable automatic word hyphenation.
+// Disables automatic hyphenation by setting the hyphenation mode to `0`. The prior `.hy` mode is not saved when `.nh` is called, and the setting is scoped to the current environment.
 type TokenRequestNh struct {
 }
 
@@ -15330,7 +16253,27 @@ var _ Token = (*TokenRequestNh)(nil)
 var _ Node = (*TokenRequestNh)(nil)
 
 // TokenRequestNm
-// Enable and configure output line numbering.
+// Controls line numbering of formatted output lines. Called with no arguments, .nm turns line numbering off; calling '.nm +0' re-enables numbering while keeping the previously configured parameters. All arguments are optional and follow the signature [start [inc [space [indent]]]]:
+//
+// - start: number assigned to the next emitted output line.
+// - inc: printing interval; only line numbers divisible by inc are displayed (default: 1).
+// - space: horizontal gap between the number and line text in digit-width units; negative values are allowed (default: 1).
+// - indent: extra horizontal shift before the line number in digit-width units; negative values are allowed (default: 0).
+//
+// Omitting an argument—or supplying a non-digit token (more specifically, one beginning with a valid identifier delimiter)—leaves that parameter unchanged. gtroff reserves 3 digit spaces (right-aligned) plus indent for the number, then appends space and the text without reducing the active line length. Depending on the page offset (.po), numbers wider than the reserved field either protrude leftward or shift the output line right. Settings belong to the active environment, and the current line number is readable in \n[ln].
+//
+// Example:
+// .po 1.5m
+// .ll 1.8i
+// Alpha beta gamma delta epsilon.
+// .nm 98
+// Alpha beta gamma delta epsilon.
+// .br
+// .nm x 2 2
+// .ll -\w'0'u
+// Alpha beta gamma delta epsilon.
+// .nn 1
+// Alpha beta gamma delta epsilon.
 type TokenRequestNm struct {
 	Start  string
 	Inc    string
@@ -15408,7 +16351,7 @@ var _ Token = (*TokenRequestNm)(nil)
 var _ Node = (*TokenRequestNm)(nil)
 
 // TokenRequestNn
-// Suppress output line numbering for the next n lines.
+// Temporarily pauses line numbering for skip output lines, defaulting to 1 line when skip is omitted.
 type TokenRequestNn struct {
 	Skip string
 }
@@ -15474,7 +16417,7 @@ var _ Token = (*TokenRequestNn)(nil)
 var _ Node = (*TokenRequestNn)(nil)
 
 // TokenRequestNop
-// Execute the remainder of the line unconditionally.
+// Evaluates and executes anything unconditionally, behaving equivalently to '.if 1 anything'.
 type TokenRequestNop struct {
 	Anything string
 }
@@ -15540,11 +16483,11 @@ var _ Token = (*TokenRequestNop)(nil)
 var _ Node = (*TokenRequestNop)(nil)
 
 // TokenRequestNr
-// Adjust an existing register by adding or subtracting an amount based on its leading sign.
+// Adjusts numeric register ident relative to its existing value by subtracting (-value) or adding (+value) the given amount, as determined by the leading sign.
 //
-// Set a number register value and configure its auto-incrementing step.
+// Assigns `value` to number register `ident` (creating it if absent) and sets its auto-incrementing step to `incr` for `\n+` and `\n-` accesses. The inline `\R` escape does not support specifying an increment.
 //
-// Set a number register to a value, creating the register if it does not exist.
+// Assigns numeric `value` (or expression) to number register `ident`, creating the register if it does not already exist.
 type TokenRequestNr struct {
 	Ident string
 	Value string
@@ -15618,7 +16561,7 @@ var _ Token = (*TokenRequestNr)(nil)
 var _ Node = (*TokenRequestNr)(nil)
 
 // TokenRequestNroff
-// Select nroff terminal conditional mode.
+// Configures built-in conditionals (.if, .ie, .while) so condition 'n' evaluates true and condition 't' evaluates false. This mode is enabled automatically for TTY output devices when troffrc loads tty.tmac.
 type TokenRequestNroff struct {
 }
 
@@ -15670,7 +16613,7 @@ var _ Token = (*TokenRequestNroff)(nil)
 var _ Node = (*TokenRequestNroff)(nil)
 
 // TokenRequestNs
-// Enable (.ns) or disable (.rs) no-space mode suppressing extra vertical spacing.
+// Read-only register equal to `1` while no-space mode is active and `0` otherwise. `.ns` enables no-space mode, which suppresses vertical spacing from `.sp` and empty lines, as well as `.bp` page breaks unless `.bp` receives an explicit page number. No-space mode terminates automatically when text is output or when `.rs` (restore spacing) is invoked. Macros commonly set `.ns` after headings so a subsequent paragraph macro does not insert redundant leading space.
 type TokenRequestNs struct {
 }
 
@@ -15722,7 +16665,7 @@ var _ Token = (*TokenRequestNs)(nil)
 var _ Node = (*TokenRequestNs)(nil)
 
 // TokenRequestNx
-// Switch input processing directly to another file or end the current file.
+// Switch input processing immediately to the specified file; when file is omitted, jump directly to the end of the current input file.
 type TokenRequestNx struct {
 	File string
 }
@@ -15788,7 +16731,7 @@ var _ Token = (*TokenRequestNx)(nil)
 var _ Node = (*TokenRequestNx)(nil)
 
 // TokenRequestOpen
-// Open (.open) or append-open (.opena) a named output stream file (unsafe mode).
+// Associates an output stream identifier with a file opened for writing. Whereas .open truncates an existing file, .opena opens it for appending without discarding prior contents. Both requests fail with an error in default safer mode; unsafe mode must be enabled via the -U flag to groff or troff.
 type TokenRequestOpen struct {
 	Stream string
 	File   string
@@ -15858,7 +16801,7 @@ var _ Token = (*TokenRequestOpen)(nil)
 var _ Node = (*TokenRequestOpen)(nil)
 
 // TokenRequestOpena
-// Open (.open) or append-open (.opena) a named output stream file (unsafe mode).
+// Associates an output stream identifier with a file opened for writing. Whereas .open truncates an existing file, .opena opens it for appending without discarding prior contents. Both requests fail with an error in default safer mode; unsafe mode must be enabled via the -U flag to groff or troff.
 type TokenRequestOpena struct {
 	Stream string
 	File   string
@@ -15928,7 +16871,11 @@ var _ Token = (*TokenRequestOpena)(nil)
 var _ Node = (*TokenRequestOpena)(nil)
 
 // TokenRequestOs
-// Reserve vertical space unconditionally or defer until output via .os.
+// `.os` emits vertical space previously deferred by `.sv` (typically invoked from a page-top trap macro).
+//
+// `.sv [space]` (default `1v`, default scaling unit `v`) checks whether `space` vertical distance fits before the next trap or page bottom, similarly to `.ne`: if it fits, `.sv` emits the vertical space immediately while leaving any partially filled line untouched; otherwise it stores `space` for later output by `.os`.
+//
+// No-space mode (`.ns`) is ignored by `.sv` and `.os` alike. While `.sv` accepts negative `space` values, `.os` ignores stored negative amounts.
 type TokenRequestOs struct {
 }
 
@@ -15980,7 +16927,9 @@ var _ Token = (*TokenRequestOs)(nil)
 var _ Node = (*TokenRequestOs)(nil)
 
 // TokenRequestOutput
-// Emit raw data directly into intermediate device output.
+// Writes `string` verbatim to `gtroff`'s intermediate output stream, evaluated in copy-in mode; this acts like `\!` at the top level. A single leading double quote (`"`) is removed from `string` so leading spaces can be preserved. Without an argument, `.output` is ignored.
+//
+// Precondition: `.output` fails if invoked before the first page has begun; insert `.br` beforehand if needed to start the page. Typically reserved for embedding control markup intended for a postprocessor that strips `string` before final device output.
 type TokenRequestOutput struct {
 	StringVal string
 }
@@ -16046,7 +16995,7 @@ var _ Token = (*TokenRequestOutput)(nil)
 var _ Node = (*TokenRequestOutput)(nil)
 
 // TokenRequestPc
-// Set the character replaced by the current page number in .tl titles.
+// Sets the page-number substitution character recognized by `.tl` to `char` (default `%`). Calling `.pc` with no argument disables `.tl` page-number substitution. Does not alter the `%` page-number register itself.
 type TokenRequestPc struct {
 	Char string
 }
@@ -16112,7 +17061,7 @@ var _ Token = (*TokenRequestPc)(nil)
 var _ Node = (*TokenRequestPc)(nil)
 
 // TokenRequestPev
-// Dump formatting environment parameters to stderr.
+// Debugging request that prints the complete state of the current environment and every other defined environment (both numbered and named) to `stderr`.
 type TokenRequestPev struct {
 }
 
@@ -16164,7 +17113,11 @@ var _ Token = (*TokenRequestPev)(nil)
 var _ Node = (*TokenRequestPev)(nil)
 
 // TokenRequestPi
-// Pipe formatted output to an external shell command (unsafe mode).
+// Pipes gtroff output into the shell command pipeline given by pipe. Must be invoked before gtroff generates any output.
+//
+// Fails with an error in default safer mode; pass -U to groff or troff to enable unsafe mode. Repeated .pi calls chain commands in sequence (for example, .pi filter1 followed by .pi filter2 acts like .pi filter1 | filter2).
+//
+// Because .pi receives gtroff's intermediate output format rather than postprocessed device output, running groff without -Z normally causes a fatal error.
 type TokenRequestPi struct {
 	Pipe string
 }
@@ -16230,7 +17183,11 @@ var _ Token = (*TokenRequestPi)(nil)
 var _ Node = (*TokenRequestPi)(nil)
 
 // TokenRequestPl
-// Set or adjust the physical page length.
+// Read-only number register holding the current physical page length.
+//
+// The .pl request sets the page length to length or adjusts it relatively with +length or -length (default scaling unit: v). Omitting the argument or supplying an invalid value resets the page length to 11i.
+//
+// .pl governs physical page height only, not top or bottom margins (which require vertical position traps). Negative page lengths are permitted but disable all traps and emit each line on its own page without vertical spacing.
 type TokenRequestPl struct {
 	Length string
 }
@@ -16296,7 +17253,9 @@ var _ Token = (*TokenRequestPl)(nil)
 var _ Node = (*TokenRequestPl)(nil)
 
 // TokenRequestPm
-// Dump defined macro, string, and diversion names and sizes to stderr.
+// Writes the entire symbol table to stderr, listing every defined macro, string, and diversion alongside its byte size. Internally inserted nodes can make reported sizes larger than the raw source text.
+//
+// Unlike AT&T Unix troff, gtroff includes diversion sizes, ignores any extra argument (which Unix troff used to print only the grand total), and reports sizes in bytes rather than 128-character blocks.
 type TokenRequestPm struct {
 }
 
@@ -16348,7 +17307,9 @@ var _ Token = (*TokenRequestPm)(nil)
 var _ Node = (*TokenRequestPm)(nil)
 
 // TokenRequestPn
-// Set or adjust the page number assigned to the next page.
+// Read-only number register `\n[.pn]` returns the number that will be assigned to the next page—either the value explicitly configured by `.pn` or the current page number plus 1.
+//
+// The `.pn page` / `+page` / `-page` request sets or adjusts the next page's number and is ignored if invoked without an argument.
 type TokenRequestPn struct {
 	Page string
 }
@@ -16414,7 +17375,7 @@ var _ Token = (*TokenRequestPn)(nil)
 var _ Node = (*TokenRequestPn)(nil)
 
 // TokenRequestPnr
-// Dump defined number register names and values to stderr.
+// Prints the names and current values of all defined number registers to stderr.
 type TokenRequestPnr struct {
 }
 
@@ -16466,7 +17427,17 @@ var _ Token = (*TokenRequestPnr)(nil)
 var _ Node = (*TokenRequestPnr)(nil)
 
 // TokenRequestPo
-// Set or adjust the horizontal page offset.
+// Read-only register returning the active horizontal page offset in basic units. The .po request sets this offset absolutely or shifts it relatively via '+offset' or '-offset'; omitting the argument reverts to the offset active before the previous .po call. Because .po does not force a break, modifying it mid-line during filling can shift output unexpectedly.
+//
+// The initial offset is 1i (overridden to 0 for TTY devices in troffrc), and the default scaling unit is 'm' (historical Unix troff documentation mistakenly listed 'v').
+//
+// Example:
+// .po 2i
+// \n[.o]
+// .po -0.5i
+// \n[.o]
+// .po
+// \n[.o]
 type TokenRequestPo struct {
 	Offset string
 }
@@ -16532,7 +17503,24 @@ var _ Token = (*TokenRequestPo)(nil)
 var _ Node = (*TokenRequestPo)(nil)
 
 // TokenRequestPs
-// Set or adjust the active type point size.
+// Read-only string-valued register returning the current type size in points formatted as a decimal fraction (whereas \n[.ps] reports the size in scaled points). The type size and \n[.s] are scoped to the active environment.
+//
+// Type size is altered via .ps or the \s escape, taking either an absolute point value or a relative +size/-size offset (default scaling unit: z; negative results clamp to 1u). Passing 0 to .ps or \s, or omitting the argument to .ps, restores the previous point size.
+//
+// The \s escape provides several syntactic forms to separate the numeric size from adjacent text:
+// - \sn: sets size to n points (0 or 4 through 39).
+// - \s+n / \s-n: increments or decrements size by single-digit n points.
+// - \s(nn: sets size to exact two-digit nn points.
+// - Relative two-digit forms: \s+(nn, \s(+nn (increment by nn) and \s-(nn, \s(-nn (decrement by nn).
+// - Bracketed forms such as \s[size] handle general and fractional size expressions.
+//
+// Because \s emits no input token in gtroff, it can wrap single-character arguments such as the margin character in .mc:
+//
+// .ps +2
+// alpha
+// \s+4beta\s0
+// .ps
+// .mc \s[18]*\s[0]
 type TokenRequestPs struct {
 	Size string
 }
@@ -16598,7 +17586,9 @@ var _ Token = (*TokenRequestPs)(nil)
 var _ Node = (*TokenRequestPs)(nil)
 
 // TokenRequestPsbb
-// Read PostScript bounding box coordinates into llx, lly, urx, and ury registers.
+// Read-only/output register `\n[ury]` holds the upper-right Y coordinate populated by `.psbb filename`, along with `\n[llx]`, `\n[lly]`, and `\n[urx]`.
+//
+// `.psbb filename` opens the PostScript file `filename` (searched via paths set with `-I`), verifies Adobe Document Structuring Conventions (DSC) formatting by locating the PostScript bounding box (`%%BoundingBox` DSC comment), and writes its four coordinates into registers `llx`, `lly`, `urx`, and `ury`. Should `%BoundingBox` be absent or another error occur, all four registers are reset to `0`.
 type TokenRequestPsbb struct {
 	Filename string
 }
@@ -16664,7 +17654,9 @@ var _ Token = (*TokenRequestPsbb)(nil)
 var _ Node = (*TokenRequestPsbb)(nil)
 
 // TokenRequestPso
-// Include standard output from an external command (unsafe mode).
+// Runs shell command and inserts its standard output in place of the .pso request.
+//
+// Fails with an error in default safer mode; requires groff or troff -U (unsafe mode). Follows the same final-newline handling rules as .so.
 type TokenRequestPso struct {
 	Command string
 }
@@ -16730,7 +17722,7 @@ var _ Token = (*TokenRequestPso)(nil)
 var _ Node = (*TokenRequestPso)(nil)
 
 // TokenRequestPtr
-// Dump installed page traps to stderr.
+// Diagnostic request that prints the names and vertical positions of all page traps to stderr. Input-line traps (.it) and diversion traps (.dt) are excluded, whereas vacant slots in the page trap table are included because they affect the priority order of subsequently planted traps.
 type TokenRequestPtr struct {
 }
 
@@ -16782,7 +17774,9 @@ var _ Token = (*TokenRequestPtr)(nil)
 var _ Node = (*TokenRequestPtr)(nil)
 
 // TokenRequestPvs
-// Set or adjust post-vertical line spacing.
+// Read-only, environment-scoped register holding the current post-vertical spacing.
+//
+// The companion .pvs request sets post-vertical spacing (space), adjusts it incrementally (+space or -space), or reverts to the setting prior to the preceding .pvs call when invoked without an argument. Its default scaling unit is points (p). Supplying a zero or negative space triggers a range warning and clamps post-vertical spacing to zero.
 type TokenRequestPvs struct {
 	Space string
 }
@@ -16848,7 +17842,7 @@ var _ Token = (*TokenRequestPvs)(nil)
 var _ Node = (*TokenRequestPvs)(nil)
 
 // TokenRequestRchar
-// Remove custom glyph definitions.
+// Remove font-specific fallback glyph definitions registered with .fschar for font f and glyphs c1, c2, .... By contrast, .rchar c1 c2 ... deletes global glyph definitions created via .char, .fchar, or .schar. Whitespace between glyph arguments is optional.
 type TokenRequestRchar struct {
 	C1      string
 	C2      string
@@ -16922,7 +17916,9 @@ var _ Token = (*TokenRequestRchar)(nil)
 var _ Node = (*TokenRequestRchar)(nil)
 
 // TokenRequestRd
-// Read interactive lines from standard input up to a blank line.
+// Reads lines from standard input up to a blank line and inserts them into the input stream at the point of invocation.
+//
+// If standard input is an interactive terminal (TTY), writes prompt followed by a colon to standard error, or emits a BEL beep when no argument is provided. Additional arguments arg1, arg2, ... after prompt become positional parameters \$1, \$2, ... within the read text (for instance, .rd item first second reading 'Got \$2.' produces 'Got second.').
 type TokenRequestRd struct {
 	Prompt  string
 	Arg1    string
@@ -17000,7 +17996,7 @@ var _ Token = (*TokenRequestRd)(nil)
 var _ Node = (*TokenRequestRd)(nil)
 
 // TokenRequestReturn
-// Return immediately from the current macro (and optionally the enclosing macro).
+// Aborts execution of the current macro and returns immediately to its caller. Passing any argument exits two call levels (both the current macro and its immediate caller), supporting wrapper macros such as those in trace.tmac.
 type TokenRequestReturn struct {
 	Anything string
 }
@@ -17066,7 +18062,7 @@ var _ Token = (*TokenRequestReturn)(nil)
 var _ Node = (*TokenRequestReturn)(nil)
 
 // TokenRequestRfschar
-// Remove custom glyph definitions.
+// Remove font-specific fallback glyph definitions registered with .fschar for font f and glyphs c1, c2, .... By contrast, .rchar c1 c2 ... deletes global glyph definitions created via .char, .fchar, or .schar. Whitespace between glyph arguments is optional.
 type TokenRequestRfschar struct {
 	F       string
 	C1      string
@@ -17144,7 +18140,9 @@ var _ Token = (*TokenRequestRfschar)(nil)
 var _ Node = (*TokenRequestRfschar)(nil)
 
 // TokenRequestRj
-// Right-justify the next n unfilled input lines.
+// Read-only number register holding the remaining count of lines to be right-justified as configured by .rj [nnn].
+//
+// The .rj request triggers a line break and right-aligns unfilled input lines against the right margin using the same argument conventions as .ce (defaulting to 1 if nnn is omitted). The remaining line count is associated with the current environment.
 type TokenRequestRj struct {
 	Nnn string
 }
@@ -17210,7 +18208,7 @@ var _ Token = (*TokenRequestRj)(nil)
 var _ Node = (*TokenRequestRj)(nil)
 
 // TokenRequestRm
-// Remove a request, macro, string, or diversion.
+// Delete the request, macro, string, or diversion named xx so that subsequent references treat xx as undefined.
 type TokenRequestRm struct {
 	Xx string
 }
@@ -17276,7 +18274,7 @@ var _ Token = (*TokenRequestRm)(nil)
 var _ Node = (*TokenRequestRm)(nil)
 
 // TokenRequestRn
-// Rename a request, macro, string, or diversion.
+// Renames an existing request, macro, diversion, or string from `xx` to `yy`.
 type TokenRequestRn struct {
 	Xx string
 	Yy string
@@ -17346,7 +18344,7 @@ var _ Token = (*TokenRequestRn)(nil)
 var _ Node = (*TokenRequestRn)(nil)
 
 // TokenRequestRnn
-// Rename a number register.
+// Renames number register ident1 to ident2. Ignored if either ident1 or ident2 does not exist.
 type TokenRequestRnn struct {
 	Ident1 string
 	Ident2 string
@@ -17416,7 +18414,7 @@ var _ Token = (*TokenRequestRnn)(nil)
 var _ Node = (*TokenRequestRnn)(nil)
 
 // TokenRequestRr
-// Remove a named number register.
+// Deletes number register ident; silently ignored if ident is not defined.
 type TokenRequestRr struct {
 	Ident string
 }
@@ -17482,7 +18480,7 @@ var _ Token = (*TokenRequestRr)(nil)
 var _ Node = (*TokenRequestRr)(nil)
 
 // TokenRequestRs
-// Enable (.ns) or disable (.rs) no-space mode suppressing extra vertical spacing.
+// Read-only register equal to `1` while no-space mode is active and `0` otherwise. `.ns` enables no-space mode, which suppresses vertical spacing from `.sp` and empty lines, as well as `.bp` page breaks unless `.bp` receives an explicit page number. No-space mode terminates automatically when text is output or when `.rs` (restore spacing) is invoked. Macros commonly set `.ns` after headings so a subsequent paragraph macro does not insert redundant leading space.
 type TokenRequestRs struct {
 }
 
@@ -17534,7 +18532,38 @@ var _ Token = (*TokenRequestRs)(nil)
 var _ Node = (*TokenRequestRs)(nil)
 
 // TokenRequestRt
-// Mark (.mk) and return to (.rt) a vertical page position.
+// The `.rt` request moves vertically upward to a previously marked page position or to a specific vertical offset below the page's top edge, working in tandem with `.mk`.
+//
+// - `.mk [reg]`: records the current vertical page position in register `reg`, or in an internal unnamed register when `reg` is omitted. Saved positions can later be targeted by `.rt`, `.sp`, or `\v`.
+// - `.rt [dist]`: without `dist`, returns upward to the position stored by the most recent `.mk` call; with `dist`, moves to vertical offset `dist` measured downward from the top edge of the page without needing a prior `.mk`. `dist` defaults to scaling unit `v`.
+//
+// Edge case: if a page break occurs between `.mk` and its corresponding `.rt`, `.rt` does nothing (it is silently ignored).
+//
+// Illustrative two-column sketch using `.mk` and `.rt`:
+// ```
+// .nr colw 1.6i
+// .nr colgap 3m
+// .nr botm 1m
+// .de twocol
+// .  br
+// .  mk
+// .  ll \\n[colw]u
+// .  wh -\\n[botm]u coltrap
+// .  nr inright 0
+// ..
+// .de coltrap
+// .  ie \\n[inright] \{\
+// .    nr inright 0
+// .    po -(\\n[colw]u + \\n[colgap]u)
+// .    wh -\\n[botm]u
+// .  \}
+// .  el \{\
+// .    nr inright 1
+// .    po +(\\n[colw]u + \\n[colgap]u)
+// .    rt
+// .  \}
+// ..
+// ```
 type TokenRequestRt struct {
 	Dist string
 }
@@ -17600,7 +18629,15 @@ var _ Token = (*TokenRequestRt)(nil)
 var _ Node = (*TokenRequestRt)(nil)
 
 // TokenRequestSchar
-// Define a custom glyph substitution or fallback definition.
+// Defines a global fallback glyph named g that expands to string (empty if omitted). Whenever g is rendered, string is formatted inside a temporary environment with compatibility mode disabled and the escape character set to '\', and the resulting output is encapsulated as a single composite glyph object. Emboldening, constant character spacing, and track kerning act on that composite object as a unit rather than on individual characters inside string.
+//
+// Defined glyphs act like native output-device symbols: they can serve as destinations for .tr or .trin, act as leader fill characters via .lc, repeat inside \l and \L line-drawing escapes, and participate in automatic hyphenation if assigned a code with .hcode. A built-in recursion guard treats occurrences of g inside its own replacement string as ordinary unaliased characters or symbols. However, character translations installed with .tr or .trin take precedence over .char-family definitions for the same symbol (e.g., after '.tr AB' and '.char A C', input 'A' prints 'B'; resetting with '.tr AA' allows 'A' to print 'C').
+//
+// Related glyph-definition requests differ in lookup priority:
+// - .char g [string]: Defines g unconditionally, shadowing font glyphs.
+// - .fchar g [string]: Global fallback consulted only when g is missing from the current font, before checking any special fonts.
+// - .fschar f g [string]: Font-specific fallback for font f, checked after f's per-font special fonts (.fspecial) and before global special fonts (.special).
+// - .schar g [string]: Global fallback checked after global special fonts (.special), but before already-mounted special fonts.
 type TokenRequestSchar struct {
 	G         string
 	StringVal string
@@ -17670,7 +18707,9 @@ var _ Token = (*TokenRequestSchar)(nil)
 var _ Node = (*TokenRequestSchar)(nil)
 
 // TokenRequestShc
-// Set the soft-hyphen glyph emitted at line breaks.
+// Set the soft hyphen glyph inserted at line breaks caused by automatic hyphenation. Invoking .shc with no argument restores the startup default glyph \(hy.
+//
+// If the glyph immediately before a candidate hyphenation point belongs to a font lacking the configured soft hyphen glyph, gtroff suppresses the line break there. When resolving the soft hyphen glyph, gtroff ignores character definitions from .char and character translations from .tr.
 type TokenRequestShc struct {
 	Glyph string
 }
@@ -17736,7 +18775,7 @@ var _ Token = (*TokenRequestShc)(nil)
 var _ Node = (*TokenRequestShc)(nil)
 
 // TokenRequestShift
-// Shift positional macro arguments down by n slots.
+// Shift the active macro's positional parameters downward by n positions (defaulting to 1 if n is omitted). Parameter i becomes i - n, original parameters 1 through n are discarded, and register .$ is decremented accordingly. Behavior with negative shift counts is undefined.
 type TokenRequestShift struct {
 	N string
 }
@@ -17802,7 +18841,9 @@ var _ Token = (*TokenRequestShift)(nil)
 var _ Node = (*TokenRequestShift)(nil)
 
 // TokenRequestSizes
-// Declare permitted discrete point sizes for the output device.
+// Override the set of allowed point sizes for the active output device (normally initialized from its DESC file). Whenever a document requests an unavailable size, gtroff rounds to the closest permitted size.
+//
+// Each argument specifies either a single size (e.g., 10000) or an inclusive range (e.g., 5000-60000) in scaled points, using the multiplier declared by sizescale in DESC (for example, with sizescale 1000, 12000 corresponds to 12 points). An optional trailing 0 may mark the end of the list.
 type TokenRequestSizes struct {
 	S1      string
 	S2      string
@@ -17884,7 +18925,15 @@ var _ Token = (*TokenRequestSizes)(nil)
 var _ Node = (*TokenRequestSizes)(nil)
 
 // TokenRequestSo
-// Include another source file inline at the current input position.
+// Inserts the contents of file directly in place of the .so request, enabling modular multi-file documents (see gsoelim). Search directories for locating file can be specified with the -I command-line option.
+//
+// Because substitution is literal at the character stream level, whether file ends with a newline affects subsequent text. If inc.txt contains 'alpha' without a trailing newline:
+//
+// Start
+// .so inc.txt
+// beta
+//
+// the output becomes 'Start alphabeta'.
 type TokenRequestSo struct {
 	File string
 }
@@ -17950,7 +18999,19 @@ var _ Token = (*TokenRequestSo)(nil)
 var _ Node = (*TokenRequestSo)(nil)
 
 // TokenRequestSp
-// Advance vertical output position downward (or upward if negative).
+// Advances vertically downward by distance (defaulting to 1 line when omitted; default scaling unit 'v'). A negative distance moves upward on the page, and a leading '|' positions absolutely relative to the top of the page. Because .sp causes a line break, one current line spacing (\n[.v]) is added to distance.
+//
+// To position the baseline or bottom of the next line at a known offset from the top or bottom edge, subtract \n[.v]u from the '|' coordinate:
+//
+// .de top-at
+// .  sp |\\$1-\\n[.v]u
+// ..
+// .de bot-at
+// .  nr _ypos (\\n[.p]u - \\$1 - \\n[.v]u)
+// .  sp |\\n[_ypos]u
+// ..
+//
+// For instance, '.bot-at 5c' places the bottom of the subsequent line 5 cm above the bottom edge of the page. If a vertical trap triggers during .sp, any vertical distance beyond the trap is discarded and recorded in \n[.trunc]. Wrap upward or trap-sensitive spacing in '.vpt 0' and '.vpt 1' to disable traps temporarily.
 type TokenRequestSp struct {
 	Distance string
 }
@@ -18016,7 +19077,7 @@ var _ Token = (*TokenRequestSp)(nil)
 var _ Node = (*TokenRequestSp)(nil)
 
 // TokenRequestSpecial
-// Declare fallback special fonts searched globally or per font.
+// Designates special fallback fonts searched for glyphs missing from the active font. `.special [s1 s2 ...]` sets the global special font list, whereas `.fspecial f [s1 s2 ...]` sets special fonts searched only when font `f` is selected. Both lists are empty initially, every call replaces the prior list (omitting the font arguments clears the list), fonts are searched in argument order, and all listed fonts are loaded immediately.
 type TokenRequestSpecial struct {
 	S1      string
 	S2      string
@@ -18090,7 +19151,11 @@ var _ Token = (*TokenRequestSpecial)(nil)
 var _ Node = (*TokenRequestSpecial)(nil)
 
 // TokenRequestSpreadwarn
-// Configure line-spread threshold warnings.
+// Emits a warning whenever justifying both margins (`.ad b`) requires adding at least `limit` extra horizontal space to each inter-word gap on an output line. Unqualified distances default to ems (`m`). Initially `.spreadwarn` is disabled and `limit` defaults to `3m`. Calling `.spreadwarn` with no argument toggles warning emission without changing `limit`; negative values are clamped to `0`. Has no effect outside `.ad b` justification.
+//
+// Example:
+//
+//	.spreadwarn 0.25m
 type TokenRequestSpreadwarn struct {
 	Limit string
 }
@@ -18156,7 +19221,21 @@ var _ Token = (*TokenRequestSpreadwarn)(nil)
 var _ Node = (*TokenRequestSpreadwarn)(nil)
 
 // TokenRequestSs
-// Configure inter-word and inter-sentence space sizes.
+// Read-only register holding the sentence space size configured by `.ss word_space_size [sentence_space_size]`, while `\n[.ss]` holds the inter-word space size. Both settings belong to the current environment and are measured in twelfths of the current font's space width, defaulting to `12` at startup (acting as minimum spacing when fill mode is enabled). Calling `.ss` without arguments has no effect.
+//
+// When `.ss` receives one argument, both word and sentence spacing are set to that value; when given two arguments, they are set independently. Sentence spacing applies in two situations: when sentence-ending punctuation appears at an input line break during fill mode (emitting one inter-word gap plus one sentence gap), or when two spaces follow sentence-ending punctuation mid-line (turning the second space into a sentence space). As in AT&T troff, sentences should be followed by either two spaces or a newline; if `.ss` is never given a second argument, GNU troff matches AT&T troff spacing.
+//
+// Unlike AT&T troff, which ignores `.ss` on terminal (TTY) devices, GNU troff honors it by rounding each parameter down to a multiple of `12`.
+//
+// Because `\h` creates non-discardable horizontal motion, `.ss` can also produce breakable horizontal spacing that disappears at line breaks:
+//
+//	.ll 4i
+//	(1)\ First note.\c
+//	.ss 36
+//	.nop
+//	.ss 12
+//	(2)\ Second note.
+//	\" renders: (1) First note.   (2) Second note.
 type TokenRequestSs struct {
 	Word_space_size     string
 	Sentence_space_size string
@@ -18226,7 +19305,26 @@ var _ Token = (*TokenRequestSs)(nil)
 var _ Node = (*TokenRequestSs)(nil)
 
 // TokenRequestSty
-// Associate an abstract style name with a font mounting position.
+// Binds font style name style to font position n (a non-negative integer).
+//
+// Each font position maps either to a concrete font or to an abstract style. Because the active font is stored as a position index, it likewise resolves to either a concrete font or a style. When the active position holds a style, gtroff selects the font named by concatenating the active font family and the style name (for example, family T plus style R selects TR). When the active position holds a concrete font rather than a style, the active family is ignored. Applying .cs, .bd, .tkf, .uf, or .fspecial to a style modifies the corresponding font in the active family.
+//
+// The startup font family can be chosen via the -f command-line option, and the device DESC file's styles directive establishes initial style-to-position bindings (for PostScript devices, styles R I B BI maps positions 1 through 4 to R, I, B, and BI respectively).
+//
+// Both .fam and \F verify that the currently active position resolves to an existing font, which can cause unexpected errors when position 1 initially holds style R. Registering a style at \n[.fp] and then switching families before switching away from position 1 fails if <family>R does not exist:
+//
+// .sty \n[.fp] Demi
+// .fam Pal
+//
+//	=> warning: can't find font `PalR'
+//
+// Mount a placeholder font at position 0, select it, switch the family, and then activate the desired style:
+//
+// .fp 0 dummy TR
+// .sty \n[.fp] Demi
+// .ft 0
+// .fam Pal
+// .ft Demi
 type TokenRequestSty struct {
 	N     string
 	Style string
@@ -18296,7 +19394,16 @@ var _ Token = (*TokenRequestSty)(nil)
 var _ Node = (*TokenRequestSty)(nil)
 
 // TokenRequestSubstring
-// Replace a named string with a slice of its characters.
+// Replaces string `str` in place with the substring spanning zero-based index `n1` through `n2` (inclusive). Index `0` refers to the first character. If `n2` is omitted, it defaults to the last valid index (string length minus 1). Negative indices count backward from the end (`-1` is the final character, `-2` the penultimate character, and so on).
+//
+// Example:
+// ```
+// .ds txt mnopqrst
+// .substring txt 2 -3
+// \*[txt]   \" yields opqr
+// .substring txt 1
+// \*[txt]   \" yields pqr
+// ```
 type TokenRequestSubstring struct {
 	Str string
 	N1  string
@@ -18370,7 +19477,11 @@ var _ Token = (*TokenRequestSubstring)(nil)
 var _ Node = (*TokenRequestSubstring)(nil)
 
 // TokenRequestSv
-// Reserve vertical space unconditionally or defer until output via .os.
+// `.os` emits vertical space previously deferred by `.sv` (typically invoked from a page-top trap macro).
+//
+// `.sv [space]` (default `1v`, default scaling unit `v`) checks whether `space` vertical distance fits before the next trap or page bottom, similarly to `.ne`: if it fits, `.sv` emits the vertical space immediately while leaving any partially filled line untouched; otherwise it stores `space` for later output by `.os`.
+//
+// No-space mode (`.ns`) is ignored by `.sv` and `.os` alike. While `.sv` accepts negative `space` values, `.os` ignores stored negative amounts.
 type TokenRequestSv struct {
 	Space string
 }
@@ -18436,7 +19547,25 @@ var _ Token = (*TokenRequestSv)(nil)
 var _ Node = (*TokenRequestSv)(nil)
 
 // TokenRequestSy
-// Execute an external shell command and store exit status in \n[systat] (unsafe mode).
+// `\n[systat]` is a read-write number register holding the integer exit status returned by `system()` for the most recent `.sy` call.
+//
+// `.sy cmds` passes `cmds` to the host shell for execution without capturing standard output; documents must redirect output to a temporary file and read it back explicitly (for example via `.so`). By default `gtroff` runs in safer mode, where `.sy` triggers an error; pass `-U` to `groff` or `troff` to enable unsafe mode.
+//
+// For reading the current wall-clock time without shell execution, `gtroff` initializes the `hours`, `minutes`, and `seconds` registers at startup; each can be zero-padded via `.af`:
+// ```roff
+// .af seconds 00
+// .af minutes 00
+// .af hours 00
+// \n[hours]h \n[minutes]m \n[seconds]s
+// ```
+//
+// Shell-based example computing a value into a temporary register file:
+// ```roff
+// .sy perl -e 'printf ".nr val %d\\n", 6*7' > /tmp/demo\n[$$]
+// .so /tmp/demo\n[$$]
+// .sy rm /tmp/demo\n[$$]
+// Result: \n[val] (exit \n[systat])
+// ```
 type TokenRequestSy struct {
 	Cmds string
 }
@@ -18502,7 +19631,30 @@ var _ Token = (*TokenRequestSy)(nil)
 var _ Node = (*TokenRequestSy)(nil)
 
 // TokenRequestTa
-// Set tab-stop positions and alignments.
+// The `.ta` request replaces all active tab stops using the given list of tab specifiers (optionally split into a fixed prefix and a repeating suffix by `T`), while the read-only string-valued register `\n[.tabs]` exposes the current settings in a form accepted directly by `.ta`.
+//
+// Tab positions can be given as absolute distances from the left margin (`.ta 1.5i 3i 4.5i`), or as relative offsets prefixed with `+` measured from the preceding stop (`.ta 1.5i +1.5i +1.5i`). Any specifiers after `T` are always interpreted relatively and repeat indefinitely: `n1 n2 … nn T r1 r2 … rn` places stops at `n1..nn`, then `nn+r1..nn+rn`, then `nn+rn+r1..nn+rn+rn`, and so on (for example, `2c +3c T 1c 4c` expands to `2c 5c 6c 10c 11c 15c …`, and `.ta T 1i` sets endless 1-inch intervals). Column alignment within each tab field is set by appending `L` (left, the default), `C` (center), or `R` (right), such as `.ta 1.5i 3iC 4.5iR`.
+//
+// Defaults and environment: the default scaling unit for `.ta` is `m`, the startup setting is `T 0.5i`, tab stops belong to the current environment, and calling `.ta` with no arguments removes every tab stop.
+//
+// Behavior and edge cases:
+// - Each tab expands to a fixed, unbreakable horizontal motion that neither stretches nor compresses during adjustment. Because tab motions are locked in before line breaking, a line containing both tabs and spaces on a short line (e.g., `.ds s1 x\ty z\tw` with `.ta T 4i`) may wrap at the word space after `y` rather than shrinking the tabs.
+// - Surplus tab characters beyond the last defined stop are ignored, except for the first extra tab, which delimits the end of text belonging to the final stop for `C` or `R` alignment. For example:
+// ```
+// .ds a alpha\tbeta\talpha
+// .ds b alpha\tbeta\talphabeta
+// .ds c alpha\tbeta\talpha\tbeta
+// .ta 2i 4iR
+// \*[a]
+// .br
+// \*[b]
+// .br
+// \*[c]
+// .br
+// ```
+// In `\*[c]`, only `alpha` is right-aligned to the `4i` stop because the third tab ends that column.
+//
+// Register `\n[.tabs]` evaluates to a serialized tab specification string (for instance, `T120u` at startup), suitable for saving in a string (`\.ds saved \\n[.tabs]`) and restoring later; Plan 9 troff provides `\n[.S]` for the same purpose.
 type TokenRequestTa struct {
 	N1       string
 	N2       string
@@ -18600,7 +19752,7 @@ var _ Token = (*TokenRequestTa)(nil)
 var _ Node = (*TokenRequestTa)(nil)
 
 // TokenRequestTc
-// Set the fill glyph used across horizontal tab gaps.
+// Specifies the glyph used to fill horizontal gaps up to the next tab stop instead of blank space. Calling .tc without an argument restores the default whitespace fill. This setting belongs to the active environment.
 type TokenRequestTc struct {
 	Fillglyph string
 }
@@ -18666,7 +19818,13 @@ var _ Token = (*TokenRequestTc)(nil)
 var _ Node = (*TokenRequestTc)(nil)
 
 // TokenRequestTi
-// Set or adjust a one-line temporary indentation.
+// Read-only number register `\n[.in]` holds the indentation value applied to the current output line, reflecting the effects of `.ti` (temporary indentation) as well as `.in`.
+//
+// - `.ti offset` / `+offset` / `-offset`: indents only the next output line by `offset` (absolute), or shifts it relative to the `.in` setting when signed with `+` or `-`. Causes a break, belongs to the current environment, defaults to scaling unit `m`, and is ignored if called without an argument.
+// - Range clamping: if total indentation (absolute `offset`, or `.in` plus relative `offset`) evaluates to a negative value, `gtroff` raises a `range` warning and clamps the temporary indentation to `0`.
+// - Delayed application: any partially collected output line is emitted under the previous indentation before `.ti` takes effect.
+//
+// Difference between `\n[.i]` and `\n[.in]`: `\n[.i]` reports only the persistent indentation configured by `.in`, whereas `\n[.in]` reports the effective indentation of the current output line—accounting for both delayed `.in` changes and any active `.ti` offset.
 type TokenRequestTi struct {
 	Offset string
 }
@@ -18732,7 +19890,14 @@ var _ Token = (*TokenRequestTi)(nil)
 var _ Node = (*TokenRequestTi)(nil)
 
 // TokenRequestTkf
-// Configure track kerning parameters for a font.
+// Configures track kerning for font f so that whenever f is active, every glyph's horizontal width is adjusted based on the current point size s:
+// - If s <= s1, glyph width changes by n1.
+// - If s >= s2, glyph width changes by n2.
+// - If s1 <= s <= s2, the adjustment scales linearly between n1 and n2.
+//
+// Both n1 and n2 may be negative to tighten spacing or positive to loosen it. Default scaling indicators are 'z' for point sizes s1 and s2, and 'p' for width offsets n1 and n2.
+//
+// Because track kerning also adds the offset after the final glyph on a line, consider increasing the line length by a matching amount when applying large kerning values.
 type TokenRequestTkf struct {
 	F  string
 	S1 string
@@ -18814,7 +19979,13 @@ var _ Token = (*TokenRequestTkf)(nil)
 var _ Node = (*TokenRequestTkf)(nil)
 
 // TokenRequestTl
-// Emit a three-part left/center/right title line.
+// Outputs a three-segment title line containing left-aligned, centered, and right-aligned text. Any character not appearing in the title text may replace ' as the delimiter (following the same delimiter rules as \A). Every % character in the title expands to the current page number (configurable via .pc). Invoking .tl without arguments is a no-op.
+//
+// Key properties:
+// - Title width follows .lt rather than the body line length set by .ll.
+// - .tl may be used anywhere on a page, not only in header or footer traps.
+// - Output is immediate and leaves any partially collected text line intact.
+// - Trailing delimiters may be omitted: .tl |alpha is treated identically to .tl |alpha|||, producing left-aligned alpha with empty center and right parts.
 type TokenRequestTl struct {
 	Leftcenterright string
 }
@@ -18880,7 +20051,12 @@ var _ Token = (*TokenRequestTl)(nil)
 var _ Node = (*TokenRequestTl)(nil)
 
 // TokenRequestTm
-// Write a diagnostic message to standard error.
+// Write string (evaluated in copy mode) to standard error without appending a trailing newline, useful for interactive prompts or incremental diagnostic output.
+//
+// Comparison with related requests:
+// - .tm string: strips leading whitespace from string, writes it to stderr, and appends a newline.
+// - .tm1 string: parses string like .ds by stripping a single leading double quote so intentional leading spaces are preserved, and appends a newline.
+// - .tmc string: behaves like .tm1 (preserving leading whitespace after an optional leading ") except no newline is appended.
 type TokenRequestTm struct {
 	StringVal string
 }
@@ -18946,7 +20122,12 @@ var _ Token = (*TokenRequestTm)(nil)
 var _ Node = (*TokenRequestTm)(nil)
 
 // TokenRequestTm1
-// Write a diagnostic message to standard error.
+// Write string (evaluated in copy mode) to standard error without appending a trailing newline, useful for interactive prompts or incremental diagnostic output.
+//
+// Comparison with related requests:
+// - .tm string: strips leading whitespace from string, writes it to stderr, and appends a newline.
+// - .tm1 string: parses string like .ds by stripping a single leading double quote so intentional leading spaces are preserved, and appends a newline.
+// - .tmc string: behaves like .tm1 (preserving leading whitespace after an optional leading ") except no newline is appended.
 type TokenRequestTm1 struct {
 	StringVal string
 }
@@ -19012,7 +20193,12 @@ var _ Token = (*TokenRequestTm1)(nil)
 var _ Node = (*TokenRequestTm1)(nil)
 
 // TokenRequestTmc
-// Write a diagnostic message to standard error.
+// Write string (evaluated in copy mode) to standard error without appending a trailing newline, useful for interactive prompts or incremental diagnostic output.
+//
+// Comparison with related requests:
+// - .tm string: strips leading whitespace from string, writes it to stderr, and appends a newline.
+// - .tm1 string: parses string like .ds by stripping a single leading double quote so intentional leading spaces are preserved, and appends a newline.
+// - .tmc string: behaves like .tm1 (preserving leading whitespace after an optional leading ") except no newline is appended.
 type TokenRequestTmc struct {
 	StringVal string
 }
@@ -19078,7 +20264,28 @@ var _ Token = (*TokenRequestTmc)(nil)
 var _ Node = (*TokenRequestTmc)(nil)
 
 // TokenRequestTr
-// Define character-to-glyph output translations.
+// Pairs characters sequentially in its arguments: the first maps to the second, the third to the fourth, and so forth across all supplied pairs.trin abcd...` (or `.tr abcd...`). If an odd number of entities is supplied, the final character maps to an unstretchable space (`\ `). Invoking either request with no arguments does nothing.
+//
+// Unlike `.tr`, `.trin` translations are ignored when a diversion is unformatted with `.asciify` (so the original pre-translation character is recovered), whereas `.tr` translations remain intact.
+//
+// Translation rules and edge cases:
+//   - Numbered glyphs (`\N'xxx'`), user-defined `.char` glyphs, the escape-character escape `\e`, and special-character escapes (`\(xx`, `\[xxx]`, `\C'xxx'`, `\'`, “ \` “, `\-`, `\_`) can all be translated.
+//   - Input characters can map to `\%` or `\~`, though `\%` and `\~` cannot themselves be remapped to other glyphs.
+//   - Space (except via the deletion pattern below), backspace, newline, leader (including `\a`), and tab (including `\t`) cannot be translated.
+//   - Soft-hyphen detection via `.shc` does not consult character translations.
+//   - Pairing a character `c` with `\&` (zero-width filler) deletes `c` from output:
+//     .tr x\&
+//     xyz
+//     \" produces yz
+//   - Space cannot start a translation pair, nor can it be mapped to a visible glyph, but it can be mapped to nothing by repeating another character before `\&`:
+//     .tr xx \&
+//     one two
+//     \" produces onetwo
+//     A subsequent `.tr xx y` cancels `.tr xx \&` rather than mapping space to `y`. When justification is enabled with space mapped to nothing, lines are still justified, though the minimum inter-word gap is zero.
+//   - Once an output glyph has been constructed right before appending to an output glyph list (direct output, macro, string, or diversion), later `.tr` or `.trin` calls do not alter it.
+//   - Existence of source or target entities is not validated at request time.
+//   - Because `groff` has no built-in Latin-1 table and removed `charXXX` entities from font descriptions, writing `.tr äÄ` maps `ä` to `char196`, which is an input entity rather than a font glyph and triggers missing-character warnings because translations do not chain. Always specify a glyph entity as the target:
+//     .tr ä\[:A]
 type TokenRequestTr struct {
 	AbcdEllipse string
 }
@@ -19144,7 +20351,19 @@ var _ Token = (*TokenRequestTr)(nil)
 var _ Node = (*TokenRequestTr)(nil)
 
 // TokenRequestTrf
-// Copy file contents transparently into output (.cf) or input copy mode (.trf).
+// Copies the contents of file transparently to output, treating each line as if prefixed with \! without copy-mode interpretation. Both .cf and .trf trigger a line break.
+//
+// In gtroff, invoking either .cf or .trf while a diversion is active embeds a transparent-file object inside the diversion so that file is emitted when the diversion is later re-read (avoiding classic Unix troff's bug of writing directly to output regardless of active diversions). Switching to a separate environment before opening the diversion prevents any partially collected line from entering it:
+//
+// .ev 1
+// .di buf
+// .trf snippet.out
+// .di
+// .ev
+//
+// Differences between .cf and .trf:
+// - .cf passes file completely raw, without validating characters; inside a diversion, each line behaves as though prefixed with \!\!.
+// - .trf rejects characters that are invalid in gtroff input (such as NUL) and appends a newline if file lacks a trailing newline.
 type TokenRequestTrf struct {
 	File string
 }
@@ -19210,7 +20429,28 @@ var _ Token = (*TokenRequestTrf)(nil)
 var _ Node = (*TokenRequestTrf)(nil)
 
 // TokenRequestTrin
-// Define character-to-glyph output translations.
+// Pairs characters sequentially in its arguments: the first maps to the second, the third to the fourth, and so forth across all supplied pairs.trin abcd...` (or `.tr abcd...`). If an odd number of entities is supplied, the final character maps to an unstretchable space (`\ `). Invoking either request with no arguments does nothing.
+//
+// Unlike `.tr`, `.trin` translations are ignored when a diversion is unformatted with `.asciify` (so the original pre-translation character is recovered), whereas `.tr` translations remain intact.
+//
+// Translation rules and edge cases:
+//   - Numbered glyphs (`\N'xxx'`), user-defined `.char` glyphs, the escape-character escape `\e`, and special-character escapes (`\(xx`, `\[xxx]`, `\C'xxx'`, `\'`, “ \` “, `\-`, `\_`) can all be translated.
+//   - Input characters can map to `\%` or `\~`, though `\%` and `\~` cannot themselves be remapped to other glyphs.
+//   - Space (except via the deletion pattern below), backspace, newline, leader (including `\a`), and tab (including `\t`) cannot be translated.
+//   - Soft-hyphen detection via `.shc` does not consult character translations.
+//   - Pairing a character `c` with `\&` (zero-width filler) deletes `c` from output:
+//     .tr x\&
+//     xyz
+//     \" produces yz
+//   - Space cannot start a translation pair, nor can it be mapped to a visible glyph, but it can be mapped to nothing by repeating another character before `\&`:
+//     .tr xx \&
+//     one two
+//     \" produces onetwo
+//     A subsequent `.tr xx y` cancels `.tr xx \&` rather than mapping space to `y`. When justification is enabled with space mapped to nothing, lines are still justified, though the minimum inter-word gap is zero.
+//   - Once an output glyph has been constructed right before appending to an output glyph list (direct output, macro, string, or diversion), later `.tr` or `.trin` calls do not alter it.
+//   - Existence of source or target entities is not validated at request time.
+//   - Because `groff` has no built-in Latin-1 table and removed `charXXX` entities from font descriptions, writing `.tr äÄ` maps `ä` to `char196`, which is an input entity rather than a font glyph and triggers missing-character warnings because translations do not chain. Always specify a glyph entity as the target:
+//     .tr ä\[:A]
 type TokenRequestTrin struct {
 	AbcdEllipse string
 }
@@ -19276,7 +20516,16 @@ var _ Token = (*TokenRequestTrin)(nil)
 var _ Node = (*TokenRequestTrin)(nil)
 
 // TokenRequestTrnt
-// Define character translations bypassed by transparent diversion output.
+// Translates output characters pairwise like `.tr` (`a` to `b`, `c` to `d`, ...), except that text passed transparently into a diversion with `\!` is immune to `.trnt` translations.
+//
+// In the example below, `.tr pq` causes `.buf` to write `q` to standard error, whereas `.trnt pq` preserves `p`:
+// ```roff
+// .trnt pq
+// .di buf
+// \!.tm p
+// .di
+// .buf
+// ```
 type TokenRequestTrnt struct {
 	AbcdEllipse string
 }
@@ -19342,7 +20591,7 @@ var _ Token = (*TokenRequestTrnt)(nil)
 var _ Node = (*TokenRequestTrnt)(nil)
 
 // TokenRequestTroff
-// Select troff typesetting conditional mode.
+// Switch gtroff into troff mode, making the built-in t conditional true and the n conditional false inside .if, .ie, and .while tests. This is the initial state when gtroff (bypassing the groff wrapper) is run with -R to skip troffrc and troffrc-end, or during normal startup whenever the target device is non-TTY (for example, ps).
 type TokenRequestTroff struct {
 }
 
@@ -19394,7 +20643,7 @@ var _ Token = (*TokenRequestTroff)(nil)
 var _ Node = (*TokenRequestTroff)(nil)
 
 // TokenRequestUf
-// Select the font used for underlining.
+// Globally assigns the font used for underlining by .ul and .cu (initially font position 2). The font argument may be either a font name or a non-negative font mounting position.
 type TokenRequestUf struct {
 	Font string
 }
@@ -19460,7 +20709,11 @@ var _ Token = (*TokenRequestUf)(nil)
 var _ Node = (*TokenRequestUf)(nil)
 
 // TokenRequestUl
-// Underline (or italicize) the next n input lines.
+// Underlines the next `lines` input lines on TTY devices, or renders them in the underline font (italic by default) on typesetters. Omitting `lines` underlines only the next line; passing `0` or a negative number cancels active underlining. Whitespace characters are not underlined.
+//
+// Blank input lines and request lines do not decrement `lines`, even when they generate output (such as `.tl`), whereas lines emitted by macros—including page-trap macros—do count toward `lines`.
+//
+// Starting `.ul` records the current font and switches to the underline font (changeable with `.uf`). Explicit font switches are permitted inside the underlined span, and the saved font is restored once the last affected line completes. The remaining line count is tracked per environment.
 type TokenRequestUl struct {
 	Lines string
 }
@@ -19526,7 +20779,7 @@ var _ Token = (*TokenRequestUl)(nil)
 var _ Node = (*TokenRequestUl)(nil)
 
 // TokenRequestUnformat
-// Unformat spaces and tabs within a diversion.
+// Partially reverses formatting in diversion div, similar to .asciify but limited to inter-word spaces and tabs. Tabs revert to input tokens and spaces regain stretchability, while glyph attributes (font, point size, space width, and similar metrics) stay intact; original vertical line heights are not preserved.
 type TokenRequestUnformat struct {
 	Div string
 }
@@ -19592,7 +20845,9 @@ var _ Token = (*TokenRequestUnformat)(nil)
 var _ Node = (*TokenRequestUnformat)(nil)
 
 // TokenRequestVpt
-// Enable or disable vertical position traps.
+// Read-only number register reflecting whether vertical position traps are currently enabled (non-zero) or disabled (0).
+//
+// Controlled globally via .vpt flag (enabled at startup; any non-zero flag enables traps, while 0 disables them). This setting governs vertical position traps installed by .wh and diversion traps installed by .dt, but does not affect input-line traps set with .it. Disabling vertical position traps prevents pages from being ejected automatically.
 type TokenRequestVpt struct {
 	Flag string
 }
@@ -19658,7 +20913,9 @@ var _ Token = (*TokenRequestVpt)(nil)
 var _ Node = (*TokenRequestVpt)(nil)
 
 // TokenRequestVs
-// Set or adjust baseline-to-baseline vertical spacing.
+// Read-only register storing the current vertical baseline spacing in the active environment. It is modified by `.vs [space]`, `.vs +space`, or `.vs -space`, using `p` (points) as the default scaling unit. Calling `.vs` with no argument restores the vertical spacing that was active before the previous `.vs` call.
+//
+// Passing a negative value triggers a `range` warning and clamps vertical spacing to the device's minimum positive vertical step (`\n[.V]`). Because `.vs 0` produces no vertical motion, it is not recorded inside diversions and must be re-applied before replaying a diversion.
 type TokenRequestVs struct {
 	Space string
 }
@@ -19724,7 +20981,7 @@ var _ Token = (*TokenRequestVs)(nil)
 var _ Node = (*TokenRequestVs)(nil)
 
 // TokenRequestWarn
-// Configure active diagnostic warning categories and expose flags in \n[.warn].
+// Read-only register containing the active warning bitmask configured by `.warn [flags]`. Each warning category corresponds to a bit value, and `flags` is the sum of the categories to enable (disabling all others): `.warn 0` suppresses every warning, `.warn 1` enables only missing-glyph warnings, and omitting `flags` enables all warnings.
 type TokenRequestWarn struct {
 	Flags string
 }
@@ -19790,7 +21047,7 @@ var _ Token = (*TokenRequestWarn)(nil)
 var _ Node = (*TokenRequestWarn)(nil)
 
 // TokenRequestWarnscale
-// Set the scaling indicator used in diagnostic warning messages.
+// Selects the scaling indicator si used when formatting dimensions in warnings. Valid values are u, i, c, p, and P; startup default is i.
 type TokenRequestWarnscale struct {
 	Si string
 }
@@ -19856,7 +21113,25 @@ var _ Token = (*TokenRequestWarnscale)(nil)
 var _ Node = (*TokenRequestWarnscale)(nil)
 
 // TokenRequestWh
-// Install a vertical page-position trap calling a macro.
+// Installs or deletes a vertical page-position trap at offset dist. Non-negative values of dist measure downward from the page top; negative values measure upward from the page bottom. The default scaling indicator is 'v', and dist is rounded to multiples of the vertical resolution (\n[.V]). When execution crosses dist, macro is invoked; omitting macro removes the first trap at dist, if one exists.
+//
+// Traps located at or past the page bottom remain dormant until either moved upward or exposed by enlarging the page length (.pl). Negative offsets stay relative to the active page length rather than converting to fixed positions—for instance, setting '.pl 6i' and '.wh -1i tr' records -240 basic units in .ptr, and changing to '.pl 80i' keeps -240 in .ptr.
+//
+// Placing multiple traps at the same position requires creating them at distinct locations first and relocating them with .ch, because a second .wh at an occupied position overwrites the first. When multiple traps coincide after moving, earlier-defined traps mask later-defined ones.
+//
+// Example:
+// .de hdr
+// '  sp .4i
+// .  tl 'Doc”2026'
+// '  sp .2i
+// ..
+// .de ftr
+// '  sp 1v
+// .  tl ”%”
+// '  bp
+// ..
+// .wh 0 hdr
+// .wh -1i ftr
 type TokenRequestWh struct {
 	Dist  string
 	Macro string
@@ -19926,7 +21201,30 @@ var _ Token = (*TokenRequestWh)(nil)
 var _ Node = (*TokenRequestWh)(nil)
 
 // TokenRequestWhile
-// Repeatedly execute the body while the conditional expression remains true.
+// Repeatedly tests `expr`; while non-zero, it parses and runs the body (either what follows on the same line or a \{ ... \} block) repeatedly until expr evaluates to 0.
+//
+// .nr idx 0 1
+// .while (\n[idx] < 5) \{\
+// \n+[idx];
+// .\}
+// \n+[idx]
+//
+//	=> 1; 2; 3; 4; 5; 6
+//
+// Internally, gtroff parses the loop body like a .de macro body into a temporary macro that is discarded once the loop ends. Placing a large .while loop inside another macro forces gtroff to re-parse and allocate that temporary macro on every outer macro call, degrading performance. A faster and Unix-troff-portable approach uses a tail-recursive macro parsed once at definition time, keeping in mind gtroff's compile-time recursion limit of 1000 nested calls:
+//
+// .de step_loop
+// .  if (\\n[cnt] > 0) \{\
+// .    nr cnt -1
+// .    step_loop
+// .  \}
+// ..
+// .de run_steps
+// .  nr cnt 8
+// .  step_loop
+// ..
+//
+// The closing \} of a .while block must end its own input line; appending another \} on the same line (such as .\}\}) triggers an unbalanced \{ \} error.
 type TokenRequestWhile struct {
 	Expr     string
 	Anything string
@@ -19996,7 +21294,9 @@ var _ Token = (*TokenRequestWhile)(nil)
 var _ Node = (*TokenRequestWhile)(nil)
 
 // TokenRequestWrite
-// Write text data to an opened output stream.
+// Writes `data` to `stream` (previously opened via `.open`). Both `.writec` and `.write` parse `data` like the second argument of `.ds`: a single leading double quote (`"`) is stripped to allow initial whitespace, and the remainder of the line is read in copy-in mode.
+//
+// Difference: `.write` appends a trailing newline after `data`, whereas `.writec` omits the trailing newline.
 type TokenRequestWrite struct {
 	Stream string
 	Data   string
@@ -20066,7 +21366,9 @@ var _ Token = (*TokenRequestWrite)(nil)
 var _ Node = (*TokenRequestWrite)(nil)
 
 // TokenRequestWritec
-// Write text data to an opened output stream.
+// Writes `data` to `stream` (previously opened via `.open`). Both `.writec` and `.write` parse `data` like the second argument of `.ds`: a single leading double quote (`"`) is stripped to allow initial whitespace, and the remainder of the line is read in copy-in mode.
+//
+// Difference: `.write` appends a trailing newline after `data`, whereas `.writec` omits the trailing newline.
 type TokenRequestWritec struct {
 	Stream string
 	Data   string
@@ -20136,7 +21438,7 @@ var _ Token = (*TokenRequestWritec)(nil)
 var _ Node = (*TokenRequestWritec)(nil)
 
 // TokenRequestWritem
-// Write the contents of a macro or string to an opened output stream.
+// Emit the raw contents of string or macro xx onto the output file opened on stream. Because gtroff evaluates xx in copy mode, already-formatted elements are skipped; diversions must therefore be converted back to text with .asciify prior to calling .writem, which typically discards formatting metadata.
 type TokenRequestWritem struct {
 	Stream string
 	Xx     string

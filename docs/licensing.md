@@ -5,13 +5,14 @@ Project-authored Go library packages, CLI, tools, and tests are licensed under *
 | Component | Terms and notices |
 | --- | --- |
 | Project-authored Go code, CLI, tools, and tests | [LGPL-3.0-or-later](../LICENSES/LGPL-3.0-or-later.txt) (incorporating [GPL version 3](../LICENSE)) |
-| Project-authored factual catalogue descriptions (`cmd/gen/in.json`, `catalogue.go`, `macros.go`) | LGPL-3.0-or-later (independently authored technical summaries) |
+| Original agent skill instructions and examples (`agentskill/builtin/` and `script/skill/builtin/`) | [CC0-1.0](../agentskill/LICENSE), to the extent of rights held by the project authors; third-party rights are unaffected |
+| Project-authored factual catalogue descriptions (`cmd/gen/in.json`, `catalogue.go`, `macros.go`) | LGPL-3.0-or-later (independently authored technical documentation preserving request/macro/register contracts) |
 | `groff.txt`, `groff_man.txt`, `groff_ms.txt` (test-only upstream reference files) | Original GNU manual notices and applicable grants; [GFDL 1.3](../LICENSES/GFDL-1.3.txt) where applicable |
 | Bundled Go Fonts (`fontset/`) | [BSD-3-Clause](../fontset/LICENSE-Go-Fonts.txt) |
 | Adapted Go Image rasterizer code (`renderimage/`) | [BSD-3-Clause and modification attribution](../renderimage/LICENSE-Go-Image.txt) |
 | `testdata/environ_snippet.7` (test fixture only) | GPL-2.0-or-later; adapted from Linux environ(7), © 1993 Michael Haardt and Andries Brouwer |
 
-Note: Third-party Go module dependencies (including `github.com/d5/tengo/v2` under MIT when embedded) retain their upstream permissive licenses and required notices. Agent skill instructions and examples under `agentskill/` are governed by their own bundle `LICENSE` (separately tracked for CC0-1.0 in #129).
+Note: Third-party Go module dependencies (including `github.com/d5/tengo/v2` under MIT when embedded) retain their upstream permissive licenses and required notices. Original agent skill instructions and examples under `agentskill/` and `script/skill/` are dedicated under [CC0-1.0](../agentskill/LICENSE).
 
 ## Go static linking and LGPL-3.0-or-later compliance
 

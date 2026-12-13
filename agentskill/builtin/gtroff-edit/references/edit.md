@@ -1,6 +1,6 @@
 # Source-preserving edit contract v1
 
-This recipe version is 1.0.1. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
+This recipe version is 1.1.0. It expects command-inventory schemaVersion 1, query schemaVersion 1, edit schemaVersion 1, and capabilities `source-backed-editing`, `stateless-query`, `selection-restrictions`, `in-memory-plans`, `explicit-guarded-output`, and `bounded-includes`.
 
 ## Preview and inspect changes first
 

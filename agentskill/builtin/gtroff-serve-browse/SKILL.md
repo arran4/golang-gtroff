@@ -1,8 +1,9 @@
 ---
 name: gtroff-serve-browse
 description: Serve and search explicit local manual-page directories over read-only HTTP with gtroff serve, or launch the optional gtroff-view desktop viewer when installed. Use when browsing local man trees safely without shell execution.
+license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   contract: "gtroff-serve-browse-v1"
 ---
 
