@@ -14,6 +14,7 @@ builds:
 archives:
   - files:
       - LICENSE
+      - LICENSES/LGPL-3.0-or-later.txt
       - fontset/LICENSE-Go-Fonts.txt
       - renderimage/LICENSE-Go-Image.txt
       - readme.md

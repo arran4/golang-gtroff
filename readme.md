@@ -305,4 +305,4 @@ For vulnerability reporting and security boundaries, see [SECURITY.md](SECURITY.
 
 ## License and provenance
 
-Project-authored code is offered under **GPL-3.0-or-later**. Third-party fonts, fixtures, and GNU groff documentation retain their applicable original terms. See [LICENSE](LICENSE), [Licensing and provenance](docs/licensing.md), and the bundled [GFDL text](LICENSES/GFDL-1.3.txt).
+Project-authored Go code is offered under **LGPL-3.0-or-later**. Third-party fonts, adapted image code, test fixtures, and GNU groff reference documentation retain their applicable original terms. See [LGPL-3.0-or-later](LICENSES/LGPL-3.0-or-later.txt), [LICENSE (GPLv3)](LICENSE), [Licensing and provenance](docs/licensing.md), and the bundled [GFDL text](LICENSES/GFDL-1.3.txt).
