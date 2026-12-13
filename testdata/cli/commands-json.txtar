@@ -1000,7 +1000,7 @@ test: commands produces schemaVersion 1 json inventory
     {
       "name": "script",
       "synopsis": "gtroff script [OPTIONS] SCRIPT [DOCUMENT]",
-      "description": "Execute optional Tengo with explicit document capabilities",
+      "description": "Tengo scripting is disabled in this build (-tags noscripting)",
       "flags": [
         {
           "name": "repl",
@@ -1140,15 +1140,7 @@ test: commands produces schemaVersion 1 json inventory
         }
       ],
       "capabilities": [
-        "optional-tengo",
-        "persistent-session",
-        "transactional-cells",
-        "pending-publication-retry",
-        "stateless-query",
-        "in-memory-transforms",
-        "staged-output",
-        "explicit-guarded-output",
-        "bounded-includes"
+        "scripting-disabled"
       ]
     },
     {

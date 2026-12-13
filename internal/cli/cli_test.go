@@ -2,15 +2,18 @@ package cli
 
 import (
 	"bytes"
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"io"
+	"slices"
 	"strings"
 	"testing"
 	"unicode/utf8"
 
 	groff "github.com/arran4/golang-gtroff"
+	"github.com/arran4/golang-gtroff/scriptapi"
 )
 
 func runTest(args []string, input string) (int, string, string) {
@@ -294,4 +297,33 @@ func FuzzCLIInspection(f *testing.F) {
 			t.Fatal("source loss")
 		}
 	})
+}
+
+func TestCommandsInventoryReflectsScriptingCapability(t *testing.T) {
+	disabled := InventoryFor(Environment{})
+	enabled := InventoryFor(Environment{
+		Script: func(context.Context, scriptapi.Request, scriptapi.Options) (*scriptapi.Result, error) {
+			return &scriptapi.Result{}, nil
+		},
+		ScriptSession: func(context.Context, scriptapi.Request, scriptapi.SessionOptions) (scriptapi.Session, error) {
+			return nil, nil
+		},
+	})
+	find := func(items []CommandInventoryItem, name string) CommandInventoryItem {
+		for _, item := range items {
+			if item.Name == name {
+				return item
+			}
+		}
+		t.Fatalf("missing %s", name)
+		return CommandInventoryItem{}
+	}
+	disScript := find(disabled, "script")
+	if !slices.Equal(disScript.Capabilities, []string{"scripting-disabled"}) {
+		t.Fatalf("expected scripting-disabled, got %v", disScript.Capabilities)
+	}
+	enScript := find(enabled, "script")
+	if !slices.Contains(enScript.Capabilities, "optional-tengo") || !slices.Contains(enScript.Capabilities, "persistent-session") {
+		t.Fatalf("expected enabled scripting capabilities, got %v", enScript.Capabilities)
+	}
 }

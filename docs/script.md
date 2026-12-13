@@ -4,23 +4,23 @@ Start with [Automate a documentation update](script-tutorial.md), then use the
 [complete function reference](script-reference.md) for argument types, return
 values, selection errors, mutation and write authorization.
 
-The optional `script/` module embeds the Tengo engine in pure Go. It
-shares the existing stateless selectors, source sets, extraction records and
-source-backed editor. It does not evaluate roff macros or install a plugin runtime.
-The default core module remains independent of Tengo.
+The `script` package embeds the Tengo engine in pure Go and is compiled into
+the standard `gtroff` executable by default. It shares the existing stateless
+selectors, source sets, extraction records and source-backed editor, and does not
+evaluate roff macros or install a plugin runtime. Source builds can exclude
+Tengo with `-tags noscripting`.
 
 ```sh
-CGO_ENABLED=0 go -C script build -o ../gtroff ./cli
+CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
 ./gtroff script script/examples/inspect.tengo script/examples/environment.1
 ./gtroff script --allow-edits --in-place --dry-run script/examples/transform.tengo script/examples/environment.1
 ./gtroff script --allow-edits --write-target new.1 script/examples/create.tengo
 ```
 
-The optional binary is self-contained; it requires no external script process.
-It uses the shared CLI's documented flags-before-input convention. Its ordinary
-query/extract/edit/render commands remain available. A core build exposes generated
-`script` help/inventory but returns an explanatory backend-unavailable error
-without opening inputs. These are unreleased development APIs/builds.
+The standard binary is self-contained and requires no external script process.
+Its ordinary query/extract/edit/render commands remain available. A
+`-tags noscripting` build exposes `script` help/inventory (reporting
+`scripting-disabled`) and returns an explanatory error without opening inputs.
 
 `SCRIPT [DOCUMENT]` names explicit inputs; at most one may be `-` for stdin.
 Omitting DOCUMENT gives no current document, rather than silently consuming stdin.
@@ -190,14 +190,14 @@ capability errors, 2 CLI usage, 3 input/output/resource/cancellation failure.
 Interactive [persistent Tengo REPL sessions](script-repl.md) share this same API
 with automatic expression display and `:diff` / `:status` controls.
 
-Pinned engine documentation and packaging-time notice extraction (`script/internal/notice`)
-are documented in the [optional module guide](../script/README.md). Root
+Pinned engine documentation and notice verification (`script/internal/notice`)
+are documented in the [scripting package guide](../script/README.md). Root
 licensing/provenance/publication gates remain unchanged.
 
 ## Portable scripting skill
 
-The optional executable exposes `gtroff-script-repl` through `skills list`,
+Standard builds expose `gtroff-script-repl` through `skills list`,
 `skills show gtroff-script-repl`, and explicit
-`skills export --dir ./chosen-skills gtroff-script-repl`. The core executable
-does not advertise this bundle. Export preserves local skills by refusing every
-existing destination. See [portable agent recipes](agent-skills.md).
+`skills export --dir ./chosen-skills gtroff-script-repl`. Builds compiled with
+`-tags noscripting` do not advertise this bundle. Export preserves local skills by
+refusing every existing destination. See [portable agent recipes](agent-skills.md).

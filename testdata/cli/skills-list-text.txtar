@@ -8,7 +8,7 @@ gtroff-edit 1.1.0 sha256:043d1756f06aba67d2186010e3800c53d1a3c516ea9a09257b3e9a1
 gtroff-inspect-lint 1.1.0 sha256:8acb405cf4f5a94e4c6f84cc3ebf3165d90d6e4fb28f3c4324c65565e6b4ecfa
 gtroff-query-extract 1.1.0 sha256:e5b03487956da54b83ee106e8faf8faa797ab6981e31ab83897eb9e78680c273
 gtroff-serve-browse 1.1.0 sha256:6acef8b3082a7cefdadadc748bffc19baa333a266cceb1b7c3992249137c5382
-gtroff-workflows 1.1.0 sha256:7831bdf49692a8c372db79283f4720497311fb348fd3c5016db3e118ae7442f1
+gtroff-workflows 1.1.1 sha256:3b01aa85ec11806924d15be53813340849900a30e2533aefb4faa5123923d2e0
 -- stderr.txt --
 -- exit.txt --
 0

@@ -2,6 +2,8 @@ github.com/arran4/go-subcommand v0.0.32 h1:VeHiSGyPYZXTbHTYFGpNVrs62Mq/PspKgl2tV
 github.com/arran4/go-subcommand v0.0.32/go.mod h1:5o9jpMZk9j/guhbE64SM/ENBZCQfqroHoCg8MVzKB4M=
 github.com/arran4/strings2 v0.0.19 h1:iME2BSCx0uAuHeUU4AR9ZhtKs/sODO73dzDRfZyJysQ=
 github.com/arran4/strings2 v0.0.19/go.mod h1:QS/Pha/uvk0ppqysoLHsr9wCky5ZMQPr1VglCBrTSGw=
+github.com/d5/tengo/v2 v2.17.0 h1:BWUN9NoJzw48jZKiYDXDIF3QrIVZRm1uV1gTzeZ2lqM=
+github.com/d5/tengo/v2 v2.17.0/go.mod h1:XRGjEs5I9jYIKTxly6HCF8oiiilk5E/RYXOZ5b0DZC8=
 github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
 github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
 golang.org/x/image v0.47.0 h1:za/8gVz++PPZqmZJBNSISICN5Rrj5zixP/8K++fgmqo=

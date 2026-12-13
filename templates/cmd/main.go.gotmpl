@@ -37,7 +37,11 @@ func run(args []string, stderr io.Writer) int {
 	}
 	defer cancel()
 
-	env := cli.ProcessEnvironment(ctx, os.Stdin, os.Stdout, stderr, cli.BuildInfo{Version: version, Commit: commit, Date: date})
+	env, err := configureProcessEnvironment(cli.ProcessEnvironment(ctx, os.Stdin, os.Stdout, stderr, cli.BuildInfo{Version: version, Commit: commit, Date: date}))
+	if err != nil {
+		fmt.Fprintf(stderr, "gtroff: %v\n", err)
+		return cli.ExitIO
+	}
 	cli.SetDefaultEnvironment(env)
 
 	root, err := NewRoot("{{.MainCmdName}}", version, commit, date)

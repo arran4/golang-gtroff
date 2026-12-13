@@ -1,8 +1,7 @@
 
 Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
 
-The default core build has no Tengo dependency. Build the optional self-contained
-variant with: go -C script build -o ../gtroff ./cli
+Standard builds include Tengo; compile with -tags noscripting to exclude it.
 --repl reads persistent cells from stdin with an optional named document.
 Prompts use stderr (--prompt=false for transcripts); :help/:quit control the
 session, :cancel discards multiline input. Failed cells roll back globals and

@@ -21,9 +21,8 @@ import (
 const scriptHelp = `Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
        gtroff script --repl [OPTIONS] [DOCUMENT]
 
-Run native Tengo with captured roff query/extraction objects. Tengo is isolated in
-an optional module/build; the default core binary explains how to enable it.
-Build the self-contained variant: go -C script build -o ../gtroff ./cli
+Run native Tengo with captured roff query/extraction objects. Tengo is included
+in the standard build; compile with -tags noscripting to exclude it.
 No external script runtime, shell, network access, modules or ambient file imports.
 
 --repl reads persistent native Tengo cells from stdin and accepts one optional
@@ -68,8 +67,7 @@ Exit: 0 success, 1 script/selection/capability failure, 2 usage,
 //
 // Usage: gtroff script [OPTIONS] SCRIPT [DOCUMENT]
 //
-// The default core build has no Tengo dependency. Build the optional self-contained
-// variant with: go -C script build -o ../gtroff ./cli
+// Standard builds include Tengo; compile with -tags noscripting to exclude it.
 // --repl reads persistent cells from stdin with an optional named document.
 // Prompts use stderr (--prompt=false for transcripts); :help/:quit control the
 // session, :cancel discards multiline input. Failed cells roll back globals and
@@ -201,7 +199,7 @@ func runScript(c scriptCLI, files []string, e Environment) int {
 		return code
 	}
 	if e.Script == nil {
-		return failure(e, "Tengo is not included in this build; build the self-contained variant with: go -C script build -o ../gtroff ./cli")
+		return failure(e, "Tengo scripting is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/gtroff")
 	}
 	ctx := e.Context
 	if ctx == nil {

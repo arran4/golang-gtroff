@@ -1,8 +1,8 @@
 # Conditional update and interactive review
 
-The portable bundle is version 1.1.0, requiring the optional batch and REPL
-backends. `gtroff commands --format json` describes flags; help alone does not
-prove backend availability. A read-only probe is:
+The portable bundle is version 1.1.1, requiring the built-in batch and REPL
+backends. `gtroff commands --format json` describes flags and reports whether
+scripting is enabled or `-tags noscripting` disabled it. A read-only probe is:
 
 ```sh
 printf 'print("Tengo ready")\n' | gtroff script -
@@ -67,3 +67,6 @@ changes. REPL cells recover independently; a recovered error still affects exit
 status. Exit classes are 0 success, 1 script/selection/capability, 2 usage, and
 3 I/O/resource/cancellation. Source previews with escaped invalid/control bytes
 are labeled as reviews, not applicable patches.
+
+---
+This reference and its examples are dedicated to the public domain under CC0 1.0 (`../LICENSE`).

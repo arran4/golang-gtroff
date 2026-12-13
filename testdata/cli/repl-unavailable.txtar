@@ -3,6 +3,6 @@ Core REPL discovery/capability boundary: repl-unavailable.
 ["script", "--repl"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: Tengo REPL is not included in this build; build: go -C script build -o ../gtroff ./cli
+gtroff: Tengo REPL is disabled in this build (compiled with -tags noscripting); build the standard executable without -tags noscripting: go build ./cmd/gtroff
 -- exit.txt --
 3

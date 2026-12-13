@@ -6,6 +6,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/json"
 	"io"
 	"os"
 	"os/exec"
@@ -18,11 +19,11 @@ import (
 
 func TestSelfContainedScriptExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := *tengoBinary
+	binary := *gtroffBinary
 	if binary == "" {
-		t.Fatal("provide -tengo with the prebuilt executable")
+		t.Fatal("provide -gtroff with the prebuilt executable")
 	}
-	main, child, program := filepath.Join(dir, "main.1"), filepath.Join(dir, "child"), filepath.Join(dir, "program.tengo")
+	mainFile, child, program := filepath.Join(dir, "main.1"), filepath.Join(dir, "child"), filepath.Join(dir, "program.tengo")
 	originalRoot := ".SH ENVIRONMENT\n.so child\n"
 	originalChild := ".\\\" comment\r\n.UNKNOWN retained\r\n.TP\r\n.B TOOL_HOME\r\nOld directory.\r\n\xff\r\n"
 	write := func(name, data string) {
@@ -60,64 +61,64 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 		}
 		return out.String(), stderr.String()
 	}
-	reset := func() { write(main, originalRoot); write(child, originalChild) }
+	reset := func() { write(mainFile, originalRoot); write(child, originalChild) }
 	reset()
 	write(program, `for match in doc.query("definition"){doc.emit_json({term:match.term,file:match.source})}`)
-	out, _ := run([]string{"script", program, main}, "", 0)
+	out, _ := run([]string{"script", program, mainFile}, "", 0)
 	if out != "{\"file\":\"child\",\"term\":\"TOOL_HOME\"}\n" {
 		t.Fatal(out)
 	}
-	check(main, originalRoot)
+	check(mainFile, originalRoot)
 	check(child, originalChild)
-	out, _ = run([]string{"script", "--no-includes", program, main}, "", 0)
+	out, _ = run([]string{"script", "--no-includes", program, mainFile}, "", 0)
 	if out != "" {
 		t.Fatal(out)
 	}
-	out, _ = run([]string{"script", "-", main}, `doc.emit(doc.extract("definition","raw"))`, 0)
+	out, _ = run([]string{"script", "-", mainFile}, `doc.emit(doc.extract("definition","raw"))`, 0)
 	if !strings.Contains(out, "Old directory.\r\n") {
 		t.Fatal(out)
 	}
 	transform := `doc.edit({selector:"definition",operation:"find-replace-source",find:"Old",text:"New"});doc.emit(doc.preview("diff"))`
 	write(program, transform)
-	run([]string{"script", program, main}, "", 1)
-	run([]string{"script", "--allow-edits", program, main}, "", 1)
-	run([]string{"script", "--allow-edits", "--include-edits", program, main}, "", 0)
-	check(main, originalRoot)
+	run([]string{"script", program, mainFile}, "", 1)
+	run([]string{"script", "--allow-edits", program, mainFile}, "", 1)
+	run([]string{"script", "--allow-edits", "--include-edits", program, mainFile}, "", 0)
+	check(mainFile, originalRoot)
 	check(child, originalChild)
-	run([]string{"script", "--allow-edits", "--include-edits", "--in-place", "--dry-run", program, main}, "", 0)
+	run([]string{"script", "--allow-edits", "--include-edits", "--in-place", "--dry-run", program, mainFile}, "", 0)
 	check(child, originalChild)
-	run([]string{"script", "--allow-edits", "--include-edits", "--in-place", program, main}, "", 0)
-	check(main, originalRoot)
+	run([]string{"script", "--allow-edits", "--include-edits", "--in-place", program, mainFile}, "", 0)
+	check(mainFile, originalRoot)
 	check(child, strings.ReplaceAll(originalChild, "Old", "New"))
 	reset()
 	target := filepath.Join(dir, "out.1")
 	write(program, `doc.write("child",`+strconv.Quote(target)+`)`)
-	run([]string{"script", program, main}, "", 1)
-	run([]string{"script", "--write-target", target, "--dry-run", program, main}, "", 0)
+	run([]string{"script", program, mainFile}, "", 1)
+	run([]string{"script", "--write-target", target, "--dry-run", program, mainFile}, "", 0)
 	if _, e := os.Stat(target); !os.IsNotExist(e) {
 		t.Fatal("dry run wrote", e)
 	}
-	run([]string{"script", "--write-target", target, program, main}, "", 0)
+	run([]string{"script", "--write-target", target, program, mainFile}, "", 0)
 	check(target, originalChild)
-	check(main, originalRoot)
+	check(mainFile, originalRoot)
 	check(child, originalChild)
 	write(program, `doc.write("child",`+strconv.Quote(child)+`)`)
-	run([]string{"script", "--write-target", child, program, main}, "", 3)
+	run([]string{"script", "--write-target", child, program, mainFile}, "", 3)
 	check(child, originalChild)
 	write(program, `doc.emit("must stay staged");doc.write(`+strconv.Quote(target)+`);f:=1;f()`)
-	out, _ = run([]string{"script", "--write-target", target, program, main}, "", 1)
+	out, _ = run([]string{"script", "--write-target", target, program, mainFile}, "", 1)
 	if out != "" {
 		t.Fatal("failed VM published output", out)
 	}
 	check(target, originalChild)
 	write(program, `doc.write(`+strconv.Quote(program)+`)`)
-	run([]string{"script", "--write-target", program, program, main}, "", 3)
+	run([]string{"script", "--write-target", program, program, mainFile}, "", 3)
 	check(program, `doc.write(`+strconv.Quote(program)+`)`)
 	run([]string{"script", "--max-steps", "10", "-"}, `for {}`, 3)
 	run([]string{"script", "-", "-"}, "", 2)
 	run([]string{"script", "-"}, `module:=import("../source")`, 1)
-	// The optional binary also serves ordinary core commands without a helper.
-	out, _ = run([]string{"query", "--format", "text", "definition", main}, "", 0)
+
+	out, _ = run([]string{"query", "--format", "text", "definition", mainFile}, "", 0)
 	if !strings.Contains(out, "TOOL_HOME") {
 		t.Fatal(out)
 	}
@@ -143,17 +144,17 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 		if e != nil {
 			t.Fatal(e)
 		}
-		write(main, string(page))
+		write(mainFile, string(page))
 		args := []string{"script"}
 		if example == "transform" {
 			args = append(args, "--allow-edits", "--in-place", "--dry-run")
 		}
-		args = append(args, program, main)
+		args = append(args, program, mainFile)
 		out, _ = run(args, "", 0)
 		if out == "" {
 			t.Fatal("documented example produced no output", example)
 		}
-		check(main, string(page))
+		check(mainFile, string(page))
 	}
 	created := filepath.Join(dir, "new.1")
 	code, e := os.ReadFile(filepath.Join("..", "script", "examples", "create.tengo"))
@@ -165,10 +166,10 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 	if e != nil || !bytes.Contains(b, []byte("NEW")) {
 		t.Fatal(e, string(b))
 	}
-	// Real persistent process, original guards across explicit commits, exact
-	// untouched bytes and absence of automatic writes after ordinary cells.
+
+	// Persistent REPL session, original guards across explicit commits, and rollback.
 	reset()
-	replArgs := []string{"script", "--repl", "--prompt=false", "--allow-edits", "--include-edits", "--in-place", main}
+	replArgs := []string{"script", "--repl", "--prompt=false", "--allow-edits", "--include-edits", "--in-place", mainFile}
 	transformCell := `doc.edit({selector:"definition",operation:"find-replace-source",find:"Old",text:"New"})` + "\n"
 	run(replArgs, transformCell+":quit\n", 0)
 	check(child, originalChild)
@@ -177,7 +178,7 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 	reset()
 	run(append([]string{"script", "--repl", "--prompt=false", "--dry-run"}, replArgs[3:]...), transformCell+":commit\n:quit\n", 0)
 	check(child, originalChild)
-	out, _ = run([]string{"script", "--repl", "--prompt=false", main}, "n:=1;fn:=func(){n++;return n}\ndoc.emit_json(fn())\nn=9;bad:=1/0\ndoc.emit_json(n)\n:quit\n", 1)
+	out, _ = run([]string{"script", "--repl", "--prompt=false", mainFile}, "n:=1;fn:=func(){n++;return n}\ndoc.emit_json(fn())\nn=9;bad:=1/0\ndoc.emit_json(n)\n:quit\n", 1)
 	if out != "2\n2\n" {
 		t.Fatal("REPL globals/rollback", out)
 	}
@@ -192,13 +193,12 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	out, _ = run([]string{"script", "--repl", "--prompt=false", main}, string(sessionExample), 0)
+	out, _ = run([]string{"script", "--repl", "--prompt=false", mainFile}, string(sessionExample), 0)
 	if !strings.Contains(out, "TOOL_HOME") {
 		t.Fatal("documented session example", out)
 	}
 
-	// Exercise actual disk drift between cells, inspect the retained candidate,
-	// restore the authorized original, then retry the same failed commit batch.
+	// Actual disk drift between cells, inspect pending candidate, restore, then retry.
 	reset()
 	processCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -255,6 +255,72 @@ func TestSelfContainedScriptExecutable(t *testing.T) {
 		t.Fatal(liveErrors.String())
 	}
 	check(child, strings.ReplaceAll(originalChild, "Old", "New"))
-	check(main, originalRoot)
+	check(mainFile, originalRoot)
+}
 
+func TestNoScriptingExecutable(t *testing.T) {
+	binary := *noscriptingBinary
+	if binary == "" {
+		t.Fatal("provide -noscripting with the prebuilt executable")
+	}
+	run := func(args []string, input string, want int) (string, string) {
+		t.Helper()
+		c := exec.Command(binary, args...)
+		c.Stdin = strings.NewReader(input)
+		var out, stderr bytes.Buffer
+		c.Stdout = &out
+		c.Stderr = &stderr
+		e := c.Run()
+		code := 0
+		if e != nil {
+			if exit, ok := e.(*exec.ExitError); ok {
+				code = exit.ExitCode()
+			} else {
+				t.Fatal(e)
+			}
+		}
+		if code != want {
+			t.Fatalf("%v: exit %d want %d: stdout=%s stderr=%s", args, code, want, out.String(), stderr.String())
+		}
+		return out.String(), stderr.String()
+	}
+
+	skillsOut, _ := run([]string{"skills", "list", "--format", "json"}, "", 0)
+	if strings.Contains(skillsOut, "gtroff-script-repl") {
+		t.Fatalf("noscripting build should not advertise scripting skill: %s", skillsOut)
+	}
+	run([]string{"skills", "show", "gtroff-script-repl"}, "", 2)
+
+	cmdsOut, _ := run([]string{"commands", "--format", "json"}, "", 0)
+	var inv struct {
+		Commands []struct {
+			Name         string   `json:"name"`
+			Capabilities []string `json:"capabilities"`
+		} `json:"commands"`
+	}
+	if err := json.Unmarshal([]byte(cmdsOut), &inv); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range inv.Commands {
+		if c.Name == "script" {
+			joined := strings.Join(c.Capabilities, ",")
+			if strings.Contains(joined, "tengo") || !strings.Contains(joined, "scripting-disabled") {
+				t.Fatalf("noscripting script capabilities unexpected: %v", c.Capabilities)
+			}
+		}
+	}
+
+	_, errText := run([]string{"script", "-"}, `doc.emit("hi")`, 3)
+	if !strings.Contains(errText, "noscripting") {
+		t.Fatalf("unexpected disabled script message: %s", errText)
+	}
+	_, replErr := run([]string{"script", "--repl", "--prompt=false"}, `:quit\n`, 3)
+	if !strings.Contains(replErr, "noscripting") {
+		t.Fatalf("unexpected disabled repl message: %s", replErr)
+	}
+	// Core commands remain fully functional.
+	out, _ := run([]string{"validate", "--strict"}, ".TH TEST 1\n.SH NAME\ntest\n", 0)
+	if !strings.Contains(out, "valid") {
+		t.Fatalf("validate failed on noscripting binary: %s", out)
+	}
 }

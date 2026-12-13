@@ -1,6 +1,6 @@
 # Workflow selection and capability detection v1
 
-This recipe version is 1.1.0. It expects command-inventory schemaVersion 1 and capabilities `command-inventory`, `agent-discovery`, `stateless-query`, `source-backed-editing`, and `structural-lint`.
+This recipe version is 1.1.1. It expects command-inventory schemaVersion 1 and capabilities `command-inventory`, `agent-discovery`, `stateless-query`, `source-backed-editing`, and `structural-lint`.
 
 ## Detect capabilities before choosing optional tools
 
@@ -9,11 +9,10 @@ gtroff commands --format json
 gtroff skills list --format json
 ```
 
-- Core builds include `validate`, `ast`, `sources`, `query`, `extract`, `analyze`, `lint`, `edit`, `render`, `image`, `convert`, `serve`, `view`, `skills`, `commands`, `man`, and `completion`.
-- Optional capabilities:
+- Core commands include `validate`, `ast`, `sources`, `query`, `extract`, `analyze`, `lint`, `diff`, `edit`, `render`, `image`, `convert`, `serve`, `view`, `skills`, `commands`, `man`, and `completion`.
+- Build-dependent capabilities:
   - `gtroff-view` (`desktop` module): launched by `gtroff view`; requires `gtroff-view` on `PATH` and a display environment.
-  - `gtroff script` / `--repl` (`script` module): requires the optional pure-Go `script/cli` executable; core builds exit `3` on `gtroff script`.
-  - `gtroff diff`: check `gtroff commands --format json` for `diff` before calling it.
+  - `gtroff script` / `--repl`: included in standard `gtroff` builds; `-tags noscripting` builds report `"scripting-disabled"` and exit `3` on `gtroff script`.
 
 ## Multi-step verification pipeline
 
@@ -38,3 +37,6 @@ gtroff render --format html -o tool.html tool.next.1
 | Spreadsheet / field extraction | `--format csv --fields ...` or `--format tsv` |
 | Line-oriented editor jump | `--format grep` |
 | Exact unchanged source bytes | `--format raw` |
+
+---
+This reference and its examples are dedicated to the public domain under CC0 1.0 (`../LICENSE`).
