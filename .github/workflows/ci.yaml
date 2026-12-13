@@ -100,13 +100,9 @@ jobs:
         run: |
           go vet ./...
           go vet -tags noscripting ./...
-          go test -count=1 ./...
-          go test -tags noscripting -count=1 ./...
           go -C desktop vet ./...
-          go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
-          go build -o "$RUNNER_TEMP/gtroff" ./cmd/gtroff
-          go build -tags noscripting -o "$RUNNER_TEMP/gtroff-noscripting" ./cmd/gtroff
+          sh scripts/test.sh
+          go test -tags noscripting -count=1 ./...
       - name: Race-test the headless source
         # Go's race instrumentation needs a C toolchain; shipped binaries do not.
         env:
@@ -239,7 +235,7 @@ jobs:
         run: |
           # native-verification-begin
           set -euo pipefail
-          go test -count=1 ./...
+          sh scripts/test.sh core
           go run ./cmd/releasecheck --dist dist --native --target=${{ matrix.target }}
           # native-verification-end
       - name: Test noscripting build tag on the native runner
@@ -247,17 +243,15 @@ jobs:
       - name: Optional native desktop build without a display
         if: runner.os != 'macOS'
         continue-on-error: true
-        run: |
-          go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
+        run: sh scripts/test.sh desktop
       - name: Optional native Apple desktop build
         if: runner.os == 'macOS'
         continue-on-error: true
         env:
           CGO_ENABLED: '1'
         run: |
-          go -C desktop test -count=1 ./...
-          go -C desktop build ./cmd/gtroff-view
+          sh scripts/test.sh desktop
+          go -C desktop build -o "$RUNNER_TEMP/gtroff-view-native" ./cmd/gtroff-view
 
   viewer:
     name: Optional Linux X11 candidate

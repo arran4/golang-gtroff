@@ -18,7 +18,7 @@ func ExampleLookup() {
 	manifest := bundle.Manifest()
 	fmt.Println(manifest.Entrypoint, manifest.Contracts.QuerySchema, manifest.Contracts.ExtractSchema)
 	// Output:
-	// gtroff-query-extract 1.0.0
+	// gtroff-query-extract 1.1.0
 	// SKILL.md 1 1
 }
 func ExampleExport() {
@@ -33,5 +33,5 @@ func ExampleExport() {
 	}
 	fmt.Println(receipt.Info.Name, receipt.Info.Version, len(receipt.Files))
 	// The caller explicitly chose this temporary parent; no agent config was used.
-	// Output: gtroff-query-extract 1.0.0 4
+	// Output: gtroff-query-extract 1.1.0 4
 }

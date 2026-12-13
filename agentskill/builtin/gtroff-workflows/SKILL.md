@@ -1,8 +1,9 @@
 ---
 name: gtroff-workflows
 description: Choose the right gtroff workflow across direct roff editing, structural CLI tools, and optional backends, and detect installed capabilities before running multi-step documentation pipelines.
+license: CC0-1.0
 metadata:
-  version: "1.0.1"
+  version: "1.1.1"
   contract: "gtroff-workflows-v1"
 ---
 
@@ -22,3 +23,7 @@ Read [workflow selection and multi-step recipes](references/workflows.md) before
 - Run `gtroff commands --format json` to inspect the installed command inventory and capability IDs.
 - **Verify backend availability in `commands --format json`**: builds compiled with `-tags noscripting` keep `gtroff script --help` for discoverability, report `"scripting-disabled"` in `commands --format json`, and exit `3` on `gtroff script` explaining how to build without `-tags noscripting`.
 - Verify dry-run previews (`--dry-run`) and explicit writes (`-o FILE` or `--in-place`) before mutating user files.
+
+## License
+
+This skill prose and its examples are dedicated to the public domain under CC0 1.0 (`LICENSE`).

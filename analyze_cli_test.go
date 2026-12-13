@@ -4,26 +4,16 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/arran4/golang-gtroff/analyze"
+	"github.com/arran4/golang-gtroff/internal/cli"
 )
 
-func TestAnalyzeExecutable(t *testing.T) {
+func TestAnalyzeCLI(t *testing.T) {
 	dir := t.TempDir()
-	binary := filepath.Join(dir, "gtroff")
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	build := exec.Command("go", "build", "-o", binary, "./cmd/gtroff")
-	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build analyzer: %v %s", err, out)
-	}
 	for name, data := range map[string]string{"main.1": ".TH TOOL 1\n.so common\n", "common": ".nr VALUE 1\n", "rules.json": `{"schemaVersion":1,"rules":[{"id":"project.title","match":{"macro":".TH"},"feature":"project-title","reason":"Review title"}]}`} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0600); err != nil {
 			t.Fatal(err)
@@ -45,20 +35,8 @@ func TestAnalyzeExecutable(t *testing.T) {
 		{name: "bounded", args: []string{"analyze", "--format", "json", "--max-findings", "1"}, input: ".TH TOOL 1\n.SH NAME\ntext\n", sources: 1, exit: 3},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			command := exec.Command(binary, tc.args...)
-			command.Stdin = strings.NewReader(tc.input)
 			var out, stderr bytes.Buffer
-			command.Stdout = &out
-			command.Stderr = &stderr
-			err := command.Run()
-			exit := 0
-			if err != nil {
-				if e, ok := err.(*exec.ExitError); ok {
-					exit = e.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
-			}
+			exit := cli.Run(tc.args, cli.ProcessEnvironment(t.Context(), strings.NewReader(tc.input), &out, &stderr, cli.BuildInfo{}))
 			if exit != tc.exit {
 				t.Fatalf("exit %d want %d: %s", exit, tc.exit, stderr.String())
 			}

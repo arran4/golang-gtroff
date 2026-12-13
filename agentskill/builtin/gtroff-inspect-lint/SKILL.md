@@ -1,8 +1,9 @@
 ---
 name: gtroff-inspect-lint
 description: Validate roff syntax, inspect source-aware ASTs and bounded include graphs, classify roff profiles, and lint man-page collections with gtroff. Use for QA, CI gating, structural audits, and diagnosing unknown macros or broken includes.
+license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   contract: "gtroff-inspect-lint-v1"
 ---
 
