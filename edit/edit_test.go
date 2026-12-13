@@ -7,8 +7,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func working(t *testing.T, s string, o Options) *Working {

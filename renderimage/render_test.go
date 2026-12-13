@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderimage"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderimage"
 )
 
 func document(t *testing.T, source string) *man.Document {

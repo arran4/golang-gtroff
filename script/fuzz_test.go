@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/source"
 )
 
 // Fuzz a finite literal-only program, not arbitrary untrusted native Tengo

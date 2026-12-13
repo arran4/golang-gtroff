@@ -8,10 +8,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
 )
 
 func (w *Working) commandPatches(ctx context.Context, c Command, matches []query.Match, m *budget) ([]Patch, []Diagnostic, error) {

@@ -11,10 +11,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/fontset"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/fontset"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderhtml"
 	"golang.org/x/image/math/fixed"
 )
 

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/internal/cli"
+	"github.com/arran4/golang-roff/internal/cli"
 )
 
 func TestEditCLI(t *testing.T) {

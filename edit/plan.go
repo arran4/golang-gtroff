@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/query"
 )
 
 type budget struct {

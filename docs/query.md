@@ -1,16 +1,16 @@
 # Stateless structural queries
 
-`gtroff query` selects source-aware roff syntax or an optional man hierarchy.
+`goroff query` selects source-aware roff syntax or an optional man hierarchy.
 The `query` Go package compiles selectors and typed builders into one immutable
 representation and evaluates it without changing documents, opening files or
 retaining procedural state. Tengo sessions and editing are separate workstreams.
 
 ```sh
-./gtroff query 'section[name="ENVIRONMENT"] definition' document.1
-./gtroff query --format csv --fields term,file,line 'definition' document.1
-./gtroff query --view syntax --format raw 'macro[macro=".B"][arg.0="TOOL_HOME"]' document.1
-./gtroff query --no-includes --format grep 'section[name="DESCRIPTION"] paragraph' document.1
-./gtroff query --view syntax 'inline[inline-kind="StringRef"]' document.1
+./goroff query 'section[name="ENVIRONMENT"] definition' document.1
+./goroff query --format csv --fields term,file,line 'definition' document.1
+./goroff query --view syntax --format raw 'macro[macro=".B"][arg.0="TOOL_HOME"]' document.1
+./goroff query --no-includes --format grep 'section[name="DESCRIPTION"] paragraph' document.1
+./goroff query --view syntax 'inline[inline-kind="StringRef"]' document.1
 ```
 
 Options precede the selector and optional file. Omit the file, or use `-`, for

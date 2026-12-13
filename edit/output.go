@@ -8,10 +8,10 @@ import (
 	"io"
 	"reflect"
 
-	"github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/internal/textdiff"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/internal/textdiff"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/source"
 )
 
 // Create constructs a new in-memory document with an optional canonical .TH.

@@ -19,6 +19,6 @@ source 1: <stdin> (profile=man depth=0 bytes=25 eof=true)
 diagnostics: 0
 analysis error: analysis resource limit exceeded
 -- stderr.txt --
-gtroff: analysis resource limit exceeded
+goroff: analysis resource limit exceeded
 -- exit.txt --
 3

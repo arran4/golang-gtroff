@@ -3,6 +3,6 @@ test: missing input fails without a fabricated validation report
 ["validate","missing.1"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: open "missing.1": file does not exist
+goroff: open "missing.1": file does not exist
 -- exit.txt --
 3

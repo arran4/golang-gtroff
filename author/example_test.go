@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/author"
-	"github.com/arran4/golang-gtroff/man"
+	"github.com/arran4/golang-roff/author"
+	"github.com/arran4/golang-roff/man"
 )
 
 func ExampleNewManPage() {

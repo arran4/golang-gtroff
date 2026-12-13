@@ -3,7 +3,7 @@ Lint scenario: two-stdin.
 ["lint", "-", "-"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: stdin may be used at most once
-Run 'gtroff help' for usage.
+goroff: stdin may be used at most once
+Run 'goroff help' for usage.
 -- exit.txt --
 2

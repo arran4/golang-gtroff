@@ -8,10 +8,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/analyze"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/analyze"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/source"
 )
 
 func builtinRules() []Rule {

@@ -13,6 +13,6 @@ Old.
 -- stdout.quoted --
 "recovered"
 -- stderr.quoted --
-"gtroff: Runtime Error: script resource limit exceeded: statement/block checkpoint budget\n\tat <repl-1>:1:5\n"
+"goroff: Runtime Error: script resource limit exceeded: statement/block checkpoint budget\n\tat <repl-1>:1:5\n"
 -- exit.txt --
 3

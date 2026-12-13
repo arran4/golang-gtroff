@@ -1,6 +1,6 @@
 # Scope and compatibility
 
-gtroff is a pure-Go toolkit for a subset of roff and Linux man pages. It is not a complete GNU groff implementation. APIs and CLI formats may change before a stable release.
+goroff is a pure-Go toolkit for a subset of roff and Linux man pages. It is not a complete GNU groff implementation. APIs and CLI formats may change before a stable release.
 
 | Area | Supported use |
 | --- | --- |

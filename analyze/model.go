@@ -7,8 +7,8 @@ import (
 	"context"
 	"errors"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/source"
 )
 
 // Status labels one capability stage, not an assertion about all other stages.

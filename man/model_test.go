@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 func buildTest(t *testing.T, source string, o Options) (*Document, *groff.AST) {

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
 )
 
 type Result struct {

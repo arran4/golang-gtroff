@@ -12,7 +12,7 @@ after after.1:1:1: input error syntax: fitting TokenMacroTH arguments: TOOL, mis
 diff error: documentation diff input is incomplete or invalid: before has syntax errors
 documentation diff input is incomplete or invalid: after has syntax errors
 -- stderr.txt --
-gtroff: documentation diff input is incomplete or invalid: before has syntax errors
+goroff: documentation diff input is incomplete or invalid: before has syntax errors
 documentation diff input is incomplete or invalid: after has syntax errors
 -- exit.txt --
 3

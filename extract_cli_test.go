@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func TestExtractCLI(t *testing.T) {

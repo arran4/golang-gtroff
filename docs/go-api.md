@@ -1,6 +1,6 @@
 # Go library API examples
 
-gtroff's Go packages can be used without invoking its CLI. The source AST, semantic man model and conversion APIs have deliberately different fidelity guarantees.
+goroff's Go packages can be used without invoking its CLI. The source AST, semantic man model and conversion APIs have deliberately different fidelity guarantees.
 
 ## Inspect a source-aware AST
 
@@ -12,7 +12,7 @@ import (
     "log"
     "strings"
 
-    groff "github.com/arran4/golang-gtroff"
+    groff "github.com/arran4/golang-roff"
 )
 
 func main() {
@@ -40,8 +40,8 @@ import (
     "log"
     "strings"
 
-    groff "github.com/arran4/golang-gtroff"
-    "github.com/arran4/golang-gtroff/man"
+    groff "github.com/arran4/golang-roff"
+    "github.com/arran4/golang-roff/man"
 )
 
 func main() {

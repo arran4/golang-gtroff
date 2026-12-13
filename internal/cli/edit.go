@@ -13,16 +13,16 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
-const editHelp = `Usage: gtroff edit [OPTIONS] [FILE]
+const editHelp = `Usage: goroff edit [OPTIONS] [FILE]
 
 Build an in-memory, source-backed patch plan and preview it on stdout.
 Use --operation with --select, or --commands with a schema-v1 JSON command file.
@@ -62,9 +62,9 @@ Exit: 0 success (possibly warnings), 1 selection/validation/ownership failure,
 2 usage/selector/configuration, 3 input/output/resource/cancellation failure.
 `
 
-// Edit is a subcommand `gtroff edit` Plan source-preserving in-memory transformations and explicit writes
+// Edit is a subcommand `goroff edit` Plan source-preserving in-memory transformations and explicit writes
 //
-// Usage: gtroff edit [OPTIONS] [FILE]
+// Usage: goroff edit [OPTIONS] [FILE]
 //
 // Default output previews a source-backed patch plan without writing files.
 // Non-strict broadcasts all matches; strict requires one after restrictions.

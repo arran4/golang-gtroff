@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/docdiff"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/docdiff"
+	"github.com/arran4/golang-roff/source"
 )
 
-const diffHelp = `Usage: gtroff diff [OPTIONS] BEFORE AFTER
+const diffHelp = `Usage: goroff diff [OPTIONS] BEFORE AFTER
 
 Compare man content projections or original source bytes with both source locations.
 Sections/subsections, definitions, metadata, references and preamble content use
@@ -51,9 +51,9 @@ Exit codes: 0 equal in the selected assessment, 1 differences/ambiguity/strict,
 2 usage, 3 input/output/resource/cancellation failure with a partial report.
 `
 
-// Diff is a subcommand `gtroff diff` Compare documentation revisions with original-source provenance
+// Diff is a subcommand `goroff diff` Compare documentation revisions with original-source provenance
 //
-// Usage: gtroff diff [OPTIONS] BEFORE AFTER
+// Usage: goroff diff [OPTIONS] BEFORE AFTER
 //
 // Semantic view compares existing man content projections; source view compares bytes.
 // Known formatting-only edits are ignored in semantic view. Opaque source and

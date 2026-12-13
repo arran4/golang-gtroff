@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/docdiff"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/docdiff"
+	"github.com/arran4/golang-roff/source"
 )
 
 func ExampleCompare() {

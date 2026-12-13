@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/analyze"
+	"github.com/arran4/golang-roff/analyze"
 )
 
 func TestAnalysisOutputContracts(t *testing.T) {

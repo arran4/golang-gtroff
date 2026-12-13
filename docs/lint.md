@@ -1,18 +1,18 @@
 # Structural documentation policy
 
-`gtroff lint` applies conventions to explicit roff source snapshots. It reports
+`goroff lint` applies conventions to explicit roff source snapshots. It reports
 policy findings separately from parser diagnostics and the `analyze` capability
 inventory. It does not execute macros, render pages, fix files, or inspect paths
 that were not explicitly loaded. The API and JSON schema are version 1; this is
 an initial policy vocabulary, not a promise of complete groff understanding.
 
 ```sh
-gtroff lint page.1
-gtroff lint --strict page.1
-gtroff lint --required NAME,DESCRIPTION,ENVIRONMENT page.1
-gtroff lint --format json --fail-on warning page.1 other.1
-gtroff lint --closed-world page.1 other.1
-gtroff lint --no-includes page.1
+goroff lint page.1
+goroff lint --strict page.1
+goroff lint --required NAME,DESCRIPTION,ENVIRONMENT page.1
+goroff lint --format json --fail-on warning page.1 other.1
+goroff lint --closed-world page.1 other.1
+goroff lint --no-includes page.1
 ```
 
 Flags precede positional filenames. No filenames means borrowed stdin; `-` is
@@ -106,7 +106,7 @@ severities and duplicate required headings are rejected before reading sources.
 ```
 
 ```sh
-gtroff lint --rules policy.json page.1
+goroff lint --rules policy.json page.1
 ```
 
 `--enable`/`--disable` append comma-separated IDs to configuration lists; disable
@@ -117,11 +117,11 @@ Defaults use no global configuration search or ambient environment settings.
 Only real standalone comment tokens outside opaque captures are directives:
 
 ```roff
-.\" gtroff-lint-disable man.name-pattern
+.\" goroff-lint-disable man.name-pattern
 .SH NAME
 An intentional project-specific presentation.
-.\" gtroff-lint-enable man.name-pattern
-.\" gtroff-lint-disable-next-line man.empty-section
+.\" goroff-lint-enable man.name-pattern
+.\" goroff-lint-disable-next-line man.empty-section
 .SH RESERVED
 ```
 

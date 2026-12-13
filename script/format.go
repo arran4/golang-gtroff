@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/internal/textdiff"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/internal/textdiff"
 	"github.com/d5/tengo/v2"
 )
 

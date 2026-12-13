@@ -1,7 +1,7 @@
 package man
 
 import (
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 	"strings"
 )
 

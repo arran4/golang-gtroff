@@ -1,9 +1,9 @@
 ---
-title: "gtroff"
+title: "goroff"
 type: docs
 ---
 
-# gtroff
+# goroff
 
 A pure-Go library and CLI toolkit for reading, querying, analysing, editing, converting and rendering roff and Linux manual pages.
 
@@ -16,6 +16,6 @@ A pure-Go library and CLI toolkit for reading, querying, analysing, editing, con
 - [Compatibility and limitations](docs/reference/compatibility/) — supported roff/man subset and non-goals.
 - [Reference](docs/reference/) — Go package, CLI, selector, AST and output format reference.
 
-`gtroff` supports a documented subset of roff and Linux man pages; it is not a full GNU groff replacement.
+`goroff` supports a documented subset of roff and Linux man pages; it is not a full GNU groff replacement.
 
-[Source and examples on GitHub](https://github.com/arran4/golang-gtroff)
+[Source and examples on GitHub](https://github.com/arran4/golang-roff)

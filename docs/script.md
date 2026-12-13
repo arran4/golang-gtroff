@@ -5,16 +5,16 @@ Start with [Automate a documentation update](script-tutorial.md), then use the
 values, selection errors, mutation and write authorization.
 
 The `script` package embeds the Tengo engine in pure Go and is compiled into
-the standard `gtroff` executable by default. It shares the existing stateless
+the standard `goroff` executable by default. It shares the existing stateless
 selectors, source sets, extraction records and source-backed editor, and does not
 evaluate roff macros or install a plugin runtime. Source builds can exclude
 Tengo with `-tags noscripting`.
 
 ```sh
-CGO_ENABLED=0 go build -o gtroff ./cmd/gtroff
-./gtroff script script/examples/inspect.tengo script/examples/environment.1
-./gtroff script --allow-edits --in-place --dry-run script/examples/transform.tengo script/examples/environment.1
-./gtroff script --allow-edits --write-target new.1 script/examples/create.tengo
+CGO_ENABLED=0 go build -o goroff ./cmd/goroff
+./goroff script script/examples/inspect.tengo script/examples/environment.1
+./goroff script --allow-edits --in-place --dry-run script/examples/transform.tengo script/examples/environment.1
+./goroff script --allow-edits --write-target new.1 script/examples/create.tengo
 ```
 
 The standard binary is self-contained and requires no external script process.
@@ -162,7 +162,7 @@ occurrences/depth 16. Query/extraction/edit calls retain their independent bound
 work/resource policies. Go Options can adjust documented limits within ceilings.
 
 Execution bounds cover native loops, recursive function bodies and host calls.
-`__gtroff_` identifiers are reserved. Step counters measure source-level
+`__goroff_` identifiers are reserved. Step counters measure source-level
 checkpoints, not exact VM instructions. Cancellation and deadlines are checked
 cooperatively, including functions retained by a session. Runtime errors retain
 original user source locations.
@@ -196,8 +196,8 @@ licensing/provenance/publication gates remain unchanged.
 
 ## Portable scripting skill
 
-Standard builds expose `gtroff-script-repl` through `skills list`,
-`skills show gtroff-script-repl`, and explicit
-`skills export --dir ./chosen-skills gtroff-script-repl`. Builds compiled with
+Standard builds expose `goroff-script-repl` through `skills list`,
+`skills show goroff-script-repl`, and explicit
+`skills export --dir ./chosen-skills goroff-script-repl`. Builds compiled with
 `-tags noscripting` do not advertise this bundle. Export preserves local skills by
 refusing every existing destination. See [portable agent recipes](agent-skills.md).

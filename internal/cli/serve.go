@@ -11,12 +11,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/renderhtml"
 )
 
-const serveHelp = `Usage: gtroff serve --root DIR [--root DIR ...] [OPTIONS]
+const serveHelp = `Usage: goroff serve --root DIR [--root DIR ...] [OPTIONS]
 
 Build a read-only man library from explicit directories and serve its snapshot.
 Plain .1/.3p/etc and .gz pages are supported. No host man directories are scanned
@@ -51,9 +51,9 @@ func (r *rootFlags) Set(s string) error {
 	*r = append(*r, s)
 	return nil
 }
-// Serve is a subcommand `gtroff serve` Browse and search explicit man-page directories over HTTP
+// Serve is a subcommand `goroff serve` Browse and search explicit man-page directories over HTTP
 //
-// Usage: gtroff serve --root DIR [--root DIR ...] [OPTIONS]
+// Usage: goroff serve --root DIR [--root DIR ...] [OPTIONS]
 //
 // Build a read-only man library from explicit directories and serve its snapshot.
 // Plain .1/.3p/etc and .gz pages are supported. No host man directories are scanned
@@ -216,7 +216,7 @@ func runServe(address string, roots []string, system, remote bool, maxPages, max
 		return failure(e, "listen: "+err.Error())
 	}
 	defer listener.Close()
-	if _, err := fmt.Fprintf(e.Err, "gtroff: serving %d pages at http://%s (read-only snapshot)\n", len(index.Entries()), listener.Addr()); err != nil {
+	if _, err := fmt.Fprintf(e.Err, "goroff: serving %d pages at http://%s (read-only snapshot)\n", len(index.Entries()), listener.Addr()); err != nil {
 		return ExitIO
 	}
 	if err := manlib.Serve(ctx, listener, handler); err != nil {

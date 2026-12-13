@@ -13,9 +13,9 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/source"
 	"golang.org/x/tools/txtar"
 )
 

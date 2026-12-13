@@ -73,7 +73,7 @@ func replaceOutputs(outputs []File, ops outputOperations) (err error) {
 	}()
 	for i := range staged {
 		output := &staged[i]
-		output.dir, err = ops.mkdirTemp(filepath.Dir(output.Path), ".gtroff-gen-*")
+		output.dir, err = ops.mkdirTemp(filepath.Dir(output.Path), ".goroff-gen-*")
 		if err != nil {
 			return fmt.Errorf("stage %s: %w", output.Path, err)
 		}

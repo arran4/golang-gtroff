@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/viewer"
+	"github.com/arran4/golang-roff/viewer"
 )
 
 type closer struct {

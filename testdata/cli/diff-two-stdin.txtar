@@ -3,7 +3,7 @@ Documentation diff scenario: two-stdin.
 ["diff", "-", "-"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: stdin may be used for only one side
-Run 'gtroff help' for usage.
+goroff: stdin may be used for only one side
+Run 'goroff help' for usage.
 -- exit.txt --
 2

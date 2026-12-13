@@ -10,10 +10,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/fontset"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderimage"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/fontset"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderimage"
 	xdraw "golang.org/x/image/draw"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/opentype"
@@ -193,7 +193,7 @@ func (s *Session) Draw(dst *image.RGBA) error {
 		panel := image.Rect(12, ToolbarHeight+12, min(state.Viewport.X-12, 660), min(state.Viewport.Y-12, ToolbarHeight+260))
 		if !panel.Empty() {
 			fill(panel, bar)
-			lines := []string{"gtroff-view controls", "Wheel / arrows / H J K L: scroll; left drag: pan", "+ / - or Ctrl-wheel: zoom at pointer/center", "F: fit width (tracks resize); 0: reset zoom and pan", "N / P or [ / ]: next / previous rendered page", "PageDown / Space: scroll screen; PageUp: back", "Home / End: top / bottom; D: diagnostics", "? / F1: help; Q / Escape: close"}
+			lines := []string{"goroff-view controls", "Wheel / arrows / H J K L: scroll; left drag: pan", "+ / - or Ctrl-wheel: zoom at pointer/center", "F: fit width (tracks resize); 0: reset zoom and pan", "N / P or [ / ]: next / previous rendered page", "PageDown / Space: scroll screen; PageUp: back", "Home / End: top / bottom; D: diagnostics", "? / F1: help; Q / Escape: close"}
 			for i, line := range lines {
 				y := panel.Min.Y + 24 + i*25
 				if y < panel.Max.Y {

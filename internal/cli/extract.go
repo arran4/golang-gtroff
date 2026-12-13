@@ -9,16 +9,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/extract"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/extract"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
-const extractHelp = `Usage: gtroff extract [OPTIONS] SELECTOR [FILE]
+const extractHelp = `Usage: goroff extract [OPTIONS] SELECTOR [FILE]
 
 Export selected source fragments or source-linked structured documentation records.
-Example: gtroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' document.1
+Example: goroff extract --format csv --fields term,description,file,line 'section[name="ENVIRONMENT"] definition' document.1
 Uses the query selector IR; selection is separate from extraction/serialization.
 Term and description, heading context, original spans/IDs/digests and unsupported
 content remain distinct. Semantic grouping and text are local to each source.
@@ -55,9 +55,9 @@ contain partial output on resource/I/O errors; always check the exit status.
 Exit codes: 0 complete, 1 strict diagnostics, 2 usage/selector, 3 I/O/resource failure.
 `
 
-// Extract is a subcommand `gtroff extract` Export selected source fragments and structured documentation records
+// Extract is a subcommand `goroff extract` Export selected source fragments and structured documentation records
 //
-// Usage: gtroff extract [OPTIONS] SELECTOR [FILE]
+// Usage: goroff extract [OPTIONS] SELECTOR [FILE]
 //
 // Uses stateless query selectors; exports original spans or optional man records.
 // Definitions retain separate term/description, heading context and provenance.

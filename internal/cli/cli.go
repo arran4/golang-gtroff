@@ -14,12 +14,12 @@ import (
 	"strconv"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 const (
@@ -96,7 +96,7 @@ func getEnv(ops ...any) Environment {
 	return defaultEnv
 }
 
-const rootHelp = `Usage: gtroff COMMAND [OPTIONS] [FILE]
+const rootHelp = `Usage: goroff COMMAND [OPTIONS] [FILE]
 
 Commands:
   validate  Check roff syntax and report diagnostics
@@ -119,11 +119,11 @@ Commands:
   help      Show help for a command
 
 Use FILE '-' or omit FILE to read stdin. Output is written to stdout.
-Run 'gtroff help validate' or 'gtroff help ast' for options.
+Run 'goroff help validate' or 'goroff help ast' for options.
 Validation checks syntax only; it does not establish typesetting success.
 No macros are evaluated. sources resolves bounded local includes; no network access.
 `
-const validateHelp = `Usage: gtroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]
+const validateHelp = `Usage: goroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]
 
 Check syntax, preserving unknown and malformed input in diagnostics.
 FILE defaults to '-' (stdin). The default package is man and format is text.
@@ -137,7 +137,7 @@ Exit codes: 0 accepted syntax (possibly warnings), 1 invalid syntax,
 JSON schemaVersion 1 includes diagnostics; text diagnostics go to stderr.
 Output goes to stdout only; use shell redirection to save it.
 `
-const astHelp = `Usage: gtroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]
+const astHelp = `Usage: goroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]
 
 Inspect syntax with original source, stable document-local IDs and byte spans.
 FILE defaults to '-' (stdin). The default package is man and format is json.
@@ -192,7 +192,7 @@ func Run(args []string, e Environment) int {
 		if len(args) != 0 {
 			return usage(e, "version takes no arguments")
 		}
-		return writeString(e, fmt.Sprintf("gtroff %s (commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
+		return writeString(e, fmt.Sprintf("goroff %s (commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
 	case "convert":
 		return convertCommand(args, e)
 	case "serve":
@@ -276,7 +276,7 @@ func commandHelp(e Environment, command string) int {
 	case "commands":
 		return writeString(e, commandsHelp)
 	case "version":
-		return writeString(e, "Usage: gtroff version\nShow build version, commit and date.\n")
+		return writeString(e, "Usage: goroff version\nShow build version, commit and date.\n")
 	case "man":
 		return writeString(e, manHelp)
 	case "completion":
@@ -292,11 +292,11 @@ func writeString(e Environment, s string) int {
 	return ExitOK
 }
 func failure(e Environment, message string) int {
-	fmt.Fprintln(e.Err, "gtroff: "+message)
+	fmt.Fprintln(e.Err, "goroff: "+message)
 	return ExitIO
 }
 func usage(e Environment, message string) int {
-	if err := writeBytes(e.Err, []byte("gtroff: "+message+"\nRun 'gtroff help' for usage.\n")); err != nil {
+	if err := writeBytes(e.Err, []byte("goroff: "+message+"\nRun 'goroff help' for usage.\n")); err != nil {
 		return ExitIO
 	}
 	return ExitUsage
@@ -416,11 +416,11 @@ func runInspect(command string, o inspectOptions, files []string, e Environment)
 	return outputAST(e, source, o, tree, roots, diagnostics, status, code, parseErr)
 }
 
-// Root is a subcommand `gtroff` Linux groff and man page processing tool
+// Root is a subcommand `goroff` Linux groff and man page processing tool
 //
 // Extended Help:
 //
-// Usage: gtroff COMMAND [OPTIONS] [FILE]
+// Usage: goroff COMMAND [OPTIONS] [FILE]
 //
 // Commands:
 //
@@ -444,16 +444,16 @@ func runInspect(command string, o inspectOptions, files []string, e Environment)
 //	help      Show help for a command
 //
 // Use FILE '-' or omit FILE to read stdin. Output is written to stdout.
-// Run 'gtroff help validate' or 'gtroff help ast' for options.
+// Run 'goroff help validate' or 'goroff help ast' for options.
 // Validation checks syntax only; it does not establish typesetting success.
 // No macros are evaluated. sources resolves bounded local includes; no network access.
 func Root() error {
 	return nil
 }
 
-// Validate is a subcommand `gtroff validate` Check roff syntax and report diagnostics
+// Validate is a subcommand `goroff validate` Check roff syntax and report diagnostics
 //
-// Usage: gtroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]
+// Usage: goroff validate [--strict] [--package man|ms|roff] [--format text|json] [FILE]
 //
 // Check syntax, preserving unknown and malformed input in diagnostics.
 // FILE defaults to '-' (stdin). The default package is man and format is text.
@@ -481,9 +481,9 @@ func Validate(strict bool, pkg, format string, files ...string) error {
 	return nil
 }
 
-// Ast is a subcommand `gtroff ast` Inspect a source-aware syntax tree
+// Ast is a subcommand `goroff ast` Inspect a source-aware syntax tree
 //
-// Usage: gtroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]
+// Usage: goroff ast [--strict] [--package man|ms|roff] [--format json|text] [--select SELECTOR] [FILE]
 //
 // Inspect syntax with original source, stable document-local IDs and byte spans.
 // FILE defaults to '-' (stdin). The default package is man and format is json.

@@ -60,7 +60,7 @@ func TestAtomicOutputAndSourceProtection(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, entry := range files {
-		if len(entry.Name()) >= 8 && entry.Name()[:8] == ".gtroff-" {
+		if len(entry.Name()) >= 8 && entry.Name()[:8] == ".goroff-" {
 			t.Fatal("temporary file leaked")
 		}
 	}

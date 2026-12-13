@@ -27,7 +27,7 @@ var (
 )
 
 // Name identifies the original bundled query/extraction recipe.
-const Name = "gtroff-query-extract"
+const Name = "goroff-query-extract"
 
 // Version is the default content/contract version of the bundled recipes.
 const Version = "1.1.0"
@@ -188,7 +188,7 @@ func loadFS(fsys fs.FS, dir string, meta Metadata, license []byte) (*Bundle, err
 		Description:   meta.Description,
 		Format:        "portable-skill-v1",
 		Entrypoint:    meta.Entrypoint,
-		Repository:    "https://github.com/arran4/golang-gtroff",
+		Repository:    "https://github.com/arran4/golang-roff",
 		Contracts:     contracts,
 	}}
 	cleanDir := strings.TrimSuffix(dir, "/")

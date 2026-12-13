@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
 )
 
 const storedControls = ".TH HIDDEN 9\n.SH HIDDEN\n.ft B\n.UR https://stored.invalid\n.RS 8\n.nf\nstored text\n"

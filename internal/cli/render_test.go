@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/fontset"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/fontset"
 )
 
 func TestRenderCLIStreamsAndSelection(t *testing.T) {

@@ -12,7 +12,7 @@ Home directory.
 Search path.
 -- stdout.txt --
 -- stderr.txt --
-gtroff: selector byte 13: expected predicate value
-Run 'gtroff help' for usage.
+goroff: selector byte 13: expected predicate value
+Run 'goroff help' for usage.
 -- exit.txt --
 2

@@ -12,7 +12,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/arran4/golang-gtroff/manlib"
+	"github.com/arran4/golang-roff/manlib"
 )
 
 type closeCallback func() error

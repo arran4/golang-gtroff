@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/author"
-	"github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/author"
+	"github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/man"
 )
 
 func page(t *testing.T) *author.Page {

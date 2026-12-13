@@ -12,7 +12,7 @@ import (
 	"github.com/d5/tengo/v2/parser"
 )
 
-const checkpointName = "__gtroff_checkpoint"
+const checkpointName = "__goroff_checkpoint"
 
 // instrument inserts native Tengo calls before statements and in empty blocks.
 // This preserves the parsed grammar and original source positions, without
@@ -90,7 +90,7 @@ func (r *runtime) checkpoint(args ...tengo.Object) (tengo.Object, error) {
 	}
 	return tengo.UndefinedValue, nil
 }
-func reservedIdentifier(name string) bool { return strings.HasPrefix(name, "__gtroff_") }
+func reservedIdentifier(name string) bool { return strings.HasPrefix(name, "__goroff_") }
 
 // cooperativeContext also observes a deadline clock while Go/js timers cannot
 // run, and periodically yields runnable Go tasks during bounded host walks.

@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/gen"
+	"github.com/arran4/golang-roff/gen"
 )
 
 var (

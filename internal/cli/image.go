@@ -4,20 +4,20 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/cmd"
+	"github.com/arran4/golang-roff/cmd"
 )
 
-const imageHelp = `Usage: gtroff image COMMAND [OPTIONS] [FILE]
+const imageHelp = `Usage: goroff image COMMAND [OPTIONS] [FILE]
 
 Export a man page to paginated PNG or JPEG images with bundled Go fonts.
 
 Commands:
   generate  Export a man page to paginated PNG or JPEG images
 
-Run 'gtroff help image generate' for options.
+Run 'goroff help image generate' for options.
 `
 
-const imageGenerateHelp = `Usage: gtroff image generate [--format png|jpg] [OPTIONS] [FILE]
+const imageGenerateHelp = `Usage: goroff image generate [--format png|jpg] [OPTIONS] [FILE]
 
 Export common Linux man syntax to paginated PNG or JPEG with bundled Go fonts.
 FILE defaults to '-' (stdin). No includes or external resources are loaded.
@@ -27,7 +27,7 @@ FILE defaults to '-' (stdin). No includes or external resources are loaded.
   --theme light|dark      Default: light
   --title TEXT            Override the document title
   --section HEADING       Select all matching sections/subsections
-  --node ID               Select an AST source ID shown by gtroff ast
+  --node ID               Select an AST source ID shown by goroff ast
   --strict               Reject any semantic/render diagnostic before writing
   --width PIXELS          128..8192, default 1000
   --margin PIXELS         Nonnegative, default 48 (0 supported)
@@ -51,23 +51,23 @@ Diagnostics go to stderr. Exit codes: 0 success/warnings, 1 syntax/strict failur
 2 usage/selection, 3 input/output/resource failure.
 `
 
-// Image is a subcommand `gtroff image` Export man pages to paginated raster images
+// Image is a subcommand `goroff image` Export man pages to paginated raster images
 //
-// Usage: gtroff image COMMAND [OPTIONS] [FILE]
+// Usage: goroff image COMMAND [OPTIONS] [FILE]
 //
 // Export a man page to paginated PNG or JPEG images with bundled Go fonts.
 //
 // Commands:
 //   generate  Export a man page to paginated PNG or JPEG images
 //
-// Run 'gtroff help image generate' for options.
+// Run 'goroff help image generate' for options.
 func Image() error {
 	return cmd.ErrPrintHelp
 }
 
-// ImageGenerate is a subcommand `gtroff image generate` Export a man page to PNG or JPEG images
+// ImageGenerate is a subcommand `goroff image generate` Export a man page to PNG or JPEG images
 //
-// Usage: gtroff image generate [--format png|jpg] [OPTIONS] [FILE]
+// Usage: goroff image generate [--format png|jpg] [OPTIONS] [FILE]
 //
 // Export common Linux man syntax to paginated PNG or JPEG with bundled Go fonts.
 // FILE defaults to '-' (stdin). No includes or external resources are loaded.
@@ -77,7 +77,7 @@ func Image() error {
 //   --theme light|dark      Default: light
 //   --title TEXT            Override the document title
 //   --section HEADING       Select all matching sections/subsections
-//   --node ID               Select an AST source ID shown by gtroff ast
+//   --node ID               Select an AST source ID shown by goroff ast
 //   --strict               Reject any semantic/render diagnostic before writing
 //   --width PIXELS          128..8192, default 1000
 //   --margin PIXELS         Nonnegative, default 48 (0 supported)
@@ -107,7 +107,7 @@ func Image() error {
 //	theme: --theme (default: "light") Default: light
 //	title: --title (default: "") Override the document title
 //	section: --section (default: "") Select all matching sections/subsections
-//	node: --node (default: "") Select an AST source ID shown by gtroff ast
+//	node: --node (default: "") Select an AST source ID shown by goroff ast
 //	strict: --strict (default: false) Reject any semantic/render diagnostic before writing
 //	width: --width (default: 1000) 128..8192, default 1000
 //	margin: --margin (default: 48) Nonnegative, default 48

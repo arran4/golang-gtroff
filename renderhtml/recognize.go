@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/fontset"
+	"github.com/arran4/golang-roff/fontset"
 )
 
 var generatedCSSValues = regexp.MustCompile(`(?s)^\.gtroff-document\{margin:0;background:(#[0-9a-fA-F]{6});color:(#[0-9a-fA-F]{6})\}\n\.man-page\{box-sizing:border-box;max-width:([0-9]+)px;margin:0 auto;padding:2rem;font-family:GTroffText,serif;font-size:([0-9.]+)px;line-height:([0-9.]+);background:#[0-9a-fA-F]{6};color:#[0-9a-fA-F]{6};overflow-wrap:anywhere\}\n\.man-page a\{color:(#[0-9a-fA-F]{6})\}.*?\.man-page pre\{white-space:pre-wrap;overflow:auto;padding:1em;background:(#[0-9a-fA-F]{6});`)

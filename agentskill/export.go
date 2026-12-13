@@ -77,7 +77,7 @@ func exportBundle(ctx context.Context, bundle *Bundle, parent string, rename fun
 	if err := os.MkdirAll(root, 0755); err != nil {
 		return nil, err
 	}
-	stage, err := os.MkdirTemp(root, ".gtroff-skill-*")
+	stage, err := os.MkdirTemp(root, ".goroff-skill-*")
 	if err != nil {
 		return nil, err
 	}

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/query"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/query"
 )
 
 func TestQueryCLI(t *testing.T) {

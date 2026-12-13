@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/convert"
+	"github.com/arran4/golang-roff/convert"
 )
 
 func ExampleHTMLToMan() {

@@ -10,13 +10,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/source"
 )
 
-const sourcesHelp = `Usage: gtroff sources [OPTIONS] [FILE]
+const sourcesHelp = `Usage: goroff sources [OPTIONS] [FILE]
 
 Inspect a non-executing source graph and original-file provenance.
 Named files resolve literal local .so/.mso paths by default, relative to each
@@ -128,9 +128,9 @@ func loadSources(file string, o sourceOptions, e Environment) (*source.Set, erro
 	return set, errors.Join(err, r.Close())
 }
 
-// Sources is a subcommand `gtroff sources` Inspect bounded local includes and source provenance
+// Sources is a subcommand `goroff sources` Inspect bounded local includes and source provenance
 //
-// Usage: gtroff sources [OPTIONS] [FILE]
+// Usage: goroff sources [OPTIONS] [FILE]
 //
 // Named files resolve literal local .so/.mso paths relative to the referring file,
 // confined to --root (default: the input file's directory). Stdin needs an explicit

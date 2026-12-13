@@ -2,9 +2,9 @@ skills-help: portable skills discovery/export policy.
 -- args.json --
 ["help", "skills"]
 -- stdout.txt --
-Usage: gtroff skills COMMAND [OPTIONS]
+Usage: goroff skills COMMAND [OPTIONS]
 
-Discover portable, versioned instructions for supported gtroff workflows.
+Discover portable, versioned instructions for supported goroff workflows.
   list    List bundled skills and content manifest identities
   show    Read a bundled SKILL.md or manifest
   export  Export to an explicit local directory, refusing existing destinations
@@ -14,7 +14,7 @@ No network downloads, agent-home/config discovery, registration or shell executi
 Export is also the explicit local installation mechanism: choose the parent
 directory yourself. Existing files/skills, including identical exports, are never
 replaced. There is no implicit installation or replacement flag.
-Run 'gtroff help skills list', 'gtroff help skills show' or 'gtroff help skills export'.
+Run 'goroff help skills list', 'goroff help skills show' or 'goroff help skills export'.
 -- stderr.txt --
 -- exit.txt --
 0

@@ -2,7 +2,7 @@ package script_test
 
 import (
 	"context"
-	"github.com/arran4/golang-gtroff/script"
+	"github.com/arran4/golang-roff/script"
 	"testing"
 )
 

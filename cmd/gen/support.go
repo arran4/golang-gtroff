@@ -6,7 +6,7 @@ import (
 	"go/token"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/gen"
+	"github.com/arran4/golang-roff/gen"
 )
 
 // Support states describe syntax routes, independently of the catalogue's

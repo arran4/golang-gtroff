@@ -12,11 +12,11 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	conversion "github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	groff "github.com/arran4/golang-roff"
+	conversion "github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderhtml"
 	"golang.org/x/tools/txtar"
 )
 

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/source"
 )
 
 //go:embed examples/tutorial-update.tengo examples/environment.1

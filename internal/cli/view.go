@@ -12,10 +12,10 @@ import (
 	"runtime"
 	"strconv"
 
-	"github.com/arran4/golang-gtroff/cmd"
+	"github.com/arran4/golang-roff/cmd"
 )
 
-const viewHelp = `Usage: gtroff view [OPTIONS] FILE
+const viewHelp = `Usage: goroff view [OPTIONS] FILE
 
 Open a man source file in the optional Shiny viewer. FILE '-' reads stdin.
 No includes, network resources or system man command are loaded.
@@ -40,9 +40,9 @@ No includes, network resources or system man command are loaded.
 Exit codes: 0 normal close/help, 1 strict conversion, 2 usage, 3 IO/backend/resource.
 `
 
-// View is a subcommand `gtroff view` Open a man source file in the optional Shiny viewer
+// View is a subcommand `goroff view` Open a man source file in the optional Shiny viewer
 //
-// Usage: gtroff view [OPTIONS] FILE
+// Usage: goroff view [OPTIONS] FILE
 //
 // Open a man source file in the optional Shiny viewer. FILE '-' reads stdin.
 // No includes, network resources or system man command are loaded.
@@ -95,7 +95,7 @@ func View(title, section string, width, pageHeight, margin int, fontSize, dpi fl
 
 func runView(title, section string, width, pageHeight, margin int, fontSize, dpi float64, theme string, strict bool, fontRegular, fontBold, fontItalic, fontMono string, windowWidth, windowHeight int, version bool, files []string, e Environment) int {
 	if version {
-		return writeString(e, fmt.Sprintf("gtroff view (backend: gtroff-view %s, commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
+		return writeString(e, fmt.Sprintf("goroff view (backend: goroff-view %s, commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
 	}
 	if len(files) == 0 {
 		return usage(e, "view requires a file argument")
@@ -175,14 +175,14 @@ func runView(title, section string, width, pageHeight, margin int, fontSize, dpi
 }
 
 func findViewerBinary() (string, error) {
-	if custom := os.Getenv("GTROFF_VIEW_BIN"); custom != "" {
+	if custom := os.Getenv("GOROFF_VIEW_BIN"); custom != "" {
 		if _, err := os.Stat(custom); err == nil {
 			return custom, nil
 		}
 	}
 	if exe, err := os.Executable(); err == nil {
 		dir := filepath.Dir(exe)
-		candidate := filepath.Join(dir, "gtroff-view")
+		candidate := filepath.Join(dir, "goroff-view")
 		if runtime.GOOS == "windows" {
 			candidate += ".exe"
 		}
@@ -190,10 +190,10 @@ func findViewerBinary() (string, error) {
 			return candidate, nil
 		}
 	}
-	if path, err := exec.LookPath("gtroff-view"); err == nil {
+	if path, err := exec.LookPath("goroff-view"); err == nil {
 		return path, nil
 	}
-	return "", errors.New("gtroff-view is unavailable; install or build the optional desktop viewer (cd desktop && go build ./cmd/gtroff-view)")
+	return "", errors.New("goroff-view is unavailable; install or build the optional desktop viewer (cd desktop && go build ./cmd/goroff-view)")
 }
 
 func viewCommand(args []string, e Environment) int {
@@ -204,7 +204,7 @@ func viewCommand(args []string, e Environment) int {
 		return writeString(e, viewHelp)
 	}
 	if len(args) == 1 && (args[0] == "--version") {
-		return writeString(e, fmt.Sprintf("gtroff view (backend: gtroff-view %s, commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
+		return writeString(e, fmt.Sprintf("goroff view (backend: goroff-view %s, commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
 	}
 	var title, section string
 	var width, pageHeight, margin int
@@ -241,7 +241,7 @@ func viewCommand(args []string, e Environment) int {
 		return usage(e, err.Error())
 	}
 	if version {
-		return writeString(e, fmt.Sprintf("gtroff view (backend: gtroff-view %s, commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
+		return writeString(e, fmt.Sprintf("goroff view (backend: goroff-view %s, commit %s, built %s)\n", e.Build.Version, e.Build.Commit, e.Build.Date))
 	}
 	if flags.NArg() == 0 {
 		return usage(e, "view requires a file argument")

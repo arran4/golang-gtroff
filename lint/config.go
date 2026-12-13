@@ -7,8 +7,8 @@ import (
 	"io"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/internal/sourceio"
 )
 
 // ParsePolicy reads an explicit schema-version-1 JSON policy, limited to 64 KiB.

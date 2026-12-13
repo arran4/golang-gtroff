@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/man"
+	"github.com/arran4/golang-roff/man"
 )
 
 // Semantics is the cross-format comparison view. It omits source identities and

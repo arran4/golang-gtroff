@@ -1,15 +1,15 @@
 skills-show-manifest: portable skills discovery/export policy.
 -- args.json --
-["skills", "show", "--format", "json", "gtroff-query-extract"]
+["skills", "show", "--format", "json", "goroff-query-extract"]
 -- stdout.txt --
 {
   "schemaVersion": 1,
-  "name": "gtroff-query-extract",
-  "version": "1.1.0",
+  "name": "goroff-query-extract",
+  "version": "1.2.0",
   "description": "Locate and cite roff/man documentation fragments with structural queries and source-linked extraction records.",
   "format": "portable-skill-v1",
   "entrypoint": "SKILL.md",
-  "repository": "https://github.com/arran4/golang-gtroff",
+  "repository": "https://github.com/arran4/golang-roff",
   "contracts": {
     "inventorySchema": 1,
     "querySchema": 1,
@@ -31,12 +31,12 @@ skills-show-manifest: portable skills discovery/export policy.
     {
       "path": "SKILL.md",
       "bytes": 2451,
-      "sha256": "0a71a1d6424a985c62e7735b0ed4755f7ba79351ca561be32fc18ba3f1648811"
+      "sha256": "440393389af4a11e1e0ceb74bd6858a5b5635e1b565afa277c734a6fadc0296f"
     },
     {
       "path": "references/query-extract.md",
       "bytes": 6366,
-      "sha256": "acd0221451284a98576c1a19517a0c922c6c72b94f57077c03456240b4cdf1bb"
+      "sha256": "24cfb556a24eb9ef1c10353d1b4a02046dce43a799f0e026e410bbde1a0464f3"
     }
   ]
 }

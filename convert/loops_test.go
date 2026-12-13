@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	conversion "github.com/arran4/golang-gtroff/convert"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	conversion "github.com/arran4/golang-roff/convert"
+	"github.com/arran4/golang-roff/renderhtml"
 )
 
 func TestLoops(t *testing.T) {

@@ -1,6 +1,6 @@
-baseURL = "https://arran4.github.io/golang-gtroff/"
+baseURL = "https://arran4.github.io/golang-roff/"
 languageCode = "en-us"
-title = "gtroff"
+title = "goroff"
 theme = "book"
 disableKinds = ["taxonomy", "term"]
 

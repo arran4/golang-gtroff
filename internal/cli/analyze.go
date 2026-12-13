@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/arran4/golang-gtroff/analyze"
-	"github.com/arran4/golang-gtroff/cmd"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/analyze"
+	"github.com/arran4/golang-roff/cmd"
+	"github.com/arran4/golang-roff/internal/sourceio"
+	"github.com/arran4/golang-roff/source"
 )
 
-const analyzeHelp = `Usage: gtroff analyze [OPTIONS] [FILE]
+const analyzeHelp = `Usage: goroff analyze [OPTIONS] [FILE]
 
 Classify roff syntax, profile evidence, feature usage and processing requirements.
 Recognition, typed parsing, optional man interpretation, include resolution and
@@ -44,9 +44,9 @@ Exit codes: 0 enumeration complete, 1 strict input diagnostics, 2 usage/rule err
 3 input/output/resource/cancellation failure, with partial reports when available.
 `
 
-// Analyze is a subcommand `gtroff analyze` Classify syntax, profiles and processing requirements without execution
+// Analyze is a subcommand `goroff analyze` Classify syntax, profiles and processing requirements without execution
 //
-// Usage: gtroff analyze [OPTIONS] [FILE]
+// Usage: goroff analyze [OPTIONS] [FILE]
 //
 // Inventory source features and explain syntax/semantic/include capability facts.
 // Named files resolve bounded local includes; stdin needs explicit --root.

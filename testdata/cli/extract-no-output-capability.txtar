@@ -12,6 +12,6 @@ Home directory.
 Search path.
 -- stdout.txt --
 -- stderr.txt --
-gtroff: protected atomic output capability unavailable
+goroff: protected atomic output capability unavailable
 -- exit.txt --
 3

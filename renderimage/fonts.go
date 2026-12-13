@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/arran4/golang-gtroff/fontset"
-	"github.com/arran4/golang-gtroff/man"
+	"github.com/arran4/golang-roff/fontset"
+	"github.com/arran4/golang-roff/man"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/gofont/gobolditalic"
 	"golang.org/x/image/font/gofont/gomonobold"

@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/internal/textdiff"
-	"github.com/arran4/golang-gtroff/man"
+	"github.com/arran4/golang-roff/internal/textdiff"
+	"github.com/arran4/golang-roff/man"
 )
 
 func (r *Report) writeHumanText(ctx context.Context, out io.Writer, maxBytes int) error {

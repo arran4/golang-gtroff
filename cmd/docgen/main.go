@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/internal/cli"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/cli"
 )
 
 func main() {
@@ -31,11 +31,11 @@ func run(args []string) error {
 		path string
 		args []string
 	}
-	jobs := []job{{"docs/generated/man/gtroff.1", []string{"man"}}}
+	jobs := []job{{"docs/generated/man/goroff.1", []string{"man"}}}
 	for _, c := range cli.DocumentationCommands() {
-		jobs = append(jobs, job{"docs/generated/man/gtroff-" + c + ".1", []string{"man", c}})
+		jobs = append(jobs, job{"docs/generated/man/goroff-" + c + ".1", []string{"man", c}})
 	}
-	for _, s := range []struct{ shell, name string }{{"bash", "gtroff.bash"}, {"zsh", "_gtroff"}, {"fish", "gtroff.fish"}, {"powershell", "gtroff.ps1"}} {
+	for _, s := range []struct{ shell, name string }{{"bash", "goroff.bash"}, {"zsh", "_goroff"}, {"fish", "goroff.fish"}, {"powershell", "goroff.ps1"}} {
 		jobs = append(jobs, job{"docs/generated/completions/" + s.name, []string{"completion", s.shell}})
 	}
 	var outputs []atomicfile.File

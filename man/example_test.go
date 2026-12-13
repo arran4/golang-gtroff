@@ -2,8 +2,8 @@ package man_test
 
 import (
 	"fmt"
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
 	"strings"
 )
 

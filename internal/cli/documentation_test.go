@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
 )
 
 func TestGeneratedManPages(t *testing.T) {
@@ -33,7 +33,7 @@ func TestGeneratedManPages(t *testing.T) {
 				t.Fatal(err)
 			}
 			text := doc.Text(1, man.TextOptions{})
-			if !strings.Contains(text, "Usage: gtroff") || !strings.Contains(text, "SEE ALSO") {
+			if !strings.Contains(text, "Usage: goroff") || !strings.Contains(text, "SEE ALSO") {
 				t.Fatalf("man page omitted help: %s", text)
 			}
 		})
@@ -55,16 +55,16 @@ func TestCompletionShells(t *testing.T) {
 				t.Fatal(code)
 			}
 			dir := t.TempDir()
-			file := filepath.Join(dir, "_gtroff")
+			file := filepath.Join(dir, "_goroff")
 			if shell == "powershell" {
-				file = filepath.Join(dir, "gtroff.ps1")
-				// Native completion requires an application resolvable as gtroff.
+				file = filepath.Join(dir, "goroff.ps1")
+				// Native completion requires an application resolvable as goroff.
 				// It is never executed; use this test's existing executable.
 				exe, err := os.Executable()
 				if err != nil {
 					t.Fatal(err)
 				}
-				name := "gtroff"
+				name := "goroff"
 				if runtime.GOOS == "windows" {
 					name += ".exe"
 				}
@@ -82,16 +82,16 @@ func TestCompletionShells(t *testing.T) {
 			var args []string
 			switch shell {
 			case "bash":
-				args = []string{"-c", `source "$GTROFF_COMPLETION_FILE"; COMP_WORDS=(gtroff re); COMP_CWORD=1; _gtroff; printf '%s\n' "${COMPREPLY[@]}"; COMP_WORDS=(gtroff render --for); COMP_CWORD=2; _gtroff; printf '%s\n' "${COMPREPLY[@]}"`}
+				args = []string{"-c", `source "$GOROFF_COMPLETION_FILE"; COMP_WORDS=(goroff re); COMP_CWORD=1; _goroff; printf '%s\n' "${COMPREPLY[@]}"; COMP_WORDS=(goroff render --for); COMP_CWORD=2; _goroff; printf '%s\n' "${COMPREPLY[@]}"`}
 			case "zsh":
-				args = []string{"-c", `compadd() { print -r -- "$@"; }; _files() { print FILES; }; fpath=("$GTROFF_COMPLETION_DIR" $fpath); autoload -U _gtroff; CURRENT=2; words=(gtroff re); PREFIX=re; _gtroff; CURRENT=3; words=(gtroff render --for); PREFIX=--for; _gtroff`}
+				args = []string{"-c", `compadd() { print -r -- "$@"; }; _files() { print FILES; }; fpath=("$GOROFF_COMPLETION_DIR" $fpath); autoload -U _goroff; CURRENT=2; words=(goroff re); PREFIX=re; _goroff; CURRENT=3; words=(goroff render --for); PREFIX=--for; _goroff`}
 			case "fish":
-				args = []string{"-c", `source "$GTROFF_COMPLETION_FILE"; complete -C 'gtroff re'; complete -C 'gtroff render --for'`}
+				args = []string{"-c", `source "$GOROFF_COMPLETION_FILE"; complete -C 'goroff re'; complete -C 'goroff render --for'`}
 			case "powershell":
-				args = []string{"-NoProfile", "-NonInteractive", "-Command", `$tokens=$null; $errors=$null; [System.Management.Automation.Language.Parser]::ParseFile($env:GTROFF_COMPLETION_FILE,[ref]$tokens,[ref]$errors) > $null; if ($errors.Count) { throw $errors }; . $env:GTROFF_COMPLETION_FILE; (TabExpansion2 'gtroff re' 9).CompletionMatches.CompletionText; (TabExpansion2 'gtroff render --for' 19).CompletionMatches.CompletionText`}
+				args = []string{"-NoProfile", "-NonInteractive", "-Command", `$tokens=$null; $errors=$null; [System.Management.Automation.Language.Parser]::ParseFile($env:GOROFF_COMPLETION_FILE,[ref]$tokens,[ref]$errors) > $null; if ($errors.Count) { throw $errors }; . $env:GOROFF_COMPLETION_FILE; (TabExpansion2 'goroff re' 9).CompletionMatches.CompletionText; (TabExpansion2 'goroff render --for' 19).CompletionMatches.CompletionText`}
 			}
 			cmd := exec.Command(path, args...)
-			cmd.Env = append(os.Environ(), "GTROFF_COMPLETION_FILE="+file, "GTROFF_COMPLETION_DIR="+dir)
+			cmd.Env = append(os.Environ(), "GOROFF_COMPLETION_FILE="+file, "GOROFF_COMPLETION_DIR="+dir)
 			cmd.Env = append(cmd.Env, "PATH="+dir+string(os.PathListSeparator)+os.Getenv("PATH"))
 			result, err := cmd.CombinedOutput()
 			if err != nil || !strings.Contains(string(result), "render") || !strings.Contains(string(result), "--format") {

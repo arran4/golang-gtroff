@@ -10,7 +10,7 @@ import (
 	"os"
 	"text/template"
 
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
+	"github.com/arran4/golang-roff/internal/atomicfile"
 )
 
 type outputPaths struct{ macros, lines, catalogue, support string }

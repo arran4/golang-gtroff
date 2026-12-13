@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/source"
 )
 
 func sampleDoc(t *testing.T, body string) *source.Set {

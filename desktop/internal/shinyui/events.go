@@ -1,7 +1,7 @@
 package shinyui
 
 import (
-	"github.com/arran4/golang-gtroff/viewer"
+	"github.com/arran4/golang-roff/viewer"
 	"golang.org/x/mobile/event/key"
 	"golang.org/x/mobile/event/mouse"
 )

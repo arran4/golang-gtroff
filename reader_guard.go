@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/arran4/golang-gtroff/internal/sourceio"
+	"github.com/arran4/golang-roff/internal/sourceio"
 )
 
 // ErrInvalidReadCount identifies a reader violating 0 <= n <= len(p).

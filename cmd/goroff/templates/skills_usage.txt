@@ -1,0 +1,6 @@
+
+Usage: goroff skills COMMAND [OPTIONS]
+
+Static, versioned instruction files covering supported goroff workflows.
+Commands: list, show, export. Export requires an explicit local parent directory;
+no guessed agent paths, remote downloads, registration, execution or replacement.

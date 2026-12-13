@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/renderhtml"
 )
 
 func ExampleHandler() {

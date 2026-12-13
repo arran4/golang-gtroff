@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 )
 
 func ExampleWorking_Plan() {

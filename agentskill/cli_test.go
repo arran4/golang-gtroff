@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/agentskill"
-	"github.com/arran4/golang-gtroff/internal/cli"
+	"github.com/arran4/golang-roff/agentskill"
+	"github.com/arran4/golang-roff/internal/cli"
 )
 
 func TestSkillsCLI(t *testing.T) {
@@ -72,7 +72,7 @@ func TestSkillsCLI(t *testing.T) {
 	}
 	run([]string{"skills", "export", agentskill.Name}, 2)
 	for _, leaf := range []string{"list", "show", "export"} {
-		if !strings.Contains(string(run([]string{"skills", leaf, "--help"}, 0)), "gtroff skills "+leaf) {
+		if !strings.Contains(string(run([]string{"skills", leaf, "--help"}, 0)), "goroff skills "+leaf) {
 			t.Fatal(leaf)
 		}
 	}

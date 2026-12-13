@@ -149,7 +149,7 @@ func testGeneratedRollbackFailure(t *testing.T, dir string) {
 	if !errors.Is(err, commitErr) || !errors.Is(err, restoreErr) {
 		t.Fatalf("failure identity lost: %v", err)
 	}
-	staging, errGlob := filepath.Glob(filepath.Join(canonicalDir, ".gtroff-gen-*"))
+	staging, errGlob := filepath.Glob(filepath.Join(canonicalDir, ".goroff-gen-*"))
 	if errGlob != nil || len(staging) != 1 || !strings.Contains(err.Error(), staging[0]) {
 		t.Fatalf("recovery location not retained/reported: %v %v %v", staging, errGlob, err)
 	}
@@ -280,7 +280,7 @@ func assertGeneratedBytes(t *testing.T, path, want string) {
 
 func assertNoGenerationStaging(t *testing.T, dir string) {
 	t.Helper()
-	paths, err := filepath.Glob(filepath.Join(dir, ".gtroff-gen-*"))
+	paths, err := filepath.Glob(filepath.Join(dir, ".goroff-gen-*"))
 	if err != nil || len(paths) != 0 {
 		t.Fatalf("staging leaked: %v %v", paths, err)
 	}

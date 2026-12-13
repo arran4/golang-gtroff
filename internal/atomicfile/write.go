@@ -59,7 +59,7 @@ func WriteSources(destination string, sources []string, data []byte) error {
 	} else if !os.IsNotExist(err) {
 		return err
 	}
-	file, err := os.CreateTemp(filepath.Dir(destAbs), ".gtroff-*")
+	file, err := os.CreateTemp(filepath.Dir(destAbs), ".goroff-*")
 	if err != nil {
 		return err
 	}

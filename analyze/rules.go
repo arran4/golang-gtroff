@@ -8,8 +8,8 @@ import (
 	"io"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/internal/sourceio"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/internal/sourceio"
 )
 
 var ErrRules = errors.New("invalid analysis rules")

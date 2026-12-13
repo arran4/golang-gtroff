@@ -9,11 +9,11 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/agentskill"
+	"github.com/arran4/golang-roff/agentskill"
 )
 
 func TestBuildSpecificSkillDiscoveryAndExport(t *testing.T) {
-	bundle, err := agentskill.LoadFS(fstest.MapFS{"optional/SKILL.md": {Data: []byte("optional instructions\n")}}, "optional", agentskill.Metadata{Name: "gtroff-optional", Version: "1.0.0"})
+	bundle, err := agentskill.LoadFS(fstest.MapFS{"optional/SKILL.md": {Data: []byte("optional instructions\n")}}, "optional", agentskill.Metadata{Name: "goroff-optional", Version: "1.0.0"})
 	if err != nil {
 		t.Fatal(err)
 	}

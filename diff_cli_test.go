@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/docdiff"
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/docdiff"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/source"
 )
 
 func TestDiffCLI(t *testing.T) {

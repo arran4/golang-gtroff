@@ -1,30 +1,30 @@
 # Portable agent recipes
 
-`gtroff skills` exposes static, versioned instructions for supported `gtroff`
+`goroff skills` exposes static, versioned instructions for supported `goroff`
 workflows. These bundles are documentation and operational guidance, not runtime
 plugins; installed commands and capabilities remain discoverable through
-generated help and `gtroff commands --format json`.
+generated help and `goroff commands --format json`.
 
 ## Bundled core skills
 
 | Skill | Focus |
 | --- | --- |
-| `gtroff-author-convert` | Create canonical man pages, convert HTML/roff, and render HTML or PNG/JPEG |
-| `gtroff-diff` | Semantic comparison, compact summaries, and unified source diffs |
-| `gtroff-edit` | Source-preserving edits, dry-run previews, and guarded explicit writes |
-| `gtroff-inspect-lint` | Syntax validation, ASTs, include graphs, feature analysis, and policy linting |
-| `gtroff-query-extract` | Structural selectors, source-linked extraction records, and provenance |
-| `gtroff-serve-browse` | Read-only local HTTP serving/search and optional `gtroff-view` launching |
-| `gtroff-workflows` | Workflow selection, capability detection, and chained verification pipelines |
+| `goroff-author-convert` | Create canonical man pages, convert HTML/roff, and render HTML or PNG/JPEG |
+| `goroff-diff` | Semantic comparison, compact summaries, and unified source diffs |
+| `goroff-edit` | Source-preserving edits, dry-run previews, and guarded explicit writes |
+| `goroff-inspect-lint` | Syntax validation, ASTs, include graphs, feature analysis, and policy linting |
+| `goroff-query-extract` | Structural selectors, source-linked extraction records, and provenance |
+| `goroff-serve-browse` | Read-only local HTTP serving/search and optional `goroff-view` launching |
+| `goroff-workflows` | Workflow selection, capability detection, and chained verification pipelines |
 
 Build-dependent capabilities (such as Tengo scripting, excluded by `-tags noscripting`)
 are only advertised by builds that actually include those backends.
 
 ```sh
-gtroff skills list --format json
-gtroff skills show gtroff-query-extract
-gtroff skills show --format json gtroff-query-extract
-gtroff help skills export
+goroff skills list --format json
+goroff skills show goroff-query-extract
+goroff skills show --format json goroff-query-extract
+goroff help skills export
 ```
 
 `list` reports `schemaVersion: 1`, name, version, description, and manifest SHA-256.
@@ -37,7 +37,7 @@ files; no vendor-specific UI files or invocation protocol are required.
 Choose a parent directory yourself:
 
 ```sh
-gtroff skills export --dir ./chosen-skills --format json gtroff-query-extract
+goroff skills export --dir ./chosen-skills --format json goroff-query-extract
 ```
 
 This creates `./chosen-skills/<NAME>/` containing `SKILL.md`, `references/*.md`,
@@ -92,7 +92,7 @@ if err := bundle.WriteFile(ctx, output, "SKILL.md"); err != nil {
 receipt, err := agentskill.Export(ctx, agentskill.Name, chosenParent)
 ```
 
-Import `github.com/arran4/golang-gtroff/agentskill`. `List`, `Lookup`, `LoadFS`, `LoadProjectFS`,
+Import `github.com/arran4/golang-roff/agentskill`. `List`, `Lookup`, `LoadFS`, `LoadProjectFS`,
 `Manifest`, `Files`, and `ReadFile` expose immutable snapshots through copied
 slices/bytes. `WriteFile` only uses the supplied writer; an I/O failure can
 retain a prefix. `Export` and `ExportBundle` are the sole filesystem operations.

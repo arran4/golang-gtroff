@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/scriptapi"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 func TestREPLCoreValidationBeforeInput(t *testing.T) {

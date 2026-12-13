@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/internal/cli"
-	"github.com/arran4/golang-gtroff/lint"
+	"github.com/arran4/golang-roff/internal/cli"
+	"github.com/arran4/golang-roff/lint"
 )
 
 func TestLintCLI(t *testing.T) {

@@ -4,7 +4,7 @@ test: image generate reports invalid format
 -- stdin.1 --
 -- stdout.txt --
 -- stderr.txt --
-gtroff: image format must be png or jpg
-Run 'gtroff help' for usage.
+goroff: image format must be png or jpg
+Run 'goroff help' for usage.
 -- exit.txt --
 2

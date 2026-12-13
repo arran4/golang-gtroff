@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/query"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/query"
+	"github.com/arran4/golang-roff/source"
 	"github.com/d5/tengo/v2"
 )
 

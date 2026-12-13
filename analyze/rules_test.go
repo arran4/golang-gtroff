@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/analyze"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/analyze"
 )
 
 func TestDeclarativeRegistryAndIsolation(t *testing.T) {

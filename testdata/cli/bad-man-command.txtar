@@ -3,7 +3,7 @@ Generated documentation/completion command contract: bad-man-command
 ["man", "unknown"]
 -- stdout.txt --
 -- stderr.txt --
-gtroff: unknown command "unknown"
-Run 'gtroff help' for usage.
+goroff: unknown command "unknown"
+Run 'goroff help' for usage.
 -- exit.txt --
 2

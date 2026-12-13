@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"io"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/renderhtml"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/renderhtml"
 )
 
 var ErrLimit = errors.New("conversion resource limit exceeded")

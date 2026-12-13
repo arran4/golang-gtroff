@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/docdiff"
+	"github.com/arran4/golang-roff/docdiff"
 )
 
 func TestSerializationAndPartialOrdinals(t *testing.T) {

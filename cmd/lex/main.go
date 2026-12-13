@@ -7,7 +7,7 @@ import (
 	"io"
 	"os"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 var (

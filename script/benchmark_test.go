@@ -2,11 +2,11 @@ package script_test
 
 import (
 	"context"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/source"
 	"strings"
 	"testing"
 
-	"github.com/arran4/golang-gtroff/script"
+	"github.com/arran4/golang-roff/script"
 )
 
 func BenchmarkScriptEnvironment(b *testing.B) {

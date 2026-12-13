@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/script"
-	"github.com/arran4/golang-gtroff/source"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/script"
+	"github.com/arran4/golang-roff/source"
 	"github.com/d5/tengo/v2"
 )
 
@@ -133,7 +133,7 @@ func TestNativeCheckpointsControlFlowAndIsolation(t *testing.T) {
 		{`x:=0;for i:=0;i<5;i++{if i==2{continue};x+=i};doc.emit(string(x))`, "8"},
 		{`x:=0;for {x++;if x==3{break}};doc.emit(string(x))`, "3"},
 		{`f:=func(n){if n==0{return 1};return n*f(n-1)};doc.emit(string(f(5)))`, "120"},
-		{`m:={"__gtroff_checkpoint":1};doc.emit_json(m)`, "{\"__gtroff_checkpoint\":1}\n"},
+		{`m:={"__goroff_checkpoint":1};doc.emit_json(m)`, "{\"__goroff_checkpoint\":1}\n"},
 	} {
 		result, e := script.Run(context.Background(), script.Request{Name: "flow.tengo", Code: []byte(tc.code)}, script.Options{})
 		if e != nil || string(result.Output) != tc.want || result.Stats.Steps < 1 {
@@ -146,7 +146,7 @@ func TestNativeCheckpointsControlFlowAndIsolation(t *testing.T) {
 			t.Fatal(code, result, e)
 		}
 	}
-	for _, code := range []string{`__gtroff_checkpoint=func(){}`, `f:=func(__gtroff_fake){return 1}`} {
+	for _, code := range []string{`__goroff_checkpoint=func(){}`, `f:=func(__goroff_fake){return 1}`} {
 		if _, e := script.Run(context.Background(), script.Request{Code: []byte(code)}, script.Options{}); !errors.Is(e, script.ErrDenied) {
 			t.Fatal(code, e)
 		}

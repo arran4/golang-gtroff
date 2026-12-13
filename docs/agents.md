@@ -1,27 +1,27 @@
-# Using gtroff with LLM agents
+# Using goroff with LLM agents
 
-`gtroff` exposes machine-readable command discovery, deterministic portable skill bundles, and structured JSON/JSONL/CSV outputs designed for automated workflows without shell execution or implicit filesystem writes.
+`goroff` exposes machine-readable command discovery, deterministic portable skill bundles, and structured JSON/JSONL/CSV outputs designed for automated workflows without shell execution or implicit filesystem writes.
 
 ## Discover installed capabilities
 
 Before choosing commands or optional features, inspect the active executable:
 
 ```sh
-gtroff commands --format json
-gtroff skills list --format json
+goroff commands --format json
+goroff skills list --format json
 ```
 
-- `gtroff commands --format json` returns the exact subcommands, flags, defaults, and capability tags compiled into the running binary.
-- Do not assume an optional feature (such as the `desktop` `gtroff-view` GUI or an optional scripting backend) is installed merely because help text mentions it; verify the command runs or check its capability entry.
+- `goroff commands --format json` returns the exact subcommands, flags, defaults, and capability tags compiled into the running binary.
+- Do not assume an optional feature (such as the `desktop` `goroff-view` GUI or an optional scripting backend) is installed merely because help text mentions it; verify the command runs or check its capability entry.
 
 ## Discover and export bundled skills
 
-`gtroff` bundles static, versioned skill packages following `portable-skill-v1`. Inspect or export them explicitly:
+`goroff` bundles static, versioned skill packages following `portable-skill-v1`. Inspect or export them explicitly:
 
 ```sh
-gtroff skills list
-gtroff skills show gtroff-query-extract
-gtroff skills export --dir ./agent-skills gtroff-query-extract
+goroff skills list
+goroff skills show goroff-query-extract
+goroff skills export --dir ./agent-skills goroff-query-extract
 ```
 
 Export never guesses agent home directories and never overwrites an existing target. See [Portable agent recipes](agent-skills.md) for the full manifest and export policy.
@@ -31,10 +31,10 @@ Export never guesses agent home directories and never overwrites an existing tar
 | Task | Recommended approach |
 | --- | --- |
 | Small static text tweak in one known file | Edit the roff file directly |
-| Extracting variables/options with file and line citations | `gtroff query` / `gtroff extract` (`--format jsonl` or `--format csv`) |
-| Repeatable semantic edits across files without reformatting | `gtroff edit --dry-run` followed by `-o` or `--in-place` |
-| Checking syntax, broken includes, or policy rules | `gtroff validate --strict`, `gtroff analyze`, `gtroff lint` |
-| Generating HTML or image previews | `gtroff render` / `gtroff convert` |
+| Extracting variables/options with file and line citations | `goroff query` / `goroff extract` (`--format jsonl` or `--format csv`) |
+| Repeatable semantic edits across files without reformatting | `goroff edit --dry-run` followed by `-o` or `--in-place` |
+| Checking syntax, broken includes, or policy rules | `goroff validate --strict`, `goroff analyze`, `goroff lint` |
+| Generating HTML or image previews | `goroff render` / `goroff convert` |
 
 ## Choose machine-readable output formats
 

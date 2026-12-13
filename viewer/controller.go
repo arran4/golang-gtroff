@@ -8,7 +8,7 @@ import (
 	"image"
 	"math"
 
-	"github.com/arran4/golang-gtroff/renderimage"
+	"github.com/arran4/golang-roff/renderimage"
 )
 
 var ErrViewport = errors.New("viewer viewport exceeds resource limits")

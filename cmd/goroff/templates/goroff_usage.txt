@@ -1,0 +1,30 @@
+
+Extended Help:
+
+Usage: goroff COMMAND [OPTIONS] [FILE]
+
+Commands:
+
+validate  Check roff syntax and report diagnostics
+ast       Inspect a source-aware syntax tree
+sources   Inspect bounded includes and source provenance
+query     Select source-aware documentation
+extract   Export fragments and structured documentation
+skills    Discover and export portable agent recipes
+analyze   Classify syntax and processing requirements
+lint      Apply structural documentation policy
+diff      Compare source-aware documentation revisions
+edit      Plan in-memory transformations and explicit writes
+script    Run optional Tengo with explicit document capabilities
+render    Export a semantic man page to HTML or paginated images
+convert   Convert supported HTML and man structure
+serve     Browse and search explicit man-page directories over HTTP
+man       Generate a man page from command help
+completion  Generate shell completions
+version   Show build information
+help      Show help for a command
+
+Use FILE '-' or omit FILE to read stdin. Output is written to stdout.
+Run 'goroff help validate' or 'goroff help ast' for options.
+Validation checks syntax only; it does not establish typesetting success.
+No macros are evaluated. sources resolves bounded local includes; no network access.

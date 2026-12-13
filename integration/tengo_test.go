@@ -19,9 +19,9 @@ import (
 
 func TestSelfContainedScriptExecutable(t *testing.T) {
 	dir := t.TempDir()
-	binary := *gtroffBinary
+	binary := *goroffBinary
 	if binary == "" {
-		t.Fatal("provide -gtroff with the prebuilt executable")
+		t.Fatal("provide -goroff with the prebuilt executable")
 	}
 	mainFile, child, program := filepath.Join(dir, "main.1"), filepath.Join(dir, "child"), filepath.Join(dir, "program.tengo")
 	originalRoot := ".SH ENVIRONMENT\n.so child\n"
@@ -286,10 +286,10 @@ func TestNoScriptingExecutable(t *testing.T) {
 	}
 
 	skillsOut, _ := run([]string{"skills", "list", "--format", "json"}, "", 0)
-	if strings.Contains(skillsOut, "gtroff-script-repl") {
+	if strings.Contains(skillsOut, "goroff-script-repl") {
 		t.Fatalf("noscripting build should not advertise scripting skill: %s", skillsOut)
 	}
-	run([]string{"skills", "show", "gtroff-script-repl"}, "", 2)
+	run([]string{"skills", "show", "goroff-script-repl"}, "", 2)
 
 	cmdsOut, _ := run([]string{"commands", "--format", "json"}, "", 0)
 	var inv struct {

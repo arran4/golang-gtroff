@@ -1,6 +1,6 @@
-# golang-gtroff
+# golang-roff
 
-A pure-Go library and CLI for reading, querying, analysing and rendering roff/man documents. Supports a documented subset of GNU groff; APIs may change before a stable release. [Documentation website](https://arran4.github.io/golang-gtroff/).
+A pure-Go library and CLI for reading, querying, analysing and rendering roff/man documents. Supports a documented subset of GNU groff; APIs may change before a stable release. [Documentation website](https://arran4.github.io/golang-roff/).
 
 Read Linux man-page source, inspect its structure, export HTML or paginated
 PNG/JPEG, convert a supported HTML/man subset, and browse a local collection.
@@ -19,7 +19,7 @@ and [canonical roff](examples/man-tool.canonical.1).
 ### As a Go dependency
 
 ```sh
-go get github.com/arran4/golang-gtroff
+go get github.com/arran4/golang-roff
 ```
 
 See [Getting started](docs/getting-started.md), [Go library tutorials](docs/go-tutorials.md), [Go API examples](docs/go-api.md), and the [library guide](docs/library.md).
@@ -29,26 +29,26 @@ See [Getting started](docs/getting-started.md), [Go library tutorials](docs/go-t
 Build or install the pure-Go CLI with Go 1.26 or newer:
 
 ```sh
-go build -o gtroff ./cmd/gtroff
+go build -o goroff ./cmd/goroff
 ```
 
 Or install directly:
 
 ```sh
-go install ./cmd/gtroff
+go install ./cmd/goroff
 ```
 
 To exclude Tengo scripting from a source build:
 
 ```sh
-go build -tags noscripting -o gtroff ./cmd/gtroff
+go build -tags noscripting -o goroff ./cmd/goroff
 ```
 
-The optional desktop viewer (`gtroff-view`) lives in the separate `desktop/` module.
+The optional desktop viewer (`goroff-view`) lives in the separate `desktop/` module.
 
 ### Public documentation site
 
-Read guides, tutorials, and reference documentation at [arran4.github.io/golang-gtroff](https://arran4.github.io/golang-gtroff/).
+Read guides, tutorials, and reference documentation at [arran4.github.io/golang-roff](https://arran4.github.io/golang-roff/).
 
 ## Quick start
 
@@ -57,13 +57,13 @@ DESCRIPTION, repeated formatting styles, OPTIONS, EXAMPLES and links. Run the co
 
 ```sh
 # smoke
-./gtroff validate --strict examples/man-tool.1
-./gtroff ast --select section:OPTIONS examples/man-tool.1 > options.json
-./gtroff man render > gtroff-render.1
-./gtroff completion bash > gtroff.bash
-./gtroff render --format html -o page.html examples/man-tool.1
-./gtroff render --format png -o page.png examples/man-tool.1
-./gtroff render --format jpg --theme dark -o page.jpg examples/man-tool.1
+./goroff validate --strict examples/man-tool.1
+./goroff ast --select section:OPTIONS examples/man-tool.1 > options.json
+./goroff man render > goroff-render.1
+./goroff completion bash > goroff.bash
+./goroff render --format html -o page.html examples/man-tool.1
+./goroff render --format png -o page.png examples/man-tool.1
+./goroff render --format jpg --theme dark -o page.jpg examples/man-tool.1
 ```
 
 Validation reports accepted syntax. Open `page.html` or either image to read the
@@ -81,11 +81,11 @@ and 3 I/O/resource failure. [CLI details](docs/cli.md).
 
 ```sh
 # smoke
-./gtroff ast --select section:OPTIONS --format text examples/man-tool.1
-./gtroff render --section OPTIONS --theme dark -o options.html examples/man-tool.1
-./gtroff render --format png --section OPTIONS --single -o options.png examples/man-tool.1
-./gtroff render --format png --width 600 --page-height 400 -o pages.png examples/man-tool.1
-./gtroff help render
+./goroff ast --select section:OPTIONS --format text examples/man-tool.1
+./goroff render --section OPTIONS --theme dark -o options.html examples/man-tool.1
+./goroff render --format png --section OPTIONS --single -o options.png examples/man-tool.1
+./goroff render --format png --width 600 --page-height 400 -o pages.png examples/man-tool.1
+./goroff help render
 ```
 
 The last render writes `pages-001.png`, `pages-002.png`, and so on. Single-page
@@ -102,7 +102,7 @@ file that uses reader-side font fallback.
 Four bundled Go faces are the default. To use an explicit font file:
 
 ```sh
-./gtroff render --font-regular /path/to/regular.ttf --font-mono /path/to/mono.ttf -o custom.html examples/man-tool.1
+./goroff render --font-regular /path/to/regular.ttf --font-mono /path/to/mono.ttf -o custom.html examples/man-tool.1
 ```
 
 Other faces retain bundled defaults. No font discovery runs automatically.
@@ -112,9 +112,9 @@ Missing raster glyphs are displayed as code-point labels and diagnosed.
 ## Query documentation
 
 ```sh
-./gtroff query 'section[name="ENVIRONMENT"] definition' document.1
-./gtroff query --format csv --fields term,file,line 'definition' document.1
-./gtroff query --view syntax --format raw 'macro[macro=".B"]' document.1
+./goroff query 'section[name="ENVIRONMENT"] definition' document.1
+./goroff query --format csv --fields term,file,line 'definition' document.1
+./goroff query --view syntax --format raw 'macro[macro=".B"]' document.1
 ```
 
 Selectors and typed Go builders share a stateless query representation. Choose
@@ -126,9 +126,9 @@ resolution, with `--no-includes` available. [Query grammar, Go API and output co
 
 ```sh
 # smoke
-./gtroff extract --format csv --fields term,description,file,line definition examples/man-tool.1
-./gtroff extract --format jsonl paragraph examples/man-tool.1 > paragraphs.jsonl
-./gtroff extract --format html -o extracted.html definition examples/man-tool.1
+./goroff extract --format csv --fields term,description,file,line definition examples/man-tool.1
+./goroff extract --format jsonl paragraph examples/man-tool.1 > paragraphs.jsonl
+./goroff extract --format html -o extracted.html definition examples/man-tool.1
 ```
 
 Extraction separates query selection from records and output. Definitions keep
@@ -142,21 +142,21 @@ columns. Business classification and collection schemas belong to that project.
 
 ```sh
 # smoke
-./gtroff skills list --format json
-./gtroff skills show --format json gtroff-query-extract
+./goroff skills list --format json
+./goroff skills show --format json goroff-query-extract
 ```
 
 Bundled, versioned instructions explain selectors, source citations, diagnostic
 limits and machine-readable extraction. Export to an explicit local parent with
-`./gtroff skills export --dir ./chosen-skills gtroff-query-extract`.
+`./goroff skills export --dir ./chosen-skills goroff-query-extract`.
 Existing destinations are refused. [Portable assets, Go API and export policy](docs/agent-skills.md).
 
 ## Check structural policy
 
 ```sh
 # smoke
-./gtroff lint examples/man-tool.1
-./gtroff lint --format json --fail-on warning examples/man-tool.1 > lint.json
+./goroff lint examples/man-tool.1
+./goroff lint --format json --fail-on warning examples/man-tool.1 > lint.json
 ```
 
 Lint checks man section/definition conventions separately from syntax validation
@@ -169,8 +169,8 @@ manual-reference checks require an opt-in closed collection.
 ## Explain document features
 
 ```sh
-./gtroff analyze examples/man-tool.1
-./gtroff analyze --format json --no-includes document.1
+./goroff analyze examples/man-tool.1
+./goroff analyze --format json --no-includes document.1
 ```
 
 Analysis reports profile evidence, controls, escapes, definitions, references,
@@ -183,8 +183,8 @@ Custom declarative questions supplement the built-in inventory.
 
 ```sh
 # smoke
-./gtroff diff examples/man-tool.1 examples/man-tool.1
-./gtroff diff --view source --format json examples/man-tool.1 examples/man-tool.1 > source-diff.json
+./goroff diff examples/man-tool.1 examples/man-tool.1
+./goroff diff --view source --format json examples/man-tool.1 examples/man-tool.1 > source-diff.json
 ```
 
 `diff old.1 new.1` reports projected content changes, moves and ambiguous matches
@@ -196,8 +196,8 @@ explicit, and no files are modified. [Diff API, identity and failure contracts](
 
 ```sh
 # smoke
-./gtroff edit --create --operation append-section --heading NAME --text demo --format raw
-./gtroff edit --operation append-paragraph --text Added examples/man-tool.1
+./goroff edit --create --operation append-section --heading NAME --text demo --format raw
+./goroff edit --operation append-paragraph --text Added examples/man-tool.1
 ```
 
 Edits preview in-memory changes by default. Writing requires `-o FILE` or `--in-place`; `--dry-run` suppresses both. See [editing](docs/edit.md).
@@ -205,8 +205,8 @@ Edits preview in-memory changes by default. Writing requires `-o FILE` or `--in-
 ## Run document programs
 
 ```sh
-./gtroff script script/examples/inspect.tengo script/examples/environment.1
-./gtroff script --repl script/examples/environment.1
+./goroff script script/examples/inspect.tengo script/examples/environment.1
+./goroff script --repl script/examples/environment.1
 ```
 
 Standard builds include pure-Go Tengo scripting and persistent REPL sessions; compile with `-tags noscripting` to omit Tengo. See [scripting](docs/script.md) and [REPL controls](docs/script-repl.md).
@@ -214,8 +214,8 @@ Standard builds include pure-Go Tengo scripting and persistent REPL sessions; co
 ## Inspect local source sets
 
 ```sh
-./gtroff sources --format text document.1
-./gtroff sources --no-includes document.1
+./goroff sources --format text document.1
+./goroff sources --no-includes document.1
 ```
 
 The local source loader resolves literal local includes beneath the input
@@ -227,8 +227,8 @@ an explicit root for include loading. [Source-set policy and Go API](docs/source
 
 ```sh
 # smoke
-./gtroff convert --from html --to roff --strict -i examples/convert.html -o converted.1
-./gtroff convert --from roff --to html -i converted.1 -o converted.html
+./goroff convert --from html --to roff --strict -i examples/convert.html -o converted.1
+./goroff convert --from roff --to html -i converted.1 -o converted.html
 ```
 
 Compare the [HTML input](examples/convert.html) with its
@@ -242,7 +242,7 @@ writing. [Supported profile and conversion contracts](docs/convert.md).
 ## Browse and search a collection
 
 ```sh
-./gtroff serve --root examples --listen 127.0.0.1:8080
+./goroff serve --root examples --listen 127.0.0.1:8080
 ```
 
 Open <http://127.0.0.1:8080>, search for `man-tool`, then follow OPTIONS or EXAMPLES.
@@ -251,7 +251,7 @@ restart to refresh. Plain and gzip man files work. Built-in search needs no syst
 utilities. To supplement it with an installed `apropos`/`whatis`, opt in:
 
 ```sh
-./gtroff serve --root /usr/share/man/man1 --root /usr/share/man/man3 --system-search
+./goroff serve --root /usr/share/man/man1 --root /usr/share/man/man3 --system-search
 ```
 
 Unavailable system search falls back to internal search with a notice. The
@@ -260,18 +260,18 @@ and request parameters never resolve arbitrary files. [Server guide](docs/serve.
 
 ## Open the optional viewer
 
-The optional desktop viewer can be launched directly via `gtroff view`:
+The optional desktop viewer can be launched directly via `goroff view`:
 
 ```sh
-./gtroff view examples/man-tool.1
+./goroff view examples/man-tool.1
 ```
 
-If `gtroff-view` is not yet on your PATH, build it from the separate `desktop` module:
+If `goroff-view` is not yet on your PATH, build it from the separate `desktop` module:
 
 ```sh
 cd desktop
-CGO_ENABLED=0 go build -o gtroff-view ./cmd/gtroff-view
-./gtroff-view ../examples/man-tool.1
+CGO_ENABLED=0 go build -o goroff-view ./cmd/goroff-view
+./goroff-view ../examples/man-tool.1
 ```
 
 Scroll or drag, zoom with `+`/`-`, fit with `f`, switch pages with `n`/`p`, and
@@ -279,7 +279,7 @@ close with Escape. The separate module keeps Shiny out of headless dependencies.
 `--section OPTIONS` opens a selection. On macOS use a native CGO/toolchain build.
 [Controls, build options and native smoke procedure](docs/viewer.md).
 
-![Actual Linux X11 viewer capture](examples/gtroff-view-linux.png)
+![Actual Linux X11 viewer capture](examples/goroff-view-linux.png)
 
 ## Compatibility
 

@@ -11,11 +11,11 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/arran4/golang-gtroff/edit"
-	"github.com/arran4/golang-gtroff/internal/atomicfile"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/manlib"
-	"github.com/arran4/golang-gtroff/scriptapi"
+	"github.com/arran4/golang-roff/edit"
+	"github.com/arran4/golang-roff/internal/atomicfile"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/manlib"
+	"github.com/arran4/golang-roff/scriptapi"
 )
 
 func TestScriptCoreBuildAndUsageBeforeIO(t *testing.T) {

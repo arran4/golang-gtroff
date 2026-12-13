@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 // Selection references semantic nodes in document order and carries the upstream

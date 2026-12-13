@@ -1,15 +1,15 @@
 # Explain document features
 
-`gtroff analyze` inventories roff syntax, source relationships and processing
+`goroff analyze` inventories roff syntax, source relationships and processing
 requirements without executing macros or rendering. Its primary result is a
 classification with evidence, not a document-quality score.
 
 ```sh
-./gtroff analyze examples/man-tool.1
-./gtroff analyze --details document.1
-./gtroff analyze --format json document.1
-./gtroff analyze --no-includes --format jsonl document.1
-./gtroff analyze --rules questions.json document.1
+./goroff analyze examples/man-tool.1
+./goroff analyze --details document.1
+./goroff analyze --format json document.1
+./goroff analyze --no-includes --format jsonl document.1
+./goroff analyze --rules questions.json document.1
 ```
 
 Options precede the optional file. Omit the file, or use `-`, for stdin. Named

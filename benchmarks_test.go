@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/gen"
-	"github.com/arran4/golang-gtroff/man"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/gen"
+	"github.com/arran4/golang-roff/man"
 )
 
 type parserWorkload struct{ name, path, pkg string }

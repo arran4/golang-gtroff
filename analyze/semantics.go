@@ -3,9 +3,9 @@ package analyze
 import (
 	"errors"
 	"fmt"
-	groff "github.com/arran4/golang-gtroff"
-	"github.com/arran4/golang-gtroff/man"
-	"github.com/arran4/golang-gtroff/source"
+	groff "github.com/arran4/golang-roff"
+	"github.com/arran4/golang-roff/man"
+	"github.com/arran4/golang-roff/source"
 	"sort"
 	"strings"
 )

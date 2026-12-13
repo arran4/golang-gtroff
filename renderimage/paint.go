@@ -10,7 +10,7 @@ import (
 	"image/png"
 	"io"
 
-	"github.com/arran4/golang-gtroff/man"
+	"github.com/arran4/golang-roff/man"
 	"golang.org/x/image/math/fixed"
 )
 

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	groff "github.com/arran4/golang-gtroff"
+	groff "github.com/arran4/golang-roff"
 )
 
 func TestCatalogueDescriptionSubjects(t *testing.T) {

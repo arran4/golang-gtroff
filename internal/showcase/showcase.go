@@ -8,7 +8,7 @@ import (
 	"io"
 	"io/fs"
 
-	"github.com/arran4/golang-gtroff/internal/cli"
+	"github.com/arran4/golang-roff/internal/cli"
 )
 
 // Build returns named artifacts without writing to the supplied filesystem.
