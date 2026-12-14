@@ -1,6 +1,7 @@
 ---
 name: goroff-diff
 description: Compare roff/man documentation revisions semantically or as unified source diffs with goroff diff. Use when separating formatting noise from content changes, summarizing changelogs, or checking ambiguous/uninterpreted regions.
+license: CC0-1.0
 metadata:
   version: "1.2.0"
   contract: "goroff-diff-v1"

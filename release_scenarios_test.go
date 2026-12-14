@@ -150,19 +150,23 @@ func TestNativeVerificationStopsAfterFailedTests(t *testing.T) {
 		t.Fatal("unterminated native verification block")
 	}
 	// Substitute only the matrix label, as the Actions runner does. Execute the
-	// actual checked-in script with a Go stand-in that records both invocations.
+	// actual checked-in script with shell and Go stand-ins that record both invocations.
 	block = strings.ReplaceAll(block, "${{ matrix.target }}", "linux/amd64")
-	const fakeGo = `
+	const fakeCommands = `
+sh() {
+  [[ "$*" == "scripts/test.sh core" ]] || return 99
+  printf 'test\n' >> "$CALLS_FILE"
+  return "$TEST_STATUS"
+}
 go() {
   printf '%s\n' "$1" >> "$CALLS_FILE"
-  if [[ "$1" == test ]]; then return "$TEST_STATUS"; fi
   return 0
 }
 `
 	for _, status := range []string{"0", "23"} {
 		t.Run(status, func(t *testing.T) {
 			calls := filepath.Join(t.TempDir(), "calls")
-			cmd := exec.Command(bash, "-c", fakeGo+block)
+			cmd := exec.Command(bash, "-c", fakeCommands+block)
 			cmd.Env = append(os.Environ(), "CALLS_FILE="+calls, "TEST_STATUS="+status)
 			out, err := cmd.CombinedOutput()
 			want := "test\nrun\n"

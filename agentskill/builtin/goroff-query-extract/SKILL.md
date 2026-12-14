@@ -1,6 +1,7 @@
 ---
 name: goroff-query-extract
 description: Locate and cite roff/man documentation fragments with goroff structural queries and source-linked extraction records. Use for sections, definitions, exact source and machine-readable documentation evidence.
+license: CC0-1.0
 metadata:
   version: "1.2.0"
   contract: "goroff-query-extract-v1"

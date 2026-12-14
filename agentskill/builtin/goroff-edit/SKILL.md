@@ -1,6 +1,7 @@
 ---
 name: goroff-edit
 description: Apply source-preserving structural edits to roff/man documents using goroff selectors, preview diffs, and guarded explicit writes. Use for targeted updates to sections, definitions, descriptions, and raw fragments without reformatting untouched source.
+license: CC0-1.0
 metadata:
   version: "1.2.0"
   contract: "goroff-edit-v1"

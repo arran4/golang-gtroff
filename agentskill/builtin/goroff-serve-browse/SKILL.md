@@ -1,6 +1,7 @@
 ---
 name: goroff-serve-browse
 description: Serve and search explicit local manual-page directories over read-only HTTP with goroff serve, or launch the optional goroff-view desktop viewer when installed. Use when browsing local man trees safely without shell execution.
+license: CC0-1.0
 metadata:
   version: "1.2.0"
   contract: "goroff-serve-browse-v1"

@@ -134,7 +134,7 @@ func Check(dir, project string, native bool, out io.Writer) error {
 		}
 		files := []string{"LICENSE", "fontset/LICENSE-Go-Fonts.txt", "renderimage/LICENSE-Go-Image.txt", "readme.md", "examples/man-tool.1"}
 		if project == "goroff" {
-			files = append(files, "LICENSES/GFDL-1.3.txt", "LICENSES/MIT-Tengo.txt", "docs/generated/man/goroff.1", "docs/generated/man/goroff-render.1", "docs/generated/completions/goroff.bash", "docs/generated/completions/_goroff", "docs/generated/completions/goroff.fish", "docs/generated/completions/goroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
+			files = append(files, "agentskill/LICENSE", "LICENSES/GFDL-1.3.txt", "LICENSES/MIT-Tengo.txt", "docs/generated/man/goroff.1", "docs/generated/man/goroff-render.1", "docs/generated/completions/goroff.bash", "docs/generated/completions/_goroff", "docs/generated/completions/goroff.fish", "docs/generated/completions/goroff.ps1", "examples/man-tool.html", "examples/man-tool.png", "examples/man-tool.ast.json")
 		}
 		for _, name := range files {
 			if len(contents[name]) == 0 {

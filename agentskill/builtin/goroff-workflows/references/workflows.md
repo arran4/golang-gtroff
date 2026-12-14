@@ -1,6 +1,6 @@
 # Workflow selection and capability detection v1
 
-This recipe version is 1.0.1. It expects command-inventory schemaVersion 1 and capabilities `command-inventory`, `agent-discovery`, `stateless-query`, `source-backed-editing`, and `structural-lint`.
+This recipe version is 1.1.1. It expects command-inventory schemaVersion 1 and capabilities `command-inventory`, `agent-discovery`, `stateless-query`, `source-backed-editing`, and `structural-lint`.
 
 ## Detect capabilities before choosing optional tools
 
@@ -37,3 +37,6 @@ goroff render --format html -o tool.html tool.next.1
 | Spreadsheet / field extraction | `--format csv --fields ...` or `--format tsv` |
 | Line-oriented editor jump | `--format grep` |
 | Exact unchanged source bytes | `--format raw` |
+
+---
+This reference and its examples are dedicated to the public domain under CC0 1.0 (`../LICENSE`).

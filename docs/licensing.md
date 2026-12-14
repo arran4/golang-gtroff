@@ -5,6 +5,7 @@ Project-authored Go code, CLI, tools and tests are licensed under **GPL-3.0-or-l
 | Component | Terms and notices |
 | --- | --- |
 | Project-authored code | [GPL version 3](../LICENSE), or later |
+| Original agent skill instructions and examples (`agentskill/builtin/` and `script/skill/builtin/`) | [CC0-1.0](../agentskill/LICENSE), to the extent of rights held by the project authors; third-party rights are unaffected |
 | GNU-derived descriptions in `cmd/gen/in.json`, `catalogue.go` and generated Go comments | GPL-3.0-or-later where covered by the upstream grant or dual licence; not all historical passages have established source/permission coverage |
 | `groff.txt`, `groff_man.txt`, `groff_ms.txt` | Original GNU manual notices and applicable grants; [GFDL 1.3](../LICENSES/GFDL-1.3.txt) where applicable |
 | Bundled Go Fonts | [BSD-3-Clause](../fontset/LICENSE-Go-Fonts.txt) |

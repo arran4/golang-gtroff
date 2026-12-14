@@ -1,6 +1,7 @@
 ---
 name: goroff-inspect-lint
 description: Validate roff syntax, inspect source-aware ASTs and bounded include graphs, classify roff profiles, and lint man-page collections with goroff. Use for QA, CI gating, structural audits, and diagnosing unknown macros or broken includes.
+license: CC0-1.0
 metadata:
   version: "1.2.0"
   contract: "goroff-inspect-lint-v1"
