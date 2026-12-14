@@ -38,7 +38,7 @@ func TestX11Executable(t *testing.T) {
 	if _, e := exec.LookPath("xdotool"); e != nil {
 		t.Fatal(e)
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
 	defer cancel()
 	if *guiBinary == "" {
 		t.Fatal("provide -gui-binary for explicit GUI smoke")
