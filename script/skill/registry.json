@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "skills": [{
     "name": "gtroff-script-repl",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Inspect, conditionally transform and generate man pages with the optional Tengo backend and transactional REPL.",
     "entrypoint": "SKILL.md",
     "contracts": {

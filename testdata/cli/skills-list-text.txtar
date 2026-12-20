@@ -2,13 +2,13 @@ skills-list-text: portable skills discovery/export policy.
 -- args.json --
 ["skills", "list"]
 -- stdout.txt --
-gtroff-author-convert 1.0.0 sha256:78d57a994f08f8ba2b88522f655cdc230d9cced057dfc105c538a9496e3cd357
-gtroff-diff 1.0.0 sha256:eeb1296ab0f3680c5c602351acd4aff13ee144e19a7539f0b87d679d9f885488
-gtroff-edit 1.0.1 sha256:7f9fbe0e58baec46e1822fb9767fe50afe8d1f5e5c4866a9953d74d4f29a9552
-gtroff-inspect-lint 1.0.0 sha256:ed936204342410d4f3f1185d120defe877ce23feb691244f5db993149ebdb063
-gtroff-query-extract 1.0.0 sha256:918eaf65f5eeb26d110dbd3ed40cf15decdaeb4a50be4b3ed5ffdd2469b782e1
-gtroff-serve-browse 1.0.0 sha256:1179f2b6836689a9ec5c46a04ed1df76c5f166a4abda027408255435467be28f
-gtroff-workflows 1.0.0 sha256:fa0b9ccad0a202fe311b893367257ef2d4cbf20c46c9e416784c82f0f4b19cba
+gtroff-author-convert 1.1.0 sha256:1a708b7331ce799910720e38aafa81e097e29f09f418e95f2eb76dcfc7367e0d
+gtroff-diff 1.1.0 sha256:1ab075de8b5dc4cc475699cf606c33712f1e39b9627b1a77e579e420107be53c
+gtroff-edit 1.1.0 sha256:043d1756f06aba67d2186010e3800c53d1a3c516ea9a09257b3e9a1bcf887771
+gtroff-inspect-lint 1.1.0 sha256:8acb405cf4f5a94e4c6f84cc3ebf3165d90d6e4fb28f3c4324c65565e6b4ecfa
+gtroff-query-extract 1.1.0 sha256:e5b03487956da54b83ee106e8faf8faa797ab6981e31ab83897eb9e78680c273
+gtroff-serve-browse 1.1.0 sha256:6acef8b3082a7cefdadadc748bffc19baa333a266cceb1b7c3992249137c5382
+gtroff-workflows 1.1.0 sha256:7831bdf49692a8c372db79283f4720497311fb348fd3c5016db3e118ae7442f1
 -- stderr.txt --
 -- exit.txt --
 0
